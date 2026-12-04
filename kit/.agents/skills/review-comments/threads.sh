@@ -1,4 +1,5 @@
 #!/bin/sh
+# shellcheck disable=SC2016 # GraphQL variables ($owner, $id) must not expand.
 # Review threads of a pull request (review-comments skill, ADR 0021).
 #
 #   threads.sh list [pr-number]          unresolved threads: thread id, comment id, path:line, author, first line
@@ -7,7 +8,6 @@
 #
 # Needs gh with a login (the sandbox has it). PR number defaults to the PR of the current branch.
 set -eu
-# shellcheck disable=SC2016 # GraphQL variables ($owner, $id) must not expand.
 
 repo="$(gh repo view --json nameWithOwner --jq .nameWithOwner)"
 owner="${repo%/*}"; name="${repo#*/}"
