@@ -1,4 +1,4 @@
-version 0.15.0
+version 0.16.0
 harness claude codex
 migrated 0005
 4b1acbeaf8bc72930cb99144a18fc2a256f8ea48a0aec22dde31b7fb8a00294e .agents/migrations/0001-simple-docs.md
@@ -6,7 +6,7 @@ migrated 0005
 6ad9edf2d31b650138e51de5a5f4b7790f72302c967f897a2f5b005322a2a759 .agents/migrations/0003-secret-scan.md
 b68220eadf5a070d67d4c7df73b83752ae46bc42f615f6e1276acfb78083babc .agents/migrations/0004-dev-container.md
 202af61997267e3df8fac10b6e23e4b81b7a66126a64977990a2f966bc9cd365 .agents/migrations/0005-dependabot-security.md
-d6c7fff6549266d0161f9b4028d8380943a64edf85624c60e4829d52b7671642 .agents/sandbox/Dockerfile
+2a3f3c1697b90f19fd0d74a4c1946261294c490ef4d34e5b8e1f0b022478ef5c .agents/sandbox/Dockerfile
 da4a2af298ce7304f3ecf1d4a75d9421cf57f84ad74def2f24fa185bcec7ded2 .agents/sandbox/agent-user
 52c960560e9b4d0baed655df743f46e0e6035b33623638003dfe51c2c62a77f8 .agents/sandbox/package.json
 9da1ec889972becb436a16c8011741fe6bf6da8f83592aaacb4c13133550b5da .agents/sandbox/starship.toml
@@ -37,5 +37,5 @@ e7c1f06f88f2741196530cd0b2794e3347217b967d244bf42a6854b6f05c41c4 .agents/skills/
 71ae89b1d3c6c6bd3247971c3b2c5dc38e6987d7eddf8c563e65c0f3dea8ab74 .github/workflows/playbook-update.yml
 b543bf3df11d2a9713fd8d668c9648fc18d1aece654105da7ae01c97fd097f8b .github/workflows/pr-dependencies.yml
 059b4af8d379f5c0103e0c40851ffca79e0795d1c1dbad87a97591379ba8ba94 .github/workflows/secret-scan.yml
-f2e07193327a9f65ec3794c29eca3c08381159e7e3019fb945a7d4402ac72496 agent
+2b66a9b9d83ce46776f48086b0826964ce4262557bda68961bd1c54d9afbb8a4 agent
 eef1d5f91cb4453e0d2c6c139e6be7a78c3bdcf7a23236f5cd1bdb5884901e2d docs/adr/0000-template.md
