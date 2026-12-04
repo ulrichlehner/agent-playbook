@@ -60,7 +60,7 @@ Self-contained: it changes only your project folder. Agent tools run in a contai
 | `.devcontainer/` | One container with every dev tool, for agents and editors. Add your tools to its `Dockerfile`. |
 | `.vscode/`, `.zed/` | Tasks and debug configs with the same names in both editors. |
 | `.agents/STATUS.md`, `.agents/glossary.md` | Live overview; one term, one meaning. |
-| `.github/` | PR template, `Depends on #N` check, secret scan, playbook file check, update workflow. |
+| `.github/` | PR template, `Depends on #N` check, secret scan, playbook file check, update workflow, Dependabot with merge on green CI. |
 | `docs/adr/`, `openspec/` | Your decisions and specs. |
 
 ## Optional helpers

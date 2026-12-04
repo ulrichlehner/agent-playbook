@@ -1,14 +1,13 @@
 # agent-playbook sandbox: every agent tool lives here, nothing on the host (ADR 0016).
 # Used by ./agent (Apple container or Docker) and by .devcontainer/ (Codespaces, VS Code).
-# Versions are pinned. The weekly self-update bumps them by PR.
-# Docker official image via the AWS public mirror (no Docker Hub rate limits).
-FROM public.ecr.aws/docker/library/node:22-bookworm-slim
+# Versions are pinned, and Dependabot bumps them every week (ADR 0036): the FROM lines and package.json.
+# Secret scanner (ADR 0034), from its official image.
+FROM ghcr.io/gitleaks/gitleaks:v8.28.0 AS gitleaks
 
-ARG CLAUDE_CODE_VERSION=2.1.336
-ARG CODEX_VERSION=0.174.0
-ARG OPENCODE_VERSION=1.19.6
-ARG OPENSPEC_VERSION=2.3.0
-ARG GITLEAKS_VERSION=8.28.0
+# Docker official image via the AWS public mirror (no Docker Hub rate limits).
+FROM public.ecr.aws/docker/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+
+# Not visible to Dependabot: the weekly self-update bumps it (docs/maintenance.md upstream).
 ARG STARSHIP_VERSION=1.26.0
 ARG UID=1000
 ARG GID=1000
@@ -19,17 +18,12 @@ RUN apt-get update \
       zsh zsh-autosuggestions zsh-syntax-highlighting fzf \
  && rm -rf /var/lib/apt/lists/*
 
-RUN npm install -g --no-fund --no-audit \
-      "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
-      "@openai/codex@${CODEX_VERSION}" \
-      "opencode-ai@${OPENCODE_VERSION}" \
-      "@fission-ai/openspec@${OPENSPEC_VERSION}" \
- && npm cache clean --force
+# Agent tools at the exact versions in package.json.
+COPY package.json /tmp/tools/package.json
+RUN npm install -g --no-fund --no-audit $(node -p "Object.entries(require('/tmp/tools/package.json').dependencies).map(([n, v]) => n + '@' + v).join(' ')") \
+ && npm cache clean --force && rm -rf /tmp/tools
 
-# Secret scanner (ADR 0034), from its pinned release.
-RUN set -eu; arch="$(dpkg --print-architecture)"; case "$arch" in amd64) arch=x64 ;; esac; \
-    curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${arch}.tar.gz" \
-      | tar -xz -C /usr/local/bin gitleaks
+COPY --from=gitleaks /usr/bin/gitleaks /usr/local/bin/gitleaks
 
 # Prompt (ADR 0035): the native release binary, checked against its published checksum.
 RUN set -eu; arch="$(uname -m)"; \

@@ -34,10 +34,10 @@ hash_files() {
   else cat "$@" | sha256sum | cut -c1-12; fi
 }
 if [ -f "$DEVFILE" ]; then
-  IMAGE="agent-playbook-sandbox:dev-$(hash_files "$DOCKERFILE" "$DEVFILE")"
+  IMAGE="agent-playbook-sandbox:dev-$(hash_files "$SANDBOX"/* "$DEVFILE")"
   BASE="$(sed -n 's/^FROM[[:space:]]\{1,\}\([^[:space:]]*\).*/\1/p' "$DEVFILE" | head -n 1)"
 else
-  IMAGE="agent-playbook-sandbox:$(hash_files "$DOCKERFILE")"
+  IMAGE="agent-playbook-sandbox:$(hash_files "$SANDBOX"/*)"
   BASE=""
 fi
 
