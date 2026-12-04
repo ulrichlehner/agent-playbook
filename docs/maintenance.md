@@ -4,6 +4,15 @@ The weekly `self-update` workflow runs an agent with this file as its instructio
 Without a Claude secret, it opens a `self-update` issue instead, and a GitHub coding agent follows this file (ADR 0020).
 A person can run the same procedure by hand: ask your agent to "follow docs/maintenance.md".
 
+## Enable it
+
+Pick one:
+
+- **Claude in GitHub Actions**: add the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`, uses your Claude Pro or Max plan) or `ANTHROPIC_API_KEY`.
+- **GitHub coding agent**: add no secret. The workflow opens a `self-update` issue each week. Assign it to Copilot, Claude or Codex in the Assignees menu. The agents appear there only with a paid GitHub Copilot plan that has the coding agent turned on. Without one, use the Claude secret above. To assign Copilot automatically, add a user token as the secret `AGENT_ASSIGN_TOKEN` (fine-grained: read and write on actions, contents, issues and pull requests).
+
+Details: [ADR 0020](adr/0020-self-update-via-github-coding-agents.md).
+
 ## Goal
 
 Keep the kit correct when the tools it builds on change. Open a PR only when a change is needed. Never merge.
