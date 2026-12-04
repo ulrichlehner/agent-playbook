@@ -16,8 +16,8 @@ If you are the main session, you are the orchestrator: load the `orchestrate` sk
 8. Never commit secrets or personal data.
 9. Install tools in `.agents/sandbox/Dockerfile`, never on the host.
 10. Write commit messages and PR titles as [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`, `chore:` ...). Mark breaking changes with `!`. Version releases with [SemVer](https://semver.org), unless the project already uses another scheme.
-11. Work on short-lived feature branches; after a merge run `./agent tidy` (`git-hygiene` skill). Write PRs with the `pr` skill. Answer and resolve every review comment with the `review-comments` skill. Set up a new GitHub repo with the `github-setup` skill (squash merge, rulesets).
-12. Playbook updates: at the start of a session, at most once a day, compare `version` in `.agents/playbook.lock` with the latest release (`gh api repos/ulrichlehner/agent-playbook/releases/latest --jq .tag_name`). Store the check date in `.git/agent-playbook-checked`. If a newer release exists, say so in one line and offer to update (run the `playbook-update` workflow, or the installer).
+11. Work on short-lived feature branches; after a merge run `./agent tidy` (`git-hygiene` skill; it also runs at session start). Write PRs with the `pr` skill. Answer and resolve every review comment with the `review-comments` skill. Set up a new GitHub repo with the `github-setup` skill (squash merge, rulesets).
+12. Session start: run `sh .agents/skills/git-hygiene/tidy.sh --quiet` unless a hook already did (Claude Code does). Mention its output in one line if there is any. Also, at most once a day, compare `version` in `.agents/playbook.lock` with the latest release (`gh api repos/ulrichlehner/agent-playbook/releases/latest --jq .tag_name`), store the date in `.git/agent-playbook-checked`, and offer the update in one line if a newer one exists.
 
 ### Where things are
 

@@ -116,7 +116,7 @@ fi
 has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
 
 # ---------- 4. Kit files ----------
-USER_OWNED=".agents/STATUS.md .agents/glossary.md .agents/models.yaml .devcontainer/devcontainer.json .github/pull_request_template.md"
+USER_OWNED=".claude/settings.json .agents/STATUS.md .agents/glossary.md .agents/models.yaml .devcontainer/devcontainer.json .github/pull_request_template.md"
 ( cd "$KIT" && find . -type f ! -name AGENTS.md ! -name CLAUDE.md | sed 's|^\./||' | sort ) > "$TMP/files"
 while IFS= read -r rel; do
   case " $USER_OWNED " in
@@ -125,6 +125,11 @@ while IFS= read -r rel; do
   esac
 done < "$TMP/files"
 chmod +x "$TARGET/${LAUNCHER#./}" 2>/dev/null || true
+
+# The session-start tidy hook lives in .claude/settings.json. An existing file is not touched.
+if has claude && [ -f "$TARGET/.claude/settings.json" ] && ! grep -q 'git-hygiene/tidy.sh' "$TARGET/.claude/settings.json"; then
+  add_to NOTES "Add the SessionStart hook from the playbook's kit/.claude/settings.json to your .claude/settings.json (runs tidy at session start)"
+fi
 
 # ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
 START='<!-- agent-playbook:start'; END='<!-- agent-playbook:end -->'
