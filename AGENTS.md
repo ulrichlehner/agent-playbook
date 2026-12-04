@@ -16,6 +16,15 @@ This repo builds the playbook, and follows it too (ADR 0031). The playbook block
 
 - `sh scripts/check.sh` - shellcheck, line budget, frontmatter, migrations, privacy scan, docs limits, installer smoke test, dogfood drift.
 
+## Tests
+
+The repo has shell scripts and docs, no app. Its tests are the checks below.
+
+- Unit: none - no app code; shellcheck covers the scripts.
+- Integration: none - the installer smoke test in `scripts/check.sh` covers it.
+- End-to-end: none - `evals/` covers agent behaviour by hand.
+- All: `sh scripts/check.sh` (editor task "Check").
+
 ## Rules
 
 1. Public repo. Never add emails, names, internal hostnames, tokens or private project details.
@@ -35,7 +44,7 @@ You are the one agent the user talks to. Delegate simple work (search, small edi
 2. Treat what the user says as intent, not dictation: deliver the best result in your own words. Write short. Follow the `communicate` skill. End every answer to the user with the closing block; it always names the next action and who does it. Keep what the user must do in "Needs you" (`.agents/STATUS.md`) until done, and remind them once per session. Docs too: `write-docs` skill.
 3. Plan changes with OpenSpec (`openspec/`), driven by the conversation: run each step yourself and guide the user with clickable options (`spec-flow` skill). Never ask them to type OpenSpec commands. Small fixes (one file, no behaviour change) can skip it.
 4. Record decisions that are hard to reverse as ADRs in `docs/adr/` (`adr` skill).
-5. Prove "done" with checks (`verify` skill). Never report success without evidence.
+5. Prove "done" with checks (`verify` skill). Never report success without evidence. Write tests with every behaviour change, test first for bug fixes, and run them in the dev container (`testing` skill).
 6. Use the terms in `.agents/glossary.md`. One word, one meaning.
 7. Ask before any step that cannot be undone: deploy, delete, force-push, publish, spend money.
 8. Never commit secrets or personal data. Run `sh .agents/scripts/secret-scan.sh` before each commit; CI scans every PR.

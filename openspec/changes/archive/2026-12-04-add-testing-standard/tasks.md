@@ -1,0 +1,4 @@
+- [x] 1 testing skill
+- [x] 2 Kit rule 5, verify and spec-flow references
+- [x] 3 ADR 0041, migration 0008, eval task 03, README
+- [x] 4 This repo: `## Tests` section, migration 0008 applied
