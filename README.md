@@ -1,3 +1,81 @@
 # agent-playbook
 
-A harness-agnostic playbook for developing with LLM agents. First version coming in the next PR.
+A playbook for developing software with LLM agents. You talk to one agent. It runs a small fleet of cheaper agents, keeps you informed with minimal noise, and plans changes with specs and decision records.
+
+It works with **Claude Code**, **Codex** and **opencode**, because it uses only open standards: [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) and [OpenSpec](https://github.com/Fission-AI/OpenSpec).
+
+## Install
+
+In the root of a new or existing project:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
+```
+
+That is all. The installer:
+
+- detects your harnesses (or sets up all three),
+- adds a short block to your `AGENTS.md`, or creates one,
+- adds skills, agent roles, a model tier map and a status file under `.agents/`,
+- runs `openspec init` if Node.js 22+ is available,
+- **never overwrites your changes.** A file you edited gets a `.playbook-new` copy next to it.
+
+Run the same command again to update. Options: `--harness claude,codex,opencode`, `--no-openspec`.
+
+## How it works
+
+```mermaid
+flowchart LR
+  U([You]) <-->|only channel| O[Orchestrator<br/>strong tier]
+  O --> S[Scout<br/>fast tier, read-only]
+  O --> W[Worker<br/>mid tier, own worktree]
+  O --> R[Reviewer<br/>strong tier, read-only]
+  O -.keeps current.-> ST[(.agents/STATUS.md)]
+  U -.reads anytime.-> ST
+```
+
+1. **One voice.** Only the orchestrator talks to you. Workers report to it in a fixed short format.
+2. **Cheapest capable model.** Roles name a tier (`strong`, `mid`, `fast`). `.agents/models.yaml` maps tiers to models per harness. Claude is the default; OpenRouter is an option for opencode.
+3. **Your attention is protected.** Messages contain only what you must act on or decide (max 3 items, each with a recommended default). Everything else goes to `.agents/STATUS.md`, your one live overview.
+4. **Every answer ends the same way:**
+   ```
+   ---
+   Result:    what is true now
+   Needs you: 1. decision or action, with a recommendation
+   Next:      what happens next, and who does it
+   Links:     PR, file, diagram
+   ```
+5. **Specs before code.** Features go through OpenSpec (`propose` → `apply` → `archive`). Hard-to-reverse decisions become [MADR](https://github.com/adr/madr) ADRs.
+6. **Done means proven.** Workers report the checks they ran. Reviewers check the diff against the spec.
+
+## What you get
+
+| Path | Purpose |
+| --- | --- |
+| `AGENTS.md` | Short rules, read by every harness. Kept under 60 lines on purpose ([why](docs/adr/0003-minimal-always-loaded-context.md)). |
+| `CLAUDE.md` | One line: `@AGENTS.md`. |
+| `.agents/skills/` | `orchestrate`, `communicate`, `status`, `verify`, `adr`, `retro`, plus OpenSpec's skills. |
+| `.agents/roles/` | `scout`, `worker`, `reviewer`. The installer turns them into `.claude/agents/` and `.opencode/agents/` files. |
+| `.agents/models.yaml` | Tier to model map, per harness. |
+| `.agents/STATUS.md` | Live overview: needs you, workstreams, budget. |
+| `.agents/glossary.md` | One term, one meaning. |
+| `docs/adr/` | Your decisions, MADR template included. |
+| `openspec/` | Specs and change proposals. |
+
+## Self-maintenance
+
+This repo updates itself. A weekly GitHub Action checks OpenSpec, Agent Skills, AGENTS.md and the harness docs for changes, and opens a PR when the kit needs an update. A person always merges. In your projects, the `retro` skill turns repeated corrections into checks or rules.
+
+To enable it in a fork, add one repository secret: `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`) or `ANTHROPIC_API_KEY`.
+
+## Decisions
+
+All design decisions are in [docs/adr](docs/adr/README.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes to the kit start as an OpenSpec change in `openspec/changes/`.
+
+## License
+
+[MIT](LICENSE)

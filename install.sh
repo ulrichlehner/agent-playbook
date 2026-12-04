@@ -1,0 +1,208 @@
+#!/bin/sh
+# agent-playbook installer. Installs or updates the playbook in the current directory.
+#
+#   curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
+#
+# Options (all optional):
+#   --harness claude,codex,opencode   Harnesses to set up. Default: detect, or all if none found.
+#   --no-openspec                     Do not run `openspec init`.
+#   --help                            Show this help.
+#
+# Environment: AGENT_PLAYBOOK_REPO (default ulrichlehner/agent-playbook), AGENT_PLAYBOOK_REF (default main).
+#
+# Safety: never overwrites a file you changed. A changed file gets a `<file>.playbook-new` copy instead.
+
+set -eu
+
+REPO="${AGENT_PLAYBOOK_REPO:-ulrichlehner/agent-playbook}"
+REF="${AGENT_PLAYBOOK_REF:-main}"
+TARGET="$(pwd)"
+HARNESSES=""
+RUN_OPENSPEC=1
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --harness) HARNESSES="$(printf '%s' "${2:-}" | tr ',' ' ')"; shift 2 ;;
+    --harness=*) HARNESSES="$(printf '%s' "${1#*=}" | tr ',' ' ')"; shift ;;
+    --no-openspec) RUN_OPENSPEC=0; shift ;;
+    -h|--help) sed -n '2,13p' "$0" 2>/dev/null || echo "See https://github.com/$REPO"; exit 0 ;;
+    *) echo "Unknown option: $1" >&2; exit 2 ;;
+  esac
+done
+
+say() { printf '%s\n' "$*"; }
+ADDED=""; UPDATED=""; CONFLICTS=""; NOTES=""
+add_to() { eval "$1=\"\${$1}  - $2
+\""; }
+
+# ---------- 1. Find the kit (local checkout or download) ----------
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT INT TERM
+SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd || echo "")"
+if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/kit/AGENTS.md" ]; then
+  SRC="$SCRIPT_DIR"
+  VERSION="$(git -C "$SRC" rev-parse --short HEAD 2>/dev/null || echo local)"
+else
+  command -v curl >/dev/null 2>&1 || { echo "curl is required" >&2; exit 1; }
+  curl -fsSL "https://codeload.github.com/$REPO/tar.gz/$REF" | tar -xz -C "$TMP"
+  SRC="$(find "$TMP" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+  VERSION="$REF"
+fi
+KIT="$SRC/kit"
+[ -f "$KIT/AGENTS.md" ] || { echo "Kit not found in $SRC" >&2; exit 1; }
+
+# ---------- 2. Helpers ----------
+sha() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1
+  else shasum -a 256 "$1" | cut -d' ' -f1; fi
+}
+LOCK="$TARGET/.agents/playbook.lock"
+NEWLOCK="$TMP/playbook.lock"
+: > "$NEWLOCK"
+locked_sha() { [ -f "$LOCK" ] && awk -v p="$1" '$2==p {print $1}' "$LOCK" || true; }
+
+# install_file <source file> <path relative to target>
+# Copies if missing. Updates if the user did not change it since the last install. Else writes .playbook-new.
+install_file() {
+  src="$1"; rel="$2"; dest="$TARGET/$rel"
+  mkdir -p "$(dirname "$dest")"
+  if [ ! -e "$dest" ]; then
+    cp "$src" "$dest"; add_to ADDED "$rel"
+  elif cmp -s "$src" "$dest"; then
+    :
+  elif [ "$(locked_sha "$rel")" = "$(sha "$dest")" ]; then
+    cp "$src" "$dest"; add_to UPDATED "$rel"
+  else
+    cp "$src" "$dest.playbook-new"; add_to CONFLICTS "$rel (you changed it; new version in $rel.playbook-new)"
+    old="$(locked_sha "$rel")"; [ -n "$old" ] && printf '%s %s\n' "$old" "$rel" >> "$NEWLOCK"
+    return 0
+  fi
+  printf '%s %s\n' "$(sha "$dest")" "$rel" >> "$NEWLOCK"
+}
+
+# install_once <source file> <rel>: user-owned file, only created if missing.
+install_once() {
+  [ -e "$TARGET/$2" ] && return 0
+  mkdir -p "$(dirname "$TARGET/$2")"; cp "$1" "$TARGET/$2"; add_to ADDED "$2"
+}
+
+# ---------- 3. Detect harnesses ----------
+if [ -z "$HARNESSES" ]; then
+  { [ -d "$TARGET/.claude" ] || command -v claude >/dev/null 2>&1; } && HARNESSES="$HARNESSES claude"
+  { [ -d "$TARGET/.codex" ] || command -v codex >/dev/null 2>&1; } && HARNESSES="$HARNESSES codex"
+  { [ -d "$TARGET/.opencode" ] || command -v opencode >/dev/null 2>&1; } && HARNESSES="$HARNESSES opencode"
+  [ -z "$HARNESSES" ] && HARNESSES="claude codex opencode"
+fi
+has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
+
+# ---------- 4. Kit files ----------
+USER_OWNED=".agents/STATUS.md .agents/glossary.md .agents/models.yaml"
+( cd "$KIT" && find . -type f ! -name AGENTS.md ! -name CLAUDE.md | sed 's|^\./||' | sort ) > "$TMP/files"
+while IFS= read -r rel; do
+  case " $USER_OWNED " in
+    *" $rel "*) install_once "$KIT/$rel" "$rel" ;;
+    *) install_file "$KIT/$rel" "$rel" ;;
+  esac
+done < "$TMP/files"
+
+# ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
+START='<!-- agent-playbook:start'; END='<!-- agent-playbook:end -->'
+if [ ! -e "$TARGET/AGENTS.md" ]; then
+  cp "$KIT/AGENTS.md" "$TARGET/AGENTS.md"; add_to ADDED "AGENTS.md"
+elif grep -q "$START" "$TARGET/AGENTS.md"; then
+  awk -v s="$START" -v e="$END" -v kit="$KIT/AGENTS.md" '
+    index($0, s) == 1 { while ((getline line < kit) > 0) print line; skip = 1; next }
+    skip && index($0, e) == 1 { skip = 0; next }
+    !skip { print }' "$TARGET/AGENTS.md" > "$TMP/AGENTS.md"
+  if ! cmp -s "$TMP/AGENTS.md" "$TARGET/AGENTS.md"; then
+    cp "$TMP/AGENTS.md" "$TARGET/AGENTS.md"; add_to UPDATED "AGENTS.md (playbook block)"
+  fi
+else
+  { printf '\n'; cat "$KIT/AGENTS.md"; } >> "$TARGET/AGENTS.md"; add_to UPDATED "AGENTS.md (playbook block appended)"
+fi
+
+if has claude; then
+  if [ ! -e "$TARGET/CLAUDE.md" ]; then
+    cp "$KIT/CLAUDE.md" "$TARGET/CLAUDE.md"; add_to ADDED "CLAUDE.md"
+  elif ! grep -qx '@AGENTS.md' "$TARGET/CLAUDE.md"; then
+    printf '\n@AGENTS.md\n' >> "$TARGET/CLAUDE.md"; add_to UPDATED "CLAUDE.md (@AGENTS.md import appended)"
+  fi
+fi
+
+# ---------- 6. OpenSpec ----------
+if [ "$RUN_OPENSPEC" -eq 1 ] && [ ! -d "$TARGET/openspec" ]; then
+  tools="$(printf '%s' "$HARNESSES" | sed 's/^ *//; s/ *$//; s/  */,/g')"
+  if command -v openspec >/dev/null 2>&1; then OS="openspec"
+  elif command -v npx >/dev/null 2>&1; then OS="npx -y @fission-ai/openspec@latest"
+  else OS=""; fi
+  if [ -n "$OS" ]; then
+    say "Running OpenSpec init for: $tools"
+    # shellcheck disable=SC2086
+    if (cd "$TARGET" && OPENSPEC_TELEMETRY=0 $OS init --tools "$tools" --scope project --no-animation --no-copilot-cloud . >"$TMP/openspec.log" 2>&1); then
+      add_to ADDED "openspec/ (OpenSpec $tools setup)"
+    else
+      add_to NOTES "OpenSpec init failed. Run: npx @fission-ai/openspec@latest init"
+    fi
+  else
+    add_to NOTES "OpenSpec needs Node.js 22+. Then run: npx @fission-ai/openspec@latest init"
+  fi
+fi
+
+# ---------- 7. Harness adapters ----------
+model_for() { awk -F': *' -v k="$1.$2" '$1==k {print $2}' "$TARGET/.agents/models.yaml" | tr -d '\r'; }
+field() { awk -v f="$1" 'NR==1 && $0=="---" {fm=1; next} fm && $0=="---" {exit} fm && index($0, f": ")==1 {print substr($0, length(f)+3)}' "$2"; }
+body() { awk 'NR==1 && $0=="---" {fm=1; next} fm==1 && $0=="---" {fm=2; next} fm!=1 {print}' "$1"; }
+
+for role in "$TARGET"/.agents/roles/*.md; do
+  [ -f "$role" ] || continue
+  name="$(field name "$role")"; desc="$(field description "$role")"
+  tier="$(field tier "$role")"; access="$(field access "$role")"
+  note="<!-- Generated by agent-playbook from .agents/roles/$name.md and .agents/models.yaml. Edit those, then re-run the installer. -->"
+  if has claude; then
+    model="$(model_for claude "$tier")"
+    {
+      printf -- '---\nname: %s\ndescription: %s\n' "$name" "$desc"
+      [ -n "$model" ] && printf 'model: %s\n' "$model"
+      [ "$access" = "read" ] && printf 'tools: Read, Grep, Glob, Bash\n'
+      printf -- '---\n%s\n' "$note"; body "$role"
+    } > "$TMP/claude-$name.md"
+    install_file "$TMP/claude-$name.md" ".claude/agents/$name.md"
+  fi
+  if has opencode; then
+    model="$(model_for opencode "$tier")"
+    {
+      printf -- '---\ndescription: %s\nmode: subagent\n' "$desc"
+      [ -n "$model" ] && printf 'model: %s\n' "$model"
+      printf -- '---\n%s\n' "$note"; body "$role"
+    } > "$TMP/opencode-$name.md"
+    install_file "$TMP/opencode-$name.md" ".opencode/agents/$name.md"
+  fi
+done
+
+# Claude Code reads skills from .claude/skills only: link each skill from .agents/skills.
+if has claude; then
+  mkdir -p "$TARGET/.claude/skills"
+  for dir in "$TARGET"/.agents/skills/*/; do
+    [ -f "$dir/SKILL.md" ] || continue
+    s="$(basename "$dir")"
+    if [ ! -e "$TARGET/.claude/skills/$s" ]; then
+      ln -s "../../.agents/skills/$s" "$TARGET/.claude/skills/$s"; add_to ADDED ".claude/skills/$s (link)"
+    fi
+  done
+fi
+
+# ---------- 8. Lock and report ----------
+{ printf 'version %s\n' "$VERSION"; sort -k2 "$NEWLOCK"; } > "$LOCK"
+
+say ""
+say "agent-playbook $VERSION installed for: $(printf '%s' "$HARNESSES" | sed 's/^ *//')"
+[ -n "$ADDED" ] && { say "Added:"; printf '%s' "$ADDED"; }
+[ -n "$UPDATED" ] && { say "Updated:"; printf '%s' "$UPDATED"; }
+[ -n "$NOTES" ] && { say "Notes:"; printf '%s' "$NOTES"; }
+say "---"
+if [ -n "$CONFLICTS" ]; then
+  say "Needs you: merge these files by hand, then delete the .playbook-new copy:"; printf '%s' "$CONFLICTS"
+else
+  say "Needs you: nothing."
+fi
+say "Next: review with 'git diff', commit, and start your agent. Ask it: \"where are we?\""
