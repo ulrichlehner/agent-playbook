@@ -17,17 +17,36 @@ Claude Code · Codex · opencode — built on [AGENTS.md](https://agents.md), [A
 
 Instructions and skills that make your coding agent work well. It is not a new tool: it uses OpenSpec, your harness and GitHub ([scope](docs/adr/0022-scope-instructions-not-tooling.md)).
 
+## Why use it
+
+Your agent works like a careful colleague:
+
+| Principle | What the agent does |
+| :-- | :-- |
+| **Specs before code** | Plans features with OpenSpec. Records hard decisions as [ADRs](https://github.com/adr/madr). |
+| **Minimal messages** | Tells you only what you must do or decide: max 3 items, each with a recommendation. |
+| **Done means proven** | Reports the checks it ran. |
+| **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
+| **One voice** | Only the main agent talks to you. Cheaper sub-agents do simple work. |
+
+Every answer ends with the same short block:
+
+```text
+Result:    what is true now
+Needs you: 1. decision or action, with a recommendation
+Next:      what happens next, and who does it
+Links:     PR, file, diagram
+```
+
 ## Quick start
 
-**Existing project.** Tell your agent:
+Tell your agent, in a new or existing project:
 
 ```text
 Adopt the playbook from https://github.com/ulrichlehner/agent-playbook/blob/main/ADOPT.md
 ```
 
-It installs, merges your existing instructions and opens a PR.
-
-**New project.** In the project root, run ([options](docs/helpers.md#installer-options)):
+It installs, merges your existing instructions and opens a PR. Without an agent, run this in the project root ([options](docs/helpers.md#installer-options)):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
@@ -35,6 +54,21 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 
 > [!NOTE]
 > **Self-contained.** It changes only your project folder. All tools run in a container, not on your computer. To remove it, run `./agent uninstall` and delete the playbook files ([details](docs/helpers.md)).
+
+## Daily use
+
+| Command | Does |
+| :-- | :-- |
+| `./agent` | Starts Claude Code in the dev container. Also `./agent codex`, `./agent opencode`. |
+| `./agent update` | Installs the latest release, then applies pending migrations. |
+| `./agent github-setup` | Applies the repo standard and GitHub's security features ([details](docs/helpers.md#github-setup)). |
+| `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
+| `./agent uninstall` | Removes the container image and the login volume. |
+
+**Updates** come by themselves: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent also updates your content ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)).
+
+> [!IMPORTANT]
+> Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.
 
 ## How it works
 
@@ -47,24 +81,7 @@ flowchart LR
   pr -->|closing block| you
 ```
 
-| Principle | What the agent does |
-| :-- | :-- |
-| **Specs before code** | Plans features with OpenSpec. Records hard decisions as [ADRs](https://github.com/adr/madr). |
-| **Minimal messages** | Tells you only what you must do or decide: max 3 items, each with a recommendation. |
-| **Done means proven** | Reports the checks it ran. |
-| **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
-| **One voice** | Only the main agent talks to you. Cheaper sub-agents do simple work. |
-
-Every answer ends with the same block:
-
-```text
-Result:    what is true now
-Needs you: 1. decision or action, with a recommendation
-Next:      what happens next, and who does it
-Links:     PR, file, diagram
-```
-
-## What you get
+The playbook installs these files:
 
 | Path | Purpose |
 | :-- | :-- |
@@ -74,23 +91,6 @@ Links:     PR, file, diagram
 | `.vscode/`, `.zed/` | Tasks and debug configs with the same names in both editors. |
 | `.github/` | PR template, secret scan, PR order check, Dependabot with merge on green CI. |
 | `docs/adr/`, `openspec/` | Your decisions and specs. |
-
-## Everyday commands
-
-| Command | Does |
-| :-- | :-- |
-| `./agent` | Starts Claude Code in the dev container. Also `./agent codex`, `./agent opencode`. |
-| `./agent update` | Installs the latest release, then applies pending migrations. |
-| `./agent github-setup` | Applies the repo standard and GitHub's security features ([details](docs/helpers.md#github-setup)). |
-| `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
-| `./agent uninstall` | Removes the container image and the login volume. |
-
-## Updates
-
-Updates come by themselves: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent also updates your content ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)).
-
-> [!IMPORTANT]
-> Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.
 
 ## This repository
 
