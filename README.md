@@ -57,13 +57,15 @@ Self-contained: it changes only your project folder. Agent tools run in a contai
 | `AGENTS.md`, `CLAUDE.md` | Short rules for every harness (max 60 lines, [why](docs/adr/0003-minimal-always-loaded-context.md)). |
 | `.agents/skills/` | `communicate`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
 | `.agents/migrations/` | Steps that bring your content to a new standard. |
+| `.devcontainer/` | One container with every dev tool, for agents and editors. Add your tools to its `Dockerfile`. |
+| `.vscode/`, `.zed/` | Tasks and debug configs with the same names in both editors. |
 | `.agents/STATUS.md`, `.agents/glossary.md` | Live overview; one term, one meaning. |
 | `.github/` | PR template, `Depends on #N` check, secret scan, playbook file check, update workflow. |
 | `docs/adr/`, `openspec/` | Your decisions and specs. |
 
 ## Optional helpers
 
-- **Sandbox:** `./agent` runs Claude Code, Codex or opencode in one container, nothing on your host. [Details](docs/helpers.md).
+- **Sandbox:** `./agent` runs Claude Code, Codex or opencode in the dev container, nothing on your host. [Details](docs/helpers.md).
 - **GitHub setup:** `./agent github-setup` applies the repo standard (squash merge, ruleset, required checks). [Details](docs/helpers.md#github-setup).
 
 ## This repository

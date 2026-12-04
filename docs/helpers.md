@@ -9,7 +9,7 @@ If you want it, all agent tools run in one container image with pinned versions.
 ```sh
 ./agent            # Claude Code in the sandbox
 ./agent codex      # or Codex, opencode, openspec, any command
-./agent shell      # a shell in the sandbox
+./agent shell      # a zsh shell in the sandbox
 ./agent doctor     # runtime, image, mounts
 ./agent tidy       # back to an up-to-date main, delete merged branches
 ./agent uninstall  # remove the sandbox image and the agent-home volume
@@ -19,9 +19,20 @@ If you want it, all agent tools run in one container image with pinned versions.
 - **Mounts:** only the project folder and one volume, `agent-home`, that keeps your tool logins. No host home folder, SSH keys or config files.
 - **Outside the project:** only the sandbox image and the `agent-home` volume, in the runtime's storage. `./agent uninstall` removes both. Everything else lives in the project folder.
 - **Keys:** `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` and `GH_TOKEN` pass through if set. Or log in once inside the sandbox.
-- **No local install at all:** open the repo in GitHub Codespaces. `.devcontainer/` uses the same image.
+- **No local install at all:** open the repo in GitHub Codespaces.
 
 Why: [ADR 0016](adr/0016-sandbox-all-agent-tools.md).
+
+## Dev container and editors
+
+`./agent` and your editor use the same image: `.devcontainer/Dockerfile`. It starts from the playbook image and adds your project's tools. Put every dev tool there, never on your host.
+
+- **VS Code:** "Reopen in Container" (Dev Containers extension). **Zed:** open the project, then accept the dev container prompt.
+- **Editors need Docker or Podman.** Apple `container` works only for `./agent`.
+- **Tasks and debugging:** `.vscode/` and `.zed/` hold the same tasks and debug configs. A check fails when their names differ.
+- **Shell:** zsh with Starship, autosuggestions, syntax highlighting and fzf (Catppuccin Mocha). History is kept in `.devcontainer/.history/`, so it survives a rebuild. Personal settings go in your dotfiles or `.devcontainer/zshrc.local`.
+
+Why: [ADR 0035](adr/0035-dev-container-and-editors.md).
 
 ## GitHub setup
 

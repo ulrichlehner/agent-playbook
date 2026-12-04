@@ -1,4 +1,4 @@
-# Fails when a PR edits a playbook-managed file by hand (ADR 0028), or breaks the standard of an applied migration (ADR 0030).
+# Fails when a PR edits a playbook-managed file by hand (ADR 0028), lets the editor configs drift apart (ADR 0035), or breaks the standard of an applied migration (ADR 0030).
 name: playbook-check
 on:
   pull_request:
@@ -11,4 +11,5 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: sh .agents/scripts/playbook-check.sh
+      - run: sh .agents/scripts/editor-check.sh
       - run: sh .agents/skills/migrate/migrate.sh --check

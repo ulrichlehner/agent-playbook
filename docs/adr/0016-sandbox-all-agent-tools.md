@@ -5,6 +5,8 @@ date: 2026-12-04
 
 # Run all agent tools in one sandbox image
 
+The dev container part is superseded by [ADR 0035](0035-dev-container-and-editors.md): projects build `.devcontainer/Dockerfile` FROM the published sandbox image.
+
 ## Context and problem
 
 Agent tools (Claude Code, Codex, opencode, OpenSpec, Node.js) installed on the host spread files, versions and credentials over the machine, and agents can read and change anything the user can. The user wants nothing on the host, with the least effort for the developer. A fresh Mac has no container runtime: neither Docker nor Apple `container` ships with macOS.

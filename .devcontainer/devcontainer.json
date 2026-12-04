@@ -1,17 +1,24 @@
 {
-  "name": "agent-playbook sandbox",
-  "build": {
-    "dockerfile": "../.agents/sandbox/Dockerfile",
-    "context": "../.agents/sandbox"
-  },
+  "name": "agent-playbook",
+  "build": { "dockerfile": "Dockerfile" },
   "remoteUser": "node",
-  "mounts": [
-    "source=agent-home,target=/home/node,type=volume"
-  ],
+  "updateRemoteUserUID": true,
+  "mounts": ["source=agent-home,target=/home/node,type=volume"],
+  "containerEnv": { "AGENT_WORKSPACE": "${containerWorkspaceFolder}" },
   "remoteEnv": {
     "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
     "CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}",
     "OPENAI_API_KEY": "${localEnv:OPENAI_API_KEY}",
     "OPENROUTER_API_KEY": "${localEnv:OPENROUTER_API_KEY}"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.enablePersistentSessions": false,
+        "remote.autoForwardPorts": false
+      },
+      "extensions": []
+    }
   }
 }
