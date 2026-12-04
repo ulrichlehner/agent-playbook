@@ -27,3 +27,4 @@ Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com
 | [0021](0021-answer-every-review-comment.md) | Answer and resolve every review comment | accepted |
 | [0022](0022-scope-instructions-not-tooling.md) | Scope: instructions for agents, not new tooling | accepted |
 | [0023](0023-pr-merge-order.md) | Enforce PR merge order with stacks and a dependency check | accepted |
+| [0025](0025-automatic-updates-in-projects.md) | Update projects automatically through a weekly PR | accepted |

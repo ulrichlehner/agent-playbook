@@ -30,7 +30,7 @@ That is all. The installer:
 - adds the `./agent` sandbox launcher and runs `openspec init` inside the sandbox,
 - **never overwrites your changes.** A file you edited gets a `.playbook-new` copy next to it.
 
-Run the same command again to update. Pin a release with `AGENT_PLAYBOOK_REF=vX.Y.Z` (see [releases](https://github.com/ulrichlehner/agent-playbook/releases)). Options: `--harness claude,codex,opencode`, `--no-openspec`.
+Updates come by themselves: a weekly workflow (`playbook-update`) opens a PR when a new release exists ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). To update by hand, run the same command again. Pin a release with `AGENT_PLAYBOOK_REF=vX.Y.Z` (see [releases](https://github.com/ulrichlehner/agent-playbook/releases)). Options: `--harness claude,codex,opencode`, `--no-openspec`.
 
 ## How it works
 
@@ -62,6 +62,7 @@ Run the same command again to update. Pin a release with `AGENT_PLAYBOOK_REF=vX.
 | `agent`, `.agents/sandbox/`, `.devcontainer/` | Sandbox launcher, image, Codespaces config. |
 | `docs/adr/` | Your decisions, MADR template included. |
 | `.github/pull_request_template.md` | Short PR template: why, what, checks, closing block. |
+| `.github/workflows/playbook-update.yml` | Weekly PR with the latest playbook release. |
 | `.github/workflows/pr-dependencies.yml` | Blocks a PR while a PR it depends on (`Depends on #N`) is open. |
 | `openspec/` | Specs and change proposals. |
 
