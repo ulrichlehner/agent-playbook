@@ -1,0 +1,13 @@
+# Fails when a PR edits a playbook-managed file by hand (ADR 0028). The message says where the change belongs.
+name: playbook-check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  playbook-files:
+    if: github.head_ref != 'agent-playbook/update'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sh .agents/scripts/playbook-check.sh

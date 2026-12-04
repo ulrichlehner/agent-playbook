@@ -16,7 +16,7 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 ```
 
 - `<harnesses>`: the harness you run in, plus any the project already uses (`claude`, `codex`, `opencode`, comma separated).
-- The installer never overwrites a changed file. It writes `<file>.playbook-new` next to it instead, and prints a report. Keep the report.
+- Commit or stash first. The installer replaces playbook files and prints a report. Keep the report.
 - If OpenSpec setup fails (no container runtime), keep the note for the PR. Do not install tools on the host.
 
 ## 3. Merge, do not replace
@@ -35,9 +35,9 @@ Add above the block, only facts you verified:
 - Terms with a project meaning: `.agents/glossary.md`.
 - Current work, if any: `.agents/STATUS.md`.
 
-## 5. Resolve `.playbook-new` files
+## 5. Keep project rules out of playbook files
 
-For each `<file>.playbook-new`: merge the new version into `<file>`, keep the project's intent, then delete the copy. If a merge needs a decision, keep the project version and list it in the PR.
+Files listed in `.agents/playbook.lock` belong to the playbook and are replaced on every update. If the report lists replaced files, move their project-specific content above the playbook block in `AGENTS.md`, or into a project skill (`.agents/skills/<name>/SKILL.md`, not in the lock).
 
 ## 6. Check and open the PR
 
@@ -46,7 +46,7 @@ For each `<file>.playbook-new`: merge the new version into `<file>`, keep the pr
 3. Open a PR with the `pr` skill (now in `.agents/skills/pr/`). The PR body names:
    - what was added, and what was merged into existing files,
    - the project overrides,
-   - Needs you: decisions you could not make, and an optional `CLAUDE_CODE_OAUTH_TOKEN` secret (Claude then merges `.playbook-new` copies in update PRs).
+   - Needs you: decisions you could not make.
 4. End your answer to the user with the closing block from the `communicate` skill.
 
 ## 7. GitHub setup (GitHub repos only)
