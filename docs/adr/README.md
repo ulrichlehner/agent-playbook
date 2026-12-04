@@ -28,3 +28,4 @@ Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com
 | [0022](0022-scope-instructions-not-tooling.md) | Scope: instructions for agents, not new tooling | accepted |
 | [0023](0023-pr-merge-order.md) | Enforce PR merge order with stacks and a dependency check | accepted |
 | [0024](0024-adopt-through-an-agent-guide.md) | Adopt the playbook through an agent guide | accepted |
+| [0025](0025-automatic-updates-in-projects.md) | Update projects automatically when they are in use | accepted |

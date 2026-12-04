@@ -6,6 +6,8 @@
 # Options (all optional):
 #   --harness claude,codex,opencode   Harnesses to set up. Default: detect, or all if none found.
 #   --no-openspec                     Do not run `openspec init`.
+#   --skip-workflows                  Do not add or update files in .github/workflows (for bot updates:
+#                                     the Actions token may not change workflow files).
 #   --help                            Show this help.
 #
 # Environment: AGENT_PLAYBOOK_REPO (default ulrichlehner/agent-playbook), AGENT_PLAYBOOK_REF (default main).
@@ -19,19 +21,21 @@ REF="${AGENT_PLAYBOOK_REF:-main}"
 TARGET="$(pwd)"
 HARNESSES=""
 RUN_OPENSPEC=1
+SKIP_WORKFLOWS=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --harness) HARNESSES="$(printf '%s' "${2:-}" | tr ',' ' ')"; shift 2 ;;
     --harness=*) HARNESSES="$(printf '%s' "${1#*=}" | tr ',' ' ')"; shift ;;
     --no-openspec) RUN_OPENSPEC=0; shift ;;
-    -h|--help) sed -n '2,13p' "$0" 2>/dev/null || echo "See https://github.com/$REPO"; exit 0 ;;
+    --skip-workflows) SKIP_WORKFLOWS=1; shift ;;
+    -h|--help) sed -n '2,15p' "$0" 2>/dev/null || echo "See https://github.com/$REPO"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
 
 say() { printf '%s\n' "$*"; }
-ADDED=""; UPDATED=""; CONFLICTS=""; NOTES=""; LAUNCHER="./agent"
+ADDED=""; UPDATED=""; CONFLICTS=""; NOTES=""; SKIPPED=""; LAUNCHER="./agent"
 add_to() { eval "$1=\"\${$1}  - $2
 \""; }
 
@@ -70,6 +74,15 @@ install_file() {
     rel="agent.sh"; dest="$TARGET/$rel"; LAUNCHER="./agent.sh"
     add_to NOTES "A folder named agent exists, so the launcher is ./agent.sh"
   fi
+  if [ "$SKIP_WORKFLOWS" -eq 1 ]; then
+    case "$rel" in .github/workflows/*)
+      if [ ! -e "$dest" ] || ! cmp -s "$src" "$dest"; then
+        add_to SKIPPED "$rel"
+        old="$(locked_sha "$rel")"; [ -n "$old" ] && printf '%s %s\n' "$old" "$rel" >> "$NEWLOCK"
+        return 0
+      fi ;;
+    esac
+  fi
   mkdir -p "$(dirname "$dest")"
   if [ ! -e "$dest" ]; then
     cp "$src" "$dest"; add_to ADDED "$rel"
@@ -92,6 +105,8 @@ install_once() {
 }
 
 # ---------- 3. Detect harnesses ----------
+# An update keeps the harnesses of the last install.
+[ -z "$HARNESSES" ] && [ -f "$LOCK" ] && HARNESSES="$(awk '$1=="harness" {$1=""; print}' "$LOCK")"
 if [ -z "$HARNESSES" ]; then
   { [ -d "$TARGET/.claude" ] || command -v claude >/dev/null 2>&1; } && HARNESSES="$HARNESSES claude"
   { [ -d "$TARGET/.codex" ] || command -v codex >/dev/null 2>&1; } && HARNESSES="$HARNESSES codex"
@@ -216,13 +231,14 @@ if git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; t
 fi
 
 # ---------- 9. Lock and report ----------
-{ printf 'version %s\n' "$VERSION"; sort -k2 "$NEWLOCK"; } > "$LOCK"
+{ printf 'version %s\n' "$VERSION"; printf 'harness %s\n' "$(printf '%s' "$HARNESSES" | sed 's/^ *//')"; sort -k2 "$NEWLOCK"; } > "$LOCK"
 
 say ""
 say "agent-playbook $VERSION installed for: $(printf '%s' "$HARNESSES" | sed 's/^ *//')"
 [ -n "$ADDED" ] && { say "Added:"; printf '%s' "$ADDED"; }
 [ -n "$UPDATED" ] && { say "Updated:"; printf '%s' "$UPDATED"; }
 [ -n "$NOTES" ] && { say "Notes:"; printf '%s' "$NOTES"; }
+[ -n "$SKIPPED" ] && { say "Skipped workflow files (update them with a normal install):"; printf '%s' "$SKIPPED"; }
 say "---"
 if [ -n "$CONFLICTS" ]; then
   say "Needs you: merge these files by hand, then delete the .playbook-new copy:"; printf '%s' "$CONFLICTS"
