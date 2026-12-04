@@ -24,3 +24,4 @@ Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com
 | [0018](0018-github-repo-standard.md) | One GitHub repository standard: squash merge, rulesets, short PRs | accepted |
 | [0019](0019-clean-local-branches.md) | Keep local branches clean with one command | accepted |
 | [0020](0020-self-update-via-github-coding-agents.md) | Self-update through GitHub coding agents when no Claude secret is set | accepted |
+| [0021](0021-answer-every-review-comment.md) | Answer and resolve every review comment | accepted |
