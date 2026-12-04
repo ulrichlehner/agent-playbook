@@ -1,6 +1,6 @@
 version 0.19.0
 harness claude codex
-migrated 0008
+migrated 0009
 4b1acbeaf8bc72930cb99144a18fc2a256f8ea48a0aec22dde31b7fb8a00294e .agents/migrations/0001-simple-docs.md
 60c9c0c5cd6c2f69391014351655221c5ec69b1410c58060c12307e7a689ac8a .agents/migrations/0002-no-roles-or-budget.md
 6ad9edf2d31b650138e51de5a5f4b7790f72302c967f897a2f5b005322a2a759 .agents/migrations/0003-secret-scan.md
@@ -9,6 +9,7 @@ b68220eadf5a070d67d4c7df73b83752ae46bc42f615f6e1276acfb78083babc .agents/migrati
 02a207ab7f39addb79d241b49ba67867d78848bfc963dbae8157e0caf71eefe5 .agents/migrations/0006-devcontainer-image-name.md
 07bce185957d1396e13a01c777c291bc69b7801830686e48860f13afa6ac10bb .agents/migrations/0007-conversational-spec-flow.md
 f9c1a39272037fb80391f3db887cd82a2d96b72d478fb8ad157ec3e0f9f4ba03 .agents/migrations/0008-testing.md
+5efd2910037f9c72e9dcf4346e47d985bd586d7f6a1ad89c10da9736e57e0292 .agents/migrations/0009-ui-design.md
 1785a8c0d12dae62886268fa9ddd044b88e75f9f3748af44ebc746a1c58b26ac .agents/sandbox/Dockerfile
 da4a2af298ce7304f3ecf1d4a75d9421cf57f84ad74def2f24fa185bcec7ded2 .agents/sandbox/agent-user
 41004534fdf2ed0ec1d1253f7a01d974f36b38c185762e73df3e5e06f905bc8e .agents/sandbox/package.json
@@ -36,6 +37,9 @@ e1035ac17e586e6443b88ff9f65ceaa3bf71daf8bf5faf4dcb8a80478b0e0933 .agents/skills/
 03f85b07d0a1fd9ff508d17db027e5730ac9695693cc576611d14e742f937444 .agents/skills/spec-flow/SKILL.md
 e2f4aec5de97c8c8c81ffeb28138c0d7f306aa1e960cf3c742840ce0c796adba .agents/skills/status/SKILL.md
 79571c9c59b89bc9f7db889173135c93e05a1e70edb6d187726d8ab0a389639c .agents/skills/testing/SKILL.md
+2d7128894c2ea3d9c274505274ec30a5d8a89cd4f58b5b2e070c4b4750326273 .agents/skills/ui-design/SKILL.md
+a6ec21d4f3b88ab2ed82a2f6cd15892a7070b655557c47ac2f35846ec56b3fa1 .agents/skills/ui-design/checklist.md
+43358a97a5ad062e875e737d1c5a1459a43a9680b7204bf7c18eb9743c72e0c3 .agents/skills/ui-design/literals.sh
 ed5e3c5149a5d88fa2365fa83c161024bf92d0d045ec1bca817367eac25ea0d0 .agents/skills/verify/SKILL.md
 1087260afa960215b96aa4af701c8d87875e9ae4d3354619b2adf67a4e22ada7 .agents/skills/write-docs/SKILL.md
 240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d .devcontainer/.history/.gitignore
