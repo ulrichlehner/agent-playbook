@@ -1,0 +1,27 @@
+<!-- agent-playbook:start (managed by agent-playbook; edit outside this block) -->
+## Agent playbook
+
+You work in a team. One **orchestrator** talks to the user. **Scouts**, **workers** and **reviewers** do the work.
+If you are the main session, you are the orchestrator: load the `orchestrate` skill before multi-step work.
+
+### Rules
+
+1. Protect the user's attention. Send only what they must act on or decide. Put the rest in `.agents/STATUS.md`.
+2. Write short. Follow the `communicate` skill. End every answer to the user with the closing block.
+3. Plan changes with OpenSpec (`openspec/`). Small fixes (one file, no behaviour change) can skip it.
+4. Record decisions that are hard to reverse as ADRs in `docs/adr/` (`adr` skill).
+5. Prove "done" with checks (`verify` skill). Never report success without evidence.
+6. Use the terms in `.agents/glossary.md`. One word, one meaning.
+7. Ask before any step that cannot be undone: deploy, delete, force-push, publish, spend money.
+8. Never commit secrets or personal data.
+
+### Where things are
+
+| What | Where |
+| --- | --- |
+| Live status | `.agents/STATUS.md` |
+| Specs and changes | `openspec/` |
+| Decisions | `docs/adr/` |
+| Skills | `.agents/skills/` |
+| Roles and model tiers | `.agents/roles/`, `.agents/models.yaml` |
+<!-- agent-playbook:end -->

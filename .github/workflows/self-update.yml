@@ -1,0 +1,37 @@
+# Weekly self-maintenance (ADR 0011). Opens a PR only when the kit needs a change. A person merges.
+# Setup: add ONE repository secret, CLAUDE_CODE_OAUTH_TOKEN (run `claude setup-token`) or ANTHROPIC_API_KEY.
+name: self-update
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+concurrency:
+  group: self-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            You maintain this repository. Follow docs/maintenance.md exactly.
+            Today is the scheduled weekly check. Repository: ${{ github.repository }}.
+          claude_args: >-
+            --model sonnet
+            --max-turns 60
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(git:*),Bash(gh:*),Bash(npm view:*),Bash(sh scripts/check.sh),Bash(shellcheck:*)"

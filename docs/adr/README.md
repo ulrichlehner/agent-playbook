@@ -1,0 +1,21 @@
+# Decisions
+
+Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com/adr/madr) format.
+
+| # | Decision | Status |
+| --- | --- | --- |
+| [0001](0001-use-madr-for-decisions.md) | Record decisions as MADR 4.0 | accepted |
+| [0002](0002-agents-md-single-source.md) | AGENTS.md is the single instruction file | accepted |
+| [0003](0003-minimal-always-loaded-context.md) | Keep always-loaded context minimal | accepted |
+| [0004](0004-agent-skills-as-unit.md) | Package workflows as Agent Skills | accepted |
+| [0005](0005-use-upstream-openspec.md) | Use upstream OpenSpec for changes | accepted |
+| [0006](0006-single-orchestrator.md) | One orchestrator talks to the user | accepted |
+| [0007](0007-route-by-model-tier.md) | Route work by model tier, not model name | accepted |
+| [0008](0008-simplified-technical-english.md) | Write in simplified technical English with a closing block | accepted |
+| [0009](0009-visual-output.md) | Prefer diagrams and HTML when they carry the point | accepted |
+| [0010](0010-prove-done-enforce-with-checks.md) | Prove done with checks; enforce rules with tools | accepted |
+| [0011](0011-self-maintenance-via-prs.md) | Self-maintain through scheduled PRs | accepted |
+| [0012](0012-installer-never-overwrites.md) | Installer never overwrites user changes | accepted |
+| [0013](0013-public-repo-privacy-scan.md) | Scan for private data before every merge | accepted |
+| [0014](0014-protect-human-attention.md) | Protect human attention: one live status, minimal interrupts | accepted |
+| [0015](0015-mit-license.md) | License under MIT | accepted |

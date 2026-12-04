@@ -1,0 +1,58 @@
+#!/bin/sh
+# Repository checks. Run locally and in CI: sh scripts/check.sh
+set -eu
+cd "$(dirname "$0")/.."
+fail=0
+ok() { printf 'pass  %s\n' "$1"; }
+bad() { printf 'FAIL  %s\n' "$1"; fail=1; }
+
+# 1. Shell scripts
+if command -v shellcheck >/dev/null 2>&1; then
+  if shellcheck install.sh scripts/*.sh; then ok "shellcheck"; else bad "shellcheck"; fi
+else
+  printf 'skip  shellcheck (not installed)\n'
+fi
+
+# 2. Always-loaded context budget (ADR 0003)
+lines=$(wc -l < kit/AGENTS.md | tr -d ' ')
+if [ "$lines" -le 60 ]; then ok "kit/AGENTS.md is $lines lines (max 60)"; else bad "kit/AGENTS.md is $lines lines (max 60)"; fi
+
+# 3. Skill frontmatter: name matches folder, description present and under 1024 chars
+for f in kit/.agents/skills/*/SKILL.md; do
+  dir=$(basename "$(dirname "$f")")
+  name=$(sed -n '2,10s/^name: //p' "$f" | head -n 1)
+  desc=$(sed -n '2,10s/^description: //p' "$f" | head -n 1)
+  if [ "$(head -n 1 "$f")" != "---" ] || [ "$name" != "$dir" ] || [ -z "$desc" ] || [ "${#desc}" -gt 1024 ]; then
+    bad "skill frontmatter: $f"
+  fi
+done
+ok "skill frontmatter checked"
+
+# 4. Role frontmatter: tier is strong|mid|fast, access is read|write
+for f in kit/.agents/roles/*.md; do
+  tier=$(sed -n 's/^tier: //p' "$f"); access=$(sed -n 's/^access: //p' "$f")
+  case "$tier" in strong|mid|fast) ;; *) bad "role tier: $f" ;; esac
+  case "$access" in read|write) ;; *) bad "role access: $f" ;; esac
+done
+ok "role frontmatter checked"
+
+# 5. Privacy scan (ADR 0013). Allowed: the commit attribution address and example.com.
+leaks=$(grep -rInE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|sk-ant-[A-Za-z0-9]|ghp_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY' \
+  --exclude-dir=.git --exclude-dir=node_modules . \
+  | grep -vE 'noreply@anthropic\.com|@example\.com|git@github\.com|@AGENTS\.md|@fission-ai/openspec|\[A-Za-z0-9' || true)
+if [ -z "$leaks" ]; then ok "privacy scan"; else bad "privacy scan:"; printf '%s\n' "$leaks"; fi
+
+# 6. Installer smoke test: install twice into an empty repo; the second run changes nothing.
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+( cd "$tmp" && git init -q . && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
+( cd "$tmp" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
+( cd "$tmp" && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
+if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
+  && [ -f "$tmp/.claude/agents/worker.md" ] && [ -f "$tmp/.opencode/agents/scout.md" ] \
+  && [ -L "$tmp/.claude/skills/orchestrate" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md"; then
+  ok "installer smoke test"
+else
+  bad "installer smoke test"; (cd "$tmp" && git status --short)
+fi
+
+exit "$fail"

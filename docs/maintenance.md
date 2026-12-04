@@ -1,0 +1,49 @@
+# Self-maintenance procedure
+
+The weekly `self-update` workflow runs an agent with this file as its instructions (ADR 0011).
+A person can run the same procedure by hand: ask your agent to "follow docs/maintenance.md".
+
+## Goal
+
+Keep the kit correct when the tools it builds on change. Open a PR only when a change is needed. Never merge.
+
+## Sources to check
+
+| Source | How to check | Last checked |
+| --- | --- | --- |
+| OpenSpec | `npm view @fission-ai/openspec version`, then its GitHub releases | 2.3.0 |
+| Agent Skills standard | https://agentskills.io (specification page) | 2026-12-04 |
+| AGENTS.md | https://agents.md | 2026-12-04 |
+| Claude Code skills, sub-agents, memory | https://code.claude.com/docs/en/skills.md, `/sub-agents.md`, `/memory.md` | 2026-12-04 |
+| Codex skills | https://learn.chatgpt.com/docs/build-skills.md | 2026-12-04 |
+| opencode skills and agents | https://opencode.ai/docs/skills.md, https://opencode.ai/docs/agents.md | 2026-12-04 |
+| Claude Code GitHub Action | https://github.com/anthropics/claude-code-action/releases | v1 |
+| Model IDs in `kit/.agents/models.yaml` | provider docs for the newest model per tier | 2026-12-04 |
+
+## Steps
+
+1. For each source, find what changed since "Last checked". Read release notes and docs. Do not guess.
+2. For each change, decide: does it break or improve a file in `kit/`, `install.sh` or the ADRs?
+   Examples: a new skills directory, a renamed frontmatter field, a new OpenSpec CLI flag, a newer model ID.
+3. If nothing in the kit needs to change, stop. Do not open a PR. Do not commit.
+4. Otherwise:
+   1. Create a branch `self-update/<YYYY-MM-DD>` from `main`.
+   2. Add an OpenSpec change in `openspec/changes/self-update-<YYYY-MM-DD>/` with a short proposal and tasks.
+   3. Make the smallest change that fixes the kit. Add or supersede an ADR if a decision changes.
+   4. Update the "Last checked" column above for every source you checked.
+   5. Run `sh scripts/check.sh`. Fix failures you caused.
+   6. Commit, push the branch, and open a PR with `gh pr create`.
+5. Write the PR body in simplified technical English, max 20 lines, ending with:
+   ```
+   ---
+   Result:    <what changed upstream and in the kit>
+   Needs you: 1. <review focus or decision>
+   Next:      merge, or comment with changes
+   Links:     <release notes, docs>
+   ```
+
+## Limits
+
+- Never push to `main`. Never merge. Never change workflow files or secrets.
+- Never add private data. The repo is public.
+- Stop after 60 turns. If unfinished, open the PR as a draft and say what is left.
