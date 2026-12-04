@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.11.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.10.0...v0.11.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **installer:** replace managed playbook files on update and send lessons upstream ([#31](https://github.com/ulrichlehner/agent-playbook/issues/31))
+
+### Features
+
+* **installer:** replace managed playbook files on update and send lessons upstream ([#31](https://github.com/ulrichlehner/agent-playbook/issues/31)) ([6b91411](https://github.com/ulrichlehner/agent-playbook/commit/6b91411b3d93a67dd409a45b249e278b630a64fe))
+
 ## [0.10.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.9.0...v0.10.0) (2026-12-04)
 
 
