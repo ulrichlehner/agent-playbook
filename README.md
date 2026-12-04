@@ -7,7 +7,7 @@
 
 **How to develop with LLM agents: specs first, clear messages, recorded decisions, proven results.**
 
-[![Release](https://img.shields.io/github/v/release/ulrichlehner/agent-playbook?sort=semver&style=flat-square&color=8839ef)](https://github.com/ulrichlehner/agent-playbook/releases)
+[![Release](https://img.shields.io/github/v/release/ulrichlehner/agent-playbook?sort=semver&style=flat-square&color=ff3e8e)](https://github.com/ulrichlehner/agent-playbook/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/ulrichlehner/agent-playbook/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ulrichlehner/agent-playbook/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
