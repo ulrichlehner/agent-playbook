@@ -62,6 +62,7 @@ Run the same command again to update. Pin a release with `AGENT_PLAYBOOK_REF=vX.
 | `agent`, `.agents/sandbox/`, `.devcontainer/` | Sandbox launcher, image, Codespaces config. |
 | `docs/adr/` | Your decisions, MADR template included. |
 | `.github/pull_request_template.md` | Short PR template: why, what, checks, closing block. |
+| `.github/workflows/pr-dependencies.yml` | Blocks a PR while a PR it depends on (`Depends on #N`) is open. |
 | `openspec/` | Specs and change proposals. |
 
 ## Optional helpers
