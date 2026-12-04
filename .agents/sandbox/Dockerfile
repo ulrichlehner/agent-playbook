@@ -49,7 +49,8 @@ RUN agent-user "$UID" "$GID" && git config --system --add safe.directory '*'
 
 ENV OPENSPEC_TELEMETRY=0 \
     DISABLE_AUTOUPDATER=1 \
-    SHELL=/bin/zsh
+    SHELL=/bin/zsh \
+    AGENT_SANDBOX=1
 
 USER node
 WORKDIR /work

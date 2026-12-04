@@ -19,6 +19,7 @@ If you want it, all agent tools run in one container image with pinned versions.
 - **Mounts:** only the project folder and one volume, `agent-home`, that keeps your tool logins. No host home folder, SSH keys or config files.
 - **Outside the project:** only the sandbox image and the `agent-home` volume, in the runtime's storage. `./agent uninstall` removes both. Everything else lives in the project folder.
 - **Keys:** `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` and `GH_TOKEN` pass through if set. Or log in once inside the sandbox.
+- **Inside the dev container or Codespaces:** `./agent` runs commands directly, with no nested container.
 - **No local install at all:** open the repo in GitHub Codespaces.
 
 Why: [ADR 0016](adr/0016-sandbox-all-agent-tools.md).
