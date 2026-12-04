@@ -1,6 +1,6 @@
 ---
 name: status
-description: Keep .agents/STATUS.md as the one live overview of all work - state, next step, blocker and budget per workstream. Use after each task report, when the user asks "where are we", and before any report to the user. Can also render STATUS.md as one HTML page.
+description: Keep .agents/STATUS.md as the one live overview of all work - state, next step and blocker per workstream. Use after each task report, when the user asks "where are we", and before any report to the user. Can also render STATUS.md as one HTML page.
 ---
 
 # Status
@@ -10,8 +10,8 @@ The user must understand the state of all work in 30 seconds from this file alon
 
 ## When to update
 
-- After each sub-agent report.
-- When a workstream changes state, gets a blocker, or passes 50 % of its budget.
+- After each finished task.
+- When a workstream changes state or gets a blocker.
 - Before you send a report to the user.
 
 ## Rules
@@ -19,10 +19,9 @@ The user must understand the state of all work in 30 seconds from this file alon
 1. One row per workstream. Use the states: `planned`, `active`, `blocked`, `review`, `done`.
 2. "Needs you" at the top holds only Act and Decide items (see `communicate`). Same items as in your last message.
 3. "Next step" is one short imperative line.
-4. "Budget used" shows spent against planned, for example `120k / 200k tokens`. Use cost if tokens are unknown.
-5. FYI holds max 5 lines. Delete old FYI lines first.
-6. Remove `done` rows after one week. The history lives in git and `openspec/changes/archive/`.
-7. Update the `Updated:` time.
+4. FYI holds max 5 lines. Delete old FYI lines first.
+5. Remove `done` rows after one week. The history lives in git and `openspec/changes/archive/`.
+6. Update the `Updated:` time.
 
 ## HTML view
 

@@ -30,7 +30,6 @@ Keep the kit correct when the tools it builds on change. Open a PR only when a c
 | Claude Code GitHub Action | https://github.com/anthropics/claude-code-action/releases | v1 |
 | Pinned tool versions in `kit/.agents/sandbox/Dockerfile` | `npm view <package> version` for each `ARG ..._VERSION` | 2026-12-04 |
 | Apple container | https://github.com/apple/container/releases | 1.0.0 |
-| Model IDs in `kit/.agents/models.yaml` | provider docs for the newest model per tier | 2026-12-04 |
 
 ## Steps
 

@@ -10,7 +10,7 @@ Agents give the user the best overview with the fewest words (ADR 0008, ADR 0014
 Every answer to the user SHALL end with the closing block defined in the `communicate` skill.
 
 #### Scenario: Task finished
-- **WHEN** the orchestrator reports a finished task
+- **WHEN** the agent reports a finished task
 - **THEN** the message ends with `Result`, and with `Needs you`, `Next` and `Links` where they apply
 
 ### Requirement: Attention budget
@@ -22,7 +22,7 @@ A message to the user SHALL contain at most 3 Act or Decide items, and no FYI it
 - **AND** the rest are listed under "Needs you" in `.agents/STATUS.md`
 
 ### Requirement: Single live overview
-The orchestrator SHALL keep `.agents/STATUS.md` current after each sub-agent report.
+The agent SHALL keep `.agents/STATUS.md` current after each finished task.
 
 #### Scenario: Where are we
 - **WHEN** the user asks "where are we?"

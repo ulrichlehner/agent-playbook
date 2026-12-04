@@ -33,13 +33,20 @@ Running the installer again SHALL be the update path, and a second run with no u
 - **WHEN** the installer runs twice with the same kit version
 - **THEN** `git status` shows no changes after the second run
 
-### Requirement: Harness adapters from one source
-The installer SHALL generate harness agent files from `.agents/roles/` and `.agents/models.yaml`.
+### Requirement: Skills for every harness
+The installer SHALL link each skill in `.agents/skills/` into `.claude/skills/` when Claude Code is set up.
 
-#### Scenario: Claude Code and opencode
-- **WHEN** Claude Code and opencode are set up
-- **THEN** `.claude/agents/<role>.md` and `.opencode/agents/<role>.md` exist for each role, with the model of the role's tier
-- **AND** each skill in `.agents/skills/` is linked into `.claude/skills/`
+#### Scenario: Claude Code
+- **WHEN** Claude Code is set up
+- **THEN** `.claude/skills/<skill>` links to `.agents/skills/<skill>` for each skill
+
+### Requirement: Removed playbook files are removed
+The installer SHALL delete each file listed in the old `.agents/playbook.lock` that the kit no longer has, and each dangling link in `.claude/skills/`.
+
+#### Scenario: A skill leaves the playbook
+- **WHEN** the lock lists `.agents/skills/old/SKILL.md` and the kit has no such file
+- **THEN** the installer deletes it and its `.claude/skills/old` link
+- **AND** the report lists both under "Removed"
 
 ### Requirement: Migrations follow changed standards
 The installer SHALL keep the `migrated` line in `.agents/playbook.lock` on update, and a new install SHALL start with no migration applied.
