@@ -46,5 +46,5 @@ For each `<file>.playbook-new`: merge the new version into `<file>`, keep the pr
 3. Open a PR with the `pr` skill (now in `.agents/skills/pr/`). The PR body names:
    - what was added, and what was merged into existing files,
    - the project overrides,
-   - Needs you: decisions you could not make, and optional next steps: `./agent github-setup` (GitHub repo standard), a `CLAUDE_CODE_OAUTH_TOKEN` secret (weekly self-update).
+   - Needs you: decisions you could not make, and optional next steps: `./agent github-setup` (GitHub repo standard), a `CLAUDE_CODE_OAUTH_TOKEN` secret (Claude then merges `.playbook-new` copies in update PRs).
 4. End your answer to the user with the closing block from the `communicate` skill.
