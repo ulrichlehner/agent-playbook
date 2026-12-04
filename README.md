@@ -58,7 +58,7 @@ Self-contained: it changes only your project folder. Agent tools run in a contai
 | `.agents/skills/` | `communicate`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
 | `.agents/migrations/` | Steps that bring your content to a new standard. |
 | `.agents/STATUS.md`, `.agents/glossary.md` | Live overview; one term, one meaning. |
-| `.github/` | PR template, `Depends on #N` check, playbook file check, update workflow. |
+| `.github/` | PR template, `Depends on #N` check, secret scan, playbook file check, update workflow. |
 | `docs/adr/`, `openspec/` | Your decisions and specs. |
 
 ## Optional helpers

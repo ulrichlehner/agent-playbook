@@ -25,10 +25,6 @@ jobs:
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: sh scripts/check-migration.sh "origin/${{ github.base_ref }}" "$PR_BODY"
-      - name: Secret scan
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   # Required check, so it always runs, but it builds the image only when sandbox files change.
   sandbox:
@@ -64,5 +60,6 @@ jobs:
           ./agent codex --version
           ./agent opencode --version
           ./agent openspec --version
+          ./agent gitleaks version
           ./agent openspec init --tools claude,codex,opencode --scope project --no-animation --no-copilot-cloud .
           test -f openspec/config.yaml
