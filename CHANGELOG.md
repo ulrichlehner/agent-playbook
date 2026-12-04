@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.20.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.19.0...v0.20.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* breaking migrations are previewed and never applied silently ([#81](https://github.com/ulrichlehner/agent-playbook/issues/81))
+
+### Features
+
+* ./agent version shows the installed playbook version ([#75](https://github.com/ulrichlehner/agent-playbook/issues/75)) ([17cea66](https://github.com/ulrichlehner/agent-playbook/commit/17cea66c31b48beac364a6409c227dda696622fb))
+* add testing standard (unit, integration, e2e in the dev container) ([#80](https://github.com/ulrichlehner/agent-playbook/issues/80)) ([d56b876](https://github.com/ulrichlehner/agent-playbook/commit/d56b8769c219d9fc2a0fc6968186f0494b84e996))
+* add UI design standard (tokens first, no silent visual change) ([#82](https://github.com/ulrichlehner/agent-playbook/issues/82)) ([ff8bda5](https://github.com/ulrichlehner/agent-playbook/commit/ff8bda5439301dc5bd04c097fb6b4de20191998b))
+* breaking migrations are previewed and never applied silently ([#81](https://github.com/ulrichlehner/agent-playbook/issues/81)) ([02825fe](https://github.com/ulrichlehner/agent-playbook/commit/02825fe80663b8b6a2c79ca35c1047775c7da3fd))
+* every answer names the next action; open user actions are reminded ([#78](https://github.com/ulrichlehner/agent-playbook/issues/78)) ([d3d5ef2](https://github.com/ulrichlehner/agent-playbook/commit/d3d5ef22e3325dc60e96d1a452d4a4acac8fad9f))
+* name the next action and track user actions across the playbook ([#79](https://github.com/ulrichlehner/agent-playbook/issues/79)) ([5975f05](https://github.com/ulrichlehner/agent-playbook/commit/5975f05fc3ffab5ce3a93430e2bc948a3d083757))
+
+
+### Bug Fixes
+
+* playbook-check no longer fails update PRs on editor configs ([#77](https://github.com/ulrichlehner/agent-playbook/issues/77)) ([192e6aa](https://github.com/ulrichlehner/agent-playbook/commit/192e6aa486f7825db839e341bdf6ff0f43b65cc2))
+
 ## [0.19.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.18.1...v0.19.0) (2026-12-04)
 
 
