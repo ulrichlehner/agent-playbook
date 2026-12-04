@@ -1,0 +1,2 @@
+- [x] 1 spec-flow skill
+- [x] 2 Kit rule 3, ADR 0038, migration 0007, README

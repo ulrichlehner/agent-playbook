@@ -43,3 +43,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0035](0035-dev-container-and-editors.md) | One dev container for agents and editors | accepted |
 | [0036](0036-dependabot-and-security-reports.md) | Dependabot and GitHub security features for updates and reports | accepted |
 | [0037](0037-devcontainer-image-name.md) | Name the published image agent-playbook/devcontainer | accepted |
+| [0038](0038-conversational-spec-flow.md) | Drive the OpenSpec flow from the conversation | accepted |
