@@ -59,6 +59,15 @@ else
   bad "installer smoke test"; (cd "$tmp" && git status --short)
 fi
 
+# shellcheck disable=SC2016 # the inner shell expands $AGENT_WORKSPACE
+# 8b. Inside a container, ./agent runs commands directly (no nested build), and the GitHub login never waits for a browser.
+if out=$(cd "$tmp" && AGENT_SANDBOX=1 AGENT_RUNTIME=no-such-runtime ./agent sh -c 'echo "$AGENT_WORKSPACE"' 2>&1) \
+  && [ "$out" = "$(cd "$tmp" && pwd)" ] && grep -q 'auth login .*</dev/null' "$tmp/.agents/skills/github-setup/setup.sh"; then
+  ok "agent runs directly inside a container"
+else
+  bad "agent inside a container: $out"
+fi
+
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
 dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT

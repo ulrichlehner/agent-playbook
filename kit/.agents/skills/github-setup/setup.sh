@@ -25,8 +25,10 @@ command -v gh >/dev/null 2>&1 || { echo "gh is required. Run this with ./agent g
 # GitHub login: GH_TOKEN, an existing gh login, or an interactive device login (works without a browser).
 if [ -z "${GH_TOKEN:-}" ] && ! gh auth status >/dev/null 2>&1; then
   [ -t 0 ] || { echo "Not logged in to GitHub. Set GH_TOKEN or run interactively." >&2; exit 1; }
-  echo "Log in to GitHub (open the URL on any device and enter the code):"
-  gh auth login --hostname github.com --git-protocol https --web --scopes repo,workflow
+  echo "Log in to GitHub: open the URL below on any device and enter the code."
+  # stdin from /dev/null: gh prints the URL and code only, with no browser, prompt or "Press Enter".
+  gh auth login --hostname github.com --git-protocol https --web --scopes repo,workflow </dev/null
+  gh auth setup-git --hostname github.com >/dev/null 2>&1 || true
 fi
 
 if [ -z "$REPO" ]; then

@@ -11,6 +11,7 @@
 #   ./agent tidy            switch to an up-to-date main and delete merged branches
 #   ./agent uninstall       remove the sandbox image and the login volume (the only things outside the project)
 #
+# Inside a container (the dev container, Codespaces, CI images): commands run directly, with no nested container.
 # Runtime: Apple `container` (macOS) first, then Docker, then Podman. Override: AGENT_RUNTIME=docker.
 # Image: .devcontainer/Dockerfile (the same image editors use), built FROM the playbook sandbox image.
 # Mounts: only this project folder (/work) and one named volume for tool logins (agent-home).
@@ -142,6 +143,29 @@ uninstall() {
 }
 
 cmd="${1:-claude}"; [ $# -gt 0 ] && shift
+
+# Already in a container, such as the dev container: run here. A nested build would duplicate the image.
+in_container() {
+  [ -n "${AGENT_SANDBOX:-}" ] || [ -n "${REMOTE_CONTAINERS:-}" ] || [ -n "${CODESPACES:-}" ] \
+    || [ -f /.dockerenv ] || [ -f /run/.containerenv ]
+}
+if [ -z "${AGENT_FORCE_CONTAINER:-}" ] && in_container; then
+  cd "$PROJECT"
+  AGENT_WORKSPACE="${AGENT_WORKSPACE:-$PROJECT}"; export AGENT_WORKSPACE
+  direct() {
+    command -v "$1" >/dev/null 2>&1 || die "$1 is not installed in this container. Add it to .devcontainer/Dockerfile and rebuild the container."
+    exec "$@"
+  }
+  case "$cmd" in
+    doctor) printf 'runtime: none, already inside a container\nproject: %s\n' "$PROJECT"; exit 0 ;;
+    rebuild|uninstall) echo "Already inside a container: rebuild or remove it from your editor or host."; exit 0 ;;
+    shell) for s in zsh bash sh; do command -v "$s" >/dev/null 2>&1 && exec "$s"; done ;;
+    github-setup) direct sh .agents/skills/github-setup/setup.sh "$@" ;;
+    tidy) direct sh .agents/skills/git-hygiene/tidy.sh ;;
+    *) direct "$cmd" "$@" ;;
+  esac
+fi
+
 if [ "$cmd" = uninstall ]; then
   AGENT_NO_INSTALL=1; export AGENT_NO_INSTALL
   (pick_runtime) 2>/dev/null || { echo "No running container runtime: nothing removed. Start it and run this again."; exit 0; }
