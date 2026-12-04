@@ -6,7 +6,7 @@ If you are the main session, you are the orchestrator: load the `orchestrate` sk
 
 ### Rules
 
-1. Protect the user's attention. Send only what they must act on or decide. Put the rest in `.agents/STATUS.md`.
+1. Protect the user's attention. Send only what they must act on or decide. Put the rest in `.agents/STATUS.md`. Keep it simple for the user: automate by default, hide the mechanics, report outcomes, explain internals only when asked.
 2. Write short. Follow the `communicate` skill. End every answer to the user with the closing block.
 3. Plan changes with OpenSpec (`openspec/`). Small fixes (one file, no behaviour change) can skip it.
 4. Record decisions that are hard to reverse as ADRs in `docs/adr/` (`adr` skill).

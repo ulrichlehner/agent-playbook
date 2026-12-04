@@ -21,7 +21,7 @@ Chosen option: "Run tidy at session start", because that is when it matters: bef
 
 Safety: tidy never touches uncommitted changes, and deletes a branch only if its local tip equals the remote tip it saw before the prune, so unpushed commits are never lost. `--quiet` prints only what changed. It needs only git, not the container.
 
-The installer adds `.claude/settings.json` only if the project has none; otherwise it tells the user to add the hook.
+The installer creates `.claude/settings.json`, or merges the hook into an existing one (with jq; without jq it leaves a `.playbook-new` copy for the agent to merge).
 
 ### Consequences
 

@@ -126,9 +126,15 @@ while IFS= read -r rel; do
 done < "$TMP/files"
 chmod +x "$TARGET/${LAUNCHER#./}" 2>/dev/null || true
 
-# The session-start tidy hook lives in .claude/settings.json. An existing file is not touched.
-if has claude && [ -f "$TARGET/.claude/settings.json" ] && ! grep -q 'git-hygiene/tidy.sh' "$TARGET/.claude/settings.json"; then
-  add_to NOTES "Add the SessionStart hook from the playbook's kit/.claude/settings.json to your .claude/settings.json (runs tidy at session start)"
+# The session-start tidy hook lives in .claude/settings.json. Merge it into an existing file.
+SETTINGS="$TARGET/.claude/settings.json"
+if has claude && [ -f "$SETTINGS" ] && ! grep -q 'git-hygiene/tidy.sh' "$SETTINGS"; then
+  if command -v jq >/dev/null 2>&1 && jq -s '.[0] * {hooks: ((.[0].hooks // {}) + {SessionStart: ((.[0].hooks.SessionStart // []) + .[1].hooks.SessionStart)})}' \
+      "$SETTINGS" "$KIT/.claude/settings.json" > "$TMP/settings.json" 2>/dev/null; then
+    cp "$TMP/settings.json" "$SETTINGS"; add_to UPDATED ".claude/settings.json (session-start hook added)"
+  else
+    cp "$KIT/.claude/settings.json" "$SETTINGS.playbook-new"; add_to CONFLICTS ".claude/settings.json (add the SessionStart hook from .claude/settings.json.playbook-new)"
+  fi
 fi
 
 # ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
