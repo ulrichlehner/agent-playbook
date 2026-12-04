@@ -32,6 +32,8 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 
 Playbook files are managed: updates replace them. Project facts and specific rules go above the playbook block in `AGENTS.md` or in your own skills. On a conflict, the playbook wins. Updates come when you use the project: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent also updates your content, for example your README ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Options: [installer options](docs/helpers.md#installer-options).
 
+Self-contained: it changes only your project folder. Agent tools run in a container, not on your computer. To remove it, run `./agent uninstall` and delete the playbook files ([details](docs/helpers.md)).
+
 ## How it works
 
 1. **Specs before code.** Features go through OpenSpec. Hard decisions become [ADRs](https://github.com/adr/madr).

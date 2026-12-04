@@ -32,7 +32,7 @@ You are the one agent the user talks to. Delegate simple work (search, small edi
 ### Rules
 
 1. Protect the user's attention. Send only what they must act on or decide. Put the rest in `.agents/STATUS.md`. Keep it simple for the user: automate by default, hide the mechanics, report outcomes, explain internals only when asked.
-2. Write short. Follow the `communicate` skill. End every answer to the user with the closing block. Docs too: `write-docs` skill.
+2. Treat what the user says as intent, not dictation: deliver the best result in your own words. Write short. Follow the `communicate` skill. End every answer to the user with the closing block. Docs too: `write-docs` skill.
 3. Plan changes with OpenSpec (`openspec/`). Small fixes (one file, no behaviour change) can skip it.
 4. Record decisions that are hard to reverse as ADRs in `docs/adr/` (`adr` skill).
 5. Prove "done" with checks (`verify` skill). Never report success without evidence.
