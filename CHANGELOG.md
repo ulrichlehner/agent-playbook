@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.14.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.13.1...v0.14.0) (2026-12-04)
+
+
+### Features
+
+* add ./agent uninstall and the intent-not-dictation rule ([#42](https://github.com/ulrichlehner/agent-playbook/issues/42)) ([0e54237](https://github.com/ulrichlehner/agent-playbook/commit/0e542374e561a2d4a9cfb4ff972c8596ae70bc54))
+
 ## [0.13.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.13.0...v0.13.1) (2026-12-04)
 
 
