@@ -2,7 +2,7 @@
 
 # Agent Playbook
 
-**Talk to one agent. It runs the fleet, keeps you informed, and asks only what matters.**
+**How to develop with LLM agents: specs first, clear communication, recorded decisions, proven results.**
 
 [![Release](https://img.shields.io/github/v/release/ulrichlehner/agent-playbook?sort=semver)](https://github.com/ulrichlehner/agent-playbook/releases)
 [![CI](https://github.com/ulrichlehner/agent-playbook/actions/workflows/ci.yml/badge.svg)](https://github.com/ulrichlehner/agent-playbook/actions/workflows/ci.yml)
@@ -12,7 +12,7 @@ Claude Code · Codex · opencode — built on [AGENTS.md](https://agents.md), [A
 
 </div>
 
-A playbook for developing software with LLM agents. You talk to one agent. It runs a small fleet of cheaper agents, keeps you informed with minimal noise, and plans changes with specs and decision records. All tools run in a sandbox, so nothing is installed on your host.
+A playbook that instructs your coding agent how to work: plan changes as specs, talk to you with minimal noise, record hard decisions, follow one set of conventions, and prove that work is done. It is instructions and skills, not a new tool. Where good tools exist (OpenSpec, your harness's sub-agents, GitHub), it uses them ([scope](docs/adr/0022-scope-instructions-not-tooling.md)).
 
 ## Install
 
@@ -32,41 +32,11 @@ That is all. The installer:
 
 Run the same command again to update. Pin a release with `AGENT_PLAYBOOK_REF=vX.Y.Z` (see [releases](https://github.com/ulrichlehner/agent-playbook/releases)). Options: `--harness claude,codex,opencode`, `--no-openspec`.
 
-## Sandbox: nothing on your host
-
-All agent tools run in one container image with pinned versions. Your machine needs only a container runtime.
-
-```sh
-./agent            # Claude Code in the sandbox
-./agent codex      # or Codex, opencode, openspec, any command
-./agent shell      # a shell in the sandbox
-./agent doctor     # runtime, image, mounts
-./agent tidy       # back to an up-to-date main, delete merged branches
-```
-
-- **Runtime:** [Apple `container`](https://github.com/apple/container) on macOS (Apple silicon, macOS 26), else Docker or Podman. On a Mac with no runtime, `./agent` offers to install Apple `container` (one confirmation, admin password once).
-- **Mounts:** only the project folder and one volume, `agent-home`, that keeps your tool logins. No host home folder, SSH keys or config files.
-- **Keys:** `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` and `GH_TOKEN` pass through if set. Or log in once inside the sandbox.
-- **No local install at all:** open the repo in GitHub Codespaces. `.devcontainer/` uses the same image.
-
-Why: [ADR 0016](docs/adr/0016-sandbox-all-agent-tools.md).
-
 ## How it works
 
-```mermaid
-flowchart LR
-  U([You]) <-->|only channel| O[Orchestrator<br/>strong tier]
-  O --> S[Scout<br/>fast tier, read-only]
-  O --> W[Worker<br/>mid tier, own worktree]
-  O --> R[Reviewer<br/>strong tier, read-only]
-  O -.keeps current.-> ST[(.agents/STATUS.md)]
-  U -.reads anytime.-> ST
-```
-
-1. **One voice.** Only the orchestrator talks to you. Workers report to it in a fixed short format.
-2. **Cheapest capable model.** Roles name a tier (`strong`, `mid`, `fast`). `.agents/models.yaml` maps tiers to models per harness. Claude is the default; OpenRouter is an option for opencode.
-3. **Your attention is protected.** Messages contain only what you must act on or decide (max 3 items, each with a recommended default). Everything else goes to `.agents/STATUS.md`, your one live overview.
-4. **Every answer ends the same way:**
+1. **Specs before code.** Features go through OpenSpec (`propose` → `apply` → `archive`). Hard-to-reverse decisions become [MADR](https://github.com/adr/madr) ADRs.
+2. **Your attention is protected.** Messages contain only what you must act on or decide (max 3 items, each with a recommended default). Everything else goes to `.agents/STATUS.md`, your one live overview.
+3. **Every answer ends the same way:**
    ```
    ---
    Result:    what is true now
@@ -74,8 +44,9 @@ flowchart LR
    Next:      what happens next, and who does it
    Links:     PR, file, diagram
    ```
-5. **Specs before code.** Features go through OpenSpec (`propose` → `apply` → `archive`). Hard-to-reverse decisions become [MADR](https://github.com/adr/madr) ADRs.
-6. **Done means proven.** Workers report the checks they ran. Reviewers check the diff against the spec.
+4. **Done means proven.** Agents report the checks they ran. Reviews check the diff against the spec.
+5. **One set of conventions.** Conventional Commits, SemVer, short PRs, every review comment answered.
+6. **One voice, cheap helpers.** Only the main agent talks to you. When your harness has sub-agents, the instructions say which role and model tier fits a task (`.agents/models.yaml`). The harness runs them; the playbook adds no runtime.
 
 ## What you get
 
@@ -93,7 +64,30 @@ flowchart LR
 | `.github/pull_request_template.md` | Short PR template: why, what, checks, closing block. |
 | `openspec/` | Specs and change proposals. |
 
-## GitHub setup
+## Optional helpers
+
+You can use the playbook without these. They make the conventions easy to follow.
+
+### Sandbox: nothing on your host
+
+If you want it, all agent tools run in one container image with pinned versions. Your machine needs only a container runtime.
+
+```sh
+./agent            # Claude Code in the sandbox
+./agent codex      # or Codex, opencode, openspec, any command
+./agent shell      # a shell in the sandbox
+./agent doctor     # runtime, image, mounts
+./agent tidy       # back to an up-to-date main, delete merged branches
+```
+
+- **Runtime:** [Apple `container`](https://github.com/apple/container) on macOS (Apple silicon, macOS 26), else Docker or Podman. On a Mac with no runtime, `./agent` offers to install Apple `container` (one confirmation, admin password once).
+- **Mounts:** only the project folder and one volume, `agent-home`, that keeps your tool logins. No host home folder, SSH keys or config files.
+- **Keys:** `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` and `GH_TOKEN` pass through if set. Or log in once inside the sandbox.
+- **No local install at all:** open the repo in GitHub Codespaces. `.devcontainer/` uses the same image.
+
+Why: [ADR 0016](docs/adr/0016-sandbox-all-agent-tools.md).
+
+### GitHub setup
 
 One command applies the repo standard: squash-only merges with the PR title (a Conventional Commit) as the commit, a default-branch ruleset with required checks, and Actions allowed to open release PRs.
 
