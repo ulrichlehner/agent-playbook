@@ -50,3 +50,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0042](0042-breaking-migrations.md) | Breaking migrations: never silent, previewed, and a major release | accepted |
 | [0043](0043-ui-design-standard.md) | UI design standard: tokens first, measured accessibility, no silent visual change | accepted |
 | [0044](0044-maintenance-standard.md) | Maintenance standard: agents do the upgrade work, the user merges | accepted |
+| [0045](0045-ci-speed-standard.md) | CI speed standard: fast by default, watched over time | accepted |

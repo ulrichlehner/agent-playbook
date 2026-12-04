@@ -109,6 +109,26 @@ else
   bad "maintain: due.sh: $out"
 fi
 
+# 8f. ci-speed: ci-time.sh finds a slower workflow and one over budget; ci-lint.sh finds missing timeouts and cancels.
+{ i=0; while [ $i -lt 10 ]; do echo "400 ci (pull_request)"; echo "700 e2e (pull_request)"; echo "30 lint (pull_request)"; i=$((i + 1)); done
+  i=0; while [ $i -lt 20 ]; do echo "180 ci (pull_request)"; echo "690 e2e (pull_request)"; echo "28 lint (pull_request)"; i=$((i + 1)); done; } > "$tmp/runs.txt"
+out=$(cd "$tmp" && sh .agents/skills/ci-speed/ci-time.sh --from "$tmp/runs.txt" 2>&1 || true)
+want="- slow CI: ci (pull_request) takes 6m40s, was 3m00s
+- slow CI: e2e (pull_request) takes 11m40s, over the 10 min budget"
+budget=$(cd "$tmp" && cp AGENTS.md AGENTS.bak && { echo "CI budget: 12 min - e2e"; cat AGENTS.bak; } > AGENTS.md \
+  && sh .agents/skills/ci-speed/ci-time.sh --from "$tmp/runs.txt" 2>&1 | grep -c e2e || true; mv AGENTS.bak AGENTS.md)
+mkdir -p "$tmp/wf"
+printf 'on:\n  pull_request:\njobs:\n  a:\n    runs-on: x\n    steps:\n      - run: y\n        timeout-minutes: 1\n  b:\n    uses: ./r.yml\n' > "$tmp/wf/bad.yml"
+printf 'on: [pull_request]\nconcurrency:\n  group: g\n  cancel-in-progress: true\njobs:\n  a:\n    runs-on: x\n    timeout-minutes: 5\n' > "$tmp/wf/good.yml"
+lint=$(cd "$tmp" && sh .agents/skills/ci-speed/ci-lint.sh wf/bad.yml 2>&1 || true)
+if [ "$out" = "$want" ] && [ "$budget" = 0 ] && (cd "$tmp" && sh .agents/skills/ci-speed/ci-lint.sh wf/good.yml) \
+  && [ "$(printf '%s\n' "$lint" | grep -c .)" = 2 ] && printf '%s\n' "$lint" | grep -q 'job a has no timeout' && printf '%s\n' "$lint" | grep -q 'cancel-in-progress' \
+  && sh kit/.agents/skills/ci-speed/ci-lint.sh .github/workflows/*.yml kit/.github/workflows/*.yml; then
+  ok "ci-speed: ci-time.sh and ci-lint.sh"
+else
+  bad "ci-speed: $out / budget $budget / $lint"
+fi
+
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
 dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT
