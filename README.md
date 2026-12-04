@@ -100,7 +100,7 @@ Why and details: [ADR 0018](docs/adr/0018-github-repo-standard.md).
 
 This repo updates itself. A weekly GitHub Action checks OpenSpec, Agent Skills, AGENTS.md and the harness docs for changes, and opens a PR when the kit needs an update. A person always merges. In your projects, the `retro` skill turns repeated corrections into checks or rules.
 
-To enable it in a fork, add one repository secret: `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`) or `ANTHROPIC_API_KEY`.
+To enable it, add one repository secret: `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`, uses your Claude Pro or Max plan) or `ANTHROPIC_API_KEY`. Without a secret the job skips with a notice.
 
 ## Decisions
 
