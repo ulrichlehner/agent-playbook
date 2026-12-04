@@ -12,10 +12,12 @@ If you want it, all agent tools run in one container image with pinned versions.
 ./agent shell      # a shell in the sandbox
 ./agent doctor     # runtime, image, mounts
 ./agent tidy       # back to an up-to-date main, delete merged branches
+./agent uninstall  # remove the sandbox image and the agent-home volume
 ```
 
 - **Runtime:** [Apple `container`](https://github.com/apple/container) on macOS (Apple silicon, macOS 26), else Docker or Podman. On a Mac with no runtime, `./agent` offers to install Apple `container` (one confirmation, admin password once).
 - **Mounts:** only the project folder and one volume, `agent-home`, that keeps your tool logins. No host home folder, SSH keys or config files.
+- **Outside the project:** only the sandbox image and the `agent-home` volume, in the runtime's storage. `./agent uninstall` removes both. Everything else lives in the project folder.
 - **Keys:** `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` and `GH_TOKEN` pass through if set. Or log in once inside the sandbox.
 - **No local install at all:** open the repo in GitHub Codespaces. `.devcontainer/` uses the same image.
 

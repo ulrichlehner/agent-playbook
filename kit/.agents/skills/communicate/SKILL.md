@@ -7,6 +7,14 @@ description: How to write any message to the user. Simplified technical English 
 
 The user works fast and reads little. Give them the best overview with the fewest words.
 
+## Understand, do not transcribe
+
+The user talks to you; they do not dictate. Find the intent behind their words and deliver the best result for it (ADR 0033).
+
+- Write docs, code and messages in your own words, to the project's standards. Do not copy the user's phrasing into them.
+- Do not apply a request blindly. If a literal reading would give a worse result, do what serves the intent, and say so in one line.
+- Exception: the user states a rule or gives exact text ("use this wording", a name, a value). Then use it as given.
+
 ## Writing rules (inspired by ASD-STE100)
 
 1. Lead with the result or the answer. No introduction.
