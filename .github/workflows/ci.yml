@@ -30,15 +30,31 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  # Required check, so it always runs, but it builds the image only when sandbox files change.
   sandbox:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Did sandbox files change?
+        id: changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          files="$(git diff --name-only "$BASE" HEAD 2>/dev/null || echo all)"
+          if printf '%s\n' "$files" | grep -qE '^(all|kit/agent|kit/\.agents/sandbox/|kit/\.devcontainer/|install\.sh|\.github/workflows/ci\.yml)'; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No sandbox files changed. Skipping the image build."
+          fi
       - name: Install the kit into an empty project
+        if: steps.changed.outputs.build == 'true'
         run: |
           mkdir /tmp/demo && cd /tmp/demo && git init -q
           sh "$GITHUB_WORKSPACE/install.sh" --harness claude,codex,opencode --no-openspec
       - name: Build the sandbox image and check every tool runs
+        if: steps.changed.outputs.build == 'true'
         working-directory: /tmp/demo
         env:
           AGENT_RUNTIME: docker
