@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.8.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.7.0...v0.8.0) (2026-12-04)
+
+
+### Features
+
+* **pr:** enforce merge order with stacked PRs and a dependencies check ([#22](https://github.com/ulrichlehner/agent-playbook/issues/22)) ([ac0c551](https://github.com/ulrichlehner/agent-playbook/commit/ac0c55165800c2d7e6e40538893056b084775d47))
+
 ## [0.7.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.6.0...v0.7.0) (2026-12-04)
 
 
