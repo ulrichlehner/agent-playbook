@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.4.0](https://github.com/ulrichlehner/agent-playbook/compare/agent-playbook-v0.3.0...agent-playbook-v0.4.0) (2026-12-04)
+
+
+### Features
+
+* **github-setup:** run the repo setup from one terminal command ([#6](https://github.com/ulrichlehner/agent-playbook/issues/6)) ([5938b53](https://github.com/ulrichlehner/agent-playbook/commit/5938b53b104f8a8ee600a76dff79d5a628185634))
+
 ## [0.3.0](https://github.com/ulrichlehner/agent-playbook/compare/agent-playbook-v0.2.0...agent-playbook-v0.3.0) (2026-12-04)
 
 
