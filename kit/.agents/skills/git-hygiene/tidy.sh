@@ -1,7 +1,7 @@
 #!/bin/sh
 # Keep the local clone clean (ADR 0019). Safe: never deletes unpushed work or a dirty branch.
 #
-#   ./ap tidy            (or: sh .agents/skills/git-hygiene/tidy.sh)
+#   ./agent tidy            (or: sh .agents/skills/git-hygiene/tidy.sh)
 #
 # 1. Fetch and prune remote branches.
 # 2. If the current branch is merged (its remote branch is gone) and the tree is clean: switch to main.

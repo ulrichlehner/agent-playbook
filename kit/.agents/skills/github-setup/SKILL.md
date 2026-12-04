@@ -25,7 +25,7 @@ One standard for every repo, so Conventional Commits, releases and agents work t
 The user runs one command in the project folder. Nothing else, no website steps:
 
 ```sh
-./ap github-setup
+./agent github-setup
 ```
 
 It logs in to GitHub if needed (device code, no browser in the sandbox needed; the login stays in the sandbox volume), shows the plan, asks once, and applies everything. Options: `--dry-run`, `--yes`, `--approvals 1`, `--checks "ci,lint"`, `--repo owner/name`.

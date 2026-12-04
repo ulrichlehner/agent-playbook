@@ -1,17 +1,17 @@
 #!/bin/sh
-# ap - run agent tools in the sandbox (ADR 0016). Nothing is installed on the host.
+# agent - run agent tools in the sandbox (ADR 0016). Nothing is installed on the host.
 #
-#   ./ap                 start Claude Code in the sandbox (default)
-#   ./ap codex|opencode  start another harness
-#   ./ap openspec ...    run any command in the sandbox
-#   ./ap shell           open a shell in the sandbox
-#   ./ap doctor          show runtime, image and mounts
-#   ./ap rebuild         rebuild the sandbox image
-#   ./ap github-setup    apply the GitHub repo standard (squash merge, ruleset, Actions)
-#   ./ap tidy            switch to an up-to-date main and delete merged branches
+#   ./agent                 start Claude Code in the sandbox (default)
+#   ./agent codex|opencode  start another harness
+#   ./agent openspec ...    run any command in the sandbox
+#   ./agent shell           open a shell in the sandbox
+#   ./agent doctor          show runtime, image and mounts
+#   ./agent rebuild         rebuild the sandbox image
+#   ./agent github-setup    apply the GitHub repo standard (squash merge, ruleset, Actions)
+#   ./agent tidy            switch to an up-to-date main and delete merged branches
 #
-# Runtime: Apple `container` (macOS) first, then Docker, then Podman. Override: AP_RUNTIME=docker.
-# Mounts: only this project folder (/work) and one named volume for tool logins (ap-home).
+# Runtime: Apple `container` (macOS) first, then Docker, then Podman. Override: AGENT_RUNTIME=docker.
+# Mounts: only this project folder (/work) and one named volume for tool logins (agent-home).
 # Env passed through if set: ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN OPENAI_API_KEY OPENROUTER_API_KEY GH_TOKEN.
 
 set -eu
@@ -19,10 +19,10 @@ set -eu
 PROJECT="$(cd "$(dirname "$0")" && pwd)"
 SANDBOX="$PROJECT/.agents/sandbox"
 DOCKERFILE="$SANDBOX/Dockerfile"
-HOME_VOLUME="${AP_HOME_VOLUME:-ap-home}"
+HOME_VOLUME="${AGENT_HOME_VOLUME:-agent-home}"
 PASS_ENV="ANTHROPIC_API_KEY CLAUDE_CODE_OAUTH_TOKEN OPENAI_API_KEY OPENROUTER_API_KEY GH_TOKEN"
 
-die() { printf 'ap: %s\n' "$*" >&2; exit 1; }
+die() { printf 'agent: %s\n' "$*" >&2; exit 1; }
 [ -f "$DOCKERFILE" ] || die "missing $DOCKERFILE. Re-run the agent-playbook installer."
 
 hash_file() {
@@ -59,18 +59,18 @@ offer_install() {
 }
 
 pick_runtime() {
-  if [ -n "${AP_RUNTIME:-}" ]; then RUNTIME="$AP_RUNTIME"; return; fi
+  if [ -n "${AGENT_RUNTIME:-}" ]; then RUNTIME="$AGENT_RUNTIME"; return; fi
   if [ "$(uname -s)" = "Darwin" ] && command -v container >/dev/null 2>&1; then RUNTIME=container
   elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then RUNTIME=docker
   elif command -v podman >/dev/null 2>&1; then RUNTIME=podman
   elif command -v docker >/dev/null 2>&1; then die "Docker is installed but not running. Start it and try again."
-  elif [ -n "${AP_NO_INSTALL:-}" ]; then die "no container runtime found"
+  elif [ -n "${AGENT_NO_INSTALL:-}" ]; then die "no container runtime found"
   else offer_install; fi
 }
 
 start_runtime() {
   if [ "$RUNTIME" = "container" ] && ! container system status >/dev/null 2>&1; then
-    printf 'ap: starting Apple container services (first start downloads a Linux kernel)\n' >&2
+    printf 'agent: starting Apple container services (first start downloads a Linux kernel)\n' >&2
     container system start --enable-kernel-install
   fi
 }
@@ -79,7 +79,7 @@ start_runtime() {
 image_exists() { "$RUNTIME" image inspect "$IMAGE" >/dev/null 2>&1; }
 
 build_image() {
-  printf 'ap: building sandbox image %s (one time, a few minutes)\n' "$IMAGE" >&2
+  printf 'agent: building sandbox image %s (one time, a few minutes)\n' "$IMAGE" >&2
   "$RUNTIME" build -t "$IMAGE" -f "$DOCKERFILE" \
     --build-arg "UID=$(id -u)" --build-arg "GID=$(id -g)" "$SANDBOX"
 }
