@@ -224,9 +224,10 @@ done
 
 # ---------- 8. Offer the GitHub repo standard (first install, interactive terminals only) ----------
 SETUP_HINT=""
-if git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; then
+# Updates skip it: session start reminds when CI checks are not required (required-checks.sh).
+if [ "$FIRST_INSTALL" -eq 1 ] && git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; then
   SETUP_HINT="Optional: run ./agent github-setup to apply the GitHub repo standard (squash merge, ruleset, Actions)."
-  if [ "$FIRST_INSTALL" -eq 1 ] && ( : < /dev/tty > /dev/tty ) 2>/dev/null; then
+  if ( : < /dev/tty > /dev/tty ) 2>/dev/null; then
     printf 'Apply the GitHub repo standard now (squash merge, ruleset, Actions)? Runs ./agent github-setup. [y/N] ' > /dev/tty
     read -r answer < /dev/tty || answer=""
     case "$answer" in
