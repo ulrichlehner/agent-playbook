@@ -3,23 +3,32 @@
 # Layer order: what changes least comes first, so a weekly tool update rebuilds only the last layers.
 # Versions are pinned, and Dependabot bumps them every week (ADR 0036): the FROM lines and package.json.
 # Secret scanner (ADR 0034), from its official image.
-FROM ghcr.io/gitleaks/gitleaks:v8.30.1 AS gitleaks
+FROM ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f AS gitleaks
 
 # Docker official image via the AWS public mirror (no Docker Hub rate limits).
 FROM public.ecr.aws/docker/library/node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
 
-# Not visible to Dependabot: the weekly self-update bumps it (docs/maintenance.md upstream).
-ARG STARSHIP_VERSION=1.26.0
+# Not visible to Dependabot: the weekly self-update bumps these (docs/maintenance.md upstream).
+ARG STARSHIP_VERSION=1.27.0
+ARG GH_VERSION=2.106.1
 ARG UID=1000
 ARG GID=1000
 
-RUN apt-get update \
+RUN apt-get update && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends \
-      ca-certificates curl git gh jq less openssh-client ripgrep procps tini unzip \
+      ca-certificates curl git jq less openssh-client ripgrep procps tini unzip \
       zsh zsh-autosuggestions zsh-syntax-highlighting fzf \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=gitleaks /usr/bin/gitleaks /usr/local/bin/gitleaks
+
+# GitHub CLI from its release, not Debian's old build (its Go runtime has known CVEs), checked against
+# the published checksums.
+RUN set -eu; case "$(uname -m)" in x86_64) arch=amd64;; aarch64) arch=arm64;; *) arch="$(uname -m)";; esac; \
+    f="gh_${GH_VERSION}_linux_${arch}.tar.gz"; \
+    base="https://github.com/cli/cli/releases/download/v${GH_VERSION}"; \
+    cd /tmp && curl -fsSLO "$base/$f" && curl -fsSL "$base/gh_${GH_VERSION}_checksums.txt" | grep " $f\$" | sha256sum -c - \
+    && tar -xzf "$f" --strip-components=2 -C /usr/local/bin "gh_${GH_VERSION}_linux_${arch}/bin/gh" && rm -f "$f"
 
 # Prompt (ADR 0035): the native release binary, checked against its published checksum.
 RUN set -eu; arch="$(uname -m)"; \
