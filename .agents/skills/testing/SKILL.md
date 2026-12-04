@@ -40,7 +40,7 @@ Tools: the stack's standard runner (for example pytest, Vitest, `go test`, `carg
 1. Run tests in the dev container only: `./agent sh -c '<test command>'`, an editor task, or CI. Put every test tool in `.devcontainer/Dockerfile`.
 2. List one command per level in a `## Tests` section of the project `AGENTS.md`, above the playbook block. A level the project does not have: `none - <reason>`.
 3. Give VS Code and Zed the same test tasks (`Test: unit`, `Test: integration`, `Test: e2e`, `Test: all`) and one debug config `Tests (debug)`. `editor-check.sh` compares the names.
-4. CI runs the same commands in the same dev container on every PR (for example with `devcontainers/ci`). Make the test job a required check (`github-setup` skill).
+4. CI runs the same commands in the same dev container on every PR (for example with `devcontainers/ci`). Give the job a stable name, such as `test`, whatever the language, and make it a required check (`github-setup` skill; session start reminds you while it is not).
 5. While you work, run the tests of the changed code. Before "done", run all levels (`verify` skill).
 
 ## Example `## Tests` section

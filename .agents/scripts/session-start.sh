@@ -38,6 +38,10 @@ if [ -n "$needs" ]; then
   printf '%s\n' "$needs"
 fi
 
+# CI checks that run on PRs but are not required: a PR could merge while they are red (once a day).
+missing="$(sh .agents/scripts/required-checks.sh --daily 2>/dev/null | paste -sd, - || true)"
+[ -n "$missing" ] && echo "CI checks not required, so a PR can merge while they fail: $missing. Tell the user once: run ./agent github-setup (it asks before it changes anything)."
+
 # Version line only when an update or a migration is due (GitHub is asked at most once a day).
 sh .agents/scripts/playbook-version.sh --outdated 2>/dev/null || true
 
