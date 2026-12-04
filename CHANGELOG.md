@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.16.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.15.0...v0.16.0) (2026-12-04)
+
+
+### Features
+
+* dev container with shared editor configs and a fast zsh shell ([#46](https://github.com/ulrichlehner/agent-playbook/issues/46)) ([46a78f2](https://github.com/ulrichlehner/agent-playbook/commit/46a78f2d60c701e79c479ecbc88d21c4e43590b6))
+* keep every dependency current with Dependabot and turn on security reports ([#50](https://github.com/ulrichlehner/agent-playbook/issues/50)) ([8ebea05](https://github.com/ulrichlehner/agent-playbook/commit/8ebea05d895a0e531bfc2f1c6656e24b6c40d52f))
+
+
+### Bug Fixes
+
+* bump the dev container image tag in release PRs ([#48](https://github.com/ulrichlehner/agent-playbook/issues/48)) ([eb89ca9](https://github.com/ulrichlehner/agent-playbook/commit/eb89ca9fa284f866414879e5574d47ccd1d964cf))
+* run ./agent directly inside a dev container and keep the GitHub login quiet ([#49](https://github.com/ulrichlehner/agent-playbook/issues/49)) ([39258c3](https://github.com/ulrichlehner/agent-playbook/commit/39258c3c4749463a39875f494b87c68b956c14ff))
+
 ## [0.15.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.14.0...v0.15.0) (2026-12-04)
 
 
