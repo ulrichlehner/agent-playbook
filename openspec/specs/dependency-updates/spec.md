@@ -7,7 +7,7 @@ Dependencies stay current with no work for the user, and security findings are r
 ## Requirements
 
 ### Requirement: Weekly grouped updates
-Dependabot SHALL open at most one grouped PR per ecosystem and week for minor and patch updates. Major updates SHALL come as separate PRs.
+Dependabot SHALL open at most one grouped PR per ecosystem and week for minor and patch updates. Major updates SHALL come grouped in one separate PR per ecosystem.
 
 #### Scenario: Several tools have new releases
 - **WHEN** three sandbox tools release new minor versions in one week

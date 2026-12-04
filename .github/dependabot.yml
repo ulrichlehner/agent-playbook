@@ -1,5 +1,5 @@
-# Dependency updates for this repo (ADR 0036). One grouped PR per ecosystem and week; the
-# dependabot-automerge workflow merges it on green CI, except major updates.
+# Dependency updates for this repo (ADR 0036). At most two PRs per ecosystem and week: minor and patch updates,
+# and major updates. dependabot-automerge merges the first on green CI; major updates wait for a person.
 version: 2
 updates:
   # The sandbox image: agent tools (package.json) and base images (FROM lines). "fix" ships a release
@@ -7,12 +7,16 @@ updates:
   - package-ecosystem: npm
     directory: /kit/.agents/sandbox
     schedule: { interval: weekly, day: monday }
-    groups: { sandbox-tools: { patterns: ["*"], update-types: [minor, patch] } }
+    groups:
+      sandbox-tools: { patterns: ["*"], update-types: [minor, patch] }
+      sandbox-tools-major: { patterns: ["*"], update-types: [major] }
     commit-message: { prefix: fix, include: scope }
   - package-ecosystem: docker
     directory: /kit/.agents/sandbox
     schedule: { interval: weekly, day: monday }
-    groups: { sandbox-images: { patterns: ["*"], update-types: [minor, patch] } }
+    groups:
+      sandbox-images: { patterns: ["*"], update-types: [minor, patch] }
+      sandbox-images-major: { patterns: ["*"], update-types: [major] }
     commit-message: { prefix: fix, include: scope }
   # This repo's own workflows. Copies of kit workflows are installed from kit/ and kept current by the self-update.
   - package-ecosystem: github-actions
@@ -24,5 +28,7 @@ updates:
       - .github/workflows/secret-scan.yml
       - .github/workflows/dependabot-automerge.yml
     schedule: { interval: weekly, day: monday }
-    groups: { actions: { patterns: ["*"], update-types: [minor, patch] } }
+    groups:
+      actions: { patterns: ["*"], update-types: [minor, patch] }
+      actions-major: { patterns: ["*"], update-types: [major] }
     commit-message: { prefix: ci }
