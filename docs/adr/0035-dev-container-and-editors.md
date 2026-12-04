@@ -19,7 +19,7 @@ ADR 0016 put every agent tool in one sandbox image, and the dev container reused
 
 Chosen option: "Publish the sandbox image and build FROM it", because one Dockerfile per project holds every tool, works in every runtime and editor, and is plain Docker that every agent knows.
 
-- **Image.** Each release publishes `ghcr.io/ulrichlehner/agent-playbook-sandbox:<version>` for amd64 and arm64. The installer sets that tag in the project's `FROM` line. `./agent` builds the same `.devcontainer/Dockerfile`, and builds the base image locally when it cannot pull it.
+- **Image.** Each release publishes `ghcr.io/ulrichlehner/agent-playbook/devcontainer:<version>` (named `agent-playbook-sandbox` before ADR 0037) for amd64 and arm64. The installer sets that tag in the project's `FROM` line. `./agent` builds the same `.devcontainer/Dockerfile`, and builds the base image locally when it cannot pull it.
 - **Mandatory.** Every dev tool goes in `.devcontainer/Dockerfile`, never on the host (kit rule 9).
 - **Editors.** VS Code and Zed get native configs with the same names: `.vscode/tasks.json` and `.zed/tasks.json`, `.vscode/launch.json` and `.zed/debug.json`. `editor-check.sh` fails when the names differ. Zed reads `.vscode/launch.json` when `.zed/debug.json` is empty. Editors need Docker or Podman; Apple `container` works only for `./agent`.
 - **Shell.** zsh with Starship, autosuggestions, syntax highlighting, fzf and the Catppuccin Mocha theme. No framework, so a shell starts fast. History lives in `.devcontainer/.history/` in the project (gitignored), so it survives a rebuild and a deleted volume. Personal tweaks go in dotfiles or `.devcontainer/zshrc.local`.

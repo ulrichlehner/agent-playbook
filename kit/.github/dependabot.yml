@@ -31,6 +31,6 @@ updates:
   # Tools in .devcontainer/Dockerfile. The playbook image line is set by playbook updates.
   # - package-ecosystem: docker
   #   directory: /.devcontainer
-  #   ignore: [{ dependency-name: "ghcr.io/ulrichlehner/agent-playbook-sandbox" }]
+  #   ignore: [{ dependency-name: "ghcr.io/ulrichlehner/agent-playbook/devcontainer" }]
   #   schedule: { interval: weekly }
   #   commit-message: { prefix: chore, include: scope }

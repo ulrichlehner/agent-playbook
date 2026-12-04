@@ -1,6 +1,6 @@
 # Dev container of this project (ADR 0035). It starts from the playbook image: agent tools, gitleaks, zsh.
 # Add every tool the project needs here, never on the host. Playbook updates change only the tag below.
-FROM ghcr.io/ulrichlehner/agent-playbook-sandbox:0.0.0
+FROM ghcr.io/ulrichlehner/agent-playbook/devcontainer:0.0.0
 
 # Project tools, for example:
 # USER root
