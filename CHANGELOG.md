@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.19.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.18.1...v0.19.0) (2026-12-04)
+
+
+### Features
+
+* offer pending migrations at session start after an update ([#73](https://github.com/ulrichlehner/agent-playbook/issues/73)) ([9d73e1a](https://github.com/ulrichlehner/agent-playbook/commit/9d73e1a759e802d0e8b68685237d933f4c7cbfa3))
+
 ## [0.18.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.18.0...v0.18.1) (2026-12-04)
 
 
