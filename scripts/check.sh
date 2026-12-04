@@ -96,6 +96,19 @@ else
   bad "agent version: $out"
 fi
 
+# 8e. due.sh (maintain skill) reads `## Stack` lines and reports end of life, offline from a local copy of the API.
+eol="$tmp/eol/products"; mkdir -p "$eol/nodejs/releases" "$eol/python/releases"
+printf '{"result":{"name":"18","isEol":true,"eolFrom":"2025-04-30"}}' > "$eol/nodejs/releases/18"
+printf '{"result":{"name":"3.14","isEol":false,"eolFrom":"2099-10-31"}}' > "$eol/python/releases/3.14"
+printf '## Stack\n\n- nodejs 18: .nvmrc\n- python 3.14: pyproject.toml\n- unknown 1: x\n\n## Next\n\n- nodejs 20: x\n' > "$tmp/stack.md"
+if out=$(cd "$tmp" && cp AGENTS.md AGENTS.bak && cat stack.md AGENTS.bak > AGENTS.md \
+    && AGENT_EOL_API="file://$tmp/eol" sh .agents/skills/maintain/due.sh 2>&1; mv AGENTS.bak AGENTS.md) \
+  && [ "$out" = "- end of life: nodejs 18 since 2025-04-30" ]; then
+  ok "maintain: due.sh reports end of life"
+else
+  bad "maintain: due.sh: $out"
+fi
+
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
 dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT

@@ -8,4 +8,6 @@ One term, one meaning. Agents use these words and no synonyms. Add project terms
 | change | An OpenSpec change in `openspec/changes/<name>/`. | feature request, story |
 | check | A command that proves something: test, lint, type check, build. | validation, verification step |
 | design token | A named design value (colour, size, duration) kept in one source file. Components use tokens, not raw values. | variable, constant, style value |
+| upgrade | A version change of a dependency, runtime or tool that needs work beyond the bump: code, config, codemods (`maintain` skill). | migration (that is a playbook migration) |
+| migration | A step that brings project content up to a new playbook standard (`.agents/migrations/`). | upgrade |
 | blocker | Something that stops a workstream until a person acts. | issue, problem |

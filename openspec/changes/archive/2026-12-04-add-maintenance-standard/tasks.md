@@ -1,0 +1,5 @@
+- [x] 1 maintain skill and due.sh, with a test in scripts/check.sh
+- [x] 2 session-start lists due maintenance and Dependabot PRs as upgrade work
+- [x] 3 Kit rule 15, "Where things are" row, glossary terms
+- [x] 4 ADR 0044, migration 0010, eval task 05, README
+- [x] 5 This repo: `## Stack`, migration 0010 applied
