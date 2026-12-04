@@ -43,7 +43,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           files="$(git diff --name-only "$BASE" HEAD 2>/dev/null || echo all)"
-          if printf '%s\n' "$files" | grep -qE '^(all|kit/agent|kit/\.agents/sandbox/|kit/\.devcontainer/|install\.sh|\.github/workflows/ci\.yml)'; then
+          if printf '%s\n' "$files" | grep -qE '^(all|kit/agent|kit/\.agents/sandbox/|kit/\.devcontainer/|\.github/workflows/ci\.yml)'; then
             echo "build=true" >> "$GITHUB_OUTPUT"
           else
             echo "::notice::No sandbox files changed. Skipping the image build."
