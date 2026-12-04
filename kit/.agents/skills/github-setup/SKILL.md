@@ -13,7 +13,7 @@ One standard for every repo, so Conventional Commits, releases and agents work t
 | --- | --- | --- |
 | Merge methods | squash only | One commit per PR. Its message is the PR title, a Conventional Commit, so release-please reads one clean line per change. |
 | Squash commit | title = PR title, body = PR body | The PR description is kept in history. |
-| Branches | delete after merge, auto-merge on, update-branch button on | Less manual cleanup. |
+| Branches | delete after merge, auto-merge on, no "update branch" prompt | Less manual work. Branches need not be up to date: squash merge and the PR checks are enough. |
 | Default branch ruleset | PR required, no force-push, no deletion, linear history, conversations resolved | Every change is reviewed and checked. |
 | Required checks | the CI checks that run on PRs, plus `dependencies` | Red CI cannot merge. A PR cannot merge before the PRs it depends on (ADR 0023). |
 | Approvals | 0 for a solo repo, 1+ for a team | A solo developer cannot approve their own PR. |

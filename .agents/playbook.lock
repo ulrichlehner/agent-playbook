@@ -1,4 +1,4 @@
-version 0.10.0
+version 0.12.0
 harness claude codex
 migrated 0001
 4b1acbeaf8bc72930cb99144a18fc2a256f8ea48a0aec22dde31b7fb8a00294e .agents/migrations/0001-simple-docs.md
@@ -13,8 +13,8 @@ d2ea18b29be967a731f21ab42483c2477582e84a41130dd6f92c25acb74ae00b .agents/scripts
 708ac8d3651b9b876fedbb2959c1426a30e7980a9cdc4eba9c041add2e818d3e .agents/skills/communicate/SKILL.md
 5c54a5b6c91b8965c258e96e9dcd1f73de561844b0bda9ba0c98ca87df354b1e .agents/skills/git-hygiene/SKILL.md
 bd432282e8b718b21ad12660e88525f9b466bdeea19fe9819db1d5a09f2bf5c3 .agents/skills/git-hygiene/tidy.sh
-6eedd2cc35b8da7df2f47c9be9e2c82f6615fc85271d1f0162791796b62f7e6b .agents/skills/github-setup/SKILL.md
-b79459004117cfeb9ef30c04543acc9d2a9ab72983e5c9c8337d424160811d1f .agents/skills/github-setup/setup.sh
+b9a8553f91770908c7cff3ae7df8218f0797e1f2aa5e42bd9790ef5294ea450e .agents/skills/github-setup/SKILL.md
+5dbf4363c0cd472cb230640a938064fed504cc8b4fccff9843f52dd8c4eea47a .agents/skills/github-setup/setup.sh
 126a8f58ac0fd6ff10c0389e58ff37237da58ea267dedbfb335271f0db40f3a3 .agents/skills/migrate/SKILL.md
 06cfd138df22c9261878b80cfddb0e1e28b805edff5845fc40d09397961f2e7e .agents/skills/migrate/migrate.sh
 c813a599422a75632719ea23b509c80974983c5b6ea0c8a6c7249a591c006088 .agents/skills/orchestrate/SKILL.md
