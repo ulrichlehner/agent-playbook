@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.18.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.17.0...v0.18.0) (2026-12-04)
+
+
+### Features
+
+* drive the OpenSpec flow from the conversation ([#69](https://github.com/ulrichlehner/agent-playbook/issues/69)) ([240b1b2](https://github.com/ulrichlehner/agent-playbook/commit/240b1b2b3376af67482ca50991caa0a2b7e6a2c2))
+
 ## [0.17.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.16.0...v0.17.0) (2026-12-04)
 
 
