@@ -28,7 +28,8 @@ RUN set -eu; \
     if [ "$(id -u node)" != "$UID" ] || [ "$(id -g node)" != "$GID" ]; then \
       groupmod -o -g "$GID" node && usermod -o -u "$UID" -g "$GID" node; \
     fi; \
-    mkdir -p /work && chown "$UID:$GID" /work /home/node
+    mkdir -p /work && chown "$UID:$GID" /work /home/node; \
+    git config --system --add safe.directory /work
 
 ENV OPENSPEC_TELEMETRY=0 \
     DISABLE_AUTOUPDATER=1 \

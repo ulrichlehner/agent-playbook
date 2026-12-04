@@ -197,7 +197,20 @@ if has claude; then
   done
 fi
 
-# ---------- 8. Lock and report ----------
+# ---------- 8. Offer the GitHub repo standard (interactive terminals only) ----------
+SETUP_HINT=""
+if git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; then
+  SETUP_HINT="Optional: run ./ap github-setup to apply the GitHub repo standard (squash merge, ruleset, Actions)."
+  if [ -r /dev/tty ] && [ -w /dev/tty ]; then
+    printf 'Apply the GitHub repo standard now (squash merge, ruleset, Actions)? Runs ./ap github-setup. [y/N] ' > /dev/tty
+    read -r answer < /dev/tty || answer=""
+    case "$answer" in
+      y|Y|yes) (cd "$TARGET" && ./ap github-setup < /dev/tty > /dev/tty 2>&1) && SETUP_HINT="" ;;
+    esac
+  fi
+fi
+
+# ---------- 9. Lock and report ----------
 { printf 'version %s\n' "$VERSION"; sort -k2 "$NEWLOCK"; } > "$LOCK"
 
 say ""
@@ -211,4 +224,5 @@ if [ -n "$CONFLICTS" ]; then
 else
   say "Needs you: nothing."
 fi
+[ -n "$SETUP_HINT" ] && say "$SETUP_HINT"
 say "Next: review with 'git diff', commit, then run ./ap to start Claude Code in the sandbox (./ap codex, ./ap opencode). Ask it: \"where are we?\""

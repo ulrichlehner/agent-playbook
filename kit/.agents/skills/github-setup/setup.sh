@@ -1,24 +1,33 @@
 #!/bin/sh
 # Apply the playbook's GitHub repository standard (ADR 0018). Safe to run again.
 #
-#   sh .agents/skills/github-setup/setup.sh [--repo owner/name] [--checks "a,b"] [--approvals N] [--dry-run]
+#   ./ap github-setup [--repo owner/name] [--checks "a,b"] [--approvals N] [--dry-run] [--yes]
 #
-# Needs: gh (logged in, or GH_TOKEN with admin rights on the repo). Run on the host or with ./ap shell.
+# Runs in the sandbox (gh is included). Logs in to GitHub interactively if needed; the login stays in
+# the sandbox volume. Shows the plan and asks once before it changes anything (skip with --yes).
 set -eu
 
-REPO=""; CHECKS=""; APPROVALS=0; DRY=0
+REPO=""; CHECKS=""; APPROVALS=0; DRY=0; YES=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --repo) REPO="$2"; shift 2 ;;
     --checks) CHECKS="$2"; shift 2 ;;
     --approvals) APPROVALS="$2"; shift 2 ;;
     --dry-run) DRY=1; shift ;;
-    -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
+    --yes|-y) YES=1; shift ;;
+    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
 
-command -v gh >/dev/null 2>&1 || { echo "gh is required (it is in the sandbox: ./ap shell)" >&2; exit 1; }
+command -v gh >/dev/null 2>&1 || { echo "gh is required. Run this with ./ap github-setup (gh is in the sandbox)." >&2; exit 1; }
+
+# GitHub login: GH_TOKEN, an existing gh login, or an interactive device login (works without a browser).
+if [ -z "${GH_TOKEN:-}" ] && ! gh auth status >/dev/null 2>&1; then
+  [ -t 0 ] || { echo "Not logged in to GitHub. Set GH_TOKEN or run interactively." >&2; exit 1; }
+  echo "Log in to GitHub (open the URL on any device and enter the code):"
+  gh auth login --hostname github.com --git-protocol https --web --scopes repo,workflow
+fi
 
 if [ -z "$REPO" ]; then
   url="$(git remote get-url origin 2>/dev/null || true)"
@@ -60,6 +69,14 @@ say "Ruleset:         no force-push or deletion, linear history, PR required ($A
 say "Required checks: ${CHECKS:-none found (run again after the first PR with CI)}"
 say "Bypass:          repository admins, through a PR only (lets you merge bot PRs whose checks did not run)"
 [ "$DRY" -eq 1 ] && { say "Dry run: nothing changed."; exit 0; }
+if [ "$YES" -eq 0 ]; then
+  if [ -t 0 ]; then
+    printf 'Apply these settings to %s? [y/N] ' "$REPO"; read -r answer
+    case "$answer" in y|Y|yes) ;; *) say "Nothing changed."; exit 0 ;; esac
+  else
+    say "Not a terminal. Re-run with --yes to apply."; exit 1
+  fi
+fi
 
 gh api -X PATCH "repos/$REPO" \
   -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \
