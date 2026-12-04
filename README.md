@@ -20,7 +20,7 @@ That is all. The installer:
 - adds the `./ap` sandbox launcher and runs `openspec init` inside the sandbox,
 - **never overwrites your changes.** A file you edited gets a `.playbook-new` copy next to it.
 
-Run the same command again to update. Options: `--harness claude,codex,opencode`, `--no-openspec`.
+Run the same command again to update. Pin a release with `AGENT_PLAYBOOK_REF=v0.3.0` (see [releases](https://github.com/ulrichlehner/agent-playbook/releases)). Options: `--harness claude,codex,opencode`, `--no-openspec`.
 
 ## Sandbox: nothing on your host
 
@@ -91,9 +91,9 @@ To enable it in a fork, add one repository secret: `CLAUDE_CODE_OAUTH_TOKEN` (ru
 
 All design decisions are in [docs/adr](docs/adr/README.md).
 
-## Contributing
+## Contributing and releases
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Changes to the kit start as an OpenSpec change in `openspec/changes/`.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Changes to the kit start as an OpenSpec change in `openspec/changes/`. Commits follow [Conventional Commits](https://www.conventionalcommits.org); [release-please](https://github.com/googleapis/release-please) turns them into [SemVer](https://semver.org) releases and the [CHANGELOG](CHANGELOG.md).
 
 ## License
 

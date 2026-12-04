@@ -15,6 +15,7 @@ If you are the main session, you are the orchestrator: load the `orchestrate` sk
 7. Ask before any step that cannot be undone: deploy, delete, force-push, publish, spend money.
 8. Never commit secrets or personal data.
 9. Install tools in `.agents/sandbox/Dockerfile`, never on the host.
+10. Write commit messages and PR titles as [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`, `chore:` ...). Mark breaking changes with `!`. Version releases with [SemVer](https://semver.org), unless the project already uses another scheme.
 
 ### Where things are
 

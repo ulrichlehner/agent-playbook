@@ -1,0 +1,17 @@
+# Automated releases (ADR 0017). release-please reads Conventional Commits on main,
+# keeps a release PR open with the next SemVer version and CHANGELOG, and tags the release when you merge it.
+name: release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
