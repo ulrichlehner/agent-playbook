@@ -68,6 +68,20 @@ else
   bad "agent inside a container: $out"
 fi
 
+# 8c. An update from an old install (tidy-only hook, no migrations applied) runs the new session-start hook,
+#     which tells the agent to offer the pending migrations.
+# shellcheck disable=SC2016 # the hook expands $CLAUDE_PROJECT_DIR later
+printf '%s\n' '{"hooks":{"SessionStart":[{"matcher":"startup","hooks":[{"type":"command","command":"sh \"$CLAUDE_PROJECT_DIR/.agents/skills/git-hygiene/tidy.sh\" --quiet || true"}]}]}}' > "$tmp/.claude/settings.json"
+sed '/^migrated /d' "$tmp/.agents/playbook.lock" > "$tmp/lock" && mv "$tmp/lock" "$tmp/.agents/playbook.lock"
+( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+hook="$(jq -r '.hooks.SessionStart[0].hooks[0].command' "$tmp/.claude/settings.json" 2>/dev/null || true)"
+if out=$(cd "$tmp" && CLAUDE_PROJECT_DIR="$tmp" sh -c "$hook" 2>&1) \
+  && printf '%s\n' "$out" | grep -q 'migration(s) pending' && printf '%s\n' "$out" | grep -q 'Apply now'; then
+  ok "old installs get the session-start hook that offers pending migrations"
+else
+  bad "session-start after an update from an old install: $hook / $out"
+fi
+
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
 dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT

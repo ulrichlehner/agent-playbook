@@ -65,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
 | `./agent uninstall` | Removes the container image and the login volume. |
 
-**Updates** come by themselves: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent also updates your content ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)).
+**Updates** come by themselves: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent offers to update your content at the start of the next session, with one click ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)).
 
 > [!IMPORTANT]
 > Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.

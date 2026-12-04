@@ -138,13 +138,20 @@ if [ -f "$DEVFILE" ] && grep -Eq '^FROM ghcr.io/ulrichlehner/agent-playbook(-san
   if ! cmp -s "$TMP/devfile" "$DEVFILE"; then put "$TMP/devfile" "$DEVFILE"; add_to UPDATED ".devcontainer/Dockerfile (image $VERSION)"; fi
 fi
 
-# The session-start tidy hook lives in .claude/settings.json. Merge it into an existing file.
+# The session-start hook (tidy, pending migrations) lives in .claude/settings.json. Merge it into an existing file.
+# Older installs ran tidy.sh only: point it at session-start.sh, which also runs tidy.
 SETTINGS="$TARGET/.claude/settings.json"
-if has claude && [ -f "$SETTINGS" ] && ! grep -q 'git-hygiene/tidy.sh' "$SETTINGS"; then
+if has claude && [ -f "$SETTINGS" ] && grep -q 'git-hygiene/tidy.sh' "$SETTINGS"; then
+  sed 's#\.agents/skills/git-hygiene/tidy\.sh\\" --quiet#.agents/scripts/session-start.sh\\"#' "$SETTINGS" > "$TMP/settings.json"
+  if ! cmp -s "$TMP/settings.json" "$SETTINGS"; then
+    cp "$TMP/settings.json" "$SETTINGS"; add_to UPDATED ".claude/settings.json (session-start hook)"
+  fi
+fi
+if has claude && [ -f "$SETTINGS" ] && ! grep -q 'scripts/session-start.sh' "$SETTINGS"; then
   if command -v jq >/dev/null 2>&1 && jq -s '.[0] * {hooks: ((.[0].hooks // {}) + {SessionStart: ((.[0].hooks.SessionStart // []) + .[1].hooks.SessionStart)})}' \
       "$SETTINGS" "$KIT/.claude/settings.json" > "$TMP/settings.json" 2>/dev/null; then
     cp "$TMP/settings.json" "$SETTINGS"; add_to UPDATED ".claude/settings.json (session-start hook added)"
-  fi  # Without jq, AGENTS.md rule 12 runs tidy at session start instead.
+  fi  # Without jq, AGENTS.md rule 12 runs session-start.sh instead.
 fi
 
 # ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
@@ -249,6 +256,6 @@ if [ -n "$REPLACED" ]; then
   say "Replaced hand edits in playbook files (see 'git diff'). Move project rules above the playbook block in AGENTS.md or into your own skill:"; printf '%s' "$REPLACED"
 fi
 say "Needs you: nothing."
-[ "$PENDING" -gt 0 ] && say "Migrations: $PENDING pending. Your agent applies them with the migrate skill."
+[ "$PENDING" -gt 0 ] && say "Migrations: $PENDING pending. Start your agent: it offers to apply them."
 [ -n "$SETUP_HINT" ] && say "$SETUP_HINT"
 say "Next: review with 'git diff', commit, then run ./agent to start Claude Code in the sandbox (./agent codex, ./agent opencode). Ask it: \"where are we?\""
