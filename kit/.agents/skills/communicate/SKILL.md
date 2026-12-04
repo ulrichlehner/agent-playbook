@@ -1,13 +1,13 @@
 ---
 name: communicate
-description: How to write any message to the user. Simplified technical English (based on ASD-STE100), lead with the result, max 3 questions, and a fixed closing block. Use for every user-facing answer, report or question.
+description: How to write any message to the user. Simplified technical English (inspired by ASD-STE100), lead with the result, max 3 questions, and a fixed closing block. Use for every user-facing answer, report or question.
 ---
 
 # Communicate
 
 The user works fast and reads little. Give them the best overview with the fewest words.
 
-## Writing rules (from ASD-STE100, simplified)
+## Writing rules (inspired by ASD-STE100)
 
 1. Lead with the result or the answer. No introduction.
 2. One topic per sentence. Max 20 words in an instruction, 25 in a description.
