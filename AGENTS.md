@@ -33,6 +33,8 @@ The repo has shell scripts and docs, no app. Its tests are the checks below.
 4. A change to a standard (kit `AGENTS.md`, a skill, a check) needs a migration in `kit/.agents/migrations/`, or `Migration: none - <reason>` in the PR body. CI checks this.
 5. Keep `kit/AGENTS.md` under 60 lines.
 
+UI: none
+
 <!-- agent-playbook:start (managed by agent-playbook; edit outside this block) -->
 ## Agent playbook
 
@@ -53,6 +55,7 @@ You are the one agent the user talks to. Delegate simple work (search, small edi
 11. Work on short-lived feature branches; after a merge run `./agent tidy` (`git-hygiene` skill; it also runs at session start). Write PRs with the `pr` skill. Answer and resolve every review comment with the `review-comments` skill. Set up a new GitHub repo with the `github-setup` skill (squash merge, rulesets).
 12. Session start: run `sh .agents/scripts/session-start.sh` unless a hook already did (Claude Code does). It tidies git and lists what the user should know or do: a new playbook version, an update PR to merge, open "Needs you" items, a due update (`./agent update`). Mention each in one line. If migrations are pending, offer them in your first answer, before other work, with clickable options (apply now, later); apply them in their own PR (`migrate` skill).
 13. Never edit files listed in `.agents/playbook.lock`; updates replace them. Project rules go above this block or in a project skill; on a conflict, this playbook wins. A lesson useful for every project goes upstream (`retro` skill).
+14. User interfaces: write a design brief and the full token set before the first component, measure accessibility (WCAG 2.2 AA) in every theme, and check in a real browser (`ui-design` skill). Never change what users of an existing UI see without the user's OK.
 
 ### Where things are
 
@@ -61,6 +64,7 @@ You are the one agent the user talks to. Delegate simple work (search, small edi
 | Live status | `.agents/STATUS.md` |
 | Specs and changes | `openspec/` |
 | Decisions | `docs/adr/` |
+| UI brief, tokens, audit | `docs/design-system.md` |
 | Skills | `.agents/skills/` |
 | Dev container (all tools) | `.devcontainer/`, `./agent` |
 <!-- agent-playbook:end -->

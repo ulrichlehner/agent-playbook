@@ -1,0 +1,4 @@
+- [x] 1 ui-design skill, checklist and literals.sh
+- [x] 2 Kit rule 14, "Where things are" row, glossary term
+- [x] 3 ADR 0043, migration 0009, eval task 04, README
+- [x] 4 This repo: `UI: none`, migration 0009 applied

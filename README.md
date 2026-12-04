@@ -87,7 +87,7 @@ The playbook installs these files:
 | Path | Purpose |
 | :-- | :-- |
 | `AGENTS.md`, `CLAUDE.md` | Short rules for every harness (max 60 lines, [why](docs/adr/0003-minimal-always-loaded-context.md)). |
-| `.agents/skills/` | `communicate`, `spec-flow`, `write-docs`, `verify`, `testing`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
+| `.agents/skills/` | `communicate`, `spec-flow`, `write-docs`, `verify`, `testing`, `ui-design`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
 | `.devcontainer/` | One container with every dev tool, for agents and editors. |
 | `.vscode/`, `.zed/` | Tasks and debug configs with the same names in both editors. |
 | `.github/` | PR template, secret scan, PR order check, Dependabot with merge on green CI. |

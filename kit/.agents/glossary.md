@@ -7,4 +7,5 @@ One term, one meaning. Agents use these words and no synonyms. Add project terms
 | task | One unit of work with a goal, inputs and a done-when condition. | job, ticket, item |
 | change | An OpenSpec change in `openspec/changes/<name>/`. | feature request, story |
 | check | A command that proves something: test, lint, type check, build. | validation, verification step |
+| design token | A named design value (colour, size, duration) kept in one source file. Components use tokens, not raw values. | variable, constant, style value |
 | blocker | Something that stops a workstream until a person acts. | issue, problem |
