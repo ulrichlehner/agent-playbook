@@ -8,7 +8,7 @@ bad() { printf 'FAIL  %s\n' "$1"; fail=1; }
 
 # 1. Shell scripts
 if command -v shellcheck >/dev/null 2>&1; then
-  if shellcheck install.sh scripts/*.sh; then ok "shellcheck"; else bad "shellcheck"; fi
+  if shellcheck install.sh scripts/*.sh kit/ap; then ok "shellcheck"; else bad "shellcheck"; fi
 else
   printf 'skip  shellcheck (not installed)\n'
 fi
@@ -49,7 +49,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
 if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
   && [ -f "$tmp/.claude/agents/worker.md" ] && [ -f "$tmp/.opencode/agents/scout.md" ] \
-  && [ -L "$tmp/.claude/skills/orchestrate" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md"; then
+  && [ -L "$tmp/.claude/skills/orchestrate" ] && [ -x "$tmp/ap" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md"; then
   ok "installer smoke test"
 else
   bad "installer smoke test"; (cd "$tmp" && git status --short)

@@ -18,3 +18,24 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sandbox:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the kit into an empty project
+        run: |
+          mkdir /tmp/demo && cd /tmp/demo && git init -q
+          sh "$GITHUB_WORKSPACE/install.sh" --harness claude,codex,opencode --no-openspec
+      - name: Build the sandbox image and check every tool runs
+        working-directory: /tmp/demo
+        env:
+          AP_RUNTIME: docker
+        run: |
+          ./ap rebuild
+          ./ap claude --version
+          ./ap codex --version
+          ./ap opencode --version
+          ./ap openspec --version
+          ./ap openspec init --tools claude,codex,opencode --scope project --no-animation --no-copilot-cloud .
+          test -f openspec/config.yaml

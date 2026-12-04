@@ -18,6 +18,8 @@ Keep the kit correct when the tools it builds on change. Open a PR only when a c
 | Codex skills | https://learn.chatgpt.com/docs/build-skills.md | 2026-12-04 |
 | opencode skills and agents | https://opencode.ai/docs/skills.md, https://opencode.ai/docs/agents.md | 2026-12-04 |
 | Claude Code GitHub Action | https://github.com/anthropics/claude-code-action/releases | v1 |
+| Pinned tool versions in `kit/.agents/sandbox/Dockerfile` | `npm view <package> version` for each `ARG ..._VERSION` | 2026-12-04 |
+| Apple container | https://github.com/apple/container/releases | 1.0.0 |
 | Model IDs in `kit/.agents/models.yaml` | provider docs for the newest model per tier | 2026-12-04 |
 
 ## Steps

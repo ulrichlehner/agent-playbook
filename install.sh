@@ -96,7 +96,7 @@ fi
 has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
 
 # ---------- 4. Kit files ----------
-USER_OWNED=".agents/STATUS.md .agents/glossary.md .agents/models.yaml"
+USER_OWNED=".agents/STATUS.md .agents/glossary.md .agents/models.yaml .devcontainer/devcontainer.json"
 ( cd "$KIT" && find . -type f ! -name AGENTS.md ! -name CLAUDE.md | sed 's|^\./||' | sort ) > "$TMP/files"
 while IFS= read -r rel; do
   case " $USER_OWNED " in
@@ -104,6 +104,7 @@ while IFS= read -r rel; do
     *) install_file "$KIT/$rel" "$rel" ;;
   esac
 done < "$TMP/files"
+chmod +x "$TARGET/ap" 2>/dev/null || true
 
 # ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
 START='<!-- agent-playbook:start'; END='<!-- agent-playbook:end -->'
@@ -129,22 +130,27 @@ if has claude; then
   fi
 fi
 
-# ---------- 6. OpenSpec ----------
+# ---------- 6. OpenSpec (runs inside the sandbox; nothing is installed on the host) ----------
 if [ "$RUN_OPENSPEC" -eq 1 ] && [ ! -d "$TARGET/openspec" ]; then
   tools="$(printf '%s' "$HARNESSES" | sed 's/^ *//; s/ *$//; s/  */,/g')"
-  if command -v openspec >/dev/null 2>&1; then OS="openspec"
-  elif command -v npx >/dev/null 2>&1; then OS="npx -y @fission-ai/openspec@latest"
-  else OS=""; fi
-  if [ -n "$OS" ]; then
-    say "Running OpenSpec init for: $tools"
+  init_args="init --tools $tools --scope project --no-animation --no-copilot-cloud ."
+  if AP_NO_INSTALL=1 "$TARGET/ap" doctor >/dev/null 2>&1; then
+    say "Setting up OpenSpec in the sandbox (first run builds the image, a few minutes)"
     # shellcheck disable=SC2086
-    if (cd "$TARGET" && OPENSPEC_TELEMETRY=0 $OS init --tools "$tools" --scope project --no-animation --no-copilot-cloud . >"$TMP/openspec.log" 2>&1); then
+    if (cd "$TARGET" && AP_NO_INSTALL=1 ./ap openspec $init_args </dev/null >"$TMP/openspec.log" 2>&1); then
       add_to ADDED "openspec/ (OpenSpec $tools setup)"
     else
-      add_to NOTES "OpenSpec init failed. Run: npx @fission-ai/openspec@latest init"
+      add_to NOTES "OpenSpec setup failed (log: run it again with ./ap openspec $init_args)"
+    fi
+  elif command -v openspec >/dev/null 2>&1; then
+    # shellcheck disable=SC2086
+    if (cd "$TARGET" && OPENSPEC_TELEMETRY=0 openspec $init_args >"$TMP/openspec.log" 2>&1); then
+      add_to ADDED "openspec/ (OpenSpec $tools setup, host openspec)"
+    else
+      add_to NOTES "OpenSpec init failed. Run: ./ap openspec $init_args"
     fi
   else
-    add_to NOTES "OpenSpec needs Node.js 22+. Then run: npx @fission-ai/openspec@latest init"
+    add_to NOTES "No container runtime yet. Run ./ap once to set it up, then: ./ap openspec $init_args"
   fi
 fi
 
@@ -205,4 +211,4 @@ if [ -n "$CONFLICTS" ]; then
 else
   say "Needs you: nothing."
 fi
-say "Next: review with 'git diff', commit, and start your agent. Ask it: \"where are we?\""
+say "Next: review with 'git diff', commit, then run ./ap to start Claude Code in the sandbox (./ap codex, ./ap opencode). Ask it: \"where are we?\""

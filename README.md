@@ -17,10 +17,28 @@ That is all. The installer:
 - detects your harnesses (or sets up all three),
 - adds a short block to your `AGENTS.md`, or creates one,
 - adds skills, agent roles, a model tier map and a status file under `.agents/`,
-- runs `openspec init` if Node.js 22+ is available,
+- adds the `./ap` sandbox launcher and runs `openspec init` inside the sandbox,
 - **never overwrites your changes.** A file you edited gets a `.playbook-new` copy next to it.
 
 Run the same command again to update. Options: `--harness claude,codex,opencode`, `--no-openspec`.
+
+## Sandbox: nothing on your host
+
+All agent tools run in one container image with pinned versions. Your machine needs only a container runtime.
+
+```sh
+./ap            # Claude Code in the sandbox
+./ap codex      # or Codex, opencode, openspec, any command
+./ap shell      # a shell in the sandbox
+./ap doctor     # runtime, image, mounts
+```
+
+- **Runtime:** [Apple `container`](https://github.com/apple/container) on macOS (Apple silicon, macOS 26), else Docker or Podman. On a Mac with no runtime, `./ap` offers to install Apple `container` (one confirmation, admin password once).
+- **Mounts:** only the project folder and one volume, `ap-home`, that keeps your tool logins. No host home folder, SSH keys or config files.
+- **Keys:** `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` and `GH_TOKEN` pass through if set. Or log in once inside the sandbox.
+- **No local install at all:** open the repo in GitHub Codespaces. `.devcontainer/` uses the same image.
+
+Why: [ADR 0016](docs/adr/0016-sandbox-all-agent-tools.md).
 
 ## How it works
 
@@ -59,6 +77,7 @@ flowchart LR
 | `.agents/models.yaml` | Tier to model map, per harness. |
 | `.agents/STATUS.md` | Live overview: needs you, workstreams, budget. |
 | `.agents/glossary.md` | One term, one meaning. |
+| `ap`, `.agents/sandbox/`, `.devcontainer/` | Sandbox launcher, image, Codespaces config. |
 | `docs/adr/` | Your decisions, MADR template included. |
 | `openspec/` | Specs and change proposals. |
 
