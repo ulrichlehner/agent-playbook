@@ -20,10 +20,15 @@ if [ -n "$now" ] && [ "$now" != "$seen" ]; then
   printf '%s\n' "$now" > "$gitdir/agent-playbook-seen" 2>/dev/null || true
 fi
 
-# An update PR opened by the playbook-update workflow waits for the user's merge.
+# Bot PRs that wait for the user: the playbook update, release PRs, major Dependabot updates,
+# and minor ones that did not auto-merge (a failed check).
 if command -v gh >/dev/null 2>&1; then
-  pr="$(gh pr list --head agent-playbook/update --state open --json url --jq '.[0].url' 2>/dev/null || true)"
-  [ -n "$pr" ] && echo "Playbook: an update PR waits for the user's merge: $pr. Remind the user once, in one line."
+  prs="$( { gh pr list --state open --author app/github-actions --json title,url --jq '.[] | "- \(.title): \(.url)"'
+            gh pr list --state open --author app/dependabot --json title,url --jq '.[] | "- \(.title): \(.url)"'; } 2>/dev/null | head -n 5 || true)"
+  if [ -n "$prs" ]; then
+    echo "PRs that wait for the user (merge, or fix a failed check first). Remind the user once, one line each:"
+    printf '%s\n' "$prs"
+  fi
 fi
 
 # Open "Needs you" items in STATUS.md: remind the user once per session.

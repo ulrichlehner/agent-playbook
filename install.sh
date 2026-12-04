@@ -256,7 +256,13 @@ say "---"
 if [ -n "$REPLACED" ]; then
   say "Replaced hand edits in playbook files (see 'git diff'). Move project rules above the playbook block in AGENTS.md or into your own skill:"; printf '%s' "$REPLACED"
 fi
-say "Needs you: nothing."
-[ "$PENDING" -gt 0 ] && say "Migrations: $PENDING pending. Start your agent: it offers to apply them."
-[ -n "$SETUP_HINT" ] && say "$SETUP_HINT"
-say "Next: review with 'git diff', commit, then run ./agent to start Claude Code in the sandbox (./agent codex, ./agent opencode). Ask it: \"where are we?\""
+# What the user must do, then the next step (ADR 0040). The agent reminds them at each session start.
+NEEDS=""
+[ -n "$SKIPPED" ] && NEEDS="${NEEDS}  - Run the installer once by hand to update the skipped workflow files.
+"
+[ "$PENDING" -gt 0 ] && NEEDS="${NEEDS}  - Approve $PENDING playbook migration(s): start your agent; it offers them.
+"
+[ -n "$SETUP_HINT" ] && NEEDS="${NEEDS}  - $SETUP_HINT
+"
+if [ -n "$NEEDS" ]; then say "Needs you:"; printf '%s' "$NEEDS"; else say "Needs you: nothing."; fi
+say "Next: you review with 'git diff' and commit, then run ./agent to start Claude Code in the sandbox (./agent codex, ./agent opencode). Ask it: \"where are we?\""
