@@ -1,6 +1,6 @@
 # Adopt the agent playbook
 
-Instructions for a coding agent. The user asked you to adopt this playbook in their project. Work on a branch and finish with a pull request. Do not change anything outside the project. Do not change GitHub settings.
+Instructions for a coding agent. The user asked you to adopt this playbook in their project. Work on a branch and finish with a pull request. Do not change anything outside the project. Change GitHub settings only in step 7, after the user confirms.
 
 ## 1. Read the project first
 
@@ -46,5 +46,12 @@ For each `<file>.playbook-new`: merge the new version into `<file>`, keep the pr
 3. Open a PR with the `pr` skill (now in `.agents/skills/pr/`). The PR body names:
    - what was added, and what was merged into existing files,
    - the project overrides,
-   - Needs you: decisions you could not make, and optional next steps: `./agent github-setup` (GitHub repo standard), a `CLAUDE_CODE_OAUTH_TOKEN` secret (Claude then merges `.playbook-new` copies in update PRs).
+   - Needs you: decisions you could not make, and an optional `CLAUDE_CODE_OAUTH_TOKEN` secret (Claude then merges `.playbook-new` copies in update PRs).
 4. End your answer to the user with the closing block from the `communicate` skill.
+
+## 7. GitHub setup (GitHub repos only)
+
+1. Run `./agent github-setup --dry-run` and show the user the plan (merge method, ruleset, required checks).
+2. Ask once: "Apply these GitHub settings?" Recommend yes. Respect project overrides from step 3, for example a different merge method: then recommend no and say why.
+3. On yes, run `./agent github-setup --yes`. Report the result in one line.
+4. If it cannot run (no container runtime, no GitHub login), do not work around it. Add "run `./agent github-setup`" to Needs you in the PR.
