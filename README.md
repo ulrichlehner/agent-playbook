@@ -1,8 +1,6 @@
-<div align="center">
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.svg">
-  <img alt="Agent Playbook" src="docs/assets/wordmark-light.svg" width="360">
+  <img alt="Agent Playbook" src="docs/assets/wordmark-light.svg" width="320">
 </picture>
 
 **How to develop with LLM agents: specs first, clear messages, recorded decisions, proven results.**
@@ -11,9 +9,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/ulrichlehner/agent-playbook/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ulrichlehner/agent-playbook/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-Claude Code · Codex · opencode — built on [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) and [OpenSpec](https://github.com/Fission-AI/OpenSpec)
-
-</div>
+For Claude Code, Codex and opencode. Built on [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) and [OpenSpec](https://github.com/Fission-AI/OpenSpec).
 
 > [!WARNING]
 > **Work in progress.** Version 0.x: rules, files and commands still change between releases, sometimes in breaking ways. Try it, but expect changes and read the release notes before you update.
