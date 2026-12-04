@@ -1,5 +1,6 @@
 # Weekly self-maintenance (ADR 0011). Opens a PR only when the kit needs a change. A person merges.
-# Setup: add ONE repository secret, CLAUDE_CODE_OAUTH_TOKEN (run `claude setup-token`) or ANTHROPIC_API_KEY.
+# Setup: add ONE repository secret, CLAUDE_CODE_OAUTH_TOKEN (run `claude setup-token`, uses your Claude plan)
+# or ANTHROPIC_API_KEY. Without a secret the job skips with a notice.
 name: self-update
 on:
   schedule:
@@ -17,14 +18,22 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      HAS_AUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
     steps:
+      - name: Skip without a Claude secret
+        if: env.HAS_AUTH != 'true'
+        run: echo "::notice::Self-update skipped. Add the CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY secret to enable it."
       - uses: actions/checkout@v5
+        if: env.HAS_AUTH == 'true'
         with:
           fetch-depth: 0
       - uses: actions/setup-node@v5
+        if: env.HAS_AUTH == 'true'
         with:
           node-version: 22
       - uses: anthropics/claude-code-action@v1
+        if: env.HAS_AUTH == 'true'
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
