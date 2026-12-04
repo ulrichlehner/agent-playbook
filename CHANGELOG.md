@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.5.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.4.0...v0.5.0) (2026-12-04)
+
+
+### Features
+
+* add PR description rules and a GitHub repo setup standard ([b5e8fd9](https://github.com/ulrichlehner/agent-playbook/commit/b5e8fd9432d340a829a0b320535a63c11e10c1d4))
+* add PR description rules and a GitHub repo setup standard ([011f5ae](https://github.com/ulrichlehner/agent-playbook/commit/011f5aee9c58bdf6448a5ceea63d250929ee8f77))
+* adopt Conventional Commits and SemVer with automated releases ([02c1e59](https://github.com/ulrichlehner/agent-playbook/commit/02c1e5981572e193d1961264199120fac239bf8d))
+* adopt Conventional Commits and SemVer with automated releases ([b0021ff](https://github.com/ulrichlehner/agent-playbook/commit/b0021ff846508b5dbab9300a1ab1cf35a0055010))
+* **git-hygiene:** add ./ap tidy to keep local branches clean ([#9](https://github.com/ulrichlehner/agent-playbook/issues/9)) ([78786b4](https://github.com/ulrichlehner/agent-playbook/commit/78786b450cdd1d07a72839882a04797f2b9615b5))
+* **github-setup:** run the repo setup from one terminal command ([#6](https://github.com/ulrichlehner/agent-playbook/issues/6)) ([5938b53](https://github.com/ulrichlehner/agent-playbook/commit/5938b53b104f8a8ee600a76dff79d5a628185634))
+
+
+### Bug Fixes
+
+* **release:** tag releases as vX.Y.Z without the component prefix ([#8](https://github.com/ulrichlehner/agent-playbook/issues/8)) ([c0f0155](https://github.com/ulrichlehner/agent-playbook/commit/c0f01551309310fcc2e12a98989661b452ba39cc))
+
 ## [0.4.0](https://github.com/ulrichlehner/agent-playbook/compare/agent-playbook-v0.3.0...agent-playbook-v0.4.0) (2026-12-04)
 
 
