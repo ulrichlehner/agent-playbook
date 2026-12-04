@@ -1,6 +1,7 @@
 # Self-maintenance procedure
 
 The weekly `self-update` workflow runs an agent with this file as its instructions (ADR 0011).
+Without a Claude secret, it opens a `self-update` issue instead, and a GitHub coding agent follows this file (ADR 0020).
 A person can run the same procedure by hand: ask your agent to "follow docs/maintenance.md".
 
 ## Goal
@@ -34,7 +35,7 @@ Keep the kit correct when the tools it builds on change. Open a PR only when a c
    3. Make the smallest change that fixes the kit. Add or supersede an ADR if a decision changes.
    4. Update the "Last checked" column above for every source you checked.
    5. Run `sh scripts/check.sh`. Fix failures you caused.
-   6. Commit with Conventional Commits (`fix:` for a broken kit, `chore(deps):` for version bumps, `feat:` for new support), push the branch, and open a PR with `gh pr create` and a Conventional Commits title.
+   6. Commit with Conventional Commits (`fix:` for a broken kit, `chore(deps):` for version bumps, `feat:` for new support), push the branch, and open a PR with a Conventional Commits title. A coding agent that works from an issue may use its own branch name.
 5. Write the PR body in simplified technical English, max 20 lines, ending with:
    ```
    ---
