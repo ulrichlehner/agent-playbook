@@ -174,13 +174,6 @@ if [ "$RUN_OPENSPEC" -eq 1 ] && [ ! -d "$TARGET/openspec" ]; then
     else
       add_to NOTES "OpenSpec setup failed (log: run it again with ./agent openspec $init_args)"
     fi
-  elif command -v openspec >/dev/null 2>&1; then
-    # shellcheck disable=SC2086
-    if (cd "$TARGET" && OPENSPEC_TELEMETRY=0 openspec $init_args >"$TMP/openspec.log" 2>&1); then
-      add_to ADDED "openspec/ (OpenSpec $tools setup, host openspec)"
-    else
-      add_to NOTES "OpenSpec init failed. Run: ./agent openspec $init_args"
-    fi
   else
     add_to NOTES "No container runtime yet. Run ./agent once to set it up, then: ./agent openspec $init_args"
   fi

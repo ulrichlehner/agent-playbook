@@ -9,6 +9,7 @@
 #   ./agent rebuild         rebuild the sandbox image
 #   ./agent github-setup    apply the GitHub repo standard (squash merge, ruleset, Actions)
 #   ./agent tidy            switch to an up-to-date main and delete merged branches
+#   ./agent uninstall       remove the sandbox image and the login volume (the only things outside the project)
 #
 # Runtime: Apple `container` (macOS) first, then Docker, then Podman. Override: AGENT_RUNTIME=docker.
 # Mounts: only this project folder (/work) and one named volume for tool logins (agent-home).
@@ -103,7 +104,31 @@ run() {
     "$IMAGE" "$@"
 }
 
+# Everything the sandbox keeps outside the project: images named agent-playbook-sandbox, and the login volume.
+uninstall() {
+  printf 'Remove the sandbox images and the volume %s (tool logins, shared by all projects)? [y/N] ' "$HOME_VOLUME"
+  read -r answer </dev/tty || answer=""
+  case "$answer" in y|Y|yes) ;; *) echo "Nothing removed."; exit 0 ;; esac
+  if [ "$RUNTIME" = "container" ]; then
+    for img in $(container image list 2>/dev/null | awk '$1 ~ /agent-playbook-sandbox/ {print $1 ":" $2}'); do
+      container image delete "$img" >/dev/null 2>&1 || true
+    done
+    container volume delete "$HOME_VOLUME" >/dev/null 2>&1 || true
+  else
+    for img in $("$RUNTIME" images --format '{{.Repository}}:{{.Tag}}' | grep '^agent-playbook-sandbox:' || true); do
+      "$RUNTIME" image rm -f "$img" >/dev/null 2>&1 || true
+    done
+    "$RUNTIME" volume rm "$HOME_VOLUME" >/dev/null 2>&1 || true
+  fi
+  echo "Removed. Delete the project folder, or its playbook files, to remove the rest."
+}
+
 cmd="${1:-claude}"; [ $# -gt 0 ] && shift
+if [ "$cmd" = uninstall ]; then
+  AGENT_NO_INSTALL=1; export AGENT_NO_INSTALL
+  (pick_runtime) 2>/dev/null || { echo "No running container runtime: nothing removed. Start it and run this again."; exit 0; }
+  pick_runtime; start_runtime; uninstall; exit 0
+fi
 pick_runtime
 start_runtime
 
