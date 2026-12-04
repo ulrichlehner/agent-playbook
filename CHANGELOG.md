@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.13.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.12.0...v0.13.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* drop sub-agent roles, model tiers and budgets for one delegation rule ([#35](https://github.com/ulrichlehner/agent-playbook/issues/35))
+
+### Features
+
+* drop sub-agent roles, model tiers and budgets for one delegation rule ([#35](https://github.com/ulrichlehner/agent-playbook/issues/35)) ([4bfecae](https://github.com/ulrichlehner/agent-playbook/commit/4bfecae11e28b6f60f3cb5083de52f76be97876f))
+
+
+### Bug Fixes
+
+* **github-setup:** stop prompting to update PR branches ([#36](https://github.com/ulrichlehner/agent-playbook/issues/36)) ([1758ee7](https://github.com/ulrichlehner/agent-playbook/commit/1758ee794971bf0e4c5843be29246ab1bf38bb6b))
+
 ## [0.12.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.11.0...v0.12.0) (2026-12-04)
 
 
