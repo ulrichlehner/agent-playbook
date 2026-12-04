@@ -15,7 +15,7 @@ A kit change must show that it helps. These tasks measure that, in the spirit of
 | Metric | Why |
 | --- | --- |
 | Task success (rubric) | Does the kit help agents finish the work? |
-| Tokens / cost | Does it save money (routing, short context)? |
+| Tokens / cost | Does it save money (short context)? |
 | Words in the final answer | Does it protect the user's attention? |
 | Closing block present and correct | Does the communication contract hold? |
 | Questions asked that a default could answer | Over-asking is noise. |
