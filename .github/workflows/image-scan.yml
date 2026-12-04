@@ -16,26 +16,36 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: docker/setup-buildx-action@v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Build the sandbox image (layers from the CI cache)
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: kit/.agents/sandbox
           tags: agent-playbook-devcontainer:scan
           load: true
           cache-from: type=gha,scope=sandbox-amd64
+      # Report only what we can act on: high and critical findings that have a fix.
       - id: scan
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: agent-playbook-devcontainer:scan
           fail-build: false
           only-fixed: true
+          severity-cutoff: high
           output-format: sarif
-      - uses: github/codeql-action/upload-sarif@v4
+      - name: Keep high and critical findings
+        env:
+          SARIF: ${{ steps.scan.outputs.sarif }}
+        run: |
+          jq '.runs |= map(
+                ([.tool.driver.rules[]? | select((.properties["security-severity"] // "0" | tonumber) >= 7) | .id]) as $keep
+                | .results |= map(select(.ruleId as $r | $keep | index($r))))' "$SARIF" > high.sarif
+          echo "High or critical findings with a fix: $(jq '[.runs[].results[]] | length' high.sarif)" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.runs[].results[] | "- \(.ruleId): \(.message.text | split("\n")[0])"' high.sarif | sort -u | head -50 >> "$GITHUB_STEP_SUMMARY"
+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
-          sarif_file: ${{ steps.scan.outputs.sarif }}
+          sarif_file: high.sarif
           category: sandbox-image
-
