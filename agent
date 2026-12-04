@@ -9,6 +9,7 @@
 #   ./agent rebuild         rebuild the sandbox image
 #   ./agent github-setup    apply the GitHub repo standard (squash merge, ruleset, Actions)
 #   ./agent tidy            switch to an up-to-date main and delete merged branches
+#   ./agent update          update the playbook files to the latest release (then ask your agent to apply migrations)
 #   ./agent uninstall       remove the sandbox image and the login volume (the only things outside the project)
 #
 # Inside a container (the dev container, Codespaces, CI images): commands run directly, with no nested container.
@@ -143,6 +144,16 @@ uninstall() {
 }
 
 cmd="${1:-claude}"; [ $# -gt 0 ] && shift
+
+# Update the playbook: the installer of the latest release, run in this project. Needs only curl and tar.
+if [ "$cmd" = update ]; then
+  repo="ulrichlehner/agent-playbook"
+  tag="$(curl -fsSL "https://api.github.com/repos/$repo/releases/latest" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n 1)"
+  [ -n "$tag" ] || die "could not find the latest release of $repo"
+  cd "$PROJECT"
+  curl -fsSL "https://raw.githubusercontent.com/$repo/$tag/install.sh" | AGENT_PLAYBOOK_REF="$tag" sh -s -- "$@"
+  exit 0
+fi
 
 # Already in a container, such as the dev container: run here. A nested build would duplicate the image.
 in_container() {
