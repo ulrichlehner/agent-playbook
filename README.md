@@ -103,7 +103,7 @@ This repo updates itself. A weekly GitHub Action checks OpenSpec, Agent Skills, 
 To enable it, pick one:
 
 - **Claude in GitHub Actions**: add the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`, uses your Claude Pro or Max plan) or `ANTHROPIC_API_KEY`.
-- **GitHub coding agent**: add no secret. The workflow opens a `self-update` issue each week. Assign it to Copilot, Claude or Codex in the Assignees menu (needs a paid Copilot plan). To assign Copilot automatically, add a user token as the secret `AGENT_ASSIGN_TOKEN` (fine-grained: read and write on actions, contents, issues and pull requests).
+- **GitHub coding agent**: add no secret. The workflow opens a `self-update` issue each week. Assign it to Copilot, Claude or Codex in the Assignees menu. The agents appear there only with a paid GitHub Copilot plan that has the coding agent turned on. Without one, use the Claude secret above. To assign Copilot automatically, add a user token as the secret `AGENT_ASSIGN_TOKEN` (fine-grained: read and write on actions, contents, issues and pull requests).
 
 Details: [ADR 0020](docs/adr/0020-self-update-via-github-coding-agents.md).
 
