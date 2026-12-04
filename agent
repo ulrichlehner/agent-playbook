@@ -35,10 +35,10 @@ hash_files() {
   else cat "$@" | sha256sum | cut -c1-12; fi
 }
 if [ -f "$DEVFILE" ]; then
-  IMAGE="agent-playbook-sandbox:dev-$(hash_files "$SANDBOX"/* "$DEVFILE")"
+  IMAGE="agent-playbook-devcontainer:dev-$(hash_files "$SANDBOX"/* "$DEVFILE")"
   BASE="$(sed -n 's/^FROM[[:space:]]\{1,\}\([^[:space:]]*\).*/\1/p' "$DEVFILE" | head -n 1)"
 else
-  IMAGE="agent-playbook-sandbox:$(hash_files "$SANDBOX"/*)"
+  IMAGE="agent-playbook-devcontainer:$(hash_files "$SANDBOX"/*)"
   BASE=""
 fi
 
@@ -124,18 +124,18 @@ run() {
     "$IMAGE" "$@"
 }
 
-# Everything the sandbox keeps outside the project: images named agent-playbook-sandbox, and the login volume.
+# Everything the sandbox keeps outside the project: images named agent-playbook-devcontainer (and the older agent-playbook-sandbox), and the login volume.
 uninstall() {
   printf 'Remove the sandbox images and the volume %s (tool logins, shared by all projects)? [y/N] ' "$HOME_VOLUME"
   read -r answer </dev/tty || answer=""
   case "$answer" in y|Y|yes) ;; *) echo "Nothing removed."; exit 0 ;; esac
   if [ "$RUNTIME" = "container" ]; then
-    for img in $(container image list 2>/dev/null | awk '$1 ~ /agent-playbook-sandbox/ {print $1 ":" $2}'); do
+    for img in $(container image list 2>/dev/null | awk '$1 ~ /agent-playbook(-sandbox|-devcontainer|\/devcontainer)/ {print $1 ":" $2}'); do
       container image delete "$img" >/dev/null 2>&1 || true
     done
     container volume delete "$HOME_VOLUME" >/dev/null 2>&1 || true
   else
-    for img in $("$RUNTIME" images --format '{{.Repository}}:{{.Tag}}' | grep 'agent-playbook-sandbox:' || true); do
+    for img in $("$RUNTIME" images --format '{{.Repository}}:{{.Tag}}' | grep -E 'agent-playbook(-sandbox|-devcontainer|/devcontainer):' || true); do
       "$RUNTIME" image rm -f "$img" >/dev/null 2>&1 || true
     done
     "$RUNTIME" volume rm "$HOME_VOLUME" >/dev/null 2>&1 || true

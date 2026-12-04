@@ -1,5 +1,5 @@
 {
-  "name": "agent-playbook-sandbox-tools",
+  "name": "agent-playbook-devcontainer-tools",
   "private": true,
   "description": "Agent tools installed globally in the sandbox image. Dependabot updates these pins (ADR 0036).",
   "dependencies": {

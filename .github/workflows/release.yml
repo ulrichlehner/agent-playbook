@@ -1,6 +1,6 @@
 # Automated releases (ADR 0017). release-please reads Conventional Commits on main,
 # keeps a release PR open with the next SemVer version and CHANGELOG, and tags the release when you merge it.
-# Each release also publishes the sandbox image that project dev containers build FROM (ADR 0035).
+# Each release also publishes the dev container image that projects build FROM (ADR 0035, ADR 0037).
 name: release
 on:
   push:
@@ -49,6 +49,6 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/agent-playbook-sandbox:${{ steps.v.outputs.version }}
-            ghcr.io/${{ github.repository_owner }}/agent-playbook-sandbox:latest
+            ghcr.io/${{ github.repository }}/devcontainer:${{ steps.v.outputs.version }}
+            ghcr.io/${{ github.repository }}/devcontainer:latest
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}

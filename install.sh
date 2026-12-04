@@ -132,8 +132,9 @@ chmod +x "$TARGET/${LAUNCHER#./}" 2>/dev/null || true
 
 # The dev container starts FROM the playbook image of this version (ADR 0035). Updates change only that tag.
 DEVFILE="$TARGET/.devcontainer/Dockerfile"
-if [ -f "$DEVFILE" ] && grep -q '^FROM ghcr.io/ulrichlehner/agent-playbook-sandbox:' "$DEVFILE"; then
-  sed "s|^FROM ghcr.io/ulrichlehner/agent-playbook-sandbox:.*|FROM ghcr.io/ulrichlehner/agent-playbook-sandbox:$VERSION|" "$DEVFILE" > "$TMP/devfile"
+# The image was named agent-playbook-sandbox before v0.17.0 (ADR 0037): rename it too.
+if [ -f "$DEVFILE" ] && grep -Eq '^FROM ghcr.io/ulrichlehner/agent-playbook(-sandbox|/devcontainer):' "$DEVFILE"; then
+  sed -E "s#^FROM ghcr.io/ulrichlehner/agent-playbook(-sandbox|/devcontainer):.*#FROM ghcr.io/ulrichlehner/agent-playbook/devcontainer:$VERSION#" "$DEVFILE" > "$TMP/devfile"
   if ! cmp -s "$TMP/devfile" "$DEVFILE"; then put "$TMP/devfile" "$DEVFILE"; add_to UPDATED ".devcontainer/Dockerfile (image $VERSION)"; fi
 fi
 

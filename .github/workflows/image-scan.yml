@@ -20,11 +20,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Build the sandbox image
-        run: docker build -t agent-playbook-sandbox:scan kit/.agents/sandbox
+        run: docker build -t agent-playbook-devcontainer:scan kit/.agents/sandbox
       - id: scan
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
-          image: agent-playbook-sandbox:scan
+          image: agent-playbook-devcontainer:scan
           fail-build: false
           only-fixed: true
           output-format: sarif
