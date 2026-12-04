@@ -1,0 +1,5 @@
+# Pinned tools for brand/build.py. Same versions everywhere, so the output is the same.
+fonttools==4.69.1
+brotli==1.2.1
+uharfbuzz==0.57.0
+resvg_py==0.5.0

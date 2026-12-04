@@ -2,16 +2,29 @@
 
 The logo is a coach with a cap, a brush moustache and a wink, on a night tile with a purple glow. A playbook needs a coach.
 
+## Change an asset
+
+1. Edit `brand/logo.svg`. It is the only source.
+2. Run `sh brand/build.sh` (editor task "Build brand assets").
+3. Commit `brand/` and `docs/assets/` together.
+
+The build converts all text to paths, so no asset needs a font. `sh scripts/check.sh` and CI fail when an asset is out of date.
+
 ## Files
 
-All files are in `docs/assets/`. The SVGs are self-contained: the text is converted to paths, so no font is needed.
+`sh brand/build.sh` writes these to `docs/assets/`:
 
 | File | Use |
 | :-- | :-- |
-| `logo.svg` | The mark alone: avatar, favicon, app icon. Works from 16 px up. |
-| `wordmark-light.svg` | Mark and name, for light backgrounds. |
-| `wordmark-dark.svg` | Mark and name, for dark backgrounds. |
+| `logo.svg` | The mark alone: avatar, app icon. Works from 16 px up. |
+| `wordmark-light.svg` | Mark and name, for light backgrounds. The README uses it. |
+| `wordmark-dark.svg` | Mark and name, for dark backgrounds. The README uses it. |
 | `social-preview.png` | GitHub social preview, 1280 × 640. `social-preview.svg` is its source. |
+| `favicon.svg`, `favicon.ico` | Browser tab icon. The `.ico` holds 16, 32 and 48 px. |
+| `apple-touch-icon.png` | Home screen icon, 180 px. |
+| `icon-192.png`, `icon-512.png` | Web app manifest icons. |
+
+`brand/assets.sha256` records the source and asset hashes of the last build.
 
 ## Colours
 
@@ -29,7 +42,7 @@ All files are in `docs/assets/`. The SVGs are self-contained: the text is conver
 - Name: Syne ExtraBold.
 - Small caps label and text: Schibsted Grotesk.
 
-Both fonts use the SIL Open Font License.
+Both fonts use the SIL Open Font License. The font files and licenses are in `brand/fonts/`.
 
 ## Work in progress
 

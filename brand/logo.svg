@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Agent Playbook">
+  <title>Agent Playbook</title>
+  <!-- The source of every brand asset. Run `sh brand/build.sh` after a change. -->
+  <defs>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="32" cy="72" r="42">
+      <stop offset="0" stop-color="#7b2ff7" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#7b2ff7" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#7b2ff7" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tile">
+      <rect width="64" height="64" rx="15"/>
+    </clipPath>
+    <linearGradient id="sunset" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="56">
+      <stop offset="0" stop-color="#ff3e8e"/>
+      <stop offset="0.5" stop-color="#ff6a4d"/>
+      <stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ff3e4"/>
+      <stop offset="1" stop-color="#3ac8e0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="14.5" fill="#151719" stroke="#2a2e33"/>
+  <rect width="64" height="64" fill="url(#glow)" clip-path="url(#tile)"/>
+  <!-- cap -->
+  <path fill="url(#sunset)" d="M14.5 30.6C14 17.6 21.6 10.8 31 10.8C40 10.8 46.4 16.4 47.6 24.8C53 25.2 57.4 26.6 59.3 29C60 30 59.3 31.1 58 31.1C49 30.4 31 30.4 16.4 31.6C15.4 31.7 14.6 31.4 14.5 30.6Z"/>
+  <!-- moustache -->
+  <path fill="url(#sunset)" d="M32 45C38.8 44.6 45.2 45.6 47.8 48.4C49.2 50 48.8 52.2 47 52.8C45.8 53.2 44.6 53 43.6 52.6C42.2 53.4 40.2 53.6 38.4 53.2C36.6 53.8 34.2 53.9 32 53.4C29.8 53.9 27.4 53.8 25.6 53.2C23.8 53.6 21.8 53.4 20.4 52.6C19.4 53 18.2 53.2 17 52.8C15.2 52.2 14.8 50 16.2 48.4C18.8 45.6 25.2 44.6 32 45Z"/>
+  <!-- eye and wink -->
+  <circle fill="url(#teal)" cx="24" cy="37.6" r="2.9"/>
+  <path fill="none" stroke="url(#teal)" stroke-width="3.1" stroke-linecap="round" d="M36.3 38.5Q40 34.2 43.7 38.5"/>
+</svg>

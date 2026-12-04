@@ -4,9 +4,9 @@
 FROM ghcr.io/ulrichlehner/agent-playbook/devcontainer:0.22.0
 # x-release-please-end
 
-# Project tools: shellcheck for scripts/check.sh.
+# Project tools: shellcheck for scripts/check.sh, python3 for brand/build.sh.
 USER root
-RUN apt-get update && apt-get install -y --no-install-recommends shellcheck && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends shellcheck python3 python3-venv && rm -rf /var/lib/apt/lists/*
 USER node
 
 # Keep the host user's ids, so files in the project keep their owner (./agent passes them).
