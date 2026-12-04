@@ -18,5 +18,6 @@ A playbook update can change a standard, for example how docs are written. A mig
    4. Commit: `chore: apply playbook migration <id> (<title>)`. Nothing changed: no commit, the lock change goes with the next one.
 4. A step that needs a real decision: ask once, with a recommendation. Do the rest.
 5. Open one PR with the `pr` skill. One line per migration: what changed.
+6. Add "Merge the migrations PR" to "Needs you" in `.agents/STATUS.md`. Close with "Next: you merge the PR."
 
 After a migration is applied, `playbook-check` runs its check on every PR, so the project stays at the standard.
