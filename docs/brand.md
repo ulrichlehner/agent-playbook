@@ -1,6 +1,6 @@
 # Brand
 
-The logo is a coach with a teal cap, a sunset-coloured face and a wink, on a night tile with a purple glow. A playbook needs a coach.
+The logo is a coach with a cap, a brush moustache and a wink, on a night tile with a purple glow. A playbook needs a coach.
 
 ## Files
 
@@ -20,10 +20,9 @@ All files are in `docs/assets/`. The SVGs are self-contained: the text is conver
 | Night | `#151719` | The tile, dark background |
 | Ink | `#24282d` | Text on light |
 | Paper | `#f1f2f3` | Text on dark |
-| Purple | `#9b3cf0` | The glow at the bottom of the tile |
-| Pink | `#ff5e8a` | Top of the face gradient, badges |
-| Peach | `#ffa25a` | Bottom of the face gradient |
-| Teal | `#5fe6e0` to `#3aa8e0` | The cap, the work-in-progress label |
+| Sunset | `#ff3e8e` to `#ff6a4d` to `#ffb347` | The coach, top to bottom, badges |
+| Teal | `#6ff3e4` to `#3ac8e0` | The eyes, the work-in-progress label |
+| Purple | `#7b2ff7` | The glow at the bottom of the tile |
 
 ## Type
 
