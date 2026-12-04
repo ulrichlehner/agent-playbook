@@ -22,7 +22,7 @@ jobs:
     env:
       HAS_AUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Open an issue for a GitHub coding agent
@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           AGENT_ASSIGN_TOKEN: ${{ secrets.AGENT_ASSIGN_TOKEN }}
         run: sh scripts/self-update-issue.sh
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v6
         if: env.HAS_AUTH == 'true'
         with:
           node-version: 22
