@@ -32,5 +32,5 @@ case "${1:-}" in
     gh api graphql -f id="$2" -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}' \
       --jq '.data.resolveReviewThread.thread.isResolved'
     ;;
-  *) sed -n '2,8p' "$0"; exit 2 ;;
+  *) sed -n '3,9p' "$0"; exit 2 ;;
 esac
