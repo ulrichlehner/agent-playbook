@@ -23,7 +23,7 @@ Your agent works like a careful colleague:
 
 | Principle | What the agent does |
 | :-- | :-- |
-| **Specs before code** | Plans features with OpenSpec. Records hard decisions as [ADRs](https://github.com/adr/madr). |
+| **Specs before code** | Plans features with OpenSpec while you just talk: it runs each step and offers clickable choices. Records hard decisions as [ADRs](https://github.com/adr/madr). |
 | **Minimal messages** | Tells you only what you must do or decide: max 3 items, each with a recommendation. |
 | **Done means proven** | Reports the checks it ran. |
 | **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
@@ -86,7 +86,7 @@ The playbook installs these files:
 | Path | Purpose |
 | :-- | :-- |
 | `AGENTS.md`, `CLAUDE.md` | Short rules for every harness (max 60 lines, [why](docs/adr/0003-minimal-always-loaded-context.md)). |
-| `.agents/skills/` | `communicate`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
+| `.agents/skills/` | `communicate`, `spec-flow`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
 | `.devcontainer/` | One container with every dev tool, for agents and editors. |
 | `.vscode/`, `.zed/` | Tasks and debug configs with the same names in both editors. |
 | `.github/` | PR template, secret scan, PR order check, Dependabot with merge on green CI. |
