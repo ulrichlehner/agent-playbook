@@ -66,6 +66,10 @@ NEWLOCK="$TMP/playbook.lock"
 : > "$NEWLOCK"
 locked_sha() { [ -f "$LOCK" ] && awk -v p="$1" '$2==p {print $1}' "$LOCK" || true; }
 
+# put <src> <dest>: replace atomically. A script that runs the installer (playbook-update.sh) may be the file
+# being replaced; an in-place copy would change it under the running shell.
+put() { cp "$1" "$2.playbook-tmp" && mv -f "$2.playbook-tmp" "$2"; }
+
 # install_file <source file> <path relative to target>
 # Copies if missing, else replaces. A hand edit (file differs from the lock) is replaced too, and reported.
 install_file() {
@@ -86,13 +90,13 @@ install_file() {
   fi
   mkdir -p "$(dirname "$dest")"
   if [ ! -e "$dest" ]; then
-    cp "$src" "$dest"; add_to ADDED "$rel"
+    put "$src" "$dest"; add_to ADDED "$rel"
   elif cmp -s "$src" "$dest"; then
     :
   elif [ "$(locked_sha "$rel")" = "$(sha "$dest")" ]; then
-    cp "$src" "$dest"; add_to UPDATED "$rel"
+    put "$src" "$dest"; add_to UPDATED "$rel"
   else
-    cp "$src" "$dest"; add_to REPLACED "$rel"
+    put "$src" "$dest"; add_to REPLACED "$rel"
   fi
   printf '%s %s\n' "$(sha "$dest")" "$rel" >> "$NEWLOCK"
 }
@@ -243,6 +247,6 @@ if [ -n "$REPLACED" ]; then
   say "Replaced hand edits in playbook files (see 'git diff'). Move project rules above the playbook block in AGENTS.md or into your own skill:"; printf '%s' "$REPLACED"
 fi
 say "Needs you: nothing."
-[ "$PENDING" -gt 0 ] && say "Migrations: $PENDING pending. Your agent applies them in its next session, in their own PR."
+[ "$PENDING" -gt 0 ] && say "Migrations: $PENDING pending. Your agent applies them with the migrate skill."
 [ -n "$SETUP_HINT" ] && say "$SETUP_HINT"
 say "Next: review with 'git diff', commit, then run ./agent to start Claude Code in the sandbox (./agent codex, ./agent opencode). Ask it: \"where are we?\""
