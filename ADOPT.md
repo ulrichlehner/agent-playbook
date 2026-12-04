@@ -1,6 +1,13 @@
 # Adopt the agent playbook
 
-Instructions for a coding agent. The user asked you to adopt this playbook in their project. Work on a branch and finish with a pull request. Do not change anything outside the project. Change GitHub settings only in step 9, after the user confirms.
+Instructions for a coding agent. The user asked you to adopt this playbook in their project, new or existing. Work on a branch and finish with a pull request. Do not change anything outside the project. Change GitHub settings only in step 9, after the user confirms.
+
+## 0. New or empty project
+
+- No git repo yet: run `git init -b main`.
+- No commit yet: install on `main` (skip the branch in step 2), and skip steps 3, 4 and 7: there is nothing to merge.
+- No README yet: write one from the `write-docs` skeleton, with only facts you know. Ask the user one question if the project's purpose is unclear.
+- No remote: commit, and skip the PR and step 9. Tell the user how to connect a GitHub repo, then run `./agent github-setup`.
 
 ## 1. Read the project first
 

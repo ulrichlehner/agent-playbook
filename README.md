@@ -19,15 +19,13 @@ Instructions and skills that make your coding agent work well. It is not a new t
 
 ## Quick start
 
-**Existing project.** Tell your agent:
+Tell your agent, in a new or existing project:
 
 ```text
 Adopt the playbook from https://github.com/ulrichlehner/agent-playbook/blob/main/ADOPT.md
 ```
 
-It installs, merges your existing instructions and opens a PR.
-
-**New project.** In the project root, run ([options](docs/helpers.md#installer-options)):
+It installs, merges your existing instructions and opens a PR. Without an agent, run this in the project root ([options](docs/helpers.md#installer-options)):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
