@@ -36,7 +36,7 @@ Why: [ADR 0035](adr/0035-dev-container-and-editors.md).
 
 ## GitHub setup
 
-One command applies the repo standard: squash-only merges with the PR title (a Conventional Commit) as the commit, a default-branch ruleset with required checks, and Actions allowed to open release PRs.
+One command applies the repo standard: squash-only merges with the PR title (a Conventional Commit) as the commit, a default-branch ruleset with required checks, Actions allowed to open release PRs, and GitHub's security features: Dependabot alerts and security updates, secret scanning with push protection, and CodeQL. Findings appear in the repo's Security tab.
 
 ```sh
 ./agent github-setup             # log in if needed, show the plan, confirm once, apply
@@ -45,11 +45,11 @@ One command applies the repo standard: squash-only merges with the PR title (a C
 
 Everything runs in the sandbox, including `gh` and the GitHub login. The installer offers to run it for you.
 
-Why and details: [ADR 0018](adr/0018-github-repo-standard.md).
+Why and details: [ADR 0018](adr/0018-github-repo-standard.md), [ADR 0036](adr/0036-dependabot-and-security-reports.md).
 
 ## GitHub setup
 
-`./agent github-setup` applies the repo standard: squash-only merges with the PR title as commit, a default-branch ruleset with required checks, and Actions allowed to open release PRs. It logs in if needed, shows the plan, and asks once. `--dry-run` only shows the plan. Why: [ADR 0018](adr/0018-github-repo-standard.md).
+`./agent github-setup` applies the repo standard: squash-only merges with the PR title as commit, a default-branch ruleset with required checks, Actions allowed to open release PRs. It logs in if needed, shows the plan, and asks once. `--dry-run` only shows the plan. Why: [ADR 0018](adr/0018-github-repo-standard.md).
 
 ## Installer options
 

@@ -55,6 +55,8 @@ jobs:
         env:
           AGENT_RUNTIME: docker
         run: |
+          # Test this PR's sandbox, not the published image: build it under the tag the dev container uses.
+          docker build -t "$(sed -n 's/^FROM //p' .devcontainer/Dockerfile | head -n 1)" .agents/sandbox
           ./agent rebuild
           ./agent claude --version
           ./agent codex --version

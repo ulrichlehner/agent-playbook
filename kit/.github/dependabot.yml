@@ -1,0 +1,31 @@
+# Dependency updates (agent playbook, ADR 0036). Yours to edit: add one block per package manager.
+# One grouped PR per ecosystem and week (major updates come one by one). dependabot-automerge merges it on green CI, except major updates.
+# Commit prefixes are Conventional Commits, so release tools see runtime fixes ("fix") and skip tooling ("chore", "ci").
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    # Playbook workflows: playbook updates replace them.
+    exclude-paths:
+      - .github/workflows/playbook-check.yml
+      - .github/workflows/playbook-update.yml
+      - .github/workflows/pr-dependencies.yml
+      - .github/workflows/secret-scan.yml
+      - .github/workflows/dependabot-automerge.yml
+    schedule: { interval: weekly }
+    groups: { actions: { patterns: ["*"], update-types: [minor, patch] } }
+    commit-message: { prefix: ci }
+
+  # Examples. Use the ecosystems this project has (npm, pip, uv, cargo, gomod, maven, gradle, docker, ...).
+  # - package-ecosystem: npm
+  #   directory: /
+  #   schedule: { interval: weekly }
+  #   groups: { npm: { patterns: ["*"], update-types: [minor, patch] } }
+  #   commit-message: { prefix: fix, prefix-development: chore, include: scope }
+  #
+  # Tools in .devcontainer/Dockerfile. The playbook image line is set by playbook updates.
+  # - package-ecosystem: docker
+  #   directory: /.devcontainer
+  #   ignore: [{ dependency-name: "ghcr.io/ulrichlehner/agent-playbook-sandbox" }]
+  #   schedule: { interval: weekly }
+  #   commit-message: { prefix: chore, include: scope }

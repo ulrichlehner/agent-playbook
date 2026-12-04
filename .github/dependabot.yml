@@ -1,0 +1,28 @@
+# Dependency updates for this repo (ADR 0036). One grouped PR per ecosystem and week; the
+# dependabot-automerge workflow merges it on green CI, except major updates.
+version: 2
+updates:
+  # The sandbox image: agent tools (package.json) and base images (FROM lines). "fix" ships a release
+  # with the new image.
+  - package-ecosystem: npm
+    directory: /kit/.agents/sandbox
+    schedule: { interval: weekly, day: monday }
+    groups: { sandbox-tools: { patterns: ["*"], update-types: [minor, patch] } }
+    commit-message: { prefix: fix, include: scope }
+  - package-ecosystem: docker
+    directory: /kit/.agents/sandbox
+    schedule: { interval: weekly, day: monday }
+    groups: { sandbox-images: { patterns: ["*"], update-types: [minor, patch] } }
+    commit-message: { prefix: fix, include: scope }
+  # This repo's own workflows. Copies of kit workflows are installed from kit/ and kept current by the self-update.
+  - package-ecosystem: github-actions
+    directory: /
+    exclude-paths:
+      - .github/workflows/playbook-check.yml
+      - .github/workflows/playbook-update.yml
+      - .github/workflows/pr-dependencies.yml
+      - .github/workflows/secret-scan.yml
+      - .github/workflows/dependabot-automerge.yml
+    schedule: { interval: weekly, day: monday }
+    groups: { actions: { patterns: ["*"], update-types: [minor, patch] } }
+    commit-message: { prefix: ci }

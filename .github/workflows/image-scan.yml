@@ -1,0 +1,35 @@
+# Scans the sandbox image that projects pull for known vulnerabilities (Grype, ADR 0036).
+# Results go to the Security tab; this never blocks a PR.
+name: image-scan
+on:
+  push:
+    branches: [main]
+    paths: ["kit/.agents/sandbox/**", ".github/workflows/image-scan.yml"]
+  schedule:
+    - cron: "0 5 * * 1" # Mondays 05:00 UTC
+  workflow_dispatch:
+permissions: read-all
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build the sandbox image
+        run: docker build -t agent-playbook-sandbox:scan kit/.agents/sandbox
+      - id: scan
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: agent-playbook-sandbox:scan
+          fail-build: false
+          only-fixed: true
+          output-format: sarif
+      - uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: ${{ steps.scan.outputs.sarif }}
+          category: sandbox-image
+

@@ -41,3 +41,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0033](0033-intent-not-dictation.md) | Treat user input as intent, not dictation | accepted |
 | [0034](0034-secret-scan.md) | Scan every PR for secrets with gitleaks | accepted |
 | [0035](0035-dev-container-and-editors.md) | One dev container for agents and editors | accepted |
+| [0036](0036-dependabot-and-security-reports.md) | Dependabot and GitHub security features for updates and reports | accepted |

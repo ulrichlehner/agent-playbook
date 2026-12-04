@@ -119,7 +119,7 @@ fi
 has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
 
 # ---------- 4. Kit files ----------
-USER_OWNED=".claude/settings.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .vscode/tasks.json .vscode/launch.json .vscode/extensions.json .zed/tasks.json .zed/debug.json"
+USER_OWNED=".claude/settings.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .github/dependabot.yml .vscode/tasks.json .vscode/launch.json .vscode/extensions.json .zed/tasks.json .zed/debug.json"
 ( cd "$KIT" && find . -type f ! -name AGENTS.md ! -name CLAUDE.md | sed 's|^\./||' | sort ) > "$TMP/files"
 while IFS= read -r rel; do
   case " $USER_OWNED " in

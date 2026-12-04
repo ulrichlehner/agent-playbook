@@ -1,0 +1,5 @@
+- [x] 1 Move sandbox pins where Dependabot sees them
+- [x] 2 Dependabot config and auto-merge for this repo and the kit
+- [x] 3 GitHub security features in github-setup
+- [x] 4 Grype image scan and Scorecard
+- [x] 5 ADR 0036, migration 0005, docs, dogfood
