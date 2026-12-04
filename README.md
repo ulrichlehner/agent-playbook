@@ -60,6 +60,7 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 | Command | Does |
 | :-- | :-- |
 | `./agent` | Starts Claude Code in the dev container. Also `./agent codex`, `./agent opencode`. |
+| `./agent version` | Shows the installed playbook version, the latest release and pending migrations. |
 | `./agent update` | Installs the latest release, then applies pending migrations. |
 | `./agent github-setup` | Applies the repo standard and GitHub's security features ([details](docs/helpers.md#github-setup)). |
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |

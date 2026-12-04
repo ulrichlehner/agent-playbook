@@ -82,6 +82,13 @@ else
   bad "session-start after an update from an old install: $hook / $out"
 fi
 
+# 8d. ./agent version prints one line with the installed version from the lock (works offline too).
+if out=$(cd "$tmp" && ./agent version 2>&1) && printf '%s\n' "$out" | grep -Eq "^agent-playbook $(awk '$1=="version" {print $2}' "$tmp/.agents/playbook.lock") \("; then
+  ok "agent version: $out"
+else
+  bad "agent version: $out"
+fi
+
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
 dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT

@@ -53,6 +53,7 @@ else
   SRC="$(find "$TMP" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
   VERSION="$(cat "$SRC/version.txt" 2>/dev/null || echo "$REF")"
 fi
+VERSION="${VERSION#agent-playbook-}"; VERSION="${VERSION#v}"  # the lock records a plain version, e.g. 0.19.0
 KIT="$SRC/kit"
 [ -f "$KIT/AGENTS.md" ] || { echo "Kit not found in $SRC" >&2; exit 1; }
 

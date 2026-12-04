@@ -1,9 +1,13 @@
 #!/bin/sh
-# Session start (AGENTS.md rule 12): tidy git, then tell the agent about pending playbook migrations.
+# Session start (AGENTS.md rule 12): tidy git, show the playbook version when an update is due,
+# then tell the agent about pending playbook migrations.
 # Claude Code runs it as a SessionStart hook; its output reaches the agent. Other harnesses run it by rule.
 # Prints nothing when there is nothing to do.
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || true
 sh .agents/skills/git-hygiene/tidy.sh --quiet 2>/dev/null || true
+
+# Version line only when an update or a migration is due (GitHub is asked at most once a day).
+sh .agents/scripts/playbook-version.sh --outdated 2>/dev/null || true
 
 pending="$(sh .agents/skills/migrate/migrate.sh 2>/dev/null || true)"
 [ -n "$pending" ] || exit 0
