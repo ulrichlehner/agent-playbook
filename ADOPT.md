@@ -1,6 +1,6 @@
 # Adopt the agent playbook
 
-Instructions for a coding agent. The user asked you to adopt this playbook in their project. Work on a branch and finish with a pull request. Do not change anything outside the project. Change GitHub settings only in step 8, after the user confirms.
+Instructions for a coding agent. The user asked you to adopt this playbook in their project. Work on a branch and finish with a pull request. Do not change anything outside the project. Change GitHub settings only in step 9, after the user confirms.
 
 ## 1. Read the project first
 
@@ -23,7 +23,7 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 
 - `AGENTS.md`: the playbook block sits between `<!-- agent-playbook:start -->` and `<!-- agent-playbook:end -->`. Never edit inside it. Put project content above it.
 - Move project rules from other instruction files into `AGENTS.md` (above the block). Leave `CLAUDE.md` as `@AGENTS.md` plus anything Claude-specific. Remove duplicates.
-- The playbook is the standard. Where an existing rule contradicts it (commit style, merge method, release tool, spec process), replace the rule with the playbook's and list each replaced rule in the PR, one line each.
+- The playbook is the standard. Replace each rule that contradicts it (commit style, merge method, release tool, spec process). List each replaced rule in the PR, one line each.
 - If a replaced rule looks better than the playbook's, propose it upstream (`retro` skill) instead of keeping it locally.
 - Keep `AGENTS.md` short: under 60 lines outside the block if you can.
 
@@ -42,21 +42,25 @@ Add above the block, only facts you verified:
 - Terms with a project meaning: `.agents/glossary.md`.
 - Current work, if any: `.agents/STATUS.md`.
 
-## 6. Keep project rules out of playbook files
+## 6. Apply the migrations
+
+Migrations bring the project's own content to the playbook standards, for example simple docs. Adopting applies all of them. Follow the `migrate` skill on this branch. List what changed in the PR.
+
+## 7. Keep project rules out of playbook files
 
 Files listed in `.agents/playbook.lock` belong to the playbook and are replaced on every update. If the report lists replaced files, move their project-specific content above the playbook block in `AGENTS.md`, or into a project skill (`.agents/skills/<name>/SKILL.md`, not in the lock).
 
-## 7. Check and open the PR
+## 8. Check and open the PR
 
 1. Run the project's checks. Report the results.
 2. Commit: `chore: adopt agent-playbook <version>` (version from `.agents/playbook.lock`).
 3. Open a PR with the `pr` skill (now in `.agents/skills/pr/`). The PR body names:
    - what was added, and what was merged into existing files,
-   - the replaced rules,
+   - the replaced rules, and what each migration changed,
    - Needs you: decisions you could not make.
 4. End your answer to the user with the closing block from the `communicate` skill.
 
-## 8. GitHub setup (GitHub repos only)
+## 9. GitHub setup (GitHub repos only)
 
 1. Run `./agent github-setup --dry-run` and show the user the plan (merge method, ruleset, required checks).
 2. Ask once: "Apply these GitHub settings?" Recommend yes.

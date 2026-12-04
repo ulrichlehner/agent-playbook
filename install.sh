@@ -229,7 +229,7 @@ fi
 SETUP_HINT=""
 if git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; then
   SETUP_HINT="Optional: run ./agent github-setup to apply the GitHub repo standard (squash merge, ruleset, Actions)."
-  if [ -r /dev/tty ] && [ -w /dev/tty ]; then
+  if ( : < /dev/tty > /dev/tty ) 2>/dev/null; then
     printf 'Apply the GitHub repo standard now (squash merge, ruleset, Actions)? Runs ./agent github-setup. [y/N] ' > /dev/tty
     read -r answer < /dev/tty || answer=""
     case "$answer" in
@@ -239,7 +239,14 @@ if git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; t
 fi
 
 # ---------- 9. Lock and report ----------
-{ printf 'version %s\n' "$VERSION"; printf 'harness %s\n' "$(printf '%s' "$HARNESSES" | sed 's/^ *//')"; sort -k2 "$NEWLOCK"; } > "$LOCK"
+# The last applied migration survives updates (ADR 0030). A new install starts at none: all migrations are pending.
+MIGRATED="$(awk '$1=="migrated" {print $2}' "$LOCK" 2>/dev/null || true)"
+{
+  printf 'version %s\n' "$VERSION"; printf 'harness %s\n' "$(printf '%s' "$HARNESSES" | sed 's/^ *//')"
+  [ -n "$MIGRATED" ] && printf 'migrated %s\n' "$MIGRATED"
+  sort -k2 "$NEWLOCK"
+} > "$LOCK"
+PENDING="$(cd "$TARGET" && sh .agents/skills/migrate/migrate.sh | wc -l | tr -d ' ')"
 
 say ""
 say "agent-playbook $VERSION installed for: $(printf '%s' "$HARNESSES" | sed 's/^ *//')"
@@ -252,5 +259,6 @@ if [ -n "$REPLACED" ]; then
   say "Replaced hand edits in playbook files (see 'git diff'). Move project rules above the playbook block in AGENTS.md or into your own skill:"; printf '%s' "$REPLACED"
 fi
 say "Needs you: nothing."
+[ "$PENDING" -gt 0 ] && say "Migrations: $PENDING pending. Your agent applies them in its next session, in their own PR."
 [ -n "$SETUP_HINT" ] && say "$SETUP_HINT"
 say "Next: review with 'git diff', commit, then run ./agent to start Claude Code in the sandbox (./agent codex, ./agent opencode). Ask it: \"where are we?\""
