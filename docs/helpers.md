@@ -48,13 +48,9 @@ Everything runs in the sandbox, including `gh` and the GitHub login. The install
 
 Why and details: [ADR 0018](adr/0018-github-repo-standard.md), [ADR 0036](adr/0036-dependabot-and-security-reports.md).
 
-## GitHub setup
-
-`./agent github-setup` applies the repo standard: squash-only merges with the PR title as commit, a default-branch ruleset with required checks, Actions allowed to open release PRs. It logs in if needed, shows the plan, and asks once. `--dry-run` only shows the plan. Why: [ADR 0018](adr/0018-github-repo-standard.md).
-
 ## Installer options
 
 - `--harness claude,codex,opencode`: harnesses to set up. Default: detect, or the last install's choice.
 - `--no-openspec`: skip `openspec init`.
 - `AGENT_PLAYBOOK_REF=vX.Y.Z`: install a specific [release](https://github.com/ulrichlehner/agent-playbook/releases).
-- Run the install command again to update by hand.
+- Update by hand: `./agent update`, or run the install command again.
