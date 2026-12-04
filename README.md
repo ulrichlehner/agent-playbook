@@ -31,6 +31,7 @@ All agent tools run in one container image with pinned versions. Your machine ne
 ./ap codex      # or Codex, opencode, openspec, any command
 ./ap shell      # a shell in the sandbox
 ./ap doctor     # runtime, image, mounts
+./ap tidy       # back to an up-to-date main, delete merged branches
 ```
 
 - **Runtime:** [Apple `container`](https://github.com/apple/container) on macOS (Apple silicon, macOS 26), else Docker or Podman. On a Mac with no runtime, `./ap` offers to install Apple `container` (one confirmation, admin password once).
@@ -72,7 +73,7 @@ flowchart LR
 | --- | --- |
 | `AGENTS.md` | Short rules, read by every harness. Kept under 60 lines on purpose ([why](docs/adr/0003-minimal-always-loaded-context.md)). |
 | `CLAUDE.md` | One line: `@AGENTS.md`. |
-| `.agents/skills/` | `orchestrate`, `communicate`, `status`, `verify`, `adr`, `retro`, `pr`, `github-setup`, plus OpenSpec's skills. |
+| `.agents/skills/` | `orchestrate`, `communicate`, `status`, `verify`, `adr`, `retro`, `pr`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
 | `.agents/roles/` | `scout`, `worker`, `reviewer`. The installer turns them into `.claude/agents/` and `.opencode/agents/` files. |
 | `.agents/models.yaml` | Tier to model map, per harness. |
 | `.agents/STATUS.md` | Live overview: needs you, workstreams, budget. |

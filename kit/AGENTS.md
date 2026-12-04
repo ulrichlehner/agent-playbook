@@ -16,7 +16,7 @@ If you are the main session, you are the orchestrator: load the `orchestrate` sk
 8. Never commit secrets or personal data.
 9. Install tools in `.agents/sandbox/Dockerfile`, never on the host.
 10. Write commit messages and PR titles as [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`, `chore:` ...). Mark breaking changes with `!`. Version releases with [SemVer](https://semver.org), unless the project already uses another scheme.
-11. Write PRs with the `pr` skill. Set up a new GitHub repo with the `github-setup` skill (squash merge, rulesets).
+11. Work on short-lived feature branches; after a merge run `./ap tidy` (`git-hygiene` skill). Write PRs with the `pr` skill. Set up a new GitHub repo with the `github-setup` skill (squash merge, rulesets).
 
 ### Where things are
 

@@ -8,6 +8,7 @@
 #   ./ap doctor          show runtime, image and mounts
 #   ./ap rebuild         rebuild the sandbox image
 #   ./ap github-setup    apply the GitHub repo standard (squash merge, ruleset, Actions)
+#   ./ap tidy            switch to an up-to-date main and delete merged branches
 #
 # Runtime: Apple `container` (macOS) first, then Docker, then Podman. Override: AP_RUNTIME=docker.
 # Mounts: only this project folder (/work) and one named volume for tool logins (ap-home).
@@ -118,5 +119,6 @@ image_exists || build_image
 case "$cmd" in
   shell) run bash ;;
   github-setup) run sh .agents/skills/github-setup/setup.sh "$@" ;;
+  tidy) run sh .agents/skills/git-hygiene/tidy.sh ;;
   *) run "$cmd" "$@" ;;
 esac
