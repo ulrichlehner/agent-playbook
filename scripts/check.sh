@@ -28,14 +28,6 @@ for f in kit/.agents/skills/*/SKILL.md; do
 done
 ok "skill frontmatter checked"
 
-# 4. Role frontmatter: tier is strong|mid|fast, access is read|write
-for f in kit/.agents/roles/*.md; do
-  tier=$(sed -n 's/^tier: //p' "$f"); access=$(sed -n 's/^access: //p' "$f")
-  case "$tier" in strong|mid|fast) ;; *) bad "role tier: $f" ;; esac
-  case "$access" in read|write) ;; *) bad "role access: $f" ;; esac
-done
-ok "role frontmatter checked"
-
 # 5. Privacy scan (ADR 0013). Allowed: the commit attribution address and example.com.
 leaks=$(grep -rInE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|sk-ant-[A-Za-z0-9]|ghp_[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY' \
   --exclude-dir=.git --exclude-dir=node_modules . \
@@ -61,8 +53,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ( cd "$tmp" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
 if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
-  && [ -f "$tmp/.claude/agents/worker.md" ] && [ -f "$tmp/.opencode/agents/scout.md" ] \
-  && [ -L "$tmp/.claude/skills/orchestrate" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md"; then
+  && [ -L "$tmp/.claude/skills/migrate" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md"; then
   ok "installer smoke test"
 else
   bad "installer smoke test"; (cd "$tmp" && git status --short)

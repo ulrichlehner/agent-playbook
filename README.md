@@ -46,16 +46,15 @@ Playbook files are managed: updates replace them. Project facts and specific rul
    ```
 4. **Done means proven.** The agent reports the checks it ran.
 5. **One set of conventions.** Conventional Commits, SemVer, short PRs, PR order, every review comment answered.
-6. **One voice.** Only the main agent talks to you. Sub-agents get a role and a model tier; your harness runs them.
+6. **One voice.** Only the main agent talks to you. It hands simple work to cheaper sub-agents where your harness supports it.
 
 ## What you get
 
 | Path | Purpose |
 | --- | --- |
 | `AGENTS.md`, `CLAUDE.md` | Short rules for every harness (max 60 lines, [why](docs/adr/0003-minimal-always-loaded-context.md)). |
-| `.agents/skills/` | `communicate`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `orchestrate`, `retro`, `migrate`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
+| `.agents/skills/` | `communicate`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
 | `.agents/migrations/` | Steps that bring your content to a new standard. |
-| `.agents/roles/`, `.agents/models.yaml` | Sub-agent roles and model tiers. |
 | `.agents/STATUS.md`, `.agents/glossary.md` | Live overview; one term, one meaning. |
 | `.github/` | PR template, `Depends on #N` check, playbook file check, update workflow. |
 | `docs/adr/`, `openspec/` | Your decisions and specs. |
