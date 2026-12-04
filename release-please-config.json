@@ -10,7 +10,13 @@
       "include-v-in-tag": true,
       "include-component-in-tag": false,
       "changelog-path": "CHANGELOG.md",
-      "pull-request-title-pattern": "chore: release v${version}"
+      "pull-request-title-pattern": "chore: release v${version}",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": ".devcontainer/Dockerfile"
+        }
+      ]
     }
   }
 }
