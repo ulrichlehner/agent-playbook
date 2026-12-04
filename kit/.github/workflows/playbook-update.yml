@@ -1,9 +1,10 @@
-# Weekly update of the agent playbook (ADR 0025). Opens one PR when a new release exists. Zero config.
+# Update of the agent playbook (ADR 0025). Runs when the project is in use (a push to the default branch),
+# not on a schedule. Opens one PR when a new release exists. Zero config.
 # With a CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY secret, Claude also merges .playbook-new copies.
 name: playbook-update
 on:
-  schedule:
-    - cron: "0 5 * * 1" # Mondays 05:00 UTC
+  push:
+    branches: [main, master]
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,9 +12,10 @@ permissions:
   id-token: write
 concurrency:
   group: playbook-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   update:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

@@ -3,23 +3,25 @@ status: accepted
 date: 2026-12-04
 ---
 
-# Update projects automatically through a weekly PR
+# Update projects automatically when they are in use
 
 ## Context and problem
 
-Projects that use the playbook fall behind when it changes. Running the installer by hand is easy to forget. Updates must arrive without setup and must never change a project without review.
+Projects that use the playbook fall behind when it changes. Running the installer by hand is easy to forget. Updates must arrive without setup and must never change a project without review. A project nobody works on needs no updates, so a schedule wastes runs and PRs.
 
 ## Considered options
 
-1. A workflow installed with the kit that opens a PR for each new release
-2. Renovate or Dependabot tracking `.agents/playbook.lock`
-3. Manual updates
+1. Check when the project is in use: an agent rule at session start, and a workflow on push to the default branch
+2. A weekly scheduled workflow
+3. Harness hooks at session start
+4. Renovate or Dependabot tracking `.agents/playbook.lock`
 
 ## Decision
 
-Chosen option: "A workflow installed with the kit", because it needs no setup and no extra app. Renovate needs an app and a custom manager for a lock file it does not know; Dependabot cannot track it at all.
+Chosen option: "Check when the project is in use", because idle projects get no runs and no PRs, and it needs no setup. Hooks differ per harness; an `AGENTS.md` rule works in all of them. Renovate needs an app and a custom manager for a lock file it does not know; Dependabot cannot track it at all.
 
-- `playbook-update` runs weekly. When the latest release is newer than `.agents/playbook.lock`, it runs that release's installer and opens or updates one PR (`peter-evans/create-pull-request`, pinned) with the release notes.
+- Agent rule: at session start, at most once a day (date in `.git/agent-playbook-checked`, never committed), the agent compares the lock version with the latest release and offers the update in one line.
+- `playbook-update` runs on push to the default branch (and by hand). When the latest release is newer than `.agents/playbook.lock`, it runs that release's installer and opens or updates one PR (`peter-evans/create-pull-request`, pinned) with the release notes.
 - The installer never overwrites project changes. `.playbook-new` copies are merged by Claude when a Claude secret exists; otherwise the PR lists them under "Needs you".
 - The Actions token may not change workflow files, so the installer skips them (`--skip-workflows`) and the PR lists them.
 - The installer keeps the harness choice in the lock file, so an update does not add harnesses.
@@ -27,6 +29,6 @@ Chosen option: "A workflow installed with the kit", because it needs no setup an
 
 ### Consequences
 
-- Good: zero config; one reviewable PR per release.
+- Good: zero config; one reviewable PR per release; nothing runs for idle projects.
 - Bad: checks do not start on PRs opened by GitHub Actions. The PR says so; the admin bypass (ADR 0018) or a push starts them.
 - Bad: workflow files need one manual installer run when they change.

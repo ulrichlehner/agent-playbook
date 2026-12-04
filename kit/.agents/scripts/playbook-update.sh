@@ -51,7 +51,7 @@ notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed
     echo "Needs you: workflow files were not changed (the Actions token cannot). Run the installer once by hand to update them:"
     printf '%s\n' "$skipped" | sed 's/^  - /           - /'
   fi
-  echo "Next:      merge. The next weekly run checks for a newer release."
+  echo "Next:      merge. The next push to the default branch checks for a newer release."
 } > "$body"
 
 { echo "update=true"; echo "version=$latest"; [ -n "$conflicts" ] && echo "conflicts=true" || echo "conflicts=false"; } >> "$out"
