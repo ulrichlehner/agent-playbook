@@ -1,6 +1,8 @@
 # Decisions
 
-Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com/adr/madr) format.
+Why the playbook is the way it is. One file per decision, in [MADR 4.0](https://github.com/adr/madr) format.
+
+Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, [0022](0022-scope-instructions-not-tooling.md) scope, [0028](0028-managed-playbook-files.md) managed files, [0030](0030-migrations-for-changed-standards.md) migrations.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -32,3 +34,6 @@ Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com
 | [0026](0026-tidy-at-session-start.md) | Tidy local branches automatically at session start | accepted |
 | [0027](0027-simple-for-the-user.md) | Simple for the user first | accepted |
 | [0028](0028-managed-playbook-files.md) | Playbook files are managed; lessons go upstream | accepted |
+| [0029](0029-docs-for-limited-memory.md) | Write docs for a reader with limited memory | accepted |
+| [0030](0030-migrations-for-changed-standards.md) | Migrations bring projects to changed standards | accepted |
+| [0031](0031-the-playbook-follows-itself.md) | The playbook repo follows its own playbook | accepted |

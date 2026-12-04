@@ -1,6 +1,7 @@
 name: ci
 on:
   pull_request:
+    types: [opened, edited, reopened, synchronize]
   push:
     branches: [main]
 permissions:
@@ -19,6 +20,11 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: sh scripts/check-commits.sh "origin/${{ github.base_ref }}" "$PR_TITLE"
+      - name: Migration for changed standards
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: sh scripts/check-migration.sh "origin/${{ github.base_ref }}" "$PR_BODY"
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2
         env:

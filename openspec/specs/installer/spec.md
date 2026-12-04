@@ -40,3 +40,23 @@ The installer SHALL generate harness agent files from `.agents/roles/` and `.age
 - **WHEN** Claude Code and opencode are set up
 - **THEN** `.claude/agents/<role>.md` and `.opencode/agents/<role>.md` exist for each role, with the model of the role's tier
 - **AND** each skill in `.agents/skills/` is linked into `.claude/skills/`
+
+### Requirement: Migrations follow changed standards
+The installer SHALL keep the `migrated` line in `.agents/playbook.lock` on update, and a new install SHALL start with no migration applied.
+
+#### Scenario: New install
+- **WHEN** the installer runs in a project without `.agents/playbook.lock`
+- **THEN** `migrate.sh` lists every file in `.agents/migrations/` as pending
+- **AND** the report says how many migrations are pending
+
+#### Scenario: Update after a migration
+- **WHEN** the lock has `migrated 0001` and the installer runs again
+- **THEN** the lock still has `migrated 0001`
+- **AND** `migrate.sh` lists only migrations after 0001
+
+### Requirement: The playbook repo installs its own kit
+Installing `kit/` into the playbook repo SHALL change no files.
+
+#### Scenario: Drift
+- **WHEN** a PR changes `kit/` but not the installed copy
+- **THEN** `scripts/check.sh` fails and names the files

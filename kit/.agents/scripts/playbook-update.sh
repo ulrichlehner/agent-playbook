@@ -11,6 +11,9 @@ REPO="${AGENT_PLAYBOOK_REPO:-ulrichlehner/agent-playbook}"
 out="${GITHUB_OUTPUT:-/dev/stdout}"
 body="${RUNNER_TEMP:-/tmp}/playbook-update.md"
 
+# The playbook repo installs its own kit from source (ADR 0031); it never updates from a release.
+if [ "${GITHUB_REPOSITORY:-}" = "$REPO" ]; then echo "update=false" >> "$out"; exit 0; fi
+
 current="$(awk '$1=="version" {print $2}' .agents/playbook.lock 2>/dev/null || true)"
 latest="$(gh api "repos/$REPO/releases/latest" --jq .tag_name)"
 if [ "v${current#v}" = "$latest" ]; then
@@ -25,6 +28,7 @@ curl -fsSL "https://raw.githubusercontent.com/$REPO/$latest/install.sh" |
 
 replaced="$(sed -n '/^Replaced hand edits/,/^[^ ]/p' "$report" | grep '^  - ' || true)"
 skipped="$(sed -n '/^Skipped workflow files/,/^---/p' "$report" | grep '^  - ' || true)"
+pending="$(sh .agents/skills/migrate/migrate.sh | sed 's|^\.agents/migrations/||; s|\.md$||')"
 notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed 's/^#/###/' || true)"
 
 {
@@ -48,6 +52,10 @@ notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed
   if [ -n "$skipped" ]; then
     echo "Needs you: workflow files were not changed (the Actions token cannot). Run the installer once by hand to update them:"
     printf '%s\n' "$skipped" | sed 's/^  - /           - /'
+  fi
+  if [ -n "$pending" ]; then
+    echo "Migrations: the new standards need changes to project content. The next agent session applies them in their own PR:"
+    printf '%s\n' "$pending" | sed 's/^/           - /'
   fi
   echo "Next:      merge. The next push to the default branch checks for a newer release."
 } > "$body"

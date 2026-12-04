@@ -42,7 +42,20 @@ leaks=$(grep -rInE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|sk-ant-[A-Za-
   | grep -vE 'noreply@anthropic\.com|@example\.com|git@github\.com|@AGENTS\.md|@fission-ai/openspec|\[A-Za-z0-9' || true)
 if [ -z "$leaks" ]; then ok "privacy scan"; else bad "privacy scan:"; printf '%s\n' "$leaks"; fi
 
-# 6. Installer smoke test: install twice into an empty repo; the second run changes nothing.
+# 6. Docs limits (write-docs skill, ADR 0029): this repo follows them too.
+if sh kit/.agents/scripts/docs-check.sh README.md ADOPT.md CONTRIBUTING.md docs/*.md; then ok "docs limits"; else bad "docs limits"; fi
+
+# 7. Migrations (ADR 0030): numbered 0001, 0002 ... without gaps; front matter id, title and check.
+n=0
+for f in kit/.agents/migrations/*.md; do
+  [ -f "$f" ] || continue
+  n=$((n + 1)); id=$(printf '%04d' "$n")
+  case "$(basename "$f")" in "$id"-*.md) ;; *) bad "migration number: $f (expected $id-...)" ;; esac
+  if [ "$(sed -n '2s/^id: //p' "$f")" != "$id" ] || ! grep -q '^title: ' "$f" || ! grep -q '^check: ' "$f"; then bad "migration front matter: $f"; fi
+done
+ok "$n migrations checked"
+
+# 8. Installer smoke test: install twice into an empty repo; the second run changes nothing.
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ( cd "$tmp" && git init -q . && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
 ( cd "$tmp" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
@@ -54,5 +67,13 @@ if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
 else
   bad "installer smoke test"; (cd "$tmp" && git status --short)
 fi
+
+# 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
+#    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
+dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT
+tar -cf - --exclude=.git . | tar -xf - -C "$dog"
+( cd "$dog" && git init -q . && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm base && sh install.sh --no-openspec >/dev/null 2>&1 )
+drift=$(cd "$dog" && { git diff --name-only -I '^version ' ; git ls-files --others --exclude-standard; })
+if [ -z "$drift" ]; then ok "dogfood: repo matches its own kit"; else bad "dogfood: run 'sh install.sh --no-openspec' and commit:"; printf '%s\n' "$drift" | sed 's/^/  - /'; fi
 
 exit "$fail"

@@ -1,23 +1,59 @@
 # agent-playbook (this repository)
 
-This repo builds the playbook. `kit/` is what `install.sh` copies into other projects.
-The rules in `kit/AGENTS.md` also apply here. Read it first.
+This repo builds the playbook, and follows it too (ADR 0031). The playbook block below applies here.
 
 ## Layout
 
-- `kit/` - files installed into projects. Keep `kit/AGENTS.md` under 60 lines in total.
-- `install.sh` - POSIX sh, no dependencies besides curl and tar. Must pass `shellcheck`.
-- `docs/adr/` - decisions about the playbook (MADR 4.0). `docs/maintenance.md` - the self-update procedure.
-- `openspec/` - specs for the playbook itself. Changes to behaviour start with `openspec-propose`.
+- `kit/` - the source: files `install.sh` copies into projects. Change the playbook here.
+- `.agents/`, `.claude/`, `agent`, the block below - this repo's own install of `kit/`. Never edit them. After a change in `kit/`, run `sh install.sh --no-openspec` and commit the result.
+- `kit/.agents/migrations/` - one file per changed standard, so adopted projects follow (ADR 0030, `migrate` skill).
+- `install.sh` - POSIX sh, needs only curl and tar.
+- `docs/adr/` - decisions (MADR 4.0). `docs/maintenance.md` - the self-update procedure.
+- `openspec/` - specs for the playbook. Behaviour changes start with `openspec-propose`.
 - `evals/` - tasks that show whether a kit change helps.
 
 ## Checks
 
-- `sh scripts/check.sh` - shellcheck, line budget, skill frontmatter, privacy scan, installer smoke test.
+- `sh scripts/check.sh` - shellcheck, line budget, frontmatter, migrations, privacy scan, docs limits, installer smoke test, dogfood drift.
 
 ## Rules
 
 1. Public repo. Never add emails, names, internal hostnames, tokens or private project details.
 2. Every new rule in the kit needs a reason. Prefer a check over a sentence.
 3. A change that alters a decision needs a new ADR that supersedes the old one.
-4. Simple for the user first (ADR 0027): automate by default, no manual steps or tool knowledge needed, ask only for real decisions.
+4. A change to a standard (kit `AGENTS.md`, a skill, a check) needs a migration in `kit/.agents/migrations/`, or `Migration: none - <reason>` in the PR body. CI checks this.
+5. Keep `kit/AGENTS.md` under 60 lines.
+
+<!-- agent-playbook:start (managed by agent-playbook; edit outside this block) -->
+## Agent playbook
+
+You work in a team. One **orchestrator** talks to the user. **Scouts**, **workers** and **reviewers** do the work.
+If you are the main session, you are the orchestrator: load the `orchestrate` skill before multi-step work.
+
+### Rules
+
+1. Protect the user's attention. Send only what they must act on or decide. Put the rest in `.agents/STATUS.md`. Keep it simple for the user: automate by default, hide the mechanics, report outcomes, explain internals only when asked.
+2. Write short. Follow the `communicate` skill. End every answer to the user with the closing block. Docs too: `write-docs` skill.
+3. Plan changes with OpenSpec (`openspec/`). Small fixes (one file, no behaviour change) can skip it.
+4. Record decisions that are hard to reverse as ADRs in `docs/adr/` (`adr` skill).
+5. Prove "done" with checks (`verify` skill). Never report success without evidence.
+6. Use the terms in `.agents/glossary.md`. One word, one meaning.
+7. Ask before any step that cannot be undone: deploy, delete, force-push, publish, spend money.
+8. Never commit secrets or personal data.
+9. Install tools in `.agents/sandbox/Dockerfile`, never on the host.
+10. Write commit messages and PR titles as [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`, `chore:` ...). Mark breaking changes with `!`. Version releases with [SemVer](https://semver.org), unless the project already uses another scheme.
+11. Work on short-lived feature branches; after a merge run `./agent tidy` (`git-hygiene` skill; it also runs at session start). Write PRs with the `pr` skill. Answer and resolve every review comment with the `review-comments` skill. Set up a new GitHub repo with the `github-setup` skill (squash merge, rulesets).
+12. Session start: run `sh .agents/skills/git-hygiene/tidy.sh --quiet` unless a hook already did (Claude Code does). Mention its output in one line if there is any. Also, at most once a day, compare `version` in `.agents/playbook.lock` with the latest release (`gh api repos/ulrichlehner/agent-playbook/releases/latest --jq .tag_name`), store the date in `.git/agent-playbook-checked`, and offer the update in one line if a newer one exists. If `sh .agents/skills/migrate/migrate.sh` lists pending migrations, apply them in their own PR after the current task (`migrate` skill).
+13. Never edit files listed in `.agents/playbook.lock`; updates replace them. Project rules go above this block or in a project skill; on a conflict, this playbook wins. A lesson useful for every project goes upstream (`retro` skill).
+
+### Where things are
+
+| What | Where |
+| --- | --- |
+| Live status | `.agents/STATUS.md` |
+| Specs and changes | `openspec/` |
+| Decisions | `docs/adr/` |
+| Skills | `.agents/skills/` |
+| Roles and model tiers | `.agents/roles/`, `.agents/models.yaml` |
+| Sandbox (all tools) | `./agent`, `.agents/sandbox/Dockerfile` |
+<!-- agent-playbook:end -->

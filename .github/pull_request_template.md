@@ -3,7 +3,8 @@
 ## Why
 
 <!-- 1-3 lines: the problem or goal. Link the OpenSpec change, issue or ADR.
-     If another PR must merge first, add a line: Depends on #<number> -->
+     If another PR must merge first, add a line: Depends on #<number>
+     If kit standards change but projects need no change, add a line: Migration: none - <reason> -->
 
 ## What changes
 
