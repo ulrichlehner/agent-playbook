@@ -2,6 +2,7 @@
 id: 0008
 title: Testing standard
 check: grep -q '^## Tests' AGENTS.md && sh .agents/scripts/editor-check.sh
+breaking: adds a CI test job as a required check and test tasks in editors
 ---
 
 # 0008 Testing standard
