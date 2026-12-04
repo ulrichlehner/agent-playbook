@@ -87,9 +87,11 @@ flowchart LR
 One command applies the repo standard: squash-only merges with the PR title (a Conventional Commit) as the commit, a default-branch ruleset with required checks, and Actions allowed to open release PRs.
 
 ```sh
-sh .agents/skills/github-setup/setup.sh --dry-run   # show the plan
-sh .agents/skills/github-setup/setup.sh             # apply (needs gh with admin rights)
+./ap github-setup             # log in if needed, show the plan, confirm once, apply
+./ap github-setup --dry-run   # only show the plan
 ```
+
+Everything runs in the sandbox, including `gh` and the GitHub login. The installer offers to run it for you.
 
 Why and details: [ADR 0018](docs/adr/0018-github-repo-standard.md).
 

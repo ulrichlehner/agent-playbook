@@ -22,12 +22,16 @@ One standard for every repo, so Conventional Commits, releases and agents work t
 
 ## Apply
 
-1. Show the plan: `sh .agents/skills/github-setup/setup.sh --dry-run`
-2. Ask the user to confirm. These are repository settings; they affect everyone with access.
-3. Apply: `sh .agents/skills/github-setup/setup.sh` (options: `--approvals 1`, `--checks "ci,lint"`, `--repo owner/name`).
-4. Run it again after you add or rename a CI job, so the required checks stay correct.
+The user runs one command in the project folder. Nothing else, no website steps:
 
-The script needs `gh` with admin rights on the repo. It runs in the sandbox (`./ap shell`) with `GH_TOKEN` set, or on the host.
+```sh
+./ap github-setup
+```
+
+It logs in to GitHub if needed (device code, no browser in the sandbox needed; the login stays in the sandbox volume), shows the plan, asks once, and applies everything. Options: `--dry-run`, `--yes`, `--approvals 1`, `--checks "ci,lint"`, `--repo owner/name`.
+
+As an agent: never apply without the user's confirmation. These settings affect everyone with access. Suggest the command, or run it with `--dry-run` and show the plan.
+Run it again after you add or rename a CI job, so the required checks stay correct.
 
 ## Releases
 
