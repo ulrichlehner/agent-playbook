@@ -20,7 +20,8 @@ ADR 0012 kept hand edits to playbook files and wrote the new version as `<file>.
 Chosen option: "Managed files", because updates become a plain replace with nothing to merge (ADR 0027).
 
 - Files listed in `.agents/playbook.lock` belong to the playbook. The installer always replaces them and reports any hand edit it replaced. Git history keeps the old content.
-- Project rules go above the playbook block in `AGENTS.md`, or in a project skill (a folder in `.agents/skills/` that is not in the lock). They take precedence over the playbook.
+- Project facts and specific rules go above the playbook block in `AGENTS.md`, or in a project skill (a folder in `.agents/skills/` that is not in the lock). They add to the playbook. On a conflict, the playbook wins.
+- Adopting replaces contradicting project rules with the playbook's and lists them in the PR. A replaced rule that is better goes upstream as an issue, not as a local override. This replaces "project decisions win" in ADR 0024.
 - The `playbook-check` workflow fails a PR that edits a managed file and says where the change belongs.
 - A lesson useful for every project goes upstream: the `retro` skill asks the user once, then opens an issue on the playbook repo with no project-private details.
 

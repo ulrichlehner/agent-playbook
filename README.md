@@ -30,7 +30,7 @@ It installs, merges your existing instructions and opens a PR.
 curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
 ```
 
-Playbook files are managed: updates replace them. Your project rules go above the playbook block in `AGENTS.md` or in your own skills, and win over the playbook. Updates come when you use the project: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). Options: [installer options](docs/helpers.md#installer-options).
+Playbook files are managed: updates replace them. Project facts and specific rules go above the playbook block in `AGENTS.md` or in your own skills. On a conflict, the playbook wins. Updates come when you use the project: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). Options: [installer options](docs/helpers.md#installer-options).
 
 ## How it works
 
