@@ -17,7 +17,7 @@ That is all. The installer:
 - detects your harnesses (or sets up all three),
 - adds a short block to your `AGENTS.md`, or creates one,
 - adds skills, agent roles, a model tier map and a status file under `.agents/`,
-- adds the `./ap` sandbox launcher and runs `openspec init` inside the sandbox,
+- adds the `./agent` sandbox launcher and runs `openspec init` inside the sandbox,
 - **never overwrites your changes.** A file you edited gets a `.playbook-new` copy next to it.
 
 Run the same command again to update. Pin a release with `AGENT_PLAYBOOK_REF=v0.3.0` (see [releases](https://github.com/ulrichlehner/agent-playbook/releases)). Options: `--harness claude,codex,opencode`, `--no-openspec`.
@@ -27,15 +27,15 @@ Run the same command again to update. Pin a release with `AGENT_PLAYBOOK_REF=v0.
 All agent tools run in one container image with pinned versions. Your machine needs only a container runtime.
 
 ```sh
-./ap            # Claude Code in the sandbox
-./ap codex      # or Codex, opencode, openspec, any command
-./ap shell      # a shell in the sandbox
-./ap doctor     # runtime, image, mounts
-./ap tidy       # back to an up-to-date main, delete merged branches
+./agent            # Claude Code in the sandbox
+./agent codex      # or Codex, opencode, openspec, any command
+./agent shell      # a shell in the sandbox
+./agent doctor     # runtime, image, mounts
+./agent tidy       # back to an up-to-date main, delete merged branches
 ```
 
-- **Runtime:** [Apple `container`](https://github.com/apple/container) on macOS (Apple silicon, macOS 26), else Docker or Podman. On a Mac with no runtime, `./ap` offers to install Apple `container` (one confirmation, admin password once).
-- **Mounts:** only the project folder and one volume, `ap-home`, that keeps your tool logins. No host home folder, SSH keys or config files.
+- **Runtime:** [Apple `container`](https://github.com/apple/container) on macOS (Apple silicon, macOS 26), else Docker or Podman. On a Mac with no runtime, `./agent` offers to install Apple `container` (one confirmation, admin password once).
+- **Mounts:** only the project folder and one volume, `agent-home`, that keeps your tool logins. No host home folder, SSH keys or config files.
 - **Keys:** `ANTHROPIC_API_KEY`, `CLAUDE_CODE_OAUTH_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY` and `GH_TOKEN` pass through if set. Or log in once inside the sandbox.
 - **No local install at all:** open the repo in GitHub Codespaces. `.devcontainer/` uses the same image.
 
@@ -78,7 +78,7 @@ flowchart LR
 | `.agents/models.yaml` | Tier to model map, per harness. |
 | `.agents/STATUS.md` | Live overview: needs you, workstreams, budget. |
 | `.agents/glossary.md` | One term, one meaning. |
-| `ap`, `.agents/sandbox/`, `.devcontainer/` | Sandbox launcher, image, Codespaces config. |
+| `agent`, `.agents/sandbox/`, `.devcontainer/` | Sandbox launcher, image, Codespaces config. |
 | `docs/adr/` | Your decisions, MADR template included. |
 | `.github/pull_request_template.md` | Short PR template: why, what, checks, closing block. |
 | `openspec/` | Specs and change proposals. |
@@ -88,8 +88,8 @@ flowchart LR
 One command applies the repo standard: squash-only merges with the PR title (a Conventional Commit) as the commit, a default-branch ruleset with required checks, and Actions allowed to open release PRs.
 
 ```sh
-./ap github-setup             # log in if needed, show the plan, confirm once, apply
-./ap github-setup --dry-run   # only show the plan
+./agent github-setup             # log in if needed, show the plan, confirm once, apply
+./agent github-setup --dry-run   # only show the plan
 ```
 
 Everything runs in the sandbox, including `gh` and the GitHub login. The installer offers to run it for you.

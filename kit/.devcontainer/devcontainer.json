@@ -6,7 +6,7 @@
   },
   "remoteUser": "node",
   "mounts": [
-    "source=ap-home,target=/home/node,type=volume"
+    "source=agent-home,target=/home/node,type=volume"
   ],
   "remoteEnv": {
     "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",

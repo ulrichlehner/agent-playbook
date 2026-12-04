@@ -31,7 +31,7 @@ while [ $# -gt 0 ]; do
 done
 
 say() { printf '%s\n' "$*"; }
-ADDED=""; UPDATED=""; CONFLICTS=""; NOTES=""
+ADDED=""; UPDATED=""; CONFLICTS=""; NOTES=""; LAUNCHER="./agent"
 add_to() { eval "$1=\"\${$1}  - $2
 \""; }
 
@@ -65,6 +65,11 @@ locked_sha() { [ -f "$LOCK" ] && awk -v p="$1" '$2==p {print $1}' "$LOCK" || tru
 # Copies if missing. Updates if the user did not change it since the last install. Else writes .playbook-new.
 install_file() {
   src="$1"; rel="$2"; dest="$TARGET/$rel"
+  # The launcher name can collide with a project folder called "agent": then install it as agent.sh.
+  if [ "$rel" = "agent" ] && [ -d "$dest" ]; then
+    rel="agent.sh"; dest="$TARGET/$rel"; LAUNCHER="./agent.sh"
+    add_to NOTES "A folder named agent exists, so the launcher is ./agent.sh"
+  fi
   mkdir -p "$(dirname "$dest")"
   if [ ! -e "$dest" ]; then
     cp "$src" "$dest"; add_to ADDED "$rel"
@@ -104,7 +109,7 @@ while IFS= read -r rel; do
     *) install_file "$KIT/$rel" "$rel" ;;
   esac
 done < "$TMP/files"
-chmod +x "$TARGET/ap" 2>/dev/null || true
+chmod +x "$TARGET/${LAUNCHER#./}" 2>/dev/null || true
 
 # ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
 START='<!-- agent-playbook:start'; END='<!-- agent-playbook:end -->'
@@ -134,23 +139,23 @@ fi
 if [ "$RUN_OPENSPEC" -eq 1 ] && [ ! -d "$TARGET/openspec" ]; then
   tools="$(printf '%s' "$HARNESSES" | sed 's/^ *//; s/ *$//; s/  */,/g')"
   init_args="init --tools $tools --scope project --no-animation --no-copilot-cloud ."
-  if AP_NO_INSTALL=1 "$TARGET/ap" doctor >/dev/null 2>&1; then
+  if AGENT_NO_INSTALL=1 "$TARGET/${LAUNCHER#./}" doctor >/dev/null 2>&1; then
     say "Setting up OpenSpec in the sandbox (first run builds the image, a few minutes)"
     # shellcheck disable=SC2086
-    if (cd "$TARGET" && AP_NO_INSTALL=1 ./ap openspec $init_args </dev/null >"$TMP/openspec.log" 2>&1); then
+    if (cd "$TARGET" && AGENT_NO_INSTALL=1 "$LAUNCHER" openspec $init_args </dev/null >"$TMP/openspec.log" 2>&1); then
       add_to ADDED "openspec/ (OpenSpec $tools setup)"
     else
-      add_to NOTES "OpenSpec setup failed (log: run it again with ./ap openspec $init_args)"
+      add_to NOTES "OpenSpec setup failed (log: run it again with ./agent openspec $init_args)"
     fi
   elif command -v openspec >/dev/null 2>&1; then
     # shellcheck disable=SC2086
     if (cd "$TARGET" && OPENSPEC_TELEMETRY=0 openspec $init_args >"$TMP/openspec.log" 2>&1); then
       add_to ADDED "openspec/ (OpenSpec $tools setup, host openspec)"
     else
-      add_to NOTES "OpenSpec init failed. Run: ./ap openspec $init_args"
+      add_to NOTES "OpenSpec init failed. Run: ./agent openspec $init_args"
     fi
   else
-    add_to NOTES "No container runtime yet. Run ./ap once to set it up, then: ./ap openspec $init_args"
+    add_to NOTES "No container runtime yet. Run ./agent once to set it up, then: ./agent openspec $init_args"
   fi
 fi
 
@@ -200,12 +205,12 @@ fi
 # ---------- 8. Offer the GitHub repo standard (interactive terminals only) ----------
 SETUP_HINT=""
 if git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; then
-  SETUP_HINT="Optional: run ./ap github-setup to apply the GitHub repo standard (squash merge, ruleset, Actions)."
+  SETUP_HINT="Optional: run ./agent github-setup to apply the GitHub repo standard (squash merge, ruleset, Actions)."
   if [ -r /dev/tty ] && [ -w /dev/tty ]; then
-    printf 'Apply the GitHub repo standard now (squash merge, ruleset, Actions)? Runs ./ap github-setup. [y/N] ' > /dev/tty
+    printf 'Apply the GitHub repo standard now (squash merge, ruleset, Actions)? Runs ./agent github-setup. [y/N] ' > /dev/tty
     read -r answer < /dev/tty || answer=""
     case "$answer" in
-      y|Y|yes) (cd "$TARGET" && ./ap github-setup < /dev/tty > /dev/tty 2>&1) && SETUP_HINT="" ;;
+      y|Y|yes) (cd "$TARGET" && ./agent github-setup < /dev/tty > /dev/tty 2>&1) && SETUP_HINT="" ;;
     esac
   fi
 fi
@@ -225,4 +230,4 @@ else
   say "Needs you: nothing."
 fi
 [ -n "$SETUP_HINT" ] && say "$SETUP_HINT"
-say "Next: review with 'git diff', commit, then run ./ap to start Claude Code in the sandbox (./ap codex, ./ap opencode). Ask it: \"where are we?\""
+say "Next: review with 'git diff', commit, then run ./agent to start Claude Code in the sandbox (./agent codex, ./agent opencode). Ask it: \"where are we?\""

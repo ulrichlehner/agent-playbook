@@ -1,7 +1,7 @@
 #!/bin/sh
 # Apply the playbook's GitHub repository standard (ADR 0018). Safe to run again.
 #
-#   ./ap github-setup [--repo owner/name] [--checks "a,b"] [--approvals N] [--dry-run] [--yes]
+#   ./agent github-setup [--repo owner/name] [--checks "a,b"] [--approvals N] [--dry-run] [--yes]
 #
 # Runs in the sandbox (gh is included). Logs in to GitHub interactively if needed; the login stays in
 # the sandbox volume. Shows the plan and asks once before it changes anything (skip with --yes).
@@ -20,7 +20,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-command -v gh >/dev/null 2>&1 || { echo "gh is required. Run this with ./ap github-setup (gh is in the sandbox)." >&2; exit 1; }
+command -v gh >/dev/null 2>&1 || { echo "gh is required. Run this with ./agent github-setup (gh is in the sandbox)." >&2; exit 1; }
 
 # GitHub login: GH_TOKEN, an existing gh login, or an interactive device login (works without a browser).
 if [ -z "${GH_TOKEN:-}" ] && ! gh auth status >/dev/null 2>&1; then

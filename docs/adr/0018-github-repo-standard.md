@@ -21,7 +21,7 @@ Conventional Commits and automated releases (ADR 0017) only work if every commit
 Chosen option: "Squash-only merge with the PR title as commit, a ruleset, a short PR template, applied by one script", because one PR becomes one Conventional Commit, release-please reads it directly, and the script makes the setup a one-minute task.
 
 - `pr` skill and `.github/pull_request_template.md`: Conventional Commit title, why first, 3-7 bullets, checks with results, closing block, max 30 lines.
-- `github-setup` skill, run as `./ap github-setup` from one terminal (gh and the GitHub login live in the sandbox; device-code login; one confirmation; idempotent; `--dry-run`): squash only (title = PR title, body = PR body), delete branch on merge, auto-merge; Actions token read-only by default but allowed to create PRs; ruleset on the default branch: PR required, approvals 0 (solo) or more, conversations resolved, required checks from the last PR, no force-push, no deletion, linear history.
+- `github-setup` skill, run as `./agent github-setup` from one terminal (gh and the GitHub login live in the sandbox; device-code login; one confirmation; idempotent; `--dry-run`): squash only (title = PR title, body = PR body), delete branch on merge, auto-merge; Actions token read-only by default but allowed to create PRs; ruleset on the default branch: PR required, approvals 0 (solo) or more, conversations resolved, required checks from the last PR, no force-push, no deletion, linear history.
 - Repository admins can bypass the ruleset through a PR. Reason: PRs opened with the Actions token (release-please, self-update) do not trigger CI, so their required checks never report.
 
 ### Consequences

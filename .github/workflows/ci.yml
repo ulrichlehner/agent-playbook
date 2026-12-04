@@ -35,12 +35,12 @@ jobs:
       - name: Build the sandbox image and check every tool runs
         working-directory: /tmp/demo
         env:
-          AP_RUNTIME: docker
+          AGENT_RUNTIME: docker
         run: |
-          ./ap rebuild
-          ./ap claude --version
-          ./ap codex --version
-          ./ap opencode --version
-          ./ap openspec --version
-          ./ap openspec init --tools claude,codex,opencode --scope project --no-animation --no-copilot-cloud .
+          ./agent rebuild
+          ./agent claude --version
+          ./agent codex --version
+          ./agent opencode --version
+          ./agent openspec --version
+          ./agent openspec init --tools claude,codex,opencode --scope project --no-animation --no-copilot-cloud .
           test -f openspec/config.yaml

@@ -1,5 +1,5 @@
 # agent-playbook sandbox: every agent tool lives here, nothing on the host (ADR 0016).
-# Used by ./ap (Apple container or Docker) and by .devcontainer/ (Codespaces, VS Code).
+# Used by ./agent (Apple container or Docker) and by .devcontainer/ (Codespaces, VS Code).
 # Versions are pinned. The weekly self-update bumps them by PR.
 # Docker official image via the AWS public mirror (no Docker Hub rate limits).
 FROM public.ecr.aws/docker/library/node:22-bookworm-slim
