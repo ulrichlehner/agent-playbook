@@ -1,0 +1,4 @@
+- [x] 1 ci-speed skill, ci-time.sh and ci-lint.sh, with tests in scripts/check.sh
+- [x] 2 due.sh and session start list slow CI
+- [x] 3 Kit rule 16, ADR 0045, migration 0011, eval task 06, README
+- [x] 4 This repo and kit workflows: timeouts on every job; migration 0011 applied
