@@ -15,11 +15,12 @@ Claude Code · Codex · opencode — built on [AGENTS.md](https://agents.md), [A
 
 </div>
 
+> [!WARNING]
+> **Work in progress.** Version 0.x: rules, files and commands still change between releases, sometimes in breaking ways. Try it, but expect changes and read the release notes before you update.
+
 Instructions and skills that make your coding agent work well. It is not a new tool: it uses OpenSpec, your harness and GitHub ([scope](docs/adr/0022-scope-instructions-not-tooling.md)).
 
 ## Why use it
-
-Your agent works like a careful colleague:
 
 | Principle | What the agent does |
 | :-- | :-- |
@@ -96,5 +97,4 @@ The playbook installs these files:
 ## This repository
 
 - **Follows its own playbook.** `kit/` is the source, and CI fails if the repo drifts from it ([ADR 0031](docs/adr/0031-the-playbook-follows-itself.md)).
-- **Keeps itself current.** Dependabot and a weekly check of the tools it builds on ([maintenance](docs/maintenance.md)).
-- **More:** [decisions](docs/adr/README.md) · [contributing](CONTRIBUTING.md) · [changelog](CHANGELOG.md) · [MIT license](LICENSE)
+- **More:** [maintenance](docs/maintenance.md) (Dependabot, weekly tool check) · [decisions](docs/adr/README.md) · [contributing](CONTRIBUTING.md) · [changelog](CHANGELOG.md) · [MIT license](LICENSE)

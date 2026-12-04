@@ -48,6 +48,12 @@ for f in kit/.agents/migrations/*.md; do
 done
 ok "$n migrations checked"
 
+# 7b. Work-in-progress notice (user rule): README and ADOPT.md show it while the version is 0.x, never after.
+wip=0; case "$(cat version.txt)" in 0.*) wip=1 ;; esac
+has=0; grep -q '\*\*Work in progress' README.md && grep -q '\*\*Work in progress' ADOPT.md && has=1
+if [ "$wip" -eq "$has" ]; then ok "work-in-progress notice matches version $(cat version.txt)"
+else bad "work-in-progress notice: version $(cat version.txt) needs it $( [ "$wip" -eq 1 ] && echo in README.md and ADOPT.md || echo removed)"; fi
+
 # 8. Installer smoke test: install twice into an empty repo; the second run changes nothing.
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ( cd "$tmp" && git init -q . && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
