@@ -19,8 +19,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Build the sandbox image
-        run: docker build -t agent-playbook-devcontainer:scan kit/.agents/sandbox
+      - uses: docker/setup-buildx-action@v4
+      - name: Build the sandbox image (layers from the CI cache)
+        uses: docker/build-push-action@v7
+        with:
+          context: kit/.agents/sandbox
+          tags: agent-playbook-devcontainer:scan
+          load: true
+          cache-from: type=gha,scope=sandbox-amd64
       - id: scan
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:

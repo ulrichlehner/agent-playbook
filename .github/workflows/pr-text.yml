@@ -1,0 +1,25 @@
+# Checks the PR title and description. Separate from ci, so an edit of the text does not rebuild anything.
+name: pr-text
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  pr-text:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Conventional Commits
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: sh scripts/check-commits.sh "origin/${{ github.base_ref }}" "$PR_TITLE"
+      - name: Migration for changed standards
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: sh scripts/check-migration.sh "origin/${{ github.base_ref }}" "$PR_BODY"

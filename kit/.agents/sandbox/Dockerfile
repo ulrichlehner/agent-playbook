@@ -1,5 +1,6 @@
 # agent-playbook sandbox: every agent tool lives here, nothing on the host (ADR 0016).
 # Used by ./agent (Apple container or Docker) and by .devcontainer/ (Codespaces, VS Code).
+# Layer order: what changes least comes first, so a weekly tool update rebuilds only the last layers.
 # Versions are pinned, and Dependabot bumps them every week (ADR 0036): the FROM lines and package.json.
 # Secret scanner (ADR 0034), from its official image.
 FROM ghcr.io/gitleaks/gitleaks:v8.30.1 AS gitleaks
@@ -18,11 +19,6 @@ RUN apt-get update \
       zsh zsh-autosuggestions zsh-syntax-highlighting fzf \
  && rm -rf /var/lib/apt/lists/*
 
-# Agent tools at the exact versions in package.json.
-COPY package.json /tmp/tools/package.json
-RUN npm install -g --no-fund --no-audit $(node -p "Object.entries(require('/tmp/tools/package.json').dependencies).map(([n, v]) => n + '@' + v).join(' ')") \
- && npm cache clean --force && rm -rf /tmp/tools
-
 COPY --from=gitleaks /usr/bin/gitleaks /usr/local/bin/gitleaks
 
 # Prompt (ADR 0035): the native release binary, checked against its published checksum.
@@ -37,6 +33,12 @@ COPY zshrc /etc/zsh/zshrc.agent
 COPY starship.toml /etc/starship.toml
 COPY agent-user /usr/local/bin/agent-user
 RUN echo '. /etc/zsh/zshrc.agent' >> /etc/zsh/zshrc && chsh -s /bin/zsh node
+
+# Agent tools at the exact versions in package.json. Late, because they change most often (weekly);
+# every layer above stays cached.
+COPY package.json /tmp/tools/package.json
+RUN npm install -g --no-fund --no-audit $(node -p "Object.entries(require('/tmp/tools/package.json').dependencies).map(([n, v]) => n + '@' + v).join(' ')") \
+ && npm cache clean --force && rm -rf /tmp/tools
 
 # Non-root user "node" with the host user's ids (agent-user remaps them).
 RUN agent-user "$UID" "$GID" && git config --system --add safe.directory '*'

@@ -1,11 +1,15 @@
 name: ci
 on:
   pull_request:
-    types: [opened, edited, reopened, synchronize]
+    types: [opened, reopened, synchronize]
   push:
     branches: [main]
 permissions:
   contents: read
+# A new push replaces the run for the old one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -15,16 +19,6 @@ jobs:
           fetch-depth: 0
       - name: Repository checks
         run: sh scripts/check.sh
-      - name: Conventional Commits
-        if: github.event_name == 'pull_request'
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: sh scripts/check-commits.sh "origin/${{ github.base_ref }}" "$PR_TITLE"
-      - name: Migration for changed standards
-        if: github.event_name == 'pull_request'
-        env:
-          PR_BODY: ${{ github.event.pull_request.body }}
-        run: sh scripts/check-migration.sh "origin/${{ github.base_ref }}" "$PR_BODY"
 
   # Required check, so it always runs, but it builds the image only when sandbox files change.
   sandbox:
@@ -49,14 +43,28 @@ jobs:
         run: |
           mkdir /tmp/demo && cd /tmp/demo && git init -q
           sh "$GITHUB_WORKSPACE/install.sh" --harness claude,codex,opencode --no-openspec
-      - name: Build the sandbox image and check every tool runs
+      - name: Base image tag of the dev container
+        if: steps.changed.outputs.build == 'true'
+        id: base
+        run: echo "tag=$(sed -n 's/^FROM //p' /tmp/demo/.devcontainer/Dockerfile | head -n 1)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v4
+        if: steps.changed.outputs.build == 'true'
+      # Test this PR's sandbox, not the published image. Layers are cached between runs.
+      - name: Build the sandbox image
+        if: steps.changed.outputs.build == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: /tmp/demo/.agents/sandbox
+          tags: ${{ steps.base.outputs.tag }}
+          load: true
+          cache-from: type=gha,scope=sandbox-amd64
+          cache-to: type=gha,scope=sandbox-amd64,mode=max
+      - name: Check every tool runs
         if: steps.changed.outputs.build == 'true'
         working-directory: /tmp/demo
         env:
           AGENT_RUNTIME: docker
         run: |
-          # Test this PR's sandbox, not the published image: build it under the tag the dev container uses.
-          docker build -t "$(sed -n 's/^FROM //p' .devcontainer/Dockerfile | head -n 1)" .agents/sandbox
           ./agent rebuild
           ./agent claude --version
           ./agent codex --version

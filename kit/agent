@@ -91,7 +91,10 @@ has_image() { "$RUNTIME" image inspect "$1" >/dev/null 2>&1; }
 image_exists() { has_image "$IMAGE"; }
 
 build() { # build TAG DOCKERFILE CONTEXT
-  "$RUNTIME" build -t "$1" -f "$2" --build-arg "UID=$(id -u)" --build-arg "GID=$(id -g)" "$3"
+  # Docker: skip the provenance attestation, a local image needs none (saves export time).
+  extra=""; [ "$RUNTIME" = docker ] && docker buildx version >/dev/null 2>&1 && extra="--provenance=false"
+  # shellcheck disable=SC2086
+  "$RUNTIME" build $extra -t "$1" -f "$2" --build-arg "UID=$(id -u)" --build-arg "GID=$(id -g)" "$3"
 }
 
 build_image() {
