@@ -247,6 +247,7 @@ MIGRATED="$(awk '$1=="migrated" {print $2}' "$LOCK" 2>/dev/null || true)"
 PENDING="$(cd "$TARGET" && sh .agents/skills/migrate/migrate.sh | wc -l | tr -d ' ')"
 
 say ""
+case "$VERSION" in 0.*) say "Work in progress: agent-playbook $VERSION is a 0.x version. Rules and files may still change between releases." ;; esac
 say "agent-playbook $VERSION installed for: $(printf '%s' "$HARNESSES" | sed 's/^ *//')"
 [ -n "$ADDED" ] && { say "Added:"; printf '%s' "$ADDED"; }
 [ -n "$UPDATED" ] && { say "Updated:"; printf '%s' "$UPDATED"; }

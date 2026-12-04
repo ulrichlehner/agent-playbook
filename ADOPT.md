@@ -1,5 +1,8 @@
 # Adopt the agent playbook
 
+> [!WARNING]
+> **Work in progress (0.x).** Tell the user once, before you start, in one line: the playbook still changes between releases, sometimes in breaking ways.
+
 Instructions for a coding agent. The user asked you to adopt this playbook in their project, new or existing. Work on a branch and finish with a pull request. Do not change anything outside the project. Change GitHub settings only in step 9, after the user confirms.
 
 ## 0. New or empty project
