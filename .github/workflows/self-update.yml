@@ -1,6 +1,7 @@
 # Weekly self-maintenance (ADR 0011). Opens a PR only when the kit needs a change. A person merges.
 # Setup: add ONE repository secret, CLAUDE_CODE_OAUTH_TOKEN (run `claude setup-token`, uses your Claude plan)
-# or ANTHROPIC_API_KEY. Without a secret the job skips with a notice.
+# or ANTHROPIC_API_KEY. Without one, the job opens a "self-update" issue for a GitHub coding agent (ADR 0020).
+# Optional AGENT_ASSIGN_TOKEN (a user token) assigns that issue to Copilot automatically.
 name: self-update
 on:
   schedule:
@@ -21,13 +22,15 @@ jobs:
     env:
       HAS_AUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
     steps:
-      - name: Skip without a Claude secret
-        if: env.HAS_AUTH != 'true'
-        run: echo "::notice::Self-update skipped. Add the CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY secret to enable it."
       - uses: actions/checkout@v5
-        if: env.HAS_AUTH == 'true'
         with:
           fetch-depth: 0
+      - name: Open an issue for a GitHub coding agent
+        if: env.HAS_AUTH != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AGENT_ASSIGN_TOKEN: ${{ secrets.AGENT_ASSIGN_TOKEN }}
+        run: sh scripts/self-update-issue.sh
       - uses: actions/setup-node@v5
         if: env.HAS_AUTH == 'true'
         with:
