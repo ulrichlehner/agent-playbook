@@ -1,8 +1,18 @@
-# agent-playbook
+<div align="center">
 
-A playbook for developing software with LLM agents. You talk to one agent. It runs a small fleet of cheaper agents, keeps you informed with minimal noise, and plans changes with specs and decision records.
+# Agent Playbook
 
-It works with **Claude Code**, **Codex** and **opencode**, because it uses only open standards: [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) and [OpenSpec](https://github.com/Fission-AI/OpenSpec).
+**Talk to one agent. It runs the fleet, keeps you informed, and asks only what matters.**
+
+[![Release](https://img.shields.io/github/v/release/ulrichlehner/agent-playbook?sort=semver)](https://github.com/ulrichlehner/agent-playbook/releases)
+[![CI](https://github.com/ulrichlehner/agent-playbook/actions/workflows/ci.yml/badge.svg)](https://github.com/ulrichlehner/agent-playbook/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Claude Code · Codex · opencode — built on [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) and [OpenSpec](https://github.com/Fission-AI/OpenSpec)
+
+</div>
+
+A playbook for developing software with LLM agents. You talk to one agent. It runs a small fleet of cheaper agents, keeps you informed with minimal noise, and plans changes with specs and decision records. All tools run in a sandbox, so nothing is installed on your host.
 
 ## Install
 
@@ -20,7 +30,7 @@ That is all. The installer:
 - adds the `./agent` sandbox launcher and runs `openspec init` inside the sandbox,
 - **never overwrites your changes.** A file you edited gets a `.playbook-new` copy next to it.
 
-Run the same command again to update. Pin a release with `AGENT_PLAYBOOK_REF=v0.3.0` (see [releases](https://github.com/ulrichlehner/agent-playbook/releases)). Options: `--harness claude,codex,opencode`, `--no-openspec`.
+Run the same command again to update. Pin a release with `AGENT_PLAYBOOK_REF=vX.Y.Z` (see [releases](https://github.com/ulrichlehner/agent-playbook/releases)). Options: `--harness claude,codex,opencode`, `--no-openspec`.
 
 ## Sandbox: nothing on your host
 
