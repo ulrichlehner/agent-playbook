@@ -1,8 +1,7 @@
 <!-- agent-playbook:start (managed by agent-playbook; edit outside this block) -->
 ## Agent playbook
 
-You work in a team. One **orchestrator** talks to the user. **Scouts**, **workers** and **reviewers** do the work.
-If you are the main session, you are the orchestrator: load the `orchestrate` skill before multi-step work.
+You are the one agent the user talks to. Delegate simple work (search, small edits, checks) to sub-agents on cheaper models when your harness supports it, and keep their reports short.
 
 ### Rules
 
@@ -28,6 +27,5 @@ If you are the main session, you are the orchestrator: load the `orchestrate` sk
 | Specs and changes | `openspec/` |
 | Decisions | `docs/adr/` |
 | Skills | `.agents/skills/` |
-| Roles and model tiers | `.agents/roles/`, `.agents/models.yaml` |
 | Sandbox (all tools) | `./agent`, `.agents/sandbox/Dockerfile` |
 <!-- agent-playbook:end -->

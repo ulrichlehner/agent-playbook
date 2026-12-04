@@ -11,8 +11,8 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0003](0003-minimal-always-loaded-context.md) | Keep always-loaded context minimal | accepted |
 | [0004](0004-agent-skills-as-unit.md) | Package workflows as Agent Skills | accepted |
 | [0005](0005-use-upstream-openspec.md) | Use upstream OpenSpec for changes | accepted |
-| [0006](0006-single-orchestrator.md) | One orchestrator talks to the user | accepted |
-| [0007](0007-route-by-model-tier.md) | Route work by model tier, not model name | accepted |
+| [0006](0006-single-orchestrator.md) | One orchestrator talks to the user | superseded by [0032](0032-delegate-without-roles.md) |
+| [0007](0007-route-by-model-tier.md) | Route work by model tier, not model name | superseded by [0032](0032-delegate-without-roles.md) |
 | [0008](0008-simplified-technical-english.md) | Write in simplified technical English with a closing block | accepted |
 | [0009](0009-visual-output.md) | Prefer diagrams and HTML when they carry the point | accepted |
 | [0010](0010-prove-done-enforce-with-checks.md) | Prove done with checks; enforce rules with tools | accepted |
@@ -37,3 +37,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0029](0029-docs-for-limited-memory.md) | Write docs for a reader with limited memory | accepted |
 | [0030](0030-migrations-for-changed-standards.md) | Migrations bring projects to changed standards | accepted |
 | [0031](0031-the-playbook-follows-itself.md) | The playbook repo follows its own playbook | accepted |
+| [0032](0032-delegate-without-roles.md) | Delegate in one rule; no roles, tiers or budgets | accepted |
