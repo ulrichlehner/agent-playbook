@@ -22,4 +22,5 @@ jobs:
       - name: Migration for changed standards
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
-        run: sh scripts/check-migration.sh "origin/${{ github.base_ref }}" "$PR_BODY"
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: sh scripts/check-migration.sh "origin/${{ github.base_ref }}" "$PR_BODY" "$PR_TITLE"

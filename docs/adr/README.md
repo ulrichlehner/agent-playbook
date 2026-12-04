@@ -46,3 +46,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0038](0038-conversational-spec-flow.md) | Drive the OpenSpec flow from the conversation | accepted |
 | [0039](0039-low-noise-security-findings.md) | Keep the Security tab to findings we can act on | accepted |
 | [0040](0040-clear-next-action.md) | Every answer names the next action; open user actions are reminded | accepted |
+| [0042](0042-breaking-migrations.md) | Breaking migrations: never silent, previewed, and a major release | accepted |

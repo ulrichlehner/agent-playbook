@@ -44,6 +44,7 @@ for f in kit/.agents/migrations/*.md; do
   n=$((n + 1)); id=$(printf '%04d' "$n")
   case "$(basename "$f")" in "$id"-*.md) ;; *) bad "migration number: $f (expected $id-...)" ;; esac
   if [ "$(sed -n '2s/^id: //p' "$f")" != "$id" ] || ! grep -q '^title: ' "$f" || ! grep -q '^check: ' "$f"; then bad "migration front matter: $f"; fi
+  if grep -q '^breaking:' "$f" && ! grep -qE '^breaking: .{10,}' "$f"; then bad "migration $f: 'breaking:' needs a one-line impact"; fi
 done
 ok "$n migrations checked"
 

@@ -46,7 +46,14 @@ pending="$(sh .agents/skills/migrate/migrate.sh 2>/dev/null || true)"
 n="$(printf '%s\n' "$pending" | grep -c .)"
 echo "Playbook: $n migration(s) pending after an update:"
 for f in $pending; do
-  printf -- '- %s %s\n' "$(sed -n '2,6s/^id: //p' "$f" | head -n 1)" "$(sed -n '2,6s/^title: //p' "$f" | head -n 1)"
+  impact="$(sed -n '2,8s/^breaking: //p' "$f" | head -n 1)"
+  printf -- '- %s %s%s\n' "$(sed -n '2,8s/^id: //p' "$f" | head -n 1)" "$(sed -n '2,8s/^title: //p' "$f" | head -n 1)" \
+    "${impact:+  [BREAKING: $impact]}"
 done
 echo "In your first answer, before other work, offer to apply them (migrate skill) with clickable options:"
 echo "\"Apply now (recommended)\" and \"Later\". One line on what they change. Apply them in their own branch and PR."
+if sh .agents/skills/migrate/migrate.sh --breaking 2>/dev/null | grep -q .; then
+  echo "BREAKING migrations change what users of this project see or do. Never apply one silently or together with others."
+  echo "For each: explain the impact in plain words, show a preview before applying, and offer"
+  echo "\"Preview first (recommended)\", \"Apply now\", \"Later\". Apply it in its own PR; track it in Needs you until merged."
+fi

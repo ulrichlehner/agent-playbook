@@ -31,5 +31,7 @@ fi
 if [ -z "$latest" ]; then state="latest unknown"
 elif [ "$newer" -eq 1 ]; then state="latest $latest, update with ./agent update"
 else state="latest"; fi
+breaking="$(sh .agents/skills/migrate/migrate.sh --breaking 2>/dev/null | grep -c . || true)"
 case "$pending" in 0) mig="no migrations pending" ;; 1) mig="1 migration pending" ;; *) mig="$pending migrations pending" ;; esac
+[ "${breaking:-0}" -gt 0 ] && mig="$mig, $breaking breaking"
 printf 'agent-playbook %s (%s, %s)\n' "${installed:-not installed}" "$state" "$mig"
