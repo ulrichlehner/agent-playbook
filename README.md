@@ -30,7 +30,7 @@ It installs, merges your existing instructions and opens a PR.
 curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
 ```
 
-The installer never overwrites your changes: a changed file gets a `.playbook-new` copy. Updates come when you use the project: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). Options: [installer options](docs/helpers.md#installer-options).
+Updates keep your edits. If you changed a playbook file, the new version is saved next to it as `<file>.playbook-new`, for you or your agent to merge. Updates come when you use the project: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). Options: [installer options](docs/helpers.md#installer-options).
 
 ## How it works
 
