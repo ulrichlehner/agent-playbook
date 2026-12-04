@@ -64,7 +64,7 @@ fi
 dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT
 tar -cf - --exclude=.git . | tar -xf - -C "$dog"
 ( cd "$dog" && git init -q . && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm base && sh install.sh --no-openspec >/dev/null 2>&1 )
-drift=$(cd "$dog" && { git diff --name-only -I '^version ' ; git ls-files --others --exclude-standard; })
+drift=$(cd "$dog" && { git diff -I '^version ' | sed -n 's|^diff --git a/\(.*\) b/.*|\1|p'; git ls-files --others --exclude-standard; })
 if [ -z "$drift" ]; then ok "dogfood: repo matches its own kit"; else bad "dogfood: run 'sh install.sh --no-openspec' and commit:"; printf '%s\n' "$drift" | sed 's/^/  - /'; fi
 
 exit "$fail"
