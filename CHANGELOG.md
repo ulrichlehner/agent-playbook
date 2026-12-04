@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.17.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.16.0...v0.17.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* publish the image as agent-playbook/devcontainer ([#64](https://github.com/ulrichlehner/agent-playbook/issues/64))
+
+### Features
+
+* ./agent update installs the latest playbook release on demand ([#59](https://github.com/ulrichlehner/agent-playbook/issues/59)) ([d1759b8](https://github.com/ulrichlehner/agent-playbook/commit/d1759b8c13f7b0b7a858c697b4f093fbe36e870d))
+* publish the image as agent-playbook/devcontainer ([#64](https://github.com/ulrichlehner/agent-playbook/issues/64)) ([c33d6d7](https://github.com/ulrichlehner/agent-playbook/commit/c33d6d7d408be8045197aeb396943c24325f6bd8))
+
+
+### Bug Fixes
+
+* **deps:** Bump docker/library/node from 22-bookworm-slim to 26-bookworm-slim in /kit/.agents/sandbox ([#52](https://github.com/ulrichlehner/agent-playbook/issues/52)) ([160e5b0](https://github.com/ulrichlehner/agent-playbook/commit/160e5b07993e9ac4a7702c8cf91325bd5c918f8b))
+* **deps:** Bump gitleaks/gitleaks from v8.28.0 to v8.30.1 in /kit/.agents/sandbox in the sandbox-images group ([#51](https://github.com/ulrichlehner/agent-playbook/issues/51)) ([3958148](https://github.com/ulrichlehner/agent-playbook/commit/3958148cb74812d72df72923b604d9092279235b))
+* group major Dependabot updates into one PR per ecosystem ([#58](https://github.com/ulrichlehner/agent-playbook/issues/58)) ([e98abba](https://github.com/ulrichlehner/agent-playbook/commit/e98abbad5678d9197106d66cedb34f0c0f55c24f))
+
 ## [0.16.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.15.0...v0.16.0) (2026-12-04)
 
 
