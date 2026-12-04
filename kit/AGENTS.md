@@ -13,7 +13,7 @@ You are the one agent the user talks to. Delegate simple work (search, small edi
 6. Use the terms in `.agents/glossary.md`. One word, one meaning.
 7. Ask before any step that cannot be undone: deploy, delete, force-push, publish, spend money.
 8. Never commit secrets or personal data. Run `sh .agents/scripts/secret-scan.sh` before each commit; CI scans every PR.
-9. Install tools in `.agents/sandbox/Dockerfile`, never on the host.
+9. Develop in the dev container: put every dev tool in `.devcontainer/Dockerfile`, never on the host. Give VS Code and Zed the same tasks and launch configs (`.vscode/`, `.zed/`); `editor-check.sh` checks this.
 10. Write commit messages and PR titles as [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`, `chore:` ...). Mark breaking changes with `!`. Version releases with [SemVer](https://semver.org), unless the project already uses another scheme.
 11. Work on short-lived feature branches; after a merge run `./agent tidy` (`git-hygiene` skill; it also runs at session start). Write PRs with the `pr` skill. Answer and resolve every review comment with the `review-comments` skill. Set up a new GitHub repo with the `github-setup` skill (squash merge, rulesets).
 12. Session start: run `sh .agents/skills/git-hygiene/tidy.sh --quiet` unless a hook already did (Claude Code does). Mention its output in one line if there is any. Also, at most once a day, compare `version` in `.agents/playbook.lock` with the latest release (`gh api repos/ulrichlehner/agent-playbook/releases/latest --jq .tag_name`), store the date in `.git/agent-playbook-checked`, and offer the update in one line if a newer one exists. If `sh .agents/skills/migrate/migrate.sh` lists pending migrations, apply them in their own PR after the current task (`migrate` skill).
@@ -27,5 +27,5 @@ You are the one agent the user talks to. Delegate simple work (search, small edi
 | Specs and changes | `openspec/` |
 | Decisions | `docs/adr/` |
 | Skills | `.agents/skills/` |
-| Sandbox (all tools) | `./agent`, `.agents/sandbox/Dockerfile` |
+| Dev container (all tools) | `.devcontainer/`, `./agent` |
 <!-- agent-playbook:end -->

@@ -119,7 +119,7 @@ fi
 has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
 
 # ---------- 4. Kit files ----------
-USER_OWNED=".claude/settings.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .github/pull_request_template.md"
+USER_OWNED=".claude/settings.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .vscode/tasks.json .vscode/launch.json .vscode/extensions.json .zed/tasks.json .zed/debug.json"
 ( cd "$KIT" && find . -type f ! -name AGENTS.md ! -name CLAUDE.md | sed 's|^\./||' | sort ) > "$TMP/files"
 while IFS= read -r rel; do
   case " $USER_OWNED " in
@@ -128,6 +128,13 @@ while IFS= read -r rel; do
   esac
 done < "$TMP/files"
 chmod +x "$TARGET/${LAUNCHER#./}" 2>/dev/null || true
+
+# The dev container starts FROM the playbook image of this version (ADR 0035). Updates change only that tag.
+DEVFILE="$TARGET/.devcontainer/Dockerfile"
+if [ -f "$DEVFILE" ] && grep -q '^FROM ghcr.io/ulrichlehner/agent-playbook-sandbox:' "$DEVFILE"; then
+  sed "s|^FROM ghcr.io/ulrichlehner/agent-playbook-sandbox:.*|FROM ghcr.io/ulrichlehner/agent-playbook-sandbox:$VERSION|" "$DEVFILE" > "$TMP/devfile"
+  if ! cmp -s "$TMP/devfile" "$DEVFILE"; then put "$TMP/devfile" "$DEVFILE"; add_to UPDATED ".devcontainer/Dockerfile (image $VERSION)"; fi
+fi
 
 # The session-start tidy hook lives in .claude/settings.json. Merge it into an existing file.
 SETTINGS="$TARGET/.claude/settings.json"

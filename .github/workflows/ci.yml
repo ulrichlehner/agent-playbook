@@ -61,5 +61,8 @@ jobs:
           ./agent opencode --version
           ./agent openspec --version
           ./agent gitleaks version
+          ./agent zsh -ic 'starship --version && echo "history: $HISTFILE"' | tee /tmp/shell.txt
+          grep -q '/work/.devcontainer/.history/zsh_history' /tmp/shell.txt
+          ./agent sh .agents/scripts/editor-check.sh
           ./agent openspec init --tools claude,codex,opencode --scope project --no-animation --no-copilot-cloud .
           test -f openspec/config.yaml

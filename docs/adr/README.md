@@ -21,7 +21,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0013](0013-public-repo-privacy-scan.md) | Scan for private data before every merge | accepted |
 | [0014](0014-protect-human-attention.md) | Protect human attention: one live status, minimal interrupts | accepted |
 | [0015](0015-mit-license.md) | License under MIT | accepted |
-| [0016](0016-sandbox-all-agent-tools.md) | Run all agent tools in one sandbox image | accepted |
+| [0016](0016-sandbox-all-agent-tools.md) | Run all agent tools in one sandbox image | accepted, dev container part superseded by [0035](0035-dev-container-and-editors.md) |
 | [0017](0017-conventional-commits-and-semver.md) | Use Conventional Commits and SemVer, with automated releases | accepted |
 | [0018](0018-github-repo-standard.md) | One GitHub repository standard: squash merge, rulesets, short PRs | accepted |
 | [0019](0019-clean-local-branches.md) | Keep local branches clean with one command | accepted |
@@ -40,3 +40,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0032](0032-delegate-without-roles.md) | Delegate in one rule; no roles, tiers or budgets | accepted |
 | [0033](0033-intent-not-dictation.md) | Treat user input as intent, not dictation | accepted |
 | [0034](0034-secret-scan.md) | Scan every PR for secrets with gitleaks | accepted |
+| [0035](0035-dev-container-and-editors.md) | One dev container for agents and editors | accepted |
