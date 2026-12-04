@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.6.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.5.0...v0.6.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* rename the sandbox launcher from ./ap to ./agent ([#11](https://github.com/ulrichlehner/agent-playbook/issues/11))
+
+### Features
+
+* rename the sandbox launcher from ./ap to ./agent ([#11](https://github.com/ulrichlehner/agent-playbook/issues/11)) ([b477e46](https://github.com/ulrichlehner/agent-playbook/commit/b477e4674e840e715b322098bdd0234bab0f353f))
+* **self-update:** hand the check to a GitHub coding agent without a secret ([#15](https://github.com/ulrichlehner/agent-playbook/issues/15)) ([cb3eaf0](https://github.com/ulrichlehner/agent-playbook/commit/cb3eaf0782f34cd58189df688247f6d61fb5785f))
+
+
+### Bug Fixes
+
+* **ci:** skip self-update cleanly when no Claude secret is set ([#13](https://github.com/ulrichlehner/agent-playbook/issues/13)) ([f389c33](https://github.com/ulrichlehner/agent-playbook/commit/f389c33647d1b2644229636d5382d75da30d6f21))
+
 ## [0.5.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.4.0...v0.5.0) (2026-12-04)
 
 
