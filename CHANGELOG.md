@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.23.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.22.0...v0.23.0) (2026-12-04)
+
+
+### Features
+
+* add CI speed standard (fast by default, CI times watched) ([#91](https://github.com/ulrichlehner/agent-playbook/issues/91)) ([33488d5](https://github.com/ulrichlehner/agent-playbook/commit/33488d5b881fba11fb4b816f714968850490c7ae))
+
 ## [0.22.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.21.1...v0.22.0) (2026-12-04)
 
 
