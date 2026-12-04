@@ -72,14 +72,26 @@ flowchart LR
 | --- | --- |
 | `AGENTS.md` | Short rules, read by every harness. Kept under 60 lines on purpose ([why](docs/adr/0003-minimal-always-loaded-context.md)). |
 | `CLAUDE.md` | One line: `@AGENTS.md`. |
-| `.agents/skills/` | `orchestrate`, `communicate`, `status`, `verify`, `adr`, `retro`, plus OpenSpec's skills. |
+| `.agents/skills/` | `orchestrate`, `communicate`, `status`, `verify`, `adr`, `retro`, `pr`, `github-setup`, plus OpenSpec's skills. |
 | `.agents/roles/` | `scout`, `worker`, `reviewer`. The installer turns them into `.claude/agents/` and `.opencode/agents/` files. |
 | `.agents/models.yaml` | Tier to model map, per harness. |
 | `.agents/STATUS.md` | Live overview: needs you, workstreams, budget. |
 | `.agents/glossary.md` | One term, one meaning. |
 | `ap`, `.agents/sandbox/`, `.devcontainer/` | Sandbox launcher, image, Codespaces config. |
 | `docs/adr/` | Your decisions, MADR template included. |
+| `.github/pull_request_template.md` | Short PR template: why, what, checks, closing block. |
 | `openspec/` | Specs and change proposals. |
+
+## GitHub setup
+
+One command applies the repo standard: squash-only merges with the PR title (a Conventional Commit) as the commit, a default-branch ruleset with required checks, and Actions allowed to open release PRs.
+
+```sh
+sh .agents/skills/github-setup/setup.sh --dry-run   # show the plan
+sh .agents/skills/github-setup/setup.sh             # apply (needs gh with admin rights)
+```
+
+Why and details: [ADR 0018](docs/adr/0018-github-repo-standard.md).
 
 ## Self-maintenance
 
