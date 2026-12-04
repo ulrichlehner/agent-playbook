@@ -41,12 +41,12 @@ trap 'rm -rf "$TMP"' EXIT INT TERM
 SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd || echo "")"
 if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/kit/AGENTS.md" ]; then
   SRC="$SCRIPT_DIR"
-  VERSION="$(git -C "$SRC" rev-parse --short HEAD 2>/dev/null || echo local)"
+  VERSION="$(cat "$SRC/version.txt" 2>/dev/null || echo local)"
 else
   command -v curl >/dev/null 2>&1 || { echo "curl is required" >&2; exit 1; }
   curl -fsSL "https://codeload.github.com/$REPO/tar.gz/$REF" | tar -xz -C "$TMP"
   SRC="$(find "$TMP" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-  VERSION="$REF"
+  VERSION="$(cat "$SRC/version.txt" 2>/dev/null || echo "$REF")"
 fi
 KIT="$SRC/kit"
 [ -f "$KIT/AGENTS.md" ] || { echo "Kit not found in $SRC" >&2; exit 1; }

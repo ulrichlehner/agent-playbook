@@ -34,7 +34,7 @@ Keep the kit correct when the tools it builds on change. Open a PR only when a c
    3. Make the smallest change that fixes the kit. Add or supersede an ADR if a decision changes.
    4. Update the "Last checked" column above for every source you checked.
    5. Run `sh scripts/check.sh`. Fix failures you caused.
-   6. Commit, push the branch, and open a PR with `gh pr create`.
+   6. Commit with Conventional Commits (`fix:` for a broken kit, `chore(deps):` for version bumps, `feat:` for new support), push the branch, and open a PR with `gh pr create` and a Conventional Commits title.
 5. Write the PR body in simplified technical English, max 20 lines, ending with:
    ```
    ---

@@ -20,3 +20,4 @@ Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com
 | [0014](0014-protect-human-attention.md) | Protect human attention: one live status, minimal interrupts | accepted |
 | [0015](0015-mit-license.md) | License under MIT | accepted |
 | [0016](0016-sandbox-all-agent-tools.md) | Run all agent tools in one sandbox image | accepted |
+| [0017](0017-conventional-commits-and-semver.md) | Use Conventional Commits and SemVer, with automated releases | accepted |
