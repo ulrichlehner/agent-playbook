@@ -31,7 +31,7 @@ while [ $# -gt 0 ]; do
 done
 
 say() { printf '%s\n' "$*"; }
-ADDED=""; UPDATED=""; CONFLICTS=""; NOTES=""
+ADDED=""; UPDATED=""; CONFLICTS=""; NOTES=""; LAUNCHER="./agent"
 add_to() { eval "$1=\"\${$1}  - $2
 \""; }
 
@@ -65,6 +65,11 @@ locked_sha() { [ -f "$LOCK" ] && awk -v p="$1" '$2==p {print $1}' "$LOCK" || tru
 # Copies if missing. Updates if the user did not change it since the last install. Else writes .playbook-new.
 install_file() {
   src="$1"; rel="$2"; dest="$TARGET/$rel"
+  # The launcher name can collide with a project folder called "agent": then install it as agent.sh.
+  if [ "$rel" = "agent" ] && [ -d "$dest" ]; then
+    rel="agent.sh"; dest="$TARGET/$rel"; LAUNCHER="./agent.sh"
+    add_to NOTES "A folder named agent exists, so the launcher is ./agent.sh"
+  fi
   mkdir -p "$(dirname "$dest")"
   if [ ! -e "$dest" ]; then
     cp "$src" "$dest"; add_to ADDED "$rel"
@@ -104,7 +109,7 @@ while IFS= read -r rel; do
     *) install_file "$KIT/$rel" "$rel" ;;
   esac
 done < "$TMP/files"
-chmod +x "$TARGET/agent" 2>/dev/null || true
+chmod +x "$TARGET/${LAUNCHER#./}" 2>/dev/null || true
 
 # ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
 START='<!-- agent-playbook:start'; END='<!-- agent-playbook:end -->'
@@ -134,10 +139,10 @@ fi
 if [ "$RUN_OPENSPEC" -eq 1 ] && [ ! -d "$TARGET/openspec" ]; then
   tools="$(printf '%s' "$HARNESSES" | sed 's/^ *//; s/ *$//; s/  */,/g')"
   init_args="init --tools $tools --scope project --no-animation --no-copilot-cloud ."
-  if AGENT_NO_INSTALL=1 "$TARGET/agent" doctor >/dev/null 2>&1; then
+  if AGENT_NO_INSTALL=1 "$TARGET/${LAUNCHER#./}" doctor >/dev/null 2>&1; then
     say "Setting up OpenSpec in the sandbox (first run builds the image, a few minutes)"
     # shellcheck disable=SC2086
-    if (cd "$TARGET" && AGENT_NO_INSTALL=1 ./agent openspec $init_args </dev/null >"$TMP/openspec.log" 2>&1); then
+    if (cd "$TARGET" && AGENT_NO_INSTALL=1 "$LAUNCHER" openspec $init_args </dev/null >"$TMP/openspec.log" 2>&1); then
       add_to ADDED "openspec/ (OpenSpec $tools setup)"
     else
       add_to NOTES "OpenSpec setup failed (log: run it again with ./agent openspec $init_args)"
