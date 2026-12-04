@@ -39,3 +39,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0031](0031-the-playbook-follows-itself.md) | The playbook repo follows its own playbook | accepted |
 | [0032](0032-delegate-without-roles.md) | Delegate in one rule; no roles, tiers or budgets | accepted |
 | [0033](0033-intent-not-dictation.md) | Treat user input as intent, not dictation | accepted |
+| [0034](0034-secret-scan.md) | Scan every PR for secrets with gitleaks | accepted |

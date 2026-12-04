@@ -8,6 +8,7 @@ ARG CLAUDE_CODE_VERSION=2.1.336
 ARG CODEX_VERSION=0.174.0
 ARG OPENCODE_VERSION=1.19.6
 ARG OPENSPEC_VERSION=2.3.0
+ARG GITLEAKS_VERSION=8.28.0
 ARG UID=1000
 ARG GID=1000
 
@@ -22,6 +23,11 @@ RUN npm install -g --no-fund --no-audit \
       "opencode-ai@${OPENCODE_VERSION}" \
       "@fission-ai/openspec@${OPENSPEC_VERSION}" \
  && npm cache clean --force
+
+# Secret scanner (ADR 0034), from its pinned release.
+RUN set -eu; arch="$(dpkg --print-architecture)"; case "$arch" in amd64) arch=x64 ;; esac; \
+    curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_${arch}.tar.gz" \
+      | tar -xz -C /usr/local/bin gitleaks
 
 # Non-root user. The node image already has uid/gid 1000 as "node"; reuse or remap it.
 RUN set -eu; \

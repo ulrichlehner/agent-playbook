@@ -12,7 +12,7 @@ You are the one agent the user talks to. Delegate simple work (search, small edi
 5. Prove "done" with checks (`verify` skill). Never report success without evidence.
 6. Use the terms in `.agents/glossary.md`. One word, one meaning.
 7. Ask before any step that cannot be undone: deploy, delete, force-push, publish, spend money.
-8. Never commit secrets or personal data.
+8. Never commit secrets or personal data. Run `sh .agents/scripts/secret-scan.sh` before each commit; CI scans every PR.
 9. Install tools in `.agents/sandbox/Dockerfile`, never on the host.
 10. Write commit messages and PR titles as [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:`, `chore:` ...). Mark breaking changes with `!`. Version releases with [SemVer](https://semver.org), unless the project already uses another scheme.
 11. Work on short-lived feature branches; after a merge run `./agent tidy` (`git-hygiene` skill; it also runs at session start). Write PRs with the `pr` skill. Answer and resolve every review comment with the `review-comments` skill. Set up a new GitHub repo with the `github-setup` skill (squash merge, rulesets).

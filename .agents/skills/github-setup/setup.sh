@@ -47,6 +47,10 @@ if [ -z "$CHECKS" ]; then
   if [ -f .github/workflows/pr-dependencies.yml ]; then
     case ",$CHECKS," in *,dependencies,*) ;; *) CHECKS="${CHECKS:+$CHECKS,}dependencies" ;; esac
   fi
+  # Secret scan (ADR 0034): always required when its workflow exists.
+  if [ -f .github/workflows/secret-scan.yml ]; then
+    case ",$CHECKS," in *,secrets,*) ;; *) CHECKS="${CHECKS:+$CHECKS,}secrets" ;; esac
+  fi
 fi
 
 checks_json=""
