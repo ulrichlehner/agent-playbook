@@ -9,6 +9,7 @@
 #   ./agent rebuild         rebuild the sandbox image
 #   ./agent github-setup    apply the GitHub repo standard (squash merge, ruleset, Actions)
 #   ./agent tidy            switch to an up-to-date main and delete merged branches
+#   ./agent update          update the playbook to the latest release and apply pending migrations
 #   ./agent uninstall       remove the sandbox image and the login volume (the only things outside the project)
 #
 # Inside a container (the dev container, Codespaces, CI images): commands run directly, with no nested container.
@@ -143,6 +144,33 @@ uninstall() {
 }
 
 cmd="${1:-claude}"; [ $# -gt 0 ] && shift
+
+# Update the playbook: the installer of the latest release, run in this project. Needs only curl and tar.
+# Prints one summary line, then offers to start the agent to apply pending migrations.
+if [ "$cmd" = update ]; then
+  repo="ulrichlehner/agent-playbook"
+  cd "$PROJECT"
+  old="$(awk '$1=="version" {print $2}' .agents/playbook.lock 2>/dev/null || true)"
+  release="$(curl -fsSL "https://api.github.com/repos/$repo/releases/latest" || true)"
+  tag="$(printf '%s\n' "$release" | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -n 1)"
+  [ -n "$tag" ] || die "could not find the latest release of $repo"
+  tmp="$(mktemp -d)"
+  curl -fsSL -o "$tmp/install.sh" "https://raw.githubusercontent.com/$repo/$tag/install.sh" || die "could not download the installer"
+  AGENT_PLAYBOOK_REF="$tag" sh "$tmp/install.sh" --no-openspec "$@" </dev/null >"$tmp/log" 2>&1 \
+    || { cat "$tmp/log"; rm -rf "$tmp"; die "update failed"; }
+  needs="$(sed -n 's/^Needs you: //p' "$tmp/log")"; rm -rf "$tmp"
+  pending="$(sh .agents/skills/migrate/migrate.sh 2>/dev/null | grep -c . || true)"
+  printf 'agent-playbook %s -> %s. Pending migrations: %s.\n' "${old:-none}" "${tag#v}" "$pending"
+  [ -n "$needs" ] && [ "$needs" != nothing. ] && printf 'Needs you: %s\n' "$needs"
+  if [ "$pending" -gt 0 ]; then
+    harness="$(awk '$1=="harness" {print $2}' .agents/playbook.lock)"
+    ask="Apply the pending playbook migrations with the migrate skill, in their own branch and PR."
+    printf 'Start %s to apply them now? [Y/n] ' "${harness:-claude}"
+    answer=n; if ( : </dev/tty ) 2>/dev/null; then read -r answer </dev/tty || answer=n; fi
+    case "$answer" in n|N|no) echo "Later: run ./agent and say: $ask" ;; *) exec "$0" "${harness:-claude}" "$ask" ;; esac
+  fi
+  exit 0
+fi
 
 # Already in a container, such as the dev container: run here. A nested build would duplicate the image.
 in_container() {

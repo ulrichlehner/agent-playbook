@@ -2,7 +2,7 @@
 # Used by ./agent (Apple container or Docker) and by .devcontainer/ (Codespaces, VS Code).
 # Versions are pinned, and Dependabot bumps them every week (ADR 0036): the FROM lines and package.json.
 # Secret scanner (ADR 0034), from its official image.
-FROM ghcr.io/gitleaks/gitleaks:v8.28.0 AS gitleaks
+FROM ghcr.io/gitleaks/gitleaks:v8.30.1 AS gitleaks
 
 # Docker official image via the AWS public mirror (no Docker Hub rate limits).
 FROM public.ecr.aws/docker/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb

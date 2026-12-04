@@ -62,6 +62,7 @@ sha() {
   else shasum -a 256 "$1" | cut -d' ' -f1; fi
 }
 LOCK="$TARGET/.agents/playbook.lock"
+FIRST_INSTALL=1; [ -f "$LOCK" ] && FIRST_INSTALL=0
 NEWLOCK="$TMP/playbook.lock"
 : > "$NEWLOCK"
 locked_sha() { [ -f "$LOCK" ] && awk -v p="$1" '$2==p {print $1}' "$LOCK" || true; }
@@ -212,11 +213,11 @@ for link in "$TARGET"/.claude/skills/*; do
   if [ -L "$link" ] && [ ! -e "$link" ]; then rm -f "$link"; add_to REMOVED ".claude/skills/$(basename "$link") (link)"; fi
 done
 
-# ---------- 8. Offer the GitHub repo standard (interactive terminals only) ----------
+# ---------- 8. Offer the GitHub repo standard (first install, interactive terminals only) ----------
 SETUP_HINT=""
 if git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; then
   SETUP_HINT="Optional: run ./agent github-setup to apply the GitHub repo standard (squash merge, ruleset, Actions)."
-  if ( : < /dev/tty > /dev/tty ) 2>/dev/null; then
+  if [ "$FIRST_INSTALL" -eq 1 ] && ( : < /dev/tty > /dev/tty ) 2>/dev/null; then
     printf 'Apply the GitHub repo standard now (squash merge, ruleset, Actions)? Runs ./agent github-setup. [y/N] ' > /dev/tty
     read -r answer < /dev/tty || answer=""
     case "$answer" in

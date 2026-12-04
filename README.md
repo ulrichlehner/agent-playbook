@@ -30,7 +30,7 @@ It installs, merges your existing instructions and opens a PR.
 curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
 ```
 
-Playbook files are managed: updates replace them. Project facts and specific rules go above the playbook block in `AGENTS.md` or in your own skills. On a conflict, the playbook wins. Updates come when you use the project: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent also updates your content, for example your README ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Options: [installer options](docs/helpers.md#installer-options).
+Playbook files are managed: updates replace them. Project facts and specific rules go above the playbook block in `AGENTS.md` or in your own skills. On a conflict, the playbook wins. Updates come when you use the project: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). To update now, run `./agent update` in the project: it installs the latest release and starts your agent to apply pending migrations. When a standard changes, your agent also updates your content, for example your README ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Options: [installer options](docs/helpers.md#installer-options).
 
 Self-contained: it changes only your project folder. Agent tools run in a container, not on your computer. To remove it, run `./agent uninstall` and delete the playbook files ([details](docs/helpers.md)).
 
