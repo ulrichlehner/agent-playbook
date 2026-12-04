@@ -14,6 +14,7 @@ If you are the main session, you are the orchestrator: load the `orchestrate` sk
 6. Use the terms in `.agents/glossary.md`. One word, one meaning.
 7. Ask before any step that cannot be undone: deploy, delete, force-push, publish, spend money.
 8. Never commit secrets or personal data.
+9. Install tools in `.agents/sandbox/Dockerfile`, never on the host.
 
 ### Where things are
 
@@ -24,4 +25,5 @@ If you are the main session, you are the orchestrator: load the `orchestrate` sk
 | Decisions | `docs/adr/` |
 | Skills | `.agents/skills/` |
 | Roles and model tiers | `.agents/roles/`, `.agents/models.yaml` |
+| Sandbox (all tools) | `./ap`, `.agents/sandbox/Dockerfile` |
 <!-- agent-playbook:end -->

@@ -1,0 +1,17 @@
+{
+  "name": "agent-playbook sandbox",
+  "build": {
+    "dockerfile": "../.agents/sandbox/Dockerfile",
+    "context": "../.agents/sandbox"
+  },
+  "remoteUser": "node",
+  "mounts": [
+    "source=ap-home,target=/home/node,type=volume"
+  ],
+  "remoteEnv": {
+    "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
+    "CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}",
+    "OPENAI_API_KEY": "${localEnv:OPENAI_API_KEY}",
+    "OPENROUTER_API_KEY": "${localEnv:OPENROUTER_API_KEY}"
+  }
+}

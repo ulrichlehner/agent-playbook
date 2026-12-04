@@ -19,3 +19,4 @@ Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com
 | [0013](0013-public-repo-privacy-scan.md) | Scan for private data before every merge | accepted |
 | [0014](0014-protect-human-attention.md) | Protect human attention: one live status, minimal interrupts | accepted |
 | [0015](0015-mit-license.md) | License under MIT | accepted |
+| [0016](0016-sandbox-all-agent-tools.md) | Run all agent tools in one sandbox image | accepted |
