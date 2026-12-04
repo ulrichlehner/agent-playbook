@@ -73,7 +73,7 @@ flowchart LR
 | --- | --- |
 | `AGENTS.md` | Short rules, read by every harness. Kept under 60 lines on purpose ([why](docs/adr/0003-minimal-always-loaded-context.md)). |
 | `CLAUDE.md` | One line: `@AGENTS.md`. |
-| `.agents/skills/` | `orchestrate`, `communicate`, `status`, `verify`, `adr`, `retro`, `pr`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
+| `.agents/skills/` | `orchestrate`, `communicate`, `status`, `verify`, `adr`, `retro`, `pr`, `review-comments`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
 | `.agents/roles/` | `scout`, `worker`, `reviewer`. The installer turns them into `.claude/agents/` and `.opencode/agents/` files. |
 | `.agents/models.yaml` | Tier to model map, per harness. |
 | `.agents/STATUS.md` | Live overview: needs you, workstreams, budget. |
