@@ -25,6 +25,14 @@ Use `.github/pull_request_template.md`. Rules:
 6. No filler: no "This PR…", no summary of the summary, no emoji lists, no tool advertising beyond the required attribution.
 7. Keep the description true. After new commits, update it in the same turn.
 
+## Order
+
+A PR that needs another PR first must say so, so it cannot merge too early (ADR 0023).
+
+- A chain of PRs that build on each other: use a stacked PR (`gh stack`, or open each PR against the branch below it). GitHub merges a stack bottom-up.
+- A PR that needs an independent PR: add a line `Depends on #<number>` to the description. The required `dependencies` check stays red until that PR is merged or closed. After it merges, update the branch to re-run the check.
+- Merge the release PR last, after the feature PRs that belong in the release. Its checks do not run, so nothing blocks it automatically.
+
 ## Size
 
 - Aim for under 400 changed lines. Split larger work into PRs that each pass checks alone.

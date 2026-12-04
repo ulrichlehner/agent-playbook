@@ -2,7 +2,8 @@
 
 ## Why
 
-<!-- 1-3 lines: the problem or goal. Link the OpenSpec change, issue or ADR. -->
+<!-- 1-3 lines: the problem or goal. Link the OpenSpec change, issue or ADR.
+     If another PR must merge first, add a line: Depends on #<number> -->
 
 ## What changes
 

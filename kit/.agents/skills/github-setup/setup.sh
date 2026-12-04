@@ -43,6 +43,10 @@ if [ -z "$CHECKS" ]; then
   if [ -n "$sha" ]; then
     CHECKS="$(gh api "repos/$REPO/commits/$sha/check-runs" --jq '[.check_runs[].name] | unique | join(",")')"
   fi
+  # PR order (ADR 0023): the dependencies check is always required when its workflow exists.
+  if [ -f .github/workflows/pr-dependencies.yml ]; then
+    case ",$CHECKS," in *,dependencies,*) ;; *) CHECKS="${CHECKS:+$CHECKS,}dependencies" ;; esac
+  fi
 fi
 
 checks_json=""

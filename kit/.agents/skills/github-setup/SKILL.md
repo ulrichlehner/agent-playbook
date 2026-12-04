@@ -15,7 +15,7 @@ One standard for every repo, so Conventional Commits, releases and agents work t
 | Squash commit | title = PR title, body = PR body | The PR description is kept in history. |
 | Branches | delete after merge, auto-merge on, update-branch button on | Less manual cleanup. |
 | Default branch ruleset | PR required, no force-push, no deletion, linear history, conversations resolved | Every change is reviewed and checked. |
-| Required checks | the CI checks that run on PRs | Red CI cannot merge. |
+| Required checks | the CI checks that run on PRs, plus `dependencies` | Red CI cannot merge. A PR cannot merge before the PRs it depends on (ADR 0023). |
 | Approvals | 0 for a solo repo, 1+ for a team | A solo developer cannot approve their own PR. |
 | Bypass | repository admins, through a PR only | PRs opened by GitHub Actions (release-please) do not trigger CI, so their checks never report. An admin can still merge them. |
 | Actions token | read-only by default, may create and approve PRs | Needed by release-please and the self-update. Workflows ask for write access explicitly. |
