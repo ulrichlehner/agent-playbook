@@ -65,11 +65,12 @@ Files listed in `.agents/playbook.lock` belong to the playbook and are replaced 
    - what was added, and what was merged into existing files,
    - the replaced rules, and what each migration changed,
    - Needs you: decisions you could not make.
-4. End your answer to the user with the closing block from the `communicate` skill.
+4. Put every open user action in "Needs you" in `.agents/STATUS.md` (merge this PR, decisions, secrets to add), so the agent reminds the user in later sessions.
+5. End your answer to the user with the closing block from the `communicate` skill. "Next" says who acts: usually "You: review and merge the PR."
 
 ## 9. GitHub setup (GitHub repos only)
 
 1. Run `./agent github-setup --dry-run` and show the user the plan (merge method, ruleset, required checks).
 2. Ask once: "Apply these GitHub settings?" Recommend yes.
 3. On yes, run `./agent github-setup --yes`. Report the result in one line.
-4. If it cannot run (no container runtime, no GitHub login), do not work around it. Add "run `./agent github-setup`" to Needs you in the PR.
+4. If it cannot run (no container runtime, no GitHub login), do not work around it. Add "run `./agent github-setup`" to Needs you in the PR and in `.agents/STATUS.md`.
