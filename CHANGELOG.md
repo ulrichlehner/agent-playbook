@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.22.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.21.1...v0.22.0) (2026-12-04)
+
+
+### Features
+
+* add maintenance standard (agents do the upgrade work, the user merges) ([#89](https://github.com/ulrichlehner/agent-playbook/issues/89)) ([76d47e8](https://github.com/ulrichlehner/agent-playbook/commit/76d47e82eaf588a4b798178c9290727adab1461e))
+
 ## [0.21.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.21.0...v0.21.1) (2026-12-04)
 
 
