@@ -20,3 +20,4 @@ The rules in `kit/AGENTS.md` also apply here. Read it first.
 1. Public repo. Never add emails, names, internal hostnames, tokens or private project details.
 2. Every new rule in the kit needs a reason. Prefer a check over a sentence.
 3. A change that alters a decision needs a new ADR that supersedes the old one.
+4. Simple for the user first (ADR 0027): automate by default, no manual steps or tool knowledge needed, ask only for real decisions.

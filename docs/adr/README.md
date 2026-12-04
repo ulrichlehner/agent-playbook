@@ -29,3 +29,5 @@ Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com
 | [0023](0023-pr-merge-order.md) | Enforce PR merge order with stacks and a dependency check | accepted |
 | [0024](0024-adopt-through-an-agent-guide.md) | Adopt the playbook through an agent guide | accepted |
 | [0025](0025-automatic-updates-in-projects.md) | Update projects automatically when they are in use | accepted |
+| [0026](0026-tidy-at-session-start.md) | Tidy local branches automatically at session start | accepted |
+| [0027](0027-simple-for-the-user.md) | Simple for the user first | accepted |

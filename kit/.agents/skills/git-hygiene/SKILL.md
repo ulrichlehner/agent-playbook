@@ -15,6 +15,10 @@ Local state must match reality: one branch per open PR, and `main` equal to `ori
 4. When no feature is in progress, the working copy is on `main` at `origin/main`.
 5. Never delete a branch with unpushed commits or uncommitted changes. `tidy` keeps them and says why. Tell the user.
 
+## Automatic
+
+`tidy.sh --quiet` runs at every session start: by the SessionStart hook in Claude Code (`.claude/settings.json`), and by `AGENTS.md` rule 12 in other harnesses. It prints only what changed. It needs only git, no container.
+
 ## What `./agent tidy` does
 
-Fetch with prune → leave a merged branch if the tree is clean → fast-forward `main` → delete local branches whose remote branch is gone → list what it kept. It works because GitHub deletes the remote branch after a merge (`github-setup` turns this on).
+Fetch with prune → leave a merged branch if the tree is clean → fast-forward `main` → delete local branches whose remote branch is gone, only if all their commits were pushed → list what it kept. It works because GitHub deletes the remote branch after a merge (`github-setup` turns this on).
