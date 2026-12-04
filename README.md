@@ -30,7 +30,7 @@ It installs, merges your existing instructions and opens a PR.
 curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
 ```
 
-Updates keep your edits. If you changed a playbook file, the new version is saved next to it as `<file>.playbook-new`, for you or your agent to merge. Updates come when you use the project: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). Options: [installer options](docs/helpers.md#installer-options).
+Playbook files are managed: updates replace them. Project facts and specific rules go above the playbook block in `AGENTS.md` or in your own skills. On a conflict, the playbook wins. Updates come when you use the project: your agent tells you, and a PR opens on the next push to main ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). Options: [installer options](docs/helpers.md#installer-options).
 
 ## How it works
 
@@ -56,7 +56,7 @@ Updates keep your edits. If you changed a playbook file, the new version is save
 | `.agents/skills/` | `communicate`, `verify`, `adr`, `pr`, `review-comments`, `status`, `orchestrate`, `retro`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
 | `.agents/roles/`, `.agents/models.yaml` | Sub-agent roles and model tiers. |
 | `.agents/STATUS.md`, `.agents/glossary.md` | Live overview; one term, one meaning. |
-| `.github/` | PR template, `Depends on #N` check, update workflow. |
+| `.github/` | PR template, `Depends on #N` check, playbook file check, update workflow. |
 | `docs/adr/`, `openspec/` | Your decisions and specs. |
 
 ## Optional helpers

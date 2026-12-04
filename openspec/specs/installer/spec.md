@@ -14,13 +14,13 @@ The installer SHALL run with no arguments and no dependencies besides a POSIX sh
 - **THEN** `AGENTS.md`, `.agents/` and `docs/adr/0000-template.md` exist
 - **AND** harness files exist for every detected harness, or for all three if none is detected
 
-### Requirement: Never overwrite user changes
-The installer SHALL NOT overwrite a file that the user changed after the last install.
+### Requirement: Managed files are replaced
+The installer SHALL replace every file listed in `.agents/playbook.lock` with the playbook version. Project-owned files (outside the lock) SHALL NOT be changed, except the playbook block in `AGENTS.md`.
 
 #### Scenario: User edited a managed file
 - **WHEN** a managed file differs from the checksum in `.agents/playbook.lock`
-- **THEN** the installer keeps the file and writes the new version to `<file>.playbook-new`
-- **AND** the report lists the file under "Needs you"
+- **THEN** the installer replaces it with the playbook version
+- **AND** the report lists the file and says where project rules belong
 
 #### Scenario: Existing AGENTS.md
 - **WHEN** `AGENTS.md` exists without the playbook block

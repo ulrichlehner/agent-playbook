@@ -15,9 +15,10 @@ The playbook improves from real corrections. Keep rules few and short.
    2. A skill change, if the behaviour belongs to one workflow.
    3. One line in AGENTS.md, only if every session needs it.
 3. Decide the scope:
-   - **Project only:** edit this project's files outside the `agent-playbook` block.
-   - **General:** it would help in any project. Write a short issue or PR text for the playbook repo
-     (`https://github.com/ulrichlehner/agent-playbook`) and give it to the user. Do not post it yourself.
+   - **Project only:** edit `AGENTS.md` above the `agent-playbook` block, or a project skill. Never edit files listed in `.agents/playbook.lock`.
+   - **General:** it would help in any project. Ask the user once: "Propose this to the playbook?" On yes, open an issue:
+     `gh issue create -R ulrichlehner/agent-playbook --title "<rule in one line>" --body "<problem, proposed change, reason>"`.
+     The repo is public: no project names, code, paths, people or data. Describe the general case only.
 4. Show the user the proposed change as a diff, with the reason in one line. Apply it after the user agrees.
 
 ## Limits

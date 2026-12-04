@@ -3,7 +3,7 @@
 #
 #   sh .agents/scripts/playbook-update.sh
 #
-# Writes GitHub Actions outputs: update=true|false, version, conflicts=true|false.
+# Writes GitHub Actions outputs: update=true|false, version.
 # Writes the PR body to $RUNNER_TEMP/playbook-update.md. Needs GH_TOKEN for the release lookup.
 set -eu
 
@@ -23,7 +23,7 @@ report="$(mktemp)"
 curl -fsSL "https://raw.githubusercontent.com/$REPO/$latest/install.sh" |
   AGENT_PLAYBOOK_REPO="$REPO" AGENT_PLAYBOOK_REF="$latest" AGENT_NO_INSTALL=1 sh -s -- --no-openspec --skip-workflows > "$report" 2>&1
 
-conflicts="$(find . -name '*.playbook-new' -not -path './.git/*' | sed 's|^\./||' | sort)"
+replaced="$(sed -n '/^Replaced hand edits/,/^[^ ]/p' "$report" | grep '^  - ' || true)"
 skipped="$(sed -n '/^Skipped workflow files/,/^---/p' "$report" | grep '^  - ' || true)"
 notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed 's/^#/###/' || true)"
 
@@ -41,11 +41,9 @@ notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed
   echo
   echo "---"
   echo "Result:    the playbook files match $latest."
-  if [ -n "$conflicts" ]; then
-    echo "<!-- conflicts -->"
-    echo "Needs you: merge each file with its \`.playbook-new\` copy, then delete the copy. Or ask your agent: \"resolve the .playbook-new files\"."
-    printf '%s\n' "$conflicts" | sed 's/^/           - /'
-    echo "<!-- /conflicts -->"
+  if [ -n "$replaced" ]; then
+    echo "Note:      these playbook files had hand edits, now replaced (see the diff). Project rules belong above the playbook block in AGENTS.md or in your own skill:"
+    printf '%s\n' "$replaced" | sed 's/^  - /           - /'
   fi
   if [ -n "$skipped" ]; then
     echo "Needs you: workflow files were not changed (the Actions token cannot). Run the installer once by hand to update them:"
@@ -54,4 +52,4 @@ notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed
   echo "Next:      merge. The next push to the default branch checks for a newer release."
 } > "$body"
 
-{ echo "update=true"; echo "version=$latest"; [ -n "$conflicts" ] && echo "conflicts=true" || echo "conflicts=false"; } >> "$out"
+{ echo "update=true"; echo "version=$latest"; } >> "$out"

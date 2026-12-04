@@ -12,7 +12,8 @@
 #
 # Environment: AGENT_PLAYBOOK_REPO (default ulrichlehner/agent-playbook), AGENT_PLAYBOOK_REF (default main).
 #
-# Safety: never overwrites a file you changed. A changed file gets a `<file>.playbook-new` copy instead.
+# Managed files (listed in .agents/playbook.lock) are always replaced with the playbook version (ADR 0028).
+# Put project rules outside the playbook block in AGENTS.md, or in your own skills. Hand edits are reported.
 
 set -eu
 
@@ -35,7 +36,7 @@ while [ $# -gt 0 ]; do
 done
 
 say() { printf '%s\n' "$*"; }
-ADDED=""; UPDATED=""; CONFLICTS=""; NOTES=""; SKIPPED=""; LAUNCHER="./agent"
+ADDED=""; UPDATED=""; REPLACED=""; NOTES=""; SKIPPED=""; LAUNCHER="./agent"
 add_to() { eval "$1=\"\${$1}  - $2
 \""; }
 
@@ -66,7 +67,7 @@ NEWLOCK="$TMP/playbook.lock"
 locked_sha() { [ -f "$LOCK" ] && awk -v p="$1" '$2==p {print $1}' "$LOCK" || true; }
 
 # install_file <source file> <path relative to target>
-# Copies if missing. Updates if the user did not change it since the last install. Else writes .playbook-new.
+# Copies if missing, else replaces. A hand edit (file differs from the lock) is replaced too, and reported.
 install_file() {
   src="$1"; rel="$2"; dest="$TARGET/$rel"
   # The launcher name can collide with a project folder called "agent": then install it as agent.sh.
@@ -91,9 +92,7 @@ install_file() {
   elif [ "$(locked_sha "$rel")" = "$(sha "$dest")" ]; then
     cp "$src" "$dest"; add_to UPDATED "$rel"
   else
-    cp "$src" "$dest.playbook-new"; add_to CONFLICTS "$rel (you changed it; new version in $rel.playbook-new)"
-    old="$(locked_sha "$rel")"; [ -n "$old" ] && printf '%s %s\n' "$old" "$rel" >> "$NEWLOCK"
-    return 0
+    cp "$src" "$dest"; add_to REPLACED "$rel"
   fi
   printf '%s %s\n' "$(sha "$dest")" "$rel" >> "$NEWLOCK"
 }
@@ -132,9 +131,7 @@ if has claude && [ -f "$SETTINGS" ] && ! grep -q 'git-hygiene/tidy.sh' "$SETTING
   if command -v jq >/dev/null 2>&1 && jq -s '.[0] * {hooks: ((.[0].hooks // {}) + {SessionStart: ((.[0].hooks.SessionStart // []) + .[1].hooks.SessionStart)})}' \
       "$SETTINGS" "$KIT/.claude/settings.json" > "$TMP/settings.json" 2>/dev/null; then
     cp "$TMP/settings.json" "$SETTINGS"; add_to UPDATED ".claude/settings.json (session-start hook added)"
-  else
-    cp "$KIT/.claude/settings.json" "$SETTINGS.playbook-new"; add_to CONFLICTS ".claude/settings.json (add the SessionStart hook from .claude/settings.json.playbook-new)"
-  fi
+  fi  # Without jq, AGENTS.md rule 12 runs tidy at session start instead.
 fi
 
 # ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
@@ -251,10 +248,9 @@ say "agent-playbook $VERSION installed for: $(printf '%s' "$HARNESSES" | sed 's/
 [ -n "$NOTES" ] && { say "Notes:"; printf '%s' "$NOTES"; }
 [ -n "$SKIPPED" ] && { say "Skipped workflow files (update them with a normal install):"; printf '%s' "$SKIPPED"; }
 say "---"
-if [ -n "$CONFLICTS" ]; then
-  say "Needs you: merge these files by hand, then delete the .playbook-new copy:"; printf '%s' "$CONFLICTS"
-else
-  say "Needs you: nothing."
+if [ -n "$REPLACED" ]; then
+  say "Replaced hand edits in playbook files (see 'git diff'). Move project rules above the playbook block in AGENTS.md or into your own skill:"; printf '%s' "$REPLACED"
 fi
+say "Needs you: nothing."
 [ -n "$SETUP_HINT" ] && say "$SETUP_HINT"
 say "Next: review with 'git diff', commit, then run ./agent to start Claude Code in the sandbox (./agent codex, ./agent opencode). Ask it: \"where are we?\""

@@ -15,7 +15,7 @@ Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com
 | [0009](0009-visual-output.md) | Prefer diagrams and HTML when they carry the point | accepted |
 | [0010](0010-prove-done-enforce-with-checks.md) | Prove done with checks; enforce rules with tools | accepted |
 | [0011](0011-self-maintenance-via-prs.md) | Self-maintain through scheduled PRs | accepted |
-| [0012](0012-installer-never-overwrites.md) | Installer never overwrites user changes | accepted |
+| [0012](0012-installer-never-overwrites.md) | Installer never overwrites user changes | superseded by [0028](0028-managed-playbook-files.md) |
 | [0013](0013-public-repo-privacy-scan.md) | Scan for private data before every merge | accepted |
 | [0014](0014-protect-human-attention.md) | Protect human attention: one live status, minimal interrupts | accepted |
 | [0015](0015-mit-license.md) | License under MIT | accepted |
@@ -31,3 +31,4 @@ Architecture Decision Records for the playbook, in [MADR 4.0](https://github.com
 | [0025](0025-automatic-updates-in-projects.md) | Update projects automatically when they are in use | accepted |
 | [0026](0026-tidy-at-session-start.md) | Tidy local branches automatically at session start | accepted |
 | [0027](0027-simple-for-the-user.md) | Simple for the user first | accepted |
+| [0028](0028-managed-playbook-files.md) | Playbook files are managed; lessons go upstream | accepted |
