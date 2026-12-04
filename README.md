@@ -16,13 +16,19 @@ A playbook that instructs your coding agent how to work: plan changes as specs, 
 
 ## Install
 
-In the root of a new or existing project:
+**Existing project:** ask your agent (Claude Code, Codex, opencode). It installs, merges your existing instructions and conventions, and opens a PR:
+
+```text
+Adopt the playbook from https://github.com/ulrichlehner/agent-playbook/blob/main/ADOPT.md
+```
+
+**New project, or by hand:** run this in the project root:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
 ```
 
-That is all. The installer:
+The installer:
 
 - detects your harnesses (or sets up all three),
 - adds a short block to your `AGENTS.md`, or creates one,
