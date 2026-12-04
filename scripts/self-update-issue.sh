@@ -22,7 +22,10 @@ body="Weekly self-update check, $today.
 
 Follow \`docs/maintenance.md\` exactly. Open a PR only if the kit needs a change. If nothing needs to change, comment \"No change needed\" and close this issue.
 
-To start: assign this issue to a coding agent (Copilot, Claude or Codex) in the Assignees menu. Claude and Codex need a paid Copilot plan with the partner agent turned on."
+To start, pick one:
+
+- Assign this issue to Copilot, Claude or Codex in the Assignees menu. These agents appear there only with a paid GitHub Copilot plan that has the coding agent turned on (Claude and Codex: also the partner agent, in your Copilot settings).
+- No Copilot plan: add the repository secret \`CLAUDE_CODE_OAUTH_TOKEN\` (run \`claude setup-token\`, uses your Claude plan), then run the self-update workflow again. Or ask your own agent to follow \`docs/maintenance.md\`."
 
 num="$(gh api "repos/$repo/issues" -f title="chore: weekly self-update check ($today)" -f body="$body" -f "labels[]=$label" --jq .number)"
 
