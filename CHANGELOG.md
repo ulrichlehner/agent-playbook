@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.21.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.20.0...v0.21.0) (2026-12-04)
+
+
+### Features
+
+* keep every CI job a required check, for any language ([#83](https://github.com/ulrichlehner/agent-playbook/issues/83)) ([09105e5](https://github.com/ulrichlehner/agent-playbook/commit/09105e54bf0cc750e657ad7bc4918598dc1aa23f))
+
 ## [0.20.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.19.0...v0.20.0) (2026-12-04)
 
 
