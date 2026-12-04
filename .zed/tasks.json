@@ -2,5 +2,6 @@
 [
   { "label": "Check", "command": "sh scripts/check.sh" },
   { "label": "Secret scan", "command": "sh .agents/scripts/secret-scan.sh" },
-  { "label": "Docs check", "command": "sh .agents/scripts/docs-check.sh" }
+  { "label": "Docs check", "command": "sh .agents/scripts/docs-check.sh" },
+  { "label": "Build brand assets", "command": "sh brand/build.sh" }
 ]

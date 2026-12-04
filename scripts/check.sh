@@ -8,7 +8,7 @@ bad() { printf 'FAIL  %s\n' "$1"; fail=1; }
 
 # 1. Shell scripts
 if command -v shellcheck >/dev/null 2>&1; then
-  if shellcheck install.sh scripts/*.sh kit/agent kit/.agents/skills/*/*.sh kit/.agents/scripts/*.sh; then ok "shellcheck"; else bad "shellcheck"; fi
+  if shellcheck install.sh scripts/*.sh brand/build.sh kit/agent kit/.agents/skills/*/*.sh kit/.agents/scripts/*.sh; then ok "shellcheck"; else bad "shellcheck"; fi
 else
   printf 'skip  shellcheck (not installed)\n'
 fi
@@ -137,5 +137,12 @@ tar -cf - --exclude=.git . | tar -xf - -C "$dog"
 #    Dependabot bumps the sandbox pins in kit/ only (ADR 0036), so .agents/sandbox/ may lag until the next install.
 drift=$(cd "$dog" && { git diff -I '^version ' -I ' \.agents/sandbox/' | sed -n 's|^diff --git a/\(.*\) b/.*|\1|p' | { grep -v '^\.agents/sandbox/' || true; }; git ls-files --others --exclude-standard; })
 if [ -z "$drift" ]; then ok "dogfood: repo matches its own kit"; else bad "dogfood: run 'sh install.sh --no-openspec' and commit:"; printf '%s\n' "$drift" | sed 's/^/  - /'; fi
+
+# 10. Brand assets: everything in docs/assets/ is built from brand/logo.svg. Fix with: sh brand/build.sh
+if python3 -c 'import venv' >/dev/null 2>&1; then
+  if out=$(sh brand/build.sh --check 2>&1); then ok "brand assets match brand/logo.svg"; else bad "brand assets:"; printf '%s\n' "$out" | sed 's/^/  /'; fi
+else
+  printf 'skip  brand assets (python3 with venv not installed)\n'
+fi
 
 exit "$fail"
