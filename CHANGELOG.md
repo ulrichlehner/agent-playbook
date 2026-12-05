@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.26.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.25.1...v0.26.0) (2026-12-05)
+
+
+### Features
+
+* **guides:** add UX rules and UI pitfalls from real projects ([#103](https://github.com/ulrichlehner/agent-playbook/issues/103)) ([ea04672](https://github.com/ulrichlehner/agent-playbook/commit/ea046725cb34fce7b8ccdf4b425d460d41ac69d3))
+
+
+### Bug Fixes
+
+* find red main, stale status and unfinished update PRs at session start ([#102](https://github.com/ulrichlehner/agent-playbook/issues/102)) ([12a1497](https://github.com/ulrichlehner/agent-playbook/commit/12a14975891ad0101be94c5d53113bbac1b47cc3))
+* **github-setup:** reuse an existing GitHub login and skip the automerge helper check ([#105](https://github.com/ulrichlehner/agent-playbook/issues/105)) ([a07e340](https://github.com/ulrichlehner/agent-playbook/commit/a07e340c559d7883e2bc6c059b9fda17aeb1bf87))
+
 ## [0.25.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.25.0...v0.25.1) (2026-12-05)
 
 
