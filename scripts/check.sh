@@ -146,7 +146,10 @@ fi
 g() { (cd "$tmp" && sh .agents/scripts/guides.sh "$@"); }
 gfail=""
 g --set maintain open
-[ "$(g --open | grep -c .)" = "$(grep -c '^## ' kit/.agents/guides.md)" ] || gfail="$gfail open-list"
+[ "$(g --open | grep -c .)" = "$(( $(grep -c '^## ' kit/.agents/guides.md) - $(g | grep -c '(adopted)') ))" ] || gfail="$gfail open-list"
+(cd "$tmp" && printf '## Tests\n' >> AGENTS.md && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'already meets them: testing' || gfail="$gfail keep-met"
+g --open | grep -q '^- testing' && gfail="$gfail met-still-offered"
+(cd "$tmp" && git checkout -q AGENTS.md); g --set testing open
 (cd "$tmp" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'Optional guides not chosen yet' || gfail="$gfail session-start-offer"
 g --check >/dev/null || gfail="$gfail check-with-none-adopted"
 g --set ui-design declined && g --set testing adopted
