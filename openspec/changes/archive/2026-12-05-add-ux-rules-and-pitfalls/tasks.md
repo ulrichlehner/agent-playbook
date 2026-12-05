@@ -1,0 +1,3 @@
+- [x] 1 ui-design: ux.md, pitfalls.md, checklist and Verify
+- [x] 2 dev-tooling pitfalls, git-hygiene repo size, pr end state, maintain drift
+- [x] 3 Spec update, dogfood install
