@@ -20,7 +20,7 @@ std="$(printf '%s\n' "$changed" | grep -E '^kit/(AGENTS\.md|\.agents/skills/[^/]
 [ -z "$std" ] && exit 0
 added="$(git diff --name-only --diff-filter=A "$base"...HEAD -- 'kit/.agents/migrations/' || true)"
 [ -n "$added" ] && exit 0
-printf '%s\n' "$body" | grep -qiE '^Migration: none' && exit 0
+printf '%s\n' "$body" | grep -qiE '^(- )?(\*\*)?Migration:(\*\*)? none' && exit 0
 echo "This PR changes a playbook standard:"
 printf '%s\n' "$std" | sed 's/^/  - /'
 echo "Add kit/.agents/migrations/NNNN-<name>.md so adopted projects follow (migrate skill),"

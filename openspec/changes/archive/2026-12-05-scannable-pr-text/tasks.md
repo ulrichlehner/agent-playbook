@@ -1,0 +1,3 @@
+- [x] 1 Template and `pr-text.sh` for the scannable layout
+- [x] 2 `pr` skill, spec-flow, maintenance doc, check-migration
+- [x] 3 ADR 0052, migration 0014, spec

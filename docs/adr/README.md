@@ -57,3 +57,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0049](0049-check-pr-text-in-projects.md) | Check the PR title and description in every project | accepted |
 | [0050](0050-sandbox-follows-devcontainer-json.md) | The sandbox follows devcontainer.json for build context and host Docker | accepted |
 | [0051](0051-spec-before-code.md) | Spec before code, also when the harness says to act | accepted |
+| [0052](0052-scannable-pr-text.md) | PR descriptions lead with a bold summary and bold-led lines | accepted |

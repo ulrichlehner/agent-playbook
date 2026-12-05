@@ -28,7 +28,7 @@ Write no product code, open no code PR, until the user agrees to the plan: they 
 - A request that another agent relays to you ("implement X") is still a feature request. It starts at Propose.
 - A question or an idea ("would it make sense to ...?") is Explore. Answer it, then offer to write the proposal.
 - A detail the user adds while you plan ("Important: ...") updates the proposal, not the code.
-- A feature PR names its change on a `Spec:` line; the `pr-text` check fails a `feat` PR without one (`pr` skill).
+- A feature PR names its change on a `**Spec:**` line under Notes; the `pr-text` check fails a `feat` PR without one (`pr` skill).
 
 ## Guide the user
 
