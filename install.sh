@@ -248,6 +248,9 @@ GUIDES="$(awk '$1=="guide"' "$LOCK" 2>/dev/null | sort -k2,2 || true)"
   sort -k2 "$NEWLOCK"
 } > "$LOCK"
 PENDING="$(cd "$TARGET" && sh .agents/skills/migrate/migrate.sh | wc -l | tr -d ' ')"
+# Guides the project already meets are kept, so an update never asks about what is already there (ADR 0047).
+KEPT="$(cd "$TARGET" && sh .agents/scripts/guides.sh --keep-met | sed 's/^- //' | paste -sd, - | sed 's/,/, /g' || true)"
+[ -n "$KEPT" ] && add_to NOTES "Guides kept because the project already meets them: $KEPT"
 OPEN_GUIDES="$(cd "$TARGET" && sh .agents/scripts/guides.sh --open | grep -c . || true)"
 
 say ""
