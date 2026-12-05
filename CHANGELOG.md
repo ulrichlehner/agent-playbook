@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.30.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.29.2...v0.30.0) (2026-12-05)
+
+
+### Features
+
+* **agent:** follow devcontainer.json build context and host Docker ([#120](https://github.com/ulrichlehner/agent-playbook/issues/120)) ([5cad6be](https://github.com/ulrichlehner/agent-playbook/commit/5cad6be68b2f93a32b65e487b551eddedbfc616c))
+
 ## [0.29.2](https://github.com/ulrichlehner/agent-playbook/compare/v0.29.1...v0.29.2) (2026-12-05)
 
 
