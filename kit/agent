@@ -114,7 +114,17 @@ build_image() {
 }
 
 # ---------- run ----------
+# The login volume keeps the owner of the run that created it: an older image, a dev container that remapped
+# its user later, or another host user. Hand it to this user, as root, before the agent writes its logins there.
+own_home() {
+  uid="$(id -u)"; gid="$(id -g)"
+  "$RUNTIME" run --rm --user 0 -v "$HOME_VOLUME:/home/node" "$IMAGE" sh -c \
+    "find /home/node -xdev ! -user $uid -print -quit | grep -q . && chown -R $uid:$gid /home/node || true" \
+    >/dev/null 2>&1 || true
+}
+
 run() {
+  own_home
   tty_flags="-i"; [ -t 0 ] && [ -t 1 ] && tty_flags="-it"
   env_flags=""
   for v in $PASS_ENV; do
