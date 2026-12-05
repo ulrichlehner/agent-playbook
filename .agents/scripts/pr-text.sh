@@ -6,7 +6,9 @@
 # Title: a Conventional Commit, at most 72 characters (it becomes the squash commit).
 # Body: the sections of .github/pull_request_template.md, each filled in:
 # "## Why", "## What changes", "## Checks", and the closing lines "Result:" and "Next:".
-# HTML comments (the template's hints) do not count as content. Exit 1 with one line per problem.
+# HTML comments (the template's hints) do not count as content.
+# Short and plain, like a reply (communicate skill): Why max 3 lines and 60 words; What changes max 7
+# one-line bullets of max 25 words; Checks lines max 25 words; max 30 lines in all. Exit 1 with one line per problem.
 set -eu
 title="${PR_TITLE:-}"
 types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
@@ -39,6 +41,29 @@ for h in "Why" "What changes" "Checks"; do
   elif ! section "$h" | grep -q '[[:alnum:]]'; then bad "section '## $h' is empty"
   fi
 done
+# Short enough to take in at once (communicate skill). Lines inside <details> and the
+# "Depends on" and "Migration:" lines do not count. Limits: see the header.
+limits="$(printf '%s\n' "$body" | awk '
+  function words(s,  a) { return split(s, a, /[ \t]+/) - (s ~ /^[ \t]/) }
+  /<details/ { d = 1 } /<\/details>/ { d = 0; next } d { next }
+  /^## / { sec = substr($0, 4); on = 1; next }
+  /^---[ \t]*$/ { sec = "" ; next }
+  /^Next:/ { on = 0 }
+  !on || /^[ \t]*$/ || /^(Depends on|Migration:)/ { next }
+  { total++ }
+  sec == "Why" { why++; ww += words($0) }
+  sec == "What changes" && /^[-*] / { nb++; if (words($0) > 26) print "a bullet under What changes has " words($0) - 1 " words (max 25): " substr($0, 1, 50) "..." }
+  sec == "What changes" && !/^[-*] / && !/^Risk:/ { print "What changes: use one-line bullets, not paragraphs: " substr($0, 1, 50) "..." }
+  sec == "Checks" && words($0) > 26 { print "a line under Checks has " words($0) - 1 " words (max 25): " substr($0, 1, 50) "..." }
+  END {
+    if (why > 3) print "Why has " why " lines (max 3)"
+    if (ww > 60) print "Why has " ww " words (max 60)"
+    if (nb > 7) print "What changes has " nb " bullets (max 7)"
+    if (total > 30) print "the description has " total " lines (max 30; move details into <details> or a file)"
+  }')"
+[ -z "$limits" ] || while IFS= read -r l; do bad "$l"; done <<EOT
+$limits
+EOT
 for k in "Result" "Next"; do
   printf '%s\n' "$body" | grep -Eq "^$k:[[:space:]]*[^[:space:]]" || bad "closing line '$k:' is missing or empty"
 done
