@@ -1,4 +1,4 @@
-version 0.25.1
+version 0.26.0
 harness claude codex
 migrated 0011
 guide ci-speed adopted
@@ -40,7 +40,7 @@ c9370a7b3cbaf244f379dc5764963e50daba11883cf7d11f3532d6bceb48a6f2 .agents/scripts
 6a9cd7e54a50da17bd796ed1aeed2b7f097672411c3f29b28a20600d27cb11e7 .agents/skills/dev-tooling/templates/vscode/tasks.json
 091561741df6c64757f04b8472c011b273fb1bda3bef91553baf0b2d3c74d1fa .agents/skills/dev-tooling/templates/zed/debug.json
 a2f078b751f419cb513c9de0eb4315c12bca5efb69b516ca2fa7653dc24ad442 .agents/skills/dev-tooling/templates/zed/tasks.json
-8221e1b87fe460677ed97ce305c177a8acaf9e1e7ae1962eb641dde0ee63af8a .agents/skills/git-hygiene/SKILL.md
+543d8ad32b57a6c7b72c249cc1785fa083ab6b6fd7f50e74d20ca44caf232e8e .agents/skills/git-hygiene/SKILL.md
 bd432282e8b718b21ad12660e88525f9b466bdeea19fe9819db1d5a09f2bf5c3 .agents/skills/git-hygiene/tidy.sh
 2738f3747a9f0f12bcf1fb19330bb911614998f53ee34a19432cfb71a928b0af .agents/skills/github-setup/SKILL.md
 79c07bc1fdaf8f75194309333632c16c8cac80a5ee35ee735012cc77e79cfb79 .agents/skills/github-setup/setup.sh
@@ -56,11 +56,11 @@ e1035ac17e586e6443b88ff9f65ceaa3bf71daf8bf5faf4dcb8a80478b0e0933 .agents/skills/
 b91a0588a7044f8a556c1817e787edd57212ac2aaa9b7c1c3a3d3fc994a39985 .agents/skills/spec-flow/SKILL.md
 e2f4aec5de97c8c8c81ffeb28138c0d7f306aa1e960cf3c742840ce0c796adba .agents/skills/status/SKILL.md
 8bc87c815ec0bce2c1f3503067c5b89f8716cb473b3800bd4f65b423de35a3ca .agents/skills/testing/SKILL.md
-c926eec2d2c817802b122a67a50c52ff79f213a9d44e7912602db1cbcf338e0e .agents/skills/ui-design/SKILL.md
+52ec9271008b207cd0e7b0d30fefcd0c43288a0bcfb5daad3252de79d0001b9e .agents/skills/ui-design/SKILL.md
 d3695071519cc412e856eabd6828292f3f61694b145150b34091e013d94ff55e .agents/skills/ui-design/checklist.md
 43358a97a5ad062e875e737d1c5a1459a43a9680b7204bf7c18eb9743c72e0c3 .agents/skills/ui-design/literals.sh
-f7684d1e8fb9321b56bc98a4f718c300d391368790327a9b6ac091809fd7c74c .agents/skills/ui-design/pitfalls.md
-e97f4fc3a1cb11525244887eaec54c7aa9d94b3a21bca0c71c95bc39403f6d55 .agents/skills/ui-design/ux.md
+b7e2050ae507477d3e0ffd77d51e5dee8d133268cd5ad0adfee4fea56f612abe .agents/skills/ui-design/pitfalls.md
+9be725b0cec79b5f02e972db7c977fbbc9411ffac9297a1656fcd3ac6f25df25 .agents/skills/ui-design/ux.md
 4e858d02213776a4d5f452120640db59c8abe4208375c28105443da54ca17411 .agents/skills/verify/SKILL.md
 1087260afa960215b96aa4af701c8d87875e9ae4d3354619b2adf67a4e22ada7 .agents/skills/write-docs/SKILL.md
 240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d .devcontainer/.history/.gitignore

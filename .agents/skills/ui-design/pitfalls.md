@@ -31,6 +31,7 @@ Traps that shipped in real projects and passed review. Each has the symptom and 
 - **A filter on the parent of an animated element** recomputes the filter on every frame. Put the filter on the animated element itself.
 - **Animating `border-radius`, `clip-path` or a filter** on a photo repaints it every frame and stutters on phones. Animate opacity and transforms only; use `steps()` for a slow morph.
 - **Scroll effects driven by script lag behind the finger** (seen as jitter on iOS). Use scroll-driven animations where supported; keep the script as a fallback. Write `animation-timeline` as a longhand: a minifier can fold it into a shorthand that browsers reject.
+- **A title that writes itself letter by letter between lines that already settled** reads as a broken page. Let the split text lead its group, with what follows waiting until it has arrived, or reveal the group as a whole without the split.
 - **Per-index stagger delays in markup** also stagger items that arrive one at a time. Stagger each batch that enters together, in script, capped at a few steps.
 - **A load animation that jumps.** An animation started during parsing runs before the first paint and loses its start. Start it two animation frames after fonts are ready, with a timeout fallback.
 - **A photo that pops in halfway through its reveal.** Wait for the image to decode (capped) before its reveal; never hold text back for images.
