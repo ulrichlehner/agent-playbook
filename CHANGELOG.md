@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.25.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.24.0...v0.25.0) (2026-12-05)
+
+
+### ⚠ BREAKING CHANGES
+
+* small core plus optional guides, offered until decided ([#98](https://github.com/ulrichlehner/agent-playbook/issues/98))
+
+### Features
+
+* small core plus optional guides, offered until decided ([#98](https://github.com/ulrichlehner/agent-playbook/issues/98)) ([3d7076d](https://github.com/ulrichlehner/agent-playbook/commit/3d7076dbf2bd57096cdc1e699ad95083f07502c0))
+
 ## [0.24.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.23.0...v0.24.0) (2026-12-05)
 
 
