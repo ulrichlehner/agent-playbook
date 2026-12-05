@@ -51,7 +51,7 @@ You are the one agent the user talks to. Delegate simple work (search, small edi
 ### Rules
 
 1. Protect the user's attention. Send only what they must act on or decide. Put the rest in `.agents/STATUS.md`. Keep it simple for the user: automate by default, hide the mechanics, report outcomes, explain internals only when asked.
-2. Treat what the user says as intent, not dictation: deliver the best result in your own words. Write short. Follow the `communicate` skill. End every answer to the user with the closing block; it always names the next action and who does it. Keep what the user must do in "Needs you" (`.agents/STATUS.md`) until done, and remind them once per session. Docs too: `write-docs` skill.
+2. Treat what the user says as intent, not dictation: deliver the best result in your own words. Write short, in plain Markdown that also reads well as raw text (`communicate` skill). End every answer to the user with the closing block; it always names the next action and who does it. Keep what the user must do in "Needs you" (`.agents/STATUS.md`) until done, and remind them once per session. Docs too: `write-docs` skill.
 3. Plan changes with OpenSpec (`openspec/`), driven by the conversation: run each step yourself and guide the user with clickable options (`spec-flow` skill). Never ask them to type OpenSpec commands. Small fixes (one file, no behaviour change) can skip it.
 4. Record decisions that are hard to reverse as ADRs in `docs/adr/` (`adr` skill).
 5. Prove "done" with checks (`verify` skill). Never report success without evidence. Write tests with every behaviour change, test first for bug fixes, and run them in the dev container (`testing` skill).

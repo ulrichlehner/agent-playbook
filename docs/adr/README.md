@@ -13,7 +13,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0005](0005-use-upstream-openspec.md) | Use upstream OpenSpec for changes | accepted |
 | [0006](0006-single-orchestrator.md) | One orchestrator talks to the user | superseded by [0032](0032-delegate-without-roles.md) |
 | [0007](0007-route-by-model-tier.md) | Route work by model tier, not model name | superseded by [0032](0032-delegate-without-roles.md) |
-| [0008](0008-simplified-technical-english.md) | Write in simplified technical English with a closing block | accepted |
+| [0008](0008-simplified-technical-english.md) | Write in simplified technical English with a closing block | accepted, closing block format superseded by [0046](0046-replies-render-everywhere.md) |
 | [0009](0009-visual-output.md) | Prefer diagrams and HTML when they carry the point | accepted |
 | [0010](0010-prove-done-enforce-with-checks.md) | Prove done with checks; enforce rules with tools | accepted |
 | [0011](0011-self-maintenance-via-prs.md) | Self-maintain through scheduled PRs | accepted |
@@ -51,3 +51,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0043](0043-ui-design-standard.md) | UI design standard: tokens first, measured accessibility, no silent visual change | accepted |
 | [0044](0044-maintenance-standard.md) | Maintenance standard: agents do the upgrade work, the user merges | accepted |
 | [0045](0045-ci-speed-standard.md) | CI speed standard: fast by default, watched over time | accepted |
+| [0046](0046-replies-render-everywhere.md) | Replies that render well in every harness, with one closing block | accepted |

@@ -129,6 +129,14 @@ else
   bad "ci-speed: $out / budget $budget / $lint"
 fi
 
+# 8g. communicate: reply-check.sh fails the dense sample reply and passes the rewritten one (ADR 0046).
+rc=kit/.agents/skills/communicate/reply-check.sh
+if ! sh "$rc" evals/replies/before-propose.md >/dev/null && sh "$rc" < evals/replies/after-propose.md; then
+  ok "communicate: reply-check.sh"
+else
+  bad "communicate: reply-check.sh"
+fi
+
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
 dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT

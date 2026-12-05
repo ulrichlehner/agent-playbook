@@ -27,13 +27,14 @@ Instructions and skills that make your coding agent work well. It is not a new t
 | **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
 | **One voice** | Only the main agent talks to you. Cheaper sub-agents do simple work. |
 
-Every answer ends with the same short block:
+Every answer starts with the result and ends with the same short block. It reads well in a desktop app and in a plain terminal:
 
 ```text
-Result:    what is true now
-Needs you: 1. decision or action, with a recommendation
-Next:      what happens next, and who does it
-Links:     PR, file, diagram
+---
+
+- **Needs you:** decision or action, with a recommendation
+- **Next:** what happens next, and who does it
+- **Links:** PR, file, diagram
 ```
 
 ## Quick start
