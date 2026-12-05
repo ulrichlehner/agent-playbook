@@ -12,7 +12,8 @@
 # A feature (feat, or a breaking "!") needs a line "**Spec:** openspec/changes/<name>" or "**Spec:** none - <reason>":
 # no feature code before its OpenSpec proposal (spec-flow skill, ADR 0051).
 # Short and plain, like a reply (communicate skill): summary lines and bullets max 25 words; Why max 3 lines
-# and 60 words; What changes max 7 bullets; max 30 lines before the footer. Exit 1 with one line per problem.
+# and 60 words; What changes max 7 bullets; max 30 lines before the footer. No em-dash or spaced en-dash outside
+# code (write-docs skill, "Sound human", ADR 0054). Exit 1 with one line per problem.
 set -eu
 title="${PR_TITLE:-}"
 types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
@@ -77,6 +78,12 @@ if printf '%s\n' "$title" | grep -Eq "^(feat(\(|!|:)|[a-z]+(\([^)]*\))?!:)"; the
   printf '%s\n' "$body" | grep -Eq '^(- )?(\*\*)?Spec:(\*\*)?.*(openspec/changes/[A-Za-z0-9._/-]+|none - [^[:space:]])' \
     || bad "a feature PR needs a line '**Spec:** openspec/changes/<name>' (its OpenSpec change) or '**Spec:** none - <reason>'"
 fi
+# Dashes (ADR 0054): no em-dash, no en-dash with spaces, outside code blocks and inline code.
+dash="$(printf '%s\n%s\n' "$title" "$body" | awk -v em="$(printf '\342\200\224')" -v en="$(printf '\342\200\223')" '
+  /^```/ { code = !code; next } code { next }
+  { line = $0; gsub(/`[^`]*`/, "x", line) }
+  index(line, em) || index(line, " " en " ") { print substr($0, 1, 50) "..."; exit }')"
+[ -z "$dash" ] || bad "em-dash or spaced en-dash: $dash (use a period, comma, colon or parentheses)"
 # The summary comes first: before "## Why".
 summary="$(printf '%s\n' "$body" | awk '/^## /{exit} {print}')"
 for k in "Result" "Next"; do

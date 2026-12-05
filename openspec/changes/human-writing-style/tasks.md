@@ -1,0 +1,4 @@
+- [x] 1 `write-docs` "Sound human" section; pointers in `communicate` and `pr`
+- [x] 2 Dash check in `docs-check.sh` and `pr-text.sh`
+- [x] 3 ADR 0054, ADR index, migration 0015
+- [x] 4 Install into this repo, run `scripts/check.sh`
