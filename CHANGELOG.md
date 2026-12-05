@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.29.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.28.0...v0.29.0) (2026-12-05)
+
+
+### Features
+
+* **pr:** keep PR descriptions short and plain like a reply ([#114](https://github.com/ulrichlehner/agent-playbook/issues/114)) ([3243c47](https://github.com/ulrichlehner/agent-playbook/commit/3243c47d399dee3dbc165f9d631de326f3c9b0de))
+
+
+### Bug Fixes
+
+* **agent:** hand the login volume to the host user before each run ([#113](https://github.com/ulrichlehner/agent-playbook/issues/113)) ([cf3f456](https://github.com/ulrichlehner/agent-playbook/commit/cf3f45612c5da129fafc3dfcc6f470ac47f243a5))
+
 ## [0.28.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.27.0...v0.28.0) (2026-12-05)
 
 
