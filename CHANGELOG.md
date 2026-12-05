@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.33.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.32.0...v0.33.0) (2026-12-05)
+
+
+### Features
+
+* **write-docs:** make text for people sound human and check dashes ([#128](https://github.com/ulrichlehner/agent-playbook/issues/128)) ([fd75540](https://github.com/ulrichlehner/agent-playbook/commit/fd755408b961c3f1f9fa87a1fc712609b83c7c6f))
+
 ## [0.32.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.31.0...v0.32.0) (2026-12-05)
 
 
