@@ -23,6 +23,7 @@ The user talks to you; they do not dictate. Find the intent behind their words a
 4. Use one word for one meaning. Use the terms in `.agents/glossary.md`.
 5. Do not repeat what the user said. Do not describe your process. No praise, no filler.
 6. Write only what is new since your last message.
+7. Sound human: no em-dashes, filler, stock LLM words or staged contrasts (`write-docs` skill, "Sound human").
 
 ## Format that renders everywhere
 
