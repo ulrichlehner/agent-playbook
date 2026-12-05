@@ -1,0 +1,29 @@
+# This repo only: commit subjects (ADR 0017) and a migration for changed standards (ADR 0030).
+# The PR title and description are checked by pr-text, installed from kit/.
+# Separate from ci, so an edit of the text does not rebuild anything.
+name: repo-text
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  repo-text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Conventional Commits
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: sh scripts/check-commits.sh "origin/${{ github.base_ref }}" "$PR_TITLE"
+      - name: Migration for changed standards
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: sh scripts/check-migration.sh "origin/${{ github.base_ref }}" "$PR_BODY" "$PR_TITLE"

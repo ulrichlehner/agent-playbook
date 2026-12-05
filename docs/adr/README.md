@@ -54,3 +54,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0046](0046-replies-render-everywhere.md) | Replies that render well in every harness, with one closing block | accepted |
 | [0047](0047-core-and-optional-guides.md) | A small core, and optional guides that never block | accepted |
 | [0048](0048-interactive-commands.md) | Commands the user runs are interactive; agents run the rest | accepted |
+| [0049](0049-check-pr-text-in-projects.md) | Check the PR title and description in every project | accepted |

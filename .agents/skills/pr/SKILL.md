@@ -15,7 +15,7 @@ The reviewer is busy. The PR title becomes the squash commit, so it also becomes
 
 ## Body
 
-Use `.github/pull_request_template.md`. Rules:
+Use `.github/pull_request_template.md`. The required `pr-text` check fails while the title is not a Conventional Commit of at most 72 characters, or Why, What changes, Checks, `Result:` or `Next:` is empty. It skips bot PRs. Rules:
 
 1. **Why** first, in 1-3 lines. Link the OpenSpec change, issue or ADR. Do not repeat their content.
 2. **What changes**: 3-7 bullets about behaviour. Do not list every file; the diff shows files.
@@ -24,7 +24,8 @@ Use `.github/pull_request_template.md`. Rules:
 5. Max 30 lines. Move long output (logs, benchmarks) into a collapsed `<details>` block or a linked file.
 6. No filler: no "This PR…", no summary of the summary, no emoji lists, no tool advertising beyond the required attribution.
 7. Keep the description true. After new commits, update it in the same turn. Describe the state the branch ends in, not the attempts on the way. Also update a PR that someone else opened on your branch.
-8. For a change users see, add numbered steps to check it: where, at which width, what to do, what should happen.
+8. For a change users see, fill in "How to check": numbered steps, where, at which width, what to do, what should happen. Delete the section otherwise.
+9. For a risky change (data, deploy, security, breaking), add a line under "What changes": `Risk: <what could break>; undo: <how>`.
 
 ## Order
 

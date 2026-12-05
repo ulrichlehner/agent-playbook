@@ -1,16 +1,22 @@
-<!-- Title: a Conventional Commit, e.g. "feat(auth): add passkey login". It becomes the squash commit. -->
+<!-- Title: a Conventional Commit, max 72 characters, e.g. "feat(auth): add passkey login". It becomes the squash commit.
+     The pr-text check needs Why, What changes, Checks, Result and Next filled in. -->
 
 ## Why
 
 <!-- 1-3 lines: the problem or goal. Link the OpenSpec change, issue or ADR.
-     If another PR must merge first, add a line: Depends on #<number>
-     If kit standards change but projects need no change, add a line: Migration: none - <reason> -->
+     If another PR must merge first, add a line: Depends on #<number> -->
 
 ## What changes
 
-<!-- 3-7 bullets, most important first. Name behaviour, not files. -->
+<!-- 3-7 bullets, most important first. Name behaviour, not files.
+     Risky change (data, deploy, security, breaking)? Add a line "Risk: <what could break>; undo: <how>". -->
 
 -
+
+## How to check
+
+<!-- Only for a change people see: numbered steps (where, which width, what to do, what should happen).
+     Delete this section otherwise. -->
 
 ## Checks
 
