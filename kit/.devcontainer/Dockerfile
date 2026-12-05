@@ -6,6 +6,10 @@ FROM ghcr.io/ulrichlehner/agent-playbook/devcontainer:0.0.0
 # USER root
 # RUN apt-get update && apt-get install -y --no-install-recommends make && rm -rf /var/lib/apt/lists/*
 # USER node
+#
+# Scripts that run Docker: enable the docker-outside-of-docker feature in devcontainer.json (ADR 0050) and add the CLI:
+# COPY --from=docker:cli /usr/local/bin/docker /usr/local/bin/docker
+# Files from the project (dependency manifests): set "build": { "context": ".." } there and COPY them by repo path.
 
 # Keep the host user's ids, so files in the project keep their owner (./agent passes them).
 ARG UID=1000

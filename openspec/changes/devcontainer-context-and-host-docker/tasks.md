@@ -1,0 +1,3 @@
+- [x] 1 Build context from `devcontainer.json` in `./agent`, kept inside the project
+- [x] 2 Host Docker from the `docker-outside-of-docker` feature (Docker runtime)
+- [x] 3 `./agent doctor` output, kit Dockerfile hint, ADR 0050

@@ -21,7 +21,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0013](0013-public-repo-privacy-scan.md) | Scan for private data before every merge | accepted |
 | [0014](0014-protect-human-attention.md) | Protect human attention: one live status, minimal interrupts | accepted |
 | [0015](0015-mit-license.md) | License under MIT | accepted |
-| [0016](0016-sandbox-all-agent-tools.md) | Run all agent tools in one sandbox image | accepted, dev container part superseded by [0035](0035-dev-container-and-editors.md) |
+| [0016](0016-sandbox-all-agent-tools.md) | Run all agent tools in one sandbox image | accepted, dev container part superseded by [0035](0035-dev-container-and-editors.md), mounts amended by [0050](0050-sandbox-follows-devcontainer-json.md) |
 | [0017](0017-conventional-commits-and-semver.md) | Use Conventional Commits and SemVer, with automated releases | accepted |
 | [0018](0018-github-repo-standard.md) | One GitHub repository standard: squash merge, rulesets, short PRs | accepted |
 | [0019](0019-clean-local-branches.md) | Keep local branches clean with one command | accepted |
@@ -40,7 +40,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0032](0032-delegate-without-roles.md) | Delegate in one rule; no roles, tiers or budgets | accepted |
 | [0033](0033-intent-not-dictation.md) | Treat user input as intent, not dictation | accepted |
 | [0034](0034-secret-scan.md) | Scan every PR for secrets with gitleaks | accepted |
-| [0035](0035-dev-container-and-editors.md) | One dev container for agents and editors | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
+| [0035](0035-dev-container-and-editors.md) | One dev container for agents and editors | accepted, made optional by [0047](0047-core-and-optional-guides.md), build amended by [0050](0050-sandbox-follows-devcontainer-json.md) |
 | [0036](0036-dependabot-and-security-reports.md) | Dependabot and GitHub security features for updates and reports | accepted |
 | [0037](0037-devcontainer-image-name.md) | Name the published image agent-playbook/devcontainer | accepted |
 | [0038](0038-conversational-spec-flow.md) | Drive the OpenSpec flow from the conversation | accepted |
@@ -55,3 +55,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0047](0047-core-and-optional-guides.md) | A small core, and optional guides that never block | accepted |
 | [0048](0048-interactive-commands.md) | Commands the user runs are interactive; agents run the rest | accepted |
 | [0049](0049-check-pr-text-in-projects.md) | Check the PR title and description in every project | accepted |
+| [0050](0050-sandbox-follows-devcontainer-json.md) | The sandbox follows devcontainer.json for build context and host Docker | accepted |
