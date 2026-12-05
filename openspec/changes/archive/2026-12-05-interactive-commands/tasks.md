@@ -1,0 +1,4 @@
+- [x] 1 `ask.sh` prompt helper with terminal and no-terminal behaviour
+- [x] 2 `github-setup`, `guides`, `update`, `uninstall`, runtime offer, installer, `./agent help` use it
+- [x] 3 Rule 7 and `communicate` skill: agents run commands; the user gets one interactive command
+- [x] 4 ADR 0048, README, docs, check in `scripts/check.sh`

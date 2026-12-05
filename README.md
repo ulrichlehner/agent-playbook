@@ -64,6 +64,9 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 | `./agent guides` | Picks the optional guides that fit the project. Your agent also offers them in chat. |
 | `./agent github-setup` | Applies the repo standard and GitHub's security features ([details](docs/helpers.md#github-setup)). |
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
+| `./agent help` | Shows a menu of these commands. |
+
+Every command asks in the terminal for what it needs and shows what it will do first, so there are no options to remember ([ADR 0048](docs/adr/0048-interactive-commands.md)).
 
 **Updates** need two clicks from you: a PR opens on the next push to main, and you merge it ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent offers to update your content at the start of the next session, and you approve it. Your agent reminds you while either is open ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Until you update, it tells you in every session that a new version exists and what it brings.
 

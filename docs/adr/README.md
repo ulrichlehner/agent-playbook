@@ -53,3 +53,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0045](0045-ci-speed-standard.md) | CI speed standard: fast by default, watched over time | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
 | [0046](0046-replies-render-everywhere.md) | Replies that render well in every harness, with one closing block | accepted |
 | [0047](0047-core-and-optional-guides.md) | A small core, and optional guides that never block | accepted |
+| [0048](0048-interactive-commands.md) | Commands the user runs are interactive; agents run the rest | accepted |
