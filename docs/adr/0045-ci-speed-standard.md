@@ -33,3 +33,5 @@ Chosen option 1, because it uses the GitHub API that every project already has, 
 - Good: no new tool or account; any language.
 - Bad: run wall time includes queue time, so busy runners can look like a slowdown. The agent checks the cause before it changes anything.
 - Bad: projects with few runs (less than 20 per workflow) get no comparison until they have them.
+
+- Made optional by ADR 0047: this standard is now a guide that a project adopts by choice.

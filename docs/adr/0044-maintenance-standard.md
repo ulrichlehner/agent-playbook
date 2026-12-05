@@ -35,3 +35,5 @@ Chosen option 1, because it needs no secret, spends no money while nobody works 
 - Good: no tool choice is forced on the project; each stack uses its own upgrade tools.
 - Bad: upgrades happen only when someone works on the project. Dependabot still opens the PRs in between.
 - Bad: endoflife.date does not know every product. Unknown items are skipped.
+
+- Made optional by ADR 0047: this standard is now a guide that a project adopts by choice.

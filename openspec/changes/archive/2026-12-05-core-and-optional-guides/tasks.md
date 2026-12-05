@@ -1,0 +1,5 @@
+- [x] 1 `.agents/guides.md`, `guides.sh`, `guides` skill, `dev-tooling` skill with editor templates
+- [x] 2 Adopt sections in testing, ui-design, maintain, ci-speed; core `AGENTS.md`
+- [x] 3 Installer keeps guide choices; migrate.sh and due.sh honour them; playbook-check runs guide checks
+- [x] 4 Session start: open and wanted guides, newer version with news; `./agent guides`
+- [x] 5 ADR 0047, README, ADOPT.md, checks in `scripts/check.sh`

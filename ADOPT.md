@@ -56,6 +56,10 @@ Add above the block, only facts you verified:
 
 Migrations bring the project's own content to the playbook standards, for example simple docs. Adopting applies all of them. Follow the `migrate` skill on this branch. List what changed in the PR.
 
+## 6b. Offer the optional guides
+
+Guides (testing, UI design, maintenance, CI speed, dev tooling) are optional. Offer them as one multi-select question, with your recommendation per guide (`guides` skill). Set up the chosen ones on this branch, or in their own PR if the setup is large. Record "Not now" as nothing: the agent asks again next session.
+
 ## 7. Keep project rules out of playbook files
 
 Files listed in `.agents/playbook.lock` belong to the playbook and are replaced on every update. If the report lists replaced files, move their project-specific content above the playbook block in `AGENTS.md`, or into a project skill (`.agents/skills/<name>/SKILL.md`, not in the lock).
@@ -67,6 +71,7 @@ Files listed in `.agents/playbook.lock` belong to the playbook and are replaced 
 3. Open a PR with the `pr` skill (now in `.agents/skills/pr/`). The PR body names:
    - what was added, and what was merged into existing files,
    - the replaced rules, and what each migration changed,
+   - the guides chosen and declined,
    - Needs you: decisions you could not make.
 4. Put every open user action in "Needs you" in `.agents/STATUS.md` (merge this PR, decisions, secrets to add), so the agent reminds the user in later sessions.
 5. End your answer to the user with the closing block from the `communicate` skill. "Next" says who acts: usually "You: review and merge the PR."

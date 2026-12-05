@@ -40,15 +40,16 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0032](0032-delegate-without-roles.md) | Delegate in one rule; no roles, tiers or budgets | accepted |
 | [0033](0033-intent-not-dictation.md) | Treat user input as intent, not dictation | accepted |
 | [0034](0034-secret-scan.md) | Scan every PR for secrets with gitleaks | accepted |
-| [0035](0035-dev-container-and-editors.md) | One dev container for agents and editors | accepted |
+| [0035](0035-dev-container-and-editors.md) | One dev container for agents and editors | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
 | [0036](0036-dependabot-and-security-reports.md) | Dependabot and GitHub security features for updates and reports | accepted |
 | [0037](0037-devcontainer-image-name.md) | Name the published image agent-playbook/devcontainer | accepted |
 | [0038](0038-conversational-spec-flow.md) | Drive the OpenSpec flow from the conversation | accepted |
 | [0039](0039-low-noise-security-findings.md) | Keep the Security tab to findings we can act on | accepted |
 | [0040](0040-clear-next-action.md) | Every answer names the next action; open user actions are reminded | accepted |
-| [0041](0041-testing-standard.md) | Testing standard: three levels, written with the change, run in the dev container | accepted |
+| [0041](0041-testing-standard.md) | Testing standard: three levels, written with the change, run in the dev container | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
 | [0042](0042-breaking-migrations.md) | Breaking migrations: never silent, previewed, and a major release | accepted |
-| [0043](0043-ui-design-standard.md) | UI design standard: tokens first, measured accessibility, no silent visual change | accepted |
-| [0044](0044-maintenance-standard.md) | Maintenance standard: agents do the upgrade work, the user merges | accepted |
-| [0045](0045-ci-speed-standard.md) | CI speed standard: fast by default, watched over time | accepted |
+| [0043](0043-ui-design-standard.md) | UI design standard: tokens first, measured accessibility, no silent visual change | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
+| [0044](0044-maintenance-standard.md) | Maintenance standard: agents do the upgrade work, the user merges | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
+| [0045](0045-ci-speed-standard.md) | CI speed standard: fast by default, watched over time | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
 | [0046](0046-replies-render-everywhere.md) | Replies that render well in every harness, with one closing block | accepted |
+| [0047](0047-core-and-optional-guides.md) | A small core, and optional guides that never block | accepted |

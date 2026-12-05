@@ -30,3 +30,5 @@ Chosen option: "Publish the sandbox image and build FROM it", because one Docker
 - Good: a fast shell with history that outlives the container.
 - Bad: the image must be published before a release is usable without a local build. The fallback build covers offline use and new versions.
 - Bad: the GHCR package must be public once, a manual step for the repo owner.
+
+- Made optional by ADR 0047: this standard is now a guide that a project adopts by choice.

@@ -4,6 +4,8 @@
 
 CI stays fast as a project grows, and slowdowns are found and fixed by the agent (ADR 0045).
 
+These requirements apply where the project adopted the guide (see `guides`, ADR 0047).
+
 ## Requirements
 
 ### Requirement: CI hygiene check

@@ -121,7 +121,7 @@ fi
 has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
 
 # ---------- 4. Kit files ----------
-USER_OWNED=".claude/settings.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .github/dependabot.yml .vscode/tasks.json .vscode/launch.json .vscode/extensions.json .zed/tasks.json .zed/debug.json"
+USER_OWNED=".claude/settings.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .github/dependabot.yml"
 ( cd "$KIT" && find . -type f ! -name AGENTS.md ! -name CLAUDE.md | sed 's|^\./||' | sort ) > "$TMP/files"
 while IFS= read -r rel; do
   case " $USER_OWNED " in
@@ -211,7 +211,7 @@ fi
 
 # A managed file from the last install that the kit no longer has is removed (ADR 0032). Then dangling skill links.
 if [ -f "$LOCK" ]; then
-  awk '$1!="version" && $1!="harness" && $1!="migrated" {print $2}' "$LOCK" | while IFS= read -r rel; do
+  awk '$1!="version" && $1!="harness" && $1!="migrated" && $1!="guide" {print $2}' "$LOCK" | while IFS= read -r rel; do
     if [ -n "$rel" ] && ! awk -v p="$rel" '$2==p {f=1} END {exit !f}' "$NEWLOCK" && [ -f "$TARGET/$rel" ]; then
       rm -f "$TARGET/$rel"; rmdir -p "$(dirname "$TARGET/$rel")" 2>/dev/null || true; echo "$rel"
     fi
@@ -237,14 +237,18 @@ if [ "$FIRST_INSTALL" -eq 1 ] && git -C "$TARGET" remote get-url origin 2>/dev/n
 fi
 
 # ---------- 9. Lock and report ----------
-# The last applied migration survives updates (ADR 0030). A new install starts at none: all migrations are pending.
+# The last applied migration and the guide choices survive updates (ADR 0030, ADR 0047).
+# A new install starts at none: all migrations are pending, all guides open.
 MIGRATED="$(awk '$1=="migrated" {print $2}' "$LOCK" 2>/dev/null || true)"
+GUIDES="$(awk '$1=="guide"' "$LOCK" 2>/dev/null | sort -k2,2 || true)"
 {
   printf 'version %s\n' "$VERSION"; printf 'harness %s\n' "$(printf '%s' "$HARNESSES" | sed 's/^ *//')"
   [ -n "$MIGRATED" ] && printf 'migrated %s\n' "$MIGRATED"
+  [ -n "$GUIDES" ] && printf '%s\n' "$GUIDES"
   sort -k2 "$NEWLOCK"
 } > "$LOCK"
 PENDING="$(cd "$TARGET" && sh .agents/skills/migrate/migrate.sh | wc -l | tr -d ' ')"
+OPEN_GUIDES="$(cd "$TARGET" && sh .agents/scripts/guides.sh --open | grep -c . || true)"
 
 say ""
 case "$VERSION" in 0.*) say "Work in progress: agent-playbook $VERSION is a 0.x version. Rules and files may still change between releases." ;; esac
@@ -263,6 +267,8 @@ NEEDS=""
 [ -n "$SKIPPED" ] && NEEDS="${NEEDS}  - Run the installer once by hand to update the skipped workflow files.
 "
 [ "$PENDING" -gt 0 ] && NEEDS="${NEEDS}  - Approve $PENDING playbook migration(s): start your agent; it offers them.
+"
+[ "$OPEN_GUIDES" -gt 0 ] && NEEDS="${NEEDS}  - Choose from $OPEN_GUIDES optional guide(s) (testing, UI design ...): run ./agent guides, or ask your agent.
 "
 [ -n "$SETUP_HINT" ] && NEEDS="${NEEDS}  - $SETUP_HINT
 "

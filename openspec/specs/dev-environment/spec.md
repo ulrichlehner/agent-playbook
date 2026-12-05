@@ -4,6 +4,8 @@
 
 One dev container holds every dev tool of a project, for agents and editors alike, with a fast shell and shared editor configs (ADR 0035).
 
+These requirements apply where the project adopted the guide (see `guides`, ADR 0047).
+
 ## Requirements
 
 ### Requirement: All dev tools in the dev container

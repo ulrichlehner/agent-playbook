@@ -4,6 +4,8 @@
 
 Agents write tests at the right level with each change and run them in the dev container (ADR 0041).
 
+These requirements apply where the project adopted the guide (see `guides`, ADR 0047).
+
 ## Requirements
 
 ### Requirement: Tests with each change

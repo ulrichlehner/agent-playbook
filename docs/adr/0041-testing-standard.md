@@ -32,3 +32,5 @@ Chosen option 1, because it gives every agent the same rules without choosing to
 - Good: agents know which test to write and when; bug fixes come with proof; local, editor and CI runs agree.
 - Good: no tool choice is forced on the project.
 - Bad: projects without tests need a first setup (migration 0008). Projects with no code write `none - <reason>`.
+
+- Made optional by ADR 0047: this standard is now a guide that a project adopts by choice.

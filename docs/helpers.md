@@ -30,7 +30,7 @@ Why: [ADR 0016](adr/0016-sandbox-all-agent-tools.md).
 
 - **VS Code:** "Reopen in Container" (Dev Containers extension). **Zed:** open the project, then accept the dev container prompt.
 - **Editors need Docker or Podman.** Apple `container` works only for `./agent`.
-- **Tasks and debugging:** `.vscode/` and `.zed/` hold the same tasks and debug configs. A check fails when their names differ.
+- **Tasks and debugging** (`dev-tooling` guide, optional): `.vscode/` and `.zed/` hold the same tasks and debug configs. A check fails when their names differ.
 - **Shell:** zsh with Starship, autosuggestions, syntax highlighting and fzf (Catppuccin Mocha). History is kept in `.devcontainer/.history/`, so it survives a rebuild. Personal settings go in your dotfiles or `.devcontainer/zshrc.local`.
 
 Why: [ADR 0035](adr/0035-dev-container-and-editors.md).
