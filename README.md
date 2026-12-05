@@ -23,7 +23,7 @@ Instructions and skills that make your coding agent work well. It is not a new t
 | **Specs before code** | Plans features with OpenSpec while you just talk: it runs each step and offers clickable choices. Records hard decisions as [ADRs](https://github.com/adr/madr). |
 | **Minimal messages** | Tells you only what you must do or decide: max 3 items, each with a recommendation. |
 | **Done means proven** | Reports the checks it ran. |
-| **Stays current** | Does the upgrade work that Dependabot cannot: major versions, end-of-life runtimes, security fixes. Watches CI times and fixes slowdowns. You merge. |
+| **Optional guides** | Testing, UI design, maintenance, CI speed and dev tooling, when they fit your project. You pick them from one list. |
 | **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
 | **One voice** | Only the main agent talks to you. Cheaper sub-agents do simple work. |
 
@@ -61,10 +61,13 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 | `./agent` | Starts Claude Code in the dev container. Also `./agent codex`, `./agent opencode`. |
 | `./agent version` | Shows the installed playbook version, the latest release and pending migrations. |
 | `./agent update` | Installs the latest release, then applies pending migrations. |
+| `./agent guides` | Picks the optional guides that fit the project. Your agent also offers them in chat. |
 | `./agent github-setup` | Applies the repo standard and GitHub's security features ([details](docs/helpers.md#github-setup)). |
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
 
-**Updates** need two clicks from you: a PR opens on the next push to main, and you merge it ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent offers to update your content at the start of the next session, and you approve it. Your agent reminds you while either is open ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)).
+**Updates** need two clicks from you: a PR opens on the next push to main, and you merge it ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent offers to update your content at the start of the next session, and you approve it. Your agent reminds you while either is open ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Until you update, it tells you in every session that a new version exists and what it brings.
+
+**Guides** are optional standards: testing, UI design, maintenance, CI speed, dev tooling. A guide applies only after you choose it, so it never blocks an update. Your agent offers open guides as one multi-select question, every session until you decide ([ADR 0047](docs/adr/0047-core-and-optional-guides.md)).
 
 > [!IMPORTANT]
 > Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.
@@ -85,9 +88,8 @@ The playbook installs these files:
 | Path | Purpose |
 | :-- | :-- |
 | `AGENTS.md`, `CLAUDE.md` | Short rules for every harness (max 60 lines, [why](docs/adr/0003-minimal-always-loaded-context.md)). |
-| `.agents/skills/` | `communicate`, `spec-flow`, `write-docs`, `verify`, `testing`, `ui-design`, `maintain`, `ci-speed`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. |
+| `.agents/skills/` | Core: `communicate`, `spec-flow`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `guides`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. Guides: `testing`, `ui-design`, `maintain`, `ci-speed`, `dev-tooling`. |
 | `.devcontainer/` | One container with every dev tool, for agents and editors. |
-| `.vscode/`, `.zed/` | Tasks and debug configs with the same names in both editors. |
 | `.github/` | PR template, secret scan, PR order check, Dependabot with merge on green CI. |
 | `docs/adr/`, `openspec/` | Your decisions and specs. |
 

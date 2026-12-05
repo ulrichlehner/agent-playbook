@@ -4,6 +4,8 @@
 
 Projects with a user interface stay consistent and accessible, and existing UIs change only with the user's OK (ADR 0043).
 
+These requirements apply where the project adopted the guide (see `guides`, ADR 0047).
+
 ## Requirements
 ### Requirement: Tokens before components
 In a project with a user interface, the agent SHALL write a design brief and a full design token set before it builds the first component, and components SHALL use semantic tokens instead of raw values.

@@ -41,3 +41,5 @@ Chosen option 1, because the lessons are the same on every stack, and checks hol
 - [Design Tokens Format Module 2025.10](https://www.designtokens.org/tr/2025.10/)
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - Builds on ADR 0010 (prove done), ADR 0030 (migrations) and ADR 0041 (testing).
+
+- Made optional by ADR 0047: this standard is now a guide that a project adopts by choice.

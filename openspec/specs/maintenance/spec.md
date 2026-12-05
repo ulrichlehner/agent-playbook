@@ -4,6 +4,8 @@
 
 Agents do the upgrade work that update bots cannot, and the user only merges (ADR 0044).
 
+These requirements apply where the project adopted the guide (see `guides`, ADR 0047).
+
 ## Requirements
 
 ### Requirement: Stack list

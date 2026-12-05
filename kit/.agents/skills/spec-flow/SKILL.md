@@ -35,6 +35,6 @@ Small fixes (one file, no behaviour change) skip the flow (AGENTS.md rule 3). Wh
 ## Rules
 
 - One change per conversation topic. If the user starts a new topic, finish or park the current change first (one line).
-- In Apply, write a test for each scenario of the change (`testing` skill).
+- In Apply, where the `testing` guide is adopted, write a test for each scenario of the change.
 - Keep the OpenSpec files current as you go; they are the record, not the chat.
 - End every phase message with the closing block, once (`communicate` skill). Do not link every OpenSpec file or name the branch; link the plan once if the user should read it.

@@ -37,13 +37,17 @@ if [ -z "$leaks" ]; then ok "privacy scan"; else bad "privacy scan:"; printf '%s
 # 6. Docs limits (write-docs skill, ADR 0029): this repo follows them too.
 if sh kit/.agents/scripts/docs-check.sh README.md ADOPT.md CONTRIBUTING.md docs/*.md; then ok "docs limits"; else bad "docs limits"; fi
 
-# 7. Migrations (ADR 0030): numbered 0001, 0002 ... without gaps; front matter id, title and check.
-n=0
+# 7. Migrations (ADR 0030): numbered 0001, 0002 ... in order; front matter id, title and check.
+#    Numbers of removed migrations stay retired (ADR 0047): a number is never reused, so the lock's "migrated" stays true.
+n=0; prev=0
 for f in kit/.agents/migrations/*.md; do
   [ -f "$f" ] || continue
-  n=$((n + 1)); id=$(printf '%04d' "$n")
-  case "$(basename "$f")" in "$id"-*.md) ;; *) bad "migration number: $f (expected $id-...)" ;; esac
+  n=$((n + 1)); id=$(basename "$f" | cut -c1-4); num=$(printf '%s' "$id" | sed 's/^0*//')
+  case "$id" in [0-9][0-9][0-9][0-9]) ;; *) bad "migration number: $f (expected NNNN-...)"; num=$prev ;; esac
+  case "${num:-0}" in 4|8|9|10|11) bad "migration number: $f uses a retired number (next free: 0012)" ;; esac
+  [ "${num:-0}" -gt "$prev" ] || bad "migration number: $f (not after $prev)"; prev=${num:-0}
   if [ "$(sed -n '2s/^id: //p' "$f")" != "$id" ] || ! grep -q '^title: ' "$f" || ! grep -q '^check: ' "$f"; then bad "migration front matter: $f"; fi
+  g=$(sed -n '2,8s/^guide: //p' "$f"); if [ -n "$g" ] && ! grep -qx "## $g" kit/.agents/guides.md; then bad "migration $f: unknown guide $g"; fi
   if grep -q '^breaking:' "$f" && ! grep -qE '^breaking: .{10,}' "$f"; then bad "migration $f: 'breaking:' needs a one-line impact"; fi
 done
 ok "$n migrations checked"
@@ -101,7 +105,7 @@ eol="$tmp/eol/products"; mkdir -p "$eol/nodejs/releases" "$eol/python/releases"
 printf '{"result":{"name":"18","isEol":true,"eolFrom":"2025-04-30"}}' > "$eol/nodejs/releases/18"
 printf '{"result":{"name":"3.14","isEol":false,"eolFrom":"2099-10-31"}}' > "$eol/python/releases/3.14"
 printf '## Stack\n\n- nodejs 18: .nvmrc\n- python 3.14: pyproject.toml\n- unknown 1: x\n\n## Next\n\n- nodejs 20: x\n' > "$tmp/stack.md"
-if out=$(cd "$tmp" && cp AGENTS.md AGENTS.bak && cat stack.md AGENTS.bak > AGENTS.md \
+if out=$(cd "$tmp" && sh .agents/scripts/guides.sh --set maintain adopted && cp AGENTS.md AGENTS.bak && cat stack.md AGENTS.bak > AGENTS.md \
     && AGENT_EOL_API="file://$tmp/eol" sh .agents/skills/maintain/due.sh 2>&1; mv AGENTS.bak AGENTS.md) \
   && [ "$out" = "- end of life: nodejs 18 since 2025-04-30" ]; then
   ok "maintain: due.sh reports end of life"
@@ -136,6 +140,26 @@ if ! sh "$rc" evals/replies/before-propose.md >/dev/null && sh "$rc" < evals/rep
 else
   bad "communicate: reply-check.sh"
 fi
+
+# 8h. Guides (ADR 0047): open guides are offered at session start and block nothing; choices survive an update;
+#     adopted guides are checked; a guide migration applies only where its guide is adopted.
+g() { (cd "$tmp" && sh .agents/scripts/guides.sh "$@"); }
+gfail=""
+g --set maintain open
+[ "$(g --open | grep -c .)" = "$(grep -c '^## ' kit/.agents/guides.md)" ] || gfail="$gfail open-list"
+(cd "$tmp" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'Optional guides not chosen yet' || gfail="$gfail session-start-offer"
+g --check >/dev/null || gfail="$gfail check-with-none-adopted"
+g --set ui-design declined && g --set testing adopted
+( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+g | grep -q '^- ui-design (declined)' || gfail="$gfail kept-after-update"
+g --check >/dev/null 2>&1 && gfail="$gfail testing-check-should-fail"
+g --open | grep -q '^- ui-design' && gfail="$gfail declined-still-offered"
+printf -- '---\nid: 0099\ntitle: t\ncheck: true\nguide: ui-design\n---\n' > "$tmp/.agents/migrations/0099-t.md"
+(cd "$tmp" && sh .agents/skills/migrate/migrate.sh) | grep -q 0099 && gfail="$gfail guide-migration-pending"
+g --set ui-design adopted
+(cd "$tmp" && sh .agents/skills/migrate/migrate.sh) | grep -q 0099 || gfail="$gfail guide-migration-missing"
+rm -f "$tmp/.agents/migrations/0099-t.md"; g --set ui-design open; g --set testing open
+if [ -z "$gfail" ]; then ok "guides: offered, kept, checked, gate their migrations"; else bad "guides:$gfail"; fi
 
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
