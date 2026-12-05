@@ -1,7 +1,7 @@
 ---
 id: 0013
 title: Spec before code
-check: grep -q 'Spec: openspec/changes/' .github/pull_request_template.md
+check: grep -qE 'Spec:(\*\*)? openspec/changes/' .github/pull_request_template.md
 ---
 
 # 0013 Spec before code

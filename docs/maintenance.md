@@ -46,14 +46,7 @@ Keep the kit correct when the tools it builds on change. Open a PR only when a c
    4. Update the "Last checked" column above for every source you checked.
    5. Run `sh scripts/check.sh`. Fix failures you caused.
    6. Commit with Conventional Commits (`fix:` for a broken kit, `chore(deps):` for version bumps, `feat:` for new support), push the branch, and open a PR with a Conventional Commits title. A coding agent that works from an issue may use its own branch name.
-5. Write the PR body in simplified technical English, max 20 lines, ending with:
-   ```
-   ---
-   Result:    <what changed upstream and in the kit>
-   Needs you: 1. <review focus or decision>
-   Next:      merge, or comment with changes
-   Links:     <release notes, docs>
-   ```
+5. Write the PR body with the `pr` skill and `.github/pull_request_template.md`: result summary first, then Why, What changes and Checks. Name the upstream release notes and docs under Why.
 
 ## Limits
 
