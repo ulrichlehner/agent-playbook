@@ -1,4 +1,5 @@
-<!-- Title: a Conventional Commit, e.g. "feat(auth): add passkey login". It becomes the squash commit. -->
+<!-- Title: a Conventional Commit, max 72 characters, e.g. "feat(auth): add passkey login". It becomes the squash commit.
+     The pr-text check needs Why, What changes, Checks, Result and Next filled in. -->
 
 ## Why
 
@@ -7,9 +8,15 @@
 
 ## What changes
 
-<!-- 3-7 bullets, most important first. Name behaviour, not files. -->
+<!-- 3-7 bullets, most important first. Name behaviour, not files.
+     Risky change (data, deploy, security, breaking)? Add a line "Risk: <what could break>; undo: <how>". -->
 
 -
+
+## How to check
+
+<!-- Only for a change people see: numbered steps (where, which width, what to do, what should happen).
+     Delete this section otherwise. -->
 
 ## Checks
 

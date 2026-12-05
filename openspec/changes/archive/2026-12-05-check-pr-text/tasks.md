@@ -1,0 +1,4 @@
+- [x] 1 `pr-text.sh` and kit workflow `pr-text`; bot PRs skipped
+- [x] 2 `github-setup` requires `pr-text`; Dependabot excludes the workflow
+- [x] 3 Template "How to check" and risk line; `pr` skill
+- [x] 4 ADR 0049, migration 0012; this repo's own check moves to `repo-text`

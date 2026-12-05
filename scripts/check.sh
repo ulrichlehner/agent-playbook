@@ -44,7 +44,7 @@ for f in kit/.agents/migrations/*.md; do
   [ -f "$f" ] || continue
   n=$((n + 1)); id=$(basename "$f" | cut -c1-4); num=$(printf '%s' "$id" | sed 's/^0*//')
   case "$id" in [0-9][0-9][0-9][0-9]) ;; *) bad "migration number: $f (expected NNNN-...)"; num=$prev ;; esac
-  case "${num:-0}" in 4|8|9|10|11) bad "migration number: $f uses a retired number (next free: 0012)" ;; esac
+  case "${num:-0}" in 4|8|9|10|11) bad "migration number: $f uses a retired number (next free: 0013)" ;; esac
   [ "${num:-0}" -gt "$prev" ] || bad "migration number: $f (not after $prev)"; prev=${num:-0}
   if [ "$(sed -n '2s/^id: //p' "$f")" != "$id" ] || ! grep -q '^title: ' "$f" || ! grep -q '^check: ' "$f"; then bad "migration front matter: $f"; fi
   g=$(sed -n '2,8s/^guide: //p' "$f"); if [ -n "$g" ] && ! grep -qx "## $g" kit/.agents/guides.md; then bad "migration $f: unknown guide $g"; fi
