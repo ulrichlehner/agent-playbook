@@ -3,8 +3,8 @@
 #
 #   ./agent github-setup [--repo owner/name] [--checks "a,b"] [--approvals N] [--dry-run] [--yes]
 #
-# Runs in the sandbox (gh is included). Logs in to GitHub interactively if needed; the login stays in
-# the sandbox volume. Shows the plan and asks once before it changes anything (skip with --yes).
+# Runs in the sandbox or dev container (gh is included). Reuses a GitHub login if there is one, else logs in
+# once; the login stays in the login volume. Shows the plan and asks once before it changes anything (skip with --yes).
 set -eu
 
 REPO=""; CHECKS=""; APPROVALS=0; DRY=0; YES=0
@@ -22,13 +22,23 @@ done
 
 command -v gh >/dev/null 2>&1 || { echo "gh is required. Run this with ./agent github-setup (gh is in the sandbox)." >&2; exit 1; }
 
-# GitHub login: GH_TOKEN, an existing gh login, or an interactive device login (works without a browser).
-if [ -z "${GH_TOKEN:-}" ] && ! gh auth status >/dev/null 2>&1; then
-  [ -t 0 ] || { echo "Not logged in to GitHub. Set GH_TOKEN or run interactively." >&2; exit 1; }
-  echo "Log in to GitHub: open the URL below on any device and enter the code."
-  # stdin from /dev/null: gh prints the URL and code only, with no browser, prompt or "Press Enter".
-  gh auth login --hostname github.com --git-protocol https --web --scopes repo,workflow </dev/null
-  gh auth setup-git --hostname github.com >/dev/null 2>&1 || true
+# GitHub login, first that works: GH_TOKEN, an existing gh login, the git credential helper (VS Code forwards
+# the host's into the dev container), then a device login once. gh keeps that login in ~/.config/gh, which the
+# login volume keeps, so later runs ask nothing.
+if [ -z "${GH_TOKEN:-}" ] && ! gh api user >/dev/null 2>&1; then
+  token="$(printf 'protocol=https\nhost=github.com\n\n' | GIT_TERMINAL_PROMPT=0 git credential fill 2>/dev/null \
+    | sed -n 's/^password=//p' || true)"
+  if [ -n "$token" ] && GH_TOKEN="$token" gh api user >/dev/null 2>&1; then
+    GH_TOKEN="$token"; export GH_TOKEN
+  else
+    [ -t 0 ] || { echo "Not logged in to GitHub. Set GH_TOKEN or run interactively." >&2; exit 1; }
+    echo "Log in to GitHub once: open https://github.com/login/device on any device and enter the code below."
+    # stdin from /dev/null: no browser, prompt or "Press Enter". Drop gh's notes about clipboard and tips.
+    gh auth login --hostname github.com --git-protocol https --web --scopes repo,workflow </dev/null 2>&1 \
+      | grep --line-buffered -v -E 'clipboard|xsel|Termux|Did you know|expiring|Open this URL|plain text' || true
+    gh api user >/dev/null 2>&1 || { echo "GitHub login failed. Run this again." >&2; exit 1; }
+    gh auth setup-git --hostname github.com >/dev/null 2>&1 || true
+  fi
 fi
 
 if [ -z "$REPO" ]; then
@@ -43,7 +53,9 @@ DEFAULT_BRANCH="$(gh api "repos/$REPO" --jq .default_branch)"
 # (GitHub check runs, not build files). Bot PRs often run none, so one PR is not enough.
 # CodeQL default setup (Analyze jobs) reports to the Security tab and is not a gate.
 if [ -z "$CHECKS" ]; then
-  gates='.check_runs[] | select(.app.slug == "github-actions" and (.name | startswith("Analyze (") | not)) | .name'
+  # The Dependabot auto-merge job is a helper, not a gate: it runs only on Dependabot PRs.
+  gates='.check_runs[] | select(.app.slug == "github-actions" and (.name | startswith("Analyze (") | not)
+    and .name != "automerge") | .name'
   CHECKS="$(for sha in $(gh api "repos/$REPO/pulls?state=all&per_page=5" --jq '.[].head.sha'); do
     gh api "repos/$REPO/commits/$sha/check-runs" --jq "$gates"; done | sort -u | paste -sd, -)"
   # PR order (ADR 0023): the dependencies check is always required when its workflow exists.
