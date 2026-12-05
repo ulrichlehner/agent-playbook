@@ -26,4 +26,13 @@ FROM ghcr.io/ulrichlehner/agent-playbook/devcontainer:<version>
 - **Platforms:** linux/amd64 and linux/arm64.
 - **License:** MIT.
 
+## Project settings in devcontainer.json
+
+`./agent` reads two settings from `.devcontainer/devcontainer.json`, so editors and agents use the same container ([ADR 0050](adr/0050-sandbox-follows-devcontainer-json.md)):
+
+- **Build context:** `"build": { "context": ".." }` lets the Dockerfile copy files from the project, for example dependency manifests. The context must stay inside the project.
+- **Host Docker:** the `docker-outside-of-docker` feature gives the sandbox the host's Docker, for scripts that run their tools with Docker. Add the CLI with `COPY --from=docker:cli /usr/local/bin/docker /usr/local/bin/docker`. It works with the Docker runtime only.
+
+`./agent doctor` shows both.
+
 More: [Optional helpers](helpers.md#dev-container-and-editors), [ADR 0035](adr/0035-dev-container-and-editors.md).
