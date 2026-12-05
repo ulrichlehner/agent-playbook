@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.32.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.31.0...v0.32.0) (2026-12-05)
+
+
+### Features
+
+* **agents:** main model plans, cheaper sub-agents do the work ([#125](https://github.com/ulrichlehner/agent-playbook/issues/125)) ([14c98d7](https://github.com/ulrichlehner/agent-playbook/commit/14c98d77d5aec938eb0789552b8d8cf76f753722))
+* **pr:** make PR descriptions scannable with a bold summary first ([#126](https://github.com/ulrichlehner/agent-playbook/issues/126)) ([68743a8](https://github.com/ulrichlehner/agent-playbook/commit/68743a853bcdcf0a7032913b84ba9611d0d7050d))
+
 ## [0.31.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.30.0...v0.31.0) (2026-12-05)
 
 
