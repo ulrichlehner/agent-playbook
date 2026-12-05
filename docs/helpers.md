@@ -40,7 +40,7 @@ Why: [ADR 0035](adr/0035-dev-container-and-editors.md).
 One command applies the repo standard: squash-only merges with the PR title (a Conventional Commit) as the commit, a default-branch ruleset with required checks, Actions allowed to open release PRs, and GitHub's security features: Dependabot alerts and security updates, secret scanning with push protection, and CodeQL. Findings appear in the repo's Security tab.
 
 ```sh
-./agent github-setup             # log in if needed, show the plan, confirm once, apply
+./agent github-setup             # log in if needed, show the plan, then apply, adjust or cancel from a menu
 ./agent github-setup --dry-run   # only show the plan
 ```
 

@@ -4,8 +4,11 @@
 #   ./agent github-setup [--repo owner/name] [--checks "a,b"] [--approvals N] [--dry-run] [--yes]
 #
 # Runs in the sandbox or dev container (gh is included). Reuses a GitHub login if there is one, else logs in
-# once; the login stays in the login volume. Shows the plan and asks once before it changes anything (skip with --yes).
+# once; the login stays in the login volume. In a terminal it needs no options: it shows the plan, lets you
+# change the checks or approvals, and applies only after you choose "Apply". Without a terminal: --yes applies.
 set -eu
+# shellcheck source=SCRIPTDIR/../../scripts/ask.sh
+. "$(dirname "$0")/../../scripts/ask.sh"
 
 REPO=""; CHECKS=""; APPROVALS=0; DRY=0; YES=0
 while [ $# -gt 0 ]; do
@@ -15,10 +18,11 @@ while [ $# -gt 0 ]; do
     --approvals) APPROVALS="$2"; shift 2 ;;
     --dry-run) DRY=1; shift ;;
     --yes|-y) YES=1; shift ;;
-    -h|--help) sed -n '2,8p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
+[ -z "${AGENT_YES:-}" ] || YES=1
 
 command -v gh >/dev/null 2>&1 || { echo "gh is required. Run this with ./agent github-setup (gh is in the sandbox)." >&2; exit 1; }
 
@@ -44,6 +48,7 @@ fi
 if [ -z "$REPO" ]; then
   url="$(git remote get-url origin 2>/dev/null || true)"
   REPO="$(printf '%s' "$url" | sed -E 's#^(https://|git@)github\.com[:/]##; s#\.git$##')"
+  case "$REPO" in */*) ;; *) ask_text "GitHub repo (owner/name)" ""; REPO="$ASK_TEXT" ;; esac
   case "$REPO" in */*) ;; *) echo "Cannot detect the repo. Use --repo owner/name." >&2; exit 1 ;; esac
 fi
 
@@ -68,39 +73,52 @@ if [ -z "$CHECKS" ]; then
   fi
 fi
 
-checks_json=""
-old_ifs="$IFS"; IFS=','
-for c in $CHECKS; do
-  [ -n "$c" ] && checks_json="$checks_json${checks_json:+,}{\"context\":\"$c\"}"
-done
-IFS="$old_ifs"
+build_ruleset() {
+  checks_json=""
+  old_ifs="$IFS"; IFS=','
+  for c in $CHECKS; do
+    [ -n "$c" ] && checks_json="$checks_json${checks_json:+,}{\"context\":\"$c\"}"
+  done
+  IFS="$old_ifs"
 
-RULESET_NAME="agent-playbook: default branch"
-rules="{\"type\":\"deletion\"},{\"type\":\"non_fast_forward\"},{\"type\":\"required_linear_history\"},"
-rules="$rules{\"type\":\"pull_request\",\"parameters\":{\"required_approving_review_count\":$APPROVALS,\"dismiss_stale_reviews_on_push\":true,\"require_code_owner_review\":false,\"require_last_push_approval\":false,\"required_review_thread_resolution\":true,\"allowed_merge_methods\":[\"squash\"]}}"
-[ -n "$checks_json" ] && rules="$rules,{\"type\":\"required_status_checks\",\"parameters\":{\"strict_required_status_checks_policy\":false,\"required_status_checks\":[$checks_json]}}"
-ruleset="{\"name\":\"$RULESET_NAME\",\"target\":\"branch\",\"enforcement\":\"active\",\
-\"conditions\":{\"ref_name\":{\"include\":[\"~DEFAULT_BRANCH\"],\"exclude\":[]}},\
-\"bypass_actors\":[{\"actor_id\":5,\"actor_type\":\"RepositoryRole\",\"bypass_mode\":\"pull_request\"}],\
-\"rules\":[$rules]}"
+  RULESET_NAME="agent-playbook: default branch"
+  rules="{\"type\":\"deletion\"},{\"type\":\"non_fast_forward\"},{\"type\":\"required_linear_history\"},"
+  rules="$rules{\"type\":\"pull_request\",\"parameters\":{\"required_approving_review_count\":$APPROVALS,\"dismiss_stale_reviews_on_push\":true,\"require_code_owner_review\":false,\"require_last_push_approval\":false,\"required_review_thread_resolution\":true,\"allowed_merge_methods\":[\"squash\"]}}"
+  [ -n "$checks_json" ] && rules="$rules,{\"type\":\"required_status_checks\",\"parameters\":{\"strict_required_status_checks_policy\":false,\"required_status_checks\":[$checks_json]}}"
+  ruleset="{\"name\":\"$RULESET_NAME\",\"target\":\"branch\",\"enforcement\":\"active\",\
+  \"conditions\":{\"ref_name\":{\"include\":[\"~DEFAULT_BRANCH\"],\"exclude\":[]}},\
+  \"bypass_actors\":[{\"actor_id\":5,\"actor_type\":\"RepositoryRole\",\"bypass_mode\":\"pull_request\"}],\
+  \"rules\":[$rules]}"
+}
 
 say() { printf '%s\n' "$*"; }
-say "Repo:            $REPO (default branch: $DEFAULT_BRANCH)"
-say "Merge:           squash only, title = PR title, body = PR body, delete branch, auto-merge on"
-say "Actions:         read-only token by default, may open and approve PRs (release-please, self-update)"
-say "Ruleset:         no force-push or deletion, linear history, PR required ($APPROVALS approvals), threads resolved"
-say "Required checks: ${CHECKS:-none found (run again after the first PR with CI)}"
-say "Bypass:          repository admins, through a PR only (lets you merge bot PRs whose checks did not run)"
-say "Security:        Dependabot alerts and security updates, secret scanning with push protection, CodeQL"
+plan() {
+  say "Repo:            $REPO (default branch: $DEFAULT_BRANCH)"
+  say "Merge:           squash only, title = PR title, body = PR body, delete branch, auto-merge on"
+  say "Actions:         read-only token by default, may open and approve PRs (release-please, self-update)"
+  say "Ruleset:         no force-push or deletion, linear history, PR required ($APPROVALS approvals), threads resolved"
+  say "Required checks: ${CHECKS:-none found (run again after the first PR with CI)}"
+  say "Bypass:          repository admins, through a PR only (lets you merge bot PRs whose checks did not run)"
+  say "Security:        Dependabot alerts and security updates, secret scanning with push protection, CodeQL"
+}
+plan
 [ "$DRY" -eq 1 ] && { say "Dry run: nothing changed."; exit 0; }
 if [ "$YES" -eq 0 ]; then
-  if [ -t 0 ]; then
-    printf 'Apply these settings to %s? [y/N] ' "$REPO"; read -r answer
-    case "$answer" in y|Y|yes) ;; *) say "Nothing changed."; exit 0 ;; esac
-  else
-    say "Not a terminal. Re-run with --yes to apply."; exit 1
-  fi
+  ask_tty || { say "Not a terminal. Re-run with --yes to apply."; exit 1; }
+  while :; do
+    ask_pick "Apply these settings to $REPO?" 1 "Apply" "Change the required checks" \
+      "Change the approvals a PR needs (now $APPROVALS)" "Cancel: change nothing"
+    case "$ASK_PICK" in
+      1) break ;;
+      2) ask_text "Required checks, comma-separated (empty = none)" "$CHECKS"; CHECKS="$(printf '%s' "$ASK_TEXT" | tr -d ' ')" ;;
+      3) ask_text "Approvals a PR needs" "$APPROVALS"
+         case "$ASK_TEXT" in ''|*[!0-9]*) say "Not a number, kept $APPROVALS." ;; *) APPROVALS="$ASK_TEXT" ;; esac ;;
+      *) say "Nothing changed."; exit 0 ;;
+    esac
+    say "---"; plan
+  done
 fi
+build_ruleset
 
 gh api -X PATCH "repos/$REPO" \
   -F allow_squash_merge=true -F allow_merge_commit=false -F allow_rebase_merge=false \

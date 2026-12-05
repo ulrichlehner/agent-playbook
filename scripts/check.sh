@@ -8,7 +8,7 @@ bad() { printf 'FAIL  %s\n' "$1"; fail=1; }
 
 # 1. Shell scripts
 if command -v shellcheck >/dev/null 2>&1; then
-  if shellcheck install.sh scripts/*.sh brand/build.sh kit/agent kit/.agents/skills/*/*.sh kit/.agents/scripts/*.sh; then ok "shellcheck"; else bad "shellcheck"; fi
+  if shellcheck -x install.sh scripts/*.sh brand/build.sh kit/agent kit/.agents/skills/*/*.sh kit/.agents/scripts/*.sh; then ok "shellcheck"; else bad "shellcheck"; fi
 else
   printf 'skip  shellcheck (not installed)\n'
 fi
@@ -163,6 +163,15 @@ g --set ui-design adopted
 (cd "$tmp" && sh .agents/skills/migrate/migrate.sh) | grep -q 0099 || gfail="$gfail guide-migration-missing"
 rm -f "$tmp/.agents/migrations/0099-t.md"; g --set ui-design open; g --set testing open
 if [ -z "$gfail" ]; then ok "guides: offered, kept, checked, gate their migrations"; else bad "guides:$gfail"; fi
+
+# 8i. Prompts (ADR 0048): user-run scripts ask through ask.sh, which never waits without a terminal.
+raw=$(grep -nE 'read [^|;]*< *"?/dev/tty|read -r [a-z_]+ *$' install.sh kit/agent kit/.agents/scripts/*.sh kit/.agents/skills/*/*.sh \
+  | grep -v '^kit/.agents/scripts/ask.sh:' || true)
+# shellcheck disable=SC1091,SC2016 # the inner shell sources ask.sh and expands the answers
+ans=$(cd "$tmp" && sh -c '. .agents/scripts/ask.sh; ask_pick q 2 a b c; ask_text q d; ask_yes q y && y=y; ask_yes q n || n=n
+  AGENT_YES=1; ask_yes q n && z=z; echo "$ASK_PICK $ASK_TEXT $y $n $z"' </dev/null 2>&1)
+if [ -z "$raw" ] && [ "$ans" = "2 d y n z" ]; then ok "prompts: one helper, defaults without a terminal"
+else bad "prompts: answers '$ans'; read the terminal through ask.sh instead:"; printf '%s\n' "$raw"; fi
 
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.

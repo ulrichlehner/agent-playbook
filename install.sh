@@ -227,12 +227,10 @@ SETUP_HINT=""
 # Updates skip it: session start reminds when CI checks are not required (required-checks.sh).
 if [ "$FIRST_INSTALL" -eq 1 ] && git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; then
   SETUP_HINT="Optional: run ./agent github-setup to apply the GitHub repo standard (squash merge, ruleset, Actions)."
-  if ( : < /dev/tty > /dev/tty ) 2>/dev/null; then
-    printf 'Apply the GitHub repo standard now (squash merge, ruleset, Actions)? Runs ./agent github-setup. [y/N] ' > /dev/tty
-    read -r answer < /dev/tty || answer=""
-    case "$answer" in
-      y|Y|yes) (cd "$TARGET" && ./agent github-setup < /dev/tty > /dev/tty 2>&1) && SETUP_HINT="" ;;
-    esac
+  # shellcheck source=kit/.agents/scripts/ask.sh
+  . "$TARGET/.agents/scripts/ask.sh"
+  if ask_tty && ask_yes "Set up the GitHub repo standard now (squash merge, ruleset, Actions)? It shows the plan first." y; then
+    (cd "$TARGET" && ./agent github-setup < /dev/tty > /dev/tty 2>&1) && SETUP_HINT=""
   fi
 fi
 
