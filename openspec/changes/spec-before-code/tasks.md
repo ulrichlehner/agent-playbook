@@ -1,0 +1,3 @@
+- [x] 1 Rule 3 and `spec-flow` gate, precedence over harness defaults
+- [x] 2 `pr-text` Spec line for feature PRs, template, `pr` skill, check in `scripts/check.sh`
+- [x] 3 ADR 0051, migration 0013

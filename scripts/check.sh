@@ -44,7 +44,7 @@ for f in kit/.agents/migrations/*.md; do
   [ -f "$f" ] || continue
   n=$((n + 1)); id=$(basename "$f" | cut -c1-4); num=$(printf '%s' "$id" | sed 's/^0*//')
   case "$id" in [0-9][0-9][0-9][0-9]) ;; *) bad "migration number: $f (expected NNNN-...)"; num=$prev ;; esac
-  case "${num:-0}" in 4|8|9|10|11) bad "migration number: $f uses a retired number (next free: 0013)" ;; esac
+  case "${num:-0}" in 4|8|9|10|11) bad "migration number: $f uses a retired number (next free: 0014)" ;; esac
   [ "${num:-0}" -gt "$prev" ] || bad "migration number: $f (not after $prev)"; prev=${num:-0}
   if [ "$(sed -n '2s/^id: //p' "$f")" != "$id" ] || ! grep -q '^title: ' "$f" || ! grep -q '^check: ' "$f"; then bad "migration front matter: $f"; fi
   g=$(sed -n '2,8s/^guide: //p' "$f"); if [ -n "$g" ] && ! grep -qx "## $g" kit/.agents/guides.md; then bad "migration $f: unknown guide $g"; fi
@@ -172,6 +172,17 @@ ans=$(cd "$tmp" && sh -c '. .agents/scripts/ask.sh; ask_pick q 2 a b c; ask_text
   AGENT_YES=1; ask_yes q n && z=z; echo "$ASK_PICK $ASK_TEXT $y $n $z"' </dev/null 2>&1)
 if [ -z "$raw" ] && [ "$ans" = "2 d y n z" ]; then ok "prompts: one helper, defaults without a terminal"
 else bad "prompts: answers '$ans'; read the terminal through ask.sh instead:"; printf '%s\n' "$raw"; fi
+
+# 8j. Spec before code (ADR 0051): pr-text fails a feature PR without a Spec line, and passes it with one.
+pt() { PR_TITLE="$1" PR_BODY="$(printf '## Why\nA goal.\n%s\n## What changes\n- a thing\n## Checks\n- check -> pass\n---\nResult: done\nNext: merge\n' "$2")" \
+  sh kit/.agents/scripts/pr-text.sh >/dev/null 2>&1; }
+sfail=""
+pt "feat: add x" "" && sfail="$sfail feat-without-spec"
+pt "fix(a)!: drop y" "" && sfail="$sfail breaking-without-spec"
+pt "feat(a): add x" "Spec: openspec/changes/add-x" || sfail="$sfail feat-with-spec"
+pt "feat: add x" "Spec: none - no OpenSpec here" || sfail="$sfail feat-spec-none"
+pt "fix: repair x" "" || sfail="$sfail fix-without-spec"
+if [ -z "$sfail" ]; then ok "pr-text: feature PRs name their spec"; else bad "pr-text spec line:$sfail"; fi
 
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.

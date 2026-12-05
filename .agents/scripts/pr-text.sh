@@ -7,6 +7,8 @@
 # Body: the sections of .github/pull_request_template.md, each filled in:
 # "## Why", "## What changes", "## Checks", and the closing lines "Result:" and "Next:".
 # HTML comments (the template's hints) do not count as content.
+# A feature (feat, or a breaking "!") needs a line "Spec: openspec/changes/<name>" or "Spec: none - <reason>":
+# no feature code before its OpenSpec proposal (spec-flow skill, ADR 0051).
 # Short and plain, like a reply (communicate skill): Why max 3 lines and 60 words; What changes max 7
 # one-line bullets of max 25 words; Checks lines max 25 words; max 30 lines in all. Exit 1 with one line per problem.
 set -eu
@@ -49,7 +51,7 @@ limits="$(printf '%s\n' "$body" | awk '
   /^## / { sec = substr($0, 4); on = 1; next }
   /^---[ \t]*$/ { sec = "" ; next }
   /^Next:/ { on = 0 }
-  !on || /^[ \t]*$/ || /^(Depends on|Migration:)/ { next }
+  !on || /^[ \t]*$/ || /^(Depends on|Migration:|Spec:)/ { next }
   { total++ }
   sec == "Why" { why++; ww += words($0) }
   sec == "What changes" && /^[-*] / { nb++; if (words($0) > 26) print "a bullet under What changes has " words($0) - 1 " words (max 25): " substr($0, 1, 50) "..." }
@@ -64,6 +66,10 @@ limits="$(printf '%s\n' "$body" | awk '
 [ -z "$limits" ] || while IFS= read -r l; do bad "$l"; done <<EOT
 $limits
 EOT
+if printf '%s\n' "$title" | grep -Eq "^(feat(\(|!|:)|[a-z]+(\([^)]*\))?!:)"; then
+  printf '%s\n' "$body" | grep -Eq '^Spec:.*(openspec/changes/[A-Za-z0-9._/-]+|none - [^[:space:]])' \
+    || bad "a feature PR needs a line 'Spec: openspec/changes/<name>' (its OpenSpec change) or 'Spec: none - <reason>'"
+fi
 for k in "Result" "Next"; do
   printf '%s\n' "$body" | grep -Eq "^$k:[[:space:]]*[^[:space:]]" || bad "closing line '$k:' is missing or empty"
 done
