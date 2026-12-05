@@ -1,0 +1,59 @@
+# Guides
+
+The playbook has a small core and five optional guides.
+
+- **Core** applies to every project. It covers how the agent talks to you, plans with specs, records decisions, proves results, and handles git and PRs.
+- **Guides** are standards for parts that not every project has, such as tests, a user interface or CI. A guide applies only after you choose it.
+
+Why the split: [ADR 0047](adr/0047-core-and-optional-guides.md).
+
+## Choose guides
+
+Your agent asks in chat, as one list where you tick the guides you want. In a terminal, run `./agent guides`.
+
+- **Ticked:** the agent sets the guide up in one PR. From then on it follows the guide, and CI checks it.
+- **Not ticked:** nothing changes. The agent asks again next session, until you decide.
+- **Already met:** a guide your project already follows is kept without a question.
+
+Your choices are stored in `.agents/playbook.lock`. Change them any time with `./agent guides`.
+
+## Testing
+
+Tests come with every change, not after it. A bug fix starts with a test that fails because of the bug.
+
+- **You get:** one command each for unit, integration and end-to-end tests, run in the dev container and in CI as a required check.
+- **Setup changes:** a `## Tests` section in `AGENTS.md`, a CI test job if there is none. It writes no new tests.
+- **Read:** [the testing guide](../kit/.agents/skills/testing/SKILL.md) · [ADR 0041](adr/0041-testing-standard.md)
+
+## UI design
+
+For projects with a user interface: web, app, docs site, email or print. The UI stays consistent because shared tokens and checks carry it.
+
+- **You get:** a design brief, design tokens before components, accessibility measured against WCAG 2.2 AA, and checks in a real browser.
+- **Your UI is safe:** the agent never changes what users see without your OK. Each visible step gets its own PR with before and after screenshots.
+- **Setup changes:** it writes `docs/design-system.md` with a read-only audit. No visible change.
+- **Read:** [the UI design guide](../kit/.agents/skills/ui-design/SKILL.md) · [UX rules](../kit/.agents/skills/ui-design/ux.md) · [UI pitfalls](../kit/.agents/skills/ui-design/pitfalls.md) · [checklist](../kit/.agents/skills/ui-design/checklist.md) · [ADR 0043](adr/0043-ui-design-standard.md)
+
+## Maintenance
+
+Update bots bump versions. The agent does the work they cannot: security fixes, major versions, end-of-life runtimes, failed update PRs.
+
+- **You get:** a short list of due work at session start, and one PR per upgrade, made with the official upgrade guides and codemods and gated by tests. You only merge.
+- **Setup changes:** a `## Stack` section in `AGENTS.md` and Dependabot groups. It upgrades nothing yet.
+- **Read:** [the maintenance guide](../kit/.agents/skills/maintain/SKILL.md) · [ADR 0044](adr/0044-maintenance-standard.md)
+
+## CI speed
+
+CI gets slower in small steps that nobody notices. The agent watches CI times and fixes a slowdown, but never by weakening a check.
+
+- **You get:** PR checks within 10 minutes, stale runs cancelled, timeouts on every job, caches that hit.
+- **Setup changes:** fixes to your workflows, with CI times before and after.
+- **Read:** [the CI speed guide](../kit/.agents/skills/ci-speed/SKILL.md) · [ADR 0045](adr/0045-ci-speed-standard.md)
+
+## Dev tooling
+
+Nothing is installed on your computer. Every dev tool runs in the dev container.
+
+- **You get:** the same build, test and run tasks and debug configs in VS Code and Zed, checked to match.
+- **Setup changes:** missing tools move into `.devcontainer/Dockerfile`, and editor configs are added. It never overwrites your own files.
+- **Read:** [the dev tooling guide](../kit/.agents/skills/dev-tooling/SKILL.md) (with common pitfalls) · [ADR 0035](adr/0035-dev-container-and-editors.md)

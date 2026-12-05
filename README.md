@@ -23,7 +23,6 @@ Instructions and skills that make your coding agent work well. It is not a new t
 | **Specs before code** | Plans features with OpenSpec while you just talk: it runs each step and offers clickable choices. Records hard decisions as [ADRs](https://github.com/adr/madr). |
 | **Minimal messages** | Tells you only what you must do or decide: max 3 items, each with a recommendation. |
 | **Done means proven** | Reports the checks it ran. |
-| **Optional guides** | Testing, UI design, maintenance, CI speed and dev tooling, when they fit your project. You pick them from one list. |
 | **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
 | **One voice** | Only the main agent talks to you. Cheaper sub-agents do simple work. |
 
@@ -61,27 +60,29 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 | `./agent` | Starts Claude Code in the dev container. Also `./agent codex`, `./agent opencode`. |
 | `./agent version` | Shows the installed playbook version, the latest release and pending migrations. |
 | `./agent update` | Installs the latest release, then applies pending migrations. |
-| `./agent guides` | Picks the optional guides that fit the project. Your agent also offers them in chat. |
 | `./agent github-setup` | Applies the repo standard and GitHub's security features ([details](docs/helpers.md#github-setup)). |
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
 | `./agent help` | Shows a menu of these commands. Each one asks for what it needs, so there are no options to remember ([ADR 0048](docs/adr/0048-interactive-commands.md)). |
 
 **Updates** need two clicks from you: a PR opens on the next push to main, and you merge it ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent offers to update your content at the start of the next session, and you approve it. Your agent reminds you while either is open ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Until you update, it tells you in every session that a new version exists and what it brings.
 
-**Guides** are optional standards: testing, UI design, maintenance, CI speed, dev tooling. A guide applies only after you choose it, so it never blocks an update. Your agent offers open guides as one multi-select question, every session until you decide ([ADR 0047](docs/adr/0047-core-and-optional-guides.md)).
-
 > [!IMPORTANT]
 > Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.
+
+## Core and guides
+
+The core always applies: how the agent talks, plans, records decisions and proves results. Guides are optional standards that apply only once you choose them, in chat or with `./agent guides` ([how it works](docs/guides.md)):
+- [**Testing**](docs/guides.md#testing): unit, integration and end-to-end tests with every change, run in CI.
+- [**UI design**](docs/guides.md#ui-design): design tokens, measured accessibility, [UX rules](kit/.agents/skills/ui-design/ux.md) and [pitfalls](kit/.agents/skills/ui-design/pitfalls.md). No visible change without your OK.
+- [**Maintenance**](docs/guides.md#maintenance): the agent does the upgrades that update bots cannot.
+- [**CI speed**](docs/guides.md#ci-speed): PR checks stay under 10 minutes, without weaker checks.
+- [**Dev tooling**](docs/guides.md#dev-tooling): every tool in the dev container, same tasks in VS Code and Zed.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  you([You]) -->|ask| agent[Agent]
-  agent -->|spec| spec[OpenSpec change]
-  spec --> code[Code and docs]
-  code -->|checks| pr[Pull request]
-  pr -->|closing block| you
+  you([You]) -->|ask| agent[Agent] -->|spec| spec[OpenSpec change] --> code[Code and docs] -->|checks| pr[Pull request] -->|closing block| you
 ```
 
 The playbook installs these files:
@@ -96,5 +97,4 @@ The playbook installs these files:
 
 ## This repository
 
-- **Follows its own playbook.** `kit/` is the source, and CI fails if the repo drifts from it ([ADR 0031](docs/adr/0031-the-playbook-follows-itself.md)).
-- **More:** [maintenance](docs/maintenance.md) (Dependabot, weekly tool check) · [decisions](docs/adr/README.md) · [contributing](CONTRIBUTING.md) · [changelog](CHANGELOG.md) · [MIT license](LICENSE)
+This repo follows its own playbook: `kit/` is the source, and CI fails if the repo drifts from it ([ADR 0031](docs/adr/0031-the-playbook-follows-itself.md)). **More:** [maintenance](docs/maintenance.md) (Dependabot, weekly tool check) · [decisions](docs/adr/README.md) · [contributing](CONTRIBUTING.md) · [changelog](CHANGELOG.md) · [MIT license](LICENSE)
