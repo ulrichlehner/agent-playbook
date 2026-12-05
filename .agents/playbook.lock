@@ -1,4 +1,4 @@
-version 0.22.0
+version 0.23.0
 harness claude codex
 migrated 0011
 4b1acbeaf8bc72930cb99144a18fc2a256f8ea48a0aec22dde31b7fb8a00294e .agents/migrations/0001-simple-docs.md
@@ -29,7 +29,8 @@ df263b6059129d9a8bf331f512d6fac100c63d020d01c6afb738e716440bb506 .agents/scripts
 4d7c21f53a7bfc80047d2eb0c88b6a8be4eebde5e7ccd641db7b21f321fce44d .agents/skills/ci-speed/SKILL.md
 652e7f65a90cd643bbfdf9f35b51dbe044b66866f6f8c440da5e9b173484daa3 .agents/skills/ci-speed/ci-lint.sh
 18c219694833300507d62ede16c59415a9652f90e4b15dc6073eead14962cecf .agents/skills/ci-speed/ci-time.sh
-b17c3e9b0530c7764d318059868ec5b4afa6906c8d310c5404dabdabc677173c .agents/skills/communicate/SKILL.md
+454866cf2693c2c594ac3e8cb92700b3c22fd6366356a8dff8bb13e2ddde0929 .agents/skills/communicate/SKILL.md
+3edb1e75eec431a4856c9855ba2b036c7d5fb95b73667c0c2aaf372b570ff406 .agents/skills/communicate/reply-check.sh
 ef2ec211194be17307c6379b0b1690790956599fc00c5e6f66f839284112feab .agents/skills/git-hygiene/SKILL.md
 bd432282e8b718b21ad12660e88525f9b466bdeea19fe9819db1d5a09f2bf5c3 .agents/skills/git-hygiene/tidy.sh
 30a5f54fa422859738567cbaa5abc95025ff4490874671f0fdd05322ae5be0ff .agents/skills/github-setup/SKILL.md
@@ -42,7 +43,7 @@ ce74faffaabba17c0f1b6628145fa811efd654847eb3bfe17792625d47325ebb .agents/skills/
 a3fad0a48f4239c007a13337a817b34c3089216a70fee589c55c6c8565093424 .agents/skills/retro/SKILL.md
 e1035ac17e586e6443b88ff9f65ceaa3bf71daf8bf5faf4dcb8a80478b0e0933 .agents/skills/review-comments/SKILL.md
 6f4355dcb7a1a901aec329e303980f11f0ece11589e3e6ee4dd976a67ab78aee .agents/skills/review-comments/threads.sh
-03f85b07d0a1fd9ff508d17db027e5730ac9695693cc576611d14e742f937444 .agents/skills/spec-flow/SKILL.md
+7f7c4b3441253f44cae75b5b5b67de2fd9c54e25d60bf2a728febfae71ee889d .agents/skills/spec-flow/SKILL.md
 e2f4aec5de97c8c8c81ffeb28138c0d7f306aa1e960cf3c742840ce0c796adba .agents/skills/status/SKILL.md
 0235c9c4056b58ba1d2c86f65e6d58eda605d1fb7273affb505dbf8d6abef8c7 .agents/skills/testing/SKILL.md
 2d7128894c2ea3d9c274505274ec30a5d8a89cd4f58b5b2e070c4b4750326273 .agents/skills/ui-design/SKILL.md

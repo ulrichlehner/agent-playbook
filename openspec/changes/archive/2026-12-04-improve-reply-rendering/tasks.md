@@ -1,0 +1,3 @@
+- [x] 1 communicate skill and reply-check.sh
+- [x] 2 spec-flow step line and options
+- [x] 3 ADR 0046, README, eval 07 with before/after samples, check in scripts/check.sh
