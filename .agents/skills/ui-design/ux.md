@@ -16,21 +16,21 @@ The rules come from evergreen practice (Nielsen's heuristics, WCAG 2.2, Core Web
 ## 2. Navigation and wayfinding
 
 1. **"Where am I" is always answered**: the current section is marked in the menu (not by colour alone), each view has one main heading, long pages show their outline.
-2. **The back button is sacred.** Every view a user can reach has its own URL or route. Back returns at once, at the old scroll position, without replaying entrances. Never trap or rewrite history.
+2. **The back button is sacred.** Every view a user can reach has its own URL or route. Back returns at once, at the old scroll position, without replaying entrances or transitions. Never trap or rewrite history.
 3. **Stable, shareable addresses.** Headings have ids for deep links; filter or tab state that matters is in the URL. Old URLs redirect.
 4. **Jumps land in view.** An anchor jump or focus move lands below a fixed header, also when the header changes height.
-5. **Links look like links.** Underlined in running text. A link that opens a new tab or window says so; only external tools and documents open one.
+5. **Links look like links.** Underlined in running text. The logo or wordmark leads home. A link that opens a new tab or window says so; only external tools and documents open one.
 6. **The "not found" view helps**: it says what is missing and offers the way home and to the main sections.
 
 ## 3. Motion
 
 1. **Motion explains; it does not decorate.** It shows where something came from or went, or confirms an action. Ambient motion is slow, subtle and optional.
-2. **Reduced motion is respected everywhere.** Under the system setting, entrances, transitions and loops stop, and the view still reads complete and intentional.
+2. **Reduced motion is respected everywhere.** Under the system setting, entrances, transitions and loops stop, and the view still reads complete and intentional. Never let motion alone carry information or hierarchy.
 3. **Content is never held back.** Entrances play once per visit, not on back navigation, anchor jumps or keyboard focus. If the motion script fails, content shows after a short timeout.
 4. **Move in reading direction.** Sweeps and staggers run left to right and top to bottom (in left-to-right languages). Nothing below a moving element settles before it.
-5. **View transitions fade through; they never crossfade.** The old content leaves before the new arrives, so two views never show at once. Persistent chrome (the menu) stays on screen. Text snapshots are never scaled or stretched. Every transition also ends well when the platform skips it.
+5. **View transitions fade through; they never crossfade.** The old content leaves before the new arrives, so two views never show at once. Persistent chrome (the menu) stays on screen. Arriving content fades in place; a slide or rise on a view seen before reads as a layout shift. Text snapshots are never scaled or stretched. Every transition also ends well when the platform skips it.
 6. **Animate only cheap properties** on large elements. Web: `transform` and `opacity`; no `clip-path`, `filter` or layout properties on photos or long text.
-7. **Durations from tokens**: 100 to 200 ms for feedback, 200 to 500 ms for transitions, longer only for a deliberate signature moment. Decelerate what arrives, accelerate what leaves.
+7. **Durations from tokens**: 100 to 200 ms for feedback, 200 to 500 ms for transitions, longer only for a deliberate signature moment. Decelerate what arrives, accelerate what leaves. A steep ease-out (expo) on opacity reads as a pop.
 8. **Verify motion in frames**, not in settled screenshots: slow the duration tokens down and step through, and record real speed on a phone.
 
 ## 4. Layout and reading
@@ -43,7 +43,7 @@ The rules come from evergreen practice (Nielsen's heuristics, WCAG 2.2, Core Web
 6. **Respect device edges**: safe areas on notched phones, the dynamic viewport for full-height layers.
 7. **Essentials are visible without interaction.** Hover reveals only extras; on touch everything is reachable another way. Web: gate hover effects on `(hover: hover) and (pointer: fine)`.
 8. **Stable rows.** Feedback on cards and rows uses colour or contained movement; a whole card does not lift or jump.
-9. **Print works**: content prints without the chrome.
+9. **Print works**: content prints without the chrome; links show their target where it matters.
 
 ## 5. Input: touch, pointer, keyboard
 
@@ -55,7 +55,7 @@ The rules come from evergreen practice (Nielsen's heuristics, WCAG 2.2, Core Web
 
 ## 6. Media
 
-1. **No autoplay with sound**, no autoplaying video.
+1. **No autoplay with sound**, no autoplaying video. Video preloads metadata only.
 2. **Responsive images**: sizes for phones, lazy loading below the fold, the first large image loaded with priority.
 3. **Alt text describes the purpose.** Decorative images, and images in a link that its text already names, get empty alt text.
 4. **Third-party embeds load on demand** and set no cookies before the user plays them.
@@ -63,7 +63,7 @@ The rules come from evergreen practice (Nielsen's heuristics, WCAG 2.2, Core Web
 
 ## 7. Performance budgets
 
-At the 75th percentile on a mid-range phone: Largest Contentful Paint 2.5 s, Interaction to Next Paint 200 ms, Cumulative Layout Shift 0.1. Ship static output first; add script only for behaviour that needs it. Prefetch the next view where the platform allows it; never prerender views whose scripts count visits or play entrances.
+At the 75th percentile on a mid-range phone: Largest Contentful Paint 2.5 s, Interaction to Next Paint 200 ms, Cumulative Layout Shift 0.1. Ship static output first; add script only for behaviour that needs it, inline and small where it must run before the first paint. Prefetch the next view where the platform allows it; never prerender views whose scripts count visits or play entrances.
 
 ## 8. Theme
 
@@ -75,7 +75,7 @@ At the 75th percentile on a mid-range phone: Largest Contentful Paint 2.5 s, Int
 ## 9. Respect
 
 1. **No dark patterns**: no pre-ticked consent, confirm-shaming, fake urgency, hidden costs, or pop-ups over the content.
-2. **Privacy by default**: no tracking before consent; the privacy page names what the product stores.
+2. **Privacy by default**: prefer cookieless analytics, no tracking before consent; the privacy page names what the product stores.
 3. **Honest copy**: labels say what happens ("Send enquiry", not "Submit"). Errors say what went wrong and how to fix it, in plain words.
 
 ## Check before you report

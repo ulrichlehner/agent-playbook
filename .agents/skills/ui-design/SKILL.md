@@ -36,7 +36,7 @@ A visible change to an existing UI is a breaking change for the user. Never make
 Use the `verify` and `testing` skills, plus:
 
 1. Run the project's UI checks: contrast of token pairs, no raw literals (`sh .agents/skills/ui-design/literals.sh`), an accessibility scan such as axe on one page of every layout (reveals finished, transitions off), and an overflow check at 320 px on every built page.
-2. Look in a real browser, on a production build or preview, at 375 px and at desktop width, in every theme, with reduced motion on. Take screenshots; computed styles can be right while the page is wrong. Read the text too.
+2. Look in a real browser, on a production build or preview, at 375 px and at desktop width, in every theme, with reduced motion on. Check the console and network for errors, click through the changed interactions, then resize. Take screenshots; computed styles can be right while the page is wrong. Read the text too.
 3. For motion and loading: step through slowed frames, and test waits just over each delay, not only fast and slow ones.
 4. Run the "Check before you report" list in [ux.md](ux.md).
 5. Report what you looked at. Say what you could not check, for example a real phone or a browser you lack.
