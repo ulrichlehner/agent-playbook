@@ -1,6 +1,6 @@
 ## Why
 
-PR descriptions had the right sections but were hard to scan: the result came last as plain text, checks read as raw command output, and Migration hid inside Why (ADR 0052).
+PR descriptions had the right sections but were hard to scan: the result came last as plain text, checks read as raw command output, and Migration hid inside Why (ADR 0053).
 
 ## What Changes
 

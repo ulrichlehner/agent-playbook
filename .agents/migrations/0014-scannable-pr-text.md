@@ -6,7 +6,7 @@ check: grep -q '^- \*\*Result:\*\*' .github/pull_request_template.md && grep -q 
 
 # 0014 Scannable PR text
 
-PR descriptions now lead with a bold summary (Result, Needs you, Next), start each change with its area in bold, start each check with its result in bold, and keep Spec, Risk, Migration and Depends on in a Notes section (`pr` skill, ADR 0052 upstream). The `pr-text` check enforces it.
+PR descriptions now lead with a bold summary (Result, Needs you, Next), start each change with its area in bold, start each check with its result in bold, and keep Spec, Risk, Migration and Depends on in a Notes section (`pr` skill, ADR 0053 upstream). The `pr-text` check enforces it.
 
 ## Do
 

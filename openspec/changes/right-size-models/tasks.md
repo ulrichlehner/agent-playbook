@@ -1,0 +1,3 @@
+- [x] 1 Kit `AGENTS.md` rule 14 and the intro line
+- [x] 2 ADR 0052 supersedes ADR 0032; ADR index; README "One voice" line
+- [x] 3 Install into this repo, run `scripts/check.sh`
