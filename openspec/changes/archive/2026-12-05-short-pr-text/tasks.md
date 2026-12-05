@@ -1,0 +1,2 @@
+- [x] 1 Length limits in `pr-text.sh`
+- [x] 2 `pr` skill, template, ADR 0049, migration 0012
