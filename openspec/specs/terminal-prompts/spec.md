@@ -11,11 +11,18 @@ Every playbook command that the user runs SHALL ask for what it needs in the ter
 
 #### Scenario: GitHub setup without options
 - **WHEN** the user runs `./agent github-setup` in a terminal
-- **THEN** it shows the plan and a menu to apply, change the required checks or approvals, or cancel
+- **THEN** it shows the settings and a menu to save them to GitHub, edit the required checks or approvals first, or cancel
 
 #### Scenario: Command menu
 - **WHEN** the user runs `./agent help` in a terminal
 - **THEN** it shows a menu of the commands and runs the chosen one
+
+### Requirement: Options state their outcome
+Every option in a prompt SHALL say what happens when it is chosen, including whether anything is saved. A bare verb such as "Apply" SHALL NOT be an option.
+
+#### Scenario: Save or edit first
+- **WHEN** `./agent github-setup` asks to save the settings
+- **THEN** the options read "Save: write all settings above to GitHub now" and "Edit ... first (nothing saved yet)"
 
 ### Requirement: No waiting without a terminal
 Prompts SHALL read the terminal only. Without one, they SHALL take their default, and `AGENT_YES=1` or `--yes` SHALL answer yes.
