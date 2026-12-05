@@ -25,9 +25,10 @@ A PR is a message to a busy person. Write it like a reply (`communicate` skill):
 6. Plain words, one fact per line. No internals the reviewer does not need (tool names, session steps). No filler: no "This PR...", no summary of the summary, no emoji lists.
 7. Keep the description true. After new commits, update it in the same turn. Describe the state the branch ends in, not the attempts on the way. Also update a PR that someone else opened on your branch.
 8. For a change users see, fill in "How to check": numbered steps, where, at which width, what to do, what should happen. Delete the section otherwise.
-9. For a risky change (data, deploy, security, breaking), add a line under "What changes": `Risk: <what could break>; undo: <how>`.
+9. For a feature (`feat` or `!`), add a line `Spec: openspec/changes/<name>` under "Why": the OpenSpec change the user agreed to (`spec-flow` skill). Without OpenSpec in the project, `Spec: none - <reason>`.
+10. For a risky change (data, deploy, security, breaking), add a line under "What changes": `Risk: <what could break>; undo: <how>`.
 
-The required `pr-text` check enforces the title, the filled sections and the limits in rules 1, 2, 3 and 5 (`sh .agents/scripts/pr-text.sh` with `PR_TITLE` and `PR_BODY` set). Run it before you open the PR. It skips bot PRs.
+The required `pr-text` check enforces the title, the filled sections and the limits in rules 1, 2, 3, 5 and 9 (`sh .agents/scripts/pr-text.sh` with `PR_TITLE` and `PR_BODY` set). Run it before you open the PR. It skips bot PRs.
 
 ## Order
 

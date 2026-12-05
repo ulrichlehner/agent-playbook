@@ -4,7 +4,8 @@
 ## Why
 
 <!-- Max 3 lines, 60 words: the problem or goal. Link the OpenSpec change, issue or ADR.
-     If another PR must merge first, add a line: Depends on #<number> -->
+     If another PR must merge first, add a line: Depends on #<number>
+     A feature (feat) adds a line: Spec: openspec/changes/<name>, or Spec: none - <reason> -->
 
 ## What changes
 
