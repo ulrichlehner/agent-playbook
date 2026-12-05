@@ -37,7 +37,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0029](0029-docs-for-limited-memory.md) | Write docs for a reader with limited memory | accepted |
 | [0030](0030-migrations-for-changed-standards.md) | Migrations bring projects to changed standards | accepted |
 | [0031](0031-the-playbook-follows-itself.md) | The playbook repo follows its own playbook | accepted |
-| [0032](0032-delegate-without-roles.md) | Delegate in one rule; no roles, tiers or budgets | accepted |
+| [0032](0032-delegate-without-roles.md) | Delegate in one rule; no roles, tiers or budgets | superseded by [0052](0052-right-size-models.md) |
 | [0033](0033-intent-not-dictation.md) | Treat user input as intent, not dictation | accepted |
 | [0034](0034-secret-scan.md) | Scan every PR for secrets with gitleaks | accepted |
 | [0035](0035-dev-container-and-editors.md) | One dev container for agents and editors | accepted, made optional by [0047](0047-core-and-optional-guides.md), build amended by [0050](0050-sandbox-follows-devcontainer-json.md) |
@@ -57,3 +57,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0049](0049-check-pr-text-in-projects.md) | Check the PR title and description in every project | accepted |
 | [0050](0050-sandbox-follows-devcontainer-json.md) | The sandbox follows devcontainer.json for build context and host Docker | accepted |
 | [0051](0051-spec-before-code.md) | Spec before code, also when the harness says to act | accepted |
+| [0052](0052-right-size-models.md) | The main model plans and reviews; cheaper sub-agents do the work | accepted |

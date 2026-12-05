@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by ADR 0052
 date: 2026-12-04
 supersedes: 0006, 0007
 ---

@@ -24,7 +24,7 @@ Instructions and skills that make your coding agent work well. It is not a new t
 | **Minimal messages** | Tells you only what you must do or decide: max 3 items, each with a recommendation. |
 | **Done means proven** | Reports the checks it ran. |
 | **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
-| **One voice** | Only the main agent talks to you. Cheaper sub-agents do simple work. |
+| **One voice** | Only the main agent talks to you. It plans and reviews; cheaper sub-agents do the work, to save tokens. |
 
 Every answer starts with the result and ends with the same short block. It reads well in a desktop app and in a plain terminal:
 
