@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.27.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.26.0...v0.27.0) (2026-12-05)
+
+
+### Features
+
+* make terminal steps interactive, agents run the rest ([#106](https://github.com/ulrichlehner/agent-playbook/issues/106)) ([a3861e5](https://github.com/ulrichlehner/agent-playbook/commit/a3861e5a3d699b592fee69534ab443fe62f6de92))
+
+
+### Bug Fixes
+
+* **guides:** restore UX details lost in the move to the UI guide ([#107](https://github.com/ulrichlehner/agent-playbook/issues/107)) ([39b1e31](https://github.com/ulrichlehner/agent-playbook/commit/39b1e31fa2d9b1ac1ce44d083e2239a297e547c1))
+
 ## [0.26.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.25.1...v0.26.0) (2026-12-05)
 
 
