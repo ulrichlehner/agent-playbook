@@ -9,6 +9,14 @@ on:
 # Write access only in the job that needs it (least privilege).
 permissions:
   contents: read
+# What the package page on GHCR shows (description: max 512 characters, text only).
+env:
+  IMAGE_TITLE: Agent Playbook dev container
+  IMAGE_DESCRIPTION: >-
+    Base image for projects that use the Agent Playbook: Debian 12, Node.js 26, Claude Code, Codex, opencode,
+    OpenSpec, GitHub CLI, gitleaks, zsh and Starship, all pinned. A project's .devcontainer/Dockerfile builds
+    FROM a version tag, set by the playbook installer. Work in progress (0.x): contents can change between releases.
+  IMAGE_DOCS: https://github.com/ulrichlehner/agent-playbook/blob/main/docs/devcontainer-image.md
 jobs:
   release-please:
     if: github.event_name == 'push'
@@ -55,7 +63,13 @@ jobs:
         with:
           context: kit/.agents/sandbox
           platforms: ${{ matrix.platform }}
-          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          # Labels on each platform image; the multi-platform index gets the same keys as annotations below.
+          labels: |
+            org.opencontainers.image.title=${{ env.IMAGE_TITLE }}
+            org.opencontainers.image.description=${{ env.IMAGE_DESCRIPTION }}
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.documentation=${{ env.IMAGE_DOCS }}
+            org.opencontainers.image.licenses=MIT
           outputs: type=image,name=ghcr.io/${{ github.repository }}/devcontainer,push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha,scope=sandbox-${{ matrix.arch }}
           cache-to: type=gha,scope=sandbox-${{ matrix.arch }},mode=max
@@ -97,5 +111,13 @@ jobs:
           IMAGE: ghcr.io/${{ github.repository }}/devcontainer
         run: |
           version="$(cat "$GITHUB_WORKSPACE/version.txt")"
+          # GHCR takes the description of a multi-platform image from the index annotations.
           # shellcheck disable=SC2046
-          docker buildx imagetools create -t "$IMAGE:$version" -t "$IMAGE:latest" $(printf "$IMAGE@sha256:%s " *)
+          docker buildx imagetools create -t "$IMAGE:$version" -t "$IMAGE:latest" \
+            --annotation "index:org.opencontainers.image.title=$IMAGE_TITLE" \
+            --annotation "index:org.opencontainers.image.description=$IMAGE_DESCRIPTION" \
+            --annotation "index:org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --annotation "index:org.opencontainers.image.documentation=$IMAGE_DOCS" \
+            --annotation "index:org.opencontainers.image.licenses=MIT" \
+            --annotation "index:org.opencontainers.image.version=$version" \
+            $(printf "$IMAGE@sha256:%s " *)

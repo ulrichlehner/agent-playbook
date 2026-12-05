@@ -26,7 +26,7 @@ Why: [ADR 0016](adr/0016-sandbox-all-agent-tools.md).
 
 ## Dev container and editors
 
-`./agent` and your editor use the same image: `.devcontainer/Dockerfile`. It starts from the playbook image and adds your project's tools. Put every dev tool there, never on your host.
+`./agent` and your editor use the same image: `.devcontainer/Dockerfile`. It starts from the [playbook image](devcontainer-image.md) and adds your project's tools. Put every dev tool there, never on your host.
 
 - **VS Code:** "Reopen in Container" (Dev Containers extension). **Zed:** open the project, then accept the dev container prompt.
 - **Editors need Docker or Podman.** Apple `container` works only for `./agent`.
