@@ -25,15 +25,11 @@ Instructions and skills that make your coding agent work well. It is not a new t
 | **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
 | **One voice** | Only the main agent talks to you. It plans and reviews; cheaper sub-agents do the work, to save tokens. |
 
-Every answer starts with the result and ends with the same short block. It reads well in a desktop app and in a plain terminal:
+## See it in action
 
-```text
----
+The same request, with and without the playbook. Every answer starts with the result and ends with what needs you and what is next. It reads well in a desktop app and in a plain terminal.
 
-- **Needs you:** decision or action, with a recommendation
-- **Next:** what happens next, and who does it
-- **Links:** PR, file, diagram
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/chat-dark.svg"><img alt="You ask for a login page. Without the playbook, the agent sends a wall of text and says it should work. With it, you approve a spec first, then get a short report: 24 tests pass, merge the PR, and what is next." src="docs/assets/chat-light.svg" width="100%"></picture>
 
 ## Quick start
 
