@@ -14,7 +14,7 @@ This repo builds the playbook, and follows it too (ADR 0031). The playbook block
 
 ## Checks
 
-- `sh scripts/check.sh` - shellcheck, line and token budgets, frontmatter, migrations, privacy scan, docs limits, installer smoke test, dogfood drift.
+- `sh scripts/check.sh` - shellcheck, line and token budgets, drift, frontmatter, migrations, privacy scan, docs limits, installer smoke test, dogfood drift.
 
 ## Tests
 
