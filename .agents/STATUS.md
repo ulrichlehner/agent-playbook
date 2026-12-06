@@ -7,7 +7,7 @@ Updated: 2026-12-06 20:30
 
 ## Needs you
 
-- Merge PR 155 (lean playbook: token budgets, drift checks, trims).
+- Merge PR 155 (lean playbook: token limits, drift checks, trims).
 
 ## Workstreams
 
@@ -17,5 +17,5 @@ Updated: 2026-12-06 20:30
 
 ## FYI
 
-- Context footprint per session: ~5,300 -> ~3,600 tokens (`docs/footprint.md`). Budgets and drift run in `scripts/check.sh`.
+- Context footprint per session: ~5,300 -> ~3,600 tokens (`docs/footprint.md`). Limits and drift checks run in `scripts/check.sh`.
 - 11 finished OpenSpec changes were archived; `openspec/specs/` matches the kit again.
