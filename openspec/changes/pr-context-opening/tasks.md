@@ -1,0 +1,4 @@
+- [ ] 1 `pr` skill and PR template: context paragraph first, `## Why` removed
+- [ ] 2 `pr-text.sh`: check the context paragraph, drop the Why section; tests in `scripts/check.sh`
+- [ ] 3 ADR 0055 (supersedes 0053), ADR index, migration 0016
+- [ ] 4 Install into this repo, run `scripts/check.sh`, write this PR in the new format
