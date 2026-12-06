@@ -59,7 +59,7 @@ For example, a library that the project needs does not support the new version y
 
 1. Stop. Do not force it with patches or forks.
 2. Write in the PR or issue what blocks it, with a link to the upstream issue.
-3. Tell Dependabot to skip only that version (`ignore` with `versions`, and a comment with the reason and the link). Never ignore a whole dependency.
+3. Tell Dependabot to skip only that version (`ignore` with `versions`, and a comment with the reason and the link). Never ignore a whole dependency. A hold recorded in an ADR needs this entry too; link the ADR in the comment.
 4. Add one "Needs you" line only if the user must decide (for example, replace the library). Otherwise put it in `.agents/STATUS.md` FYI and check again at the next maintenance.
 
 ## Drift without a version number

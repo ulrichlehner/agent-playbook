@@ -1,4 +1,4 @@
-version 0.34.1
+version 0.35.0
 harness claude codex
 migrated 0015
 guide ci-speed adopted
@@ -49,10 +49,10 @@ a939a55904baec57763da1c27206b4891fc3fdb30b1f1c971f3384f1b7571d94 .agents/skills/
 a2f078b751f419cb513c9de0eb4315c12bca5efb69b516ca2fa7653dc24ad442 .agents/skills/dev-tooling/templates/zed/tasks.json
 543d8ad32b57a6c7b72c249cc1785fa083ab6b6fd7f50e74d20ca44caf232e8e .agents/skills/git-hygiene/SKILL.md
 bd432282e8b718b21ad12660e88525f9b466bdeea19fe9819db1d5a09f2bf5c3 .agents/skills/git-hygiene/tidy.sh
-42d9f3a1b46d95a5afe03caca498fc2197ef306a2fd5efce222bde7f263181ab .agents/skills/github-setup/SKILL.md
-06184d423c1384cb6616359c1d5f612fa51c407780927138bc3c803ae075bc81 .agents/skills/github-setup/setup.sh
+012ca987a408c659dde18a7c4926382928228281407e83144c39ff8f57818a7e .agents/skills/github-setup/SKILL.md
+e21415a036ea3b719bed795b666b08f2627492374d84e20cb03496cde993bf9e .agents/skills/github-setup/setup.sh
 91beb84fef396c3452d4f26d257cb8168a4ed09ac8d97275ba1e70ce522ccc8d .agents/skills/guides/SKILL.md
-1d86392e4493cad4d9884af451f16c8b16d3a0627ad08844a914e487e77b2a50 .agents/skills/maintain/SKILL.md
+f347a2f49e796e0c5f85960c0ac6a452c42d9b581d2014bbd4086d8e1e9ee338 .agents/skills/maintain/SKILL.md
 8bd3e2f417fb83ab1b9fda51abc086e51f1ab758fe2dd91fef45d18a867e9e6a .agents/skills/maintain/due.sh
 23a1f86748d4bcdb0b51d402b641457ee25a47f0a9737bb4f3f4315ed94f9ed3 .agents/skills/migrate/SKILL.md
 712c755df8921ddc86fe2c698c1db601a5ebf6207563feba39833024aa3d3d91 .agents/skills/migrate/migrate.sh
