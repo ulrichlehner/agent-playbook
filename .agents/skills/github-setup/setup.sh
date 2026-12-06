@@ -104,7 +104,12 @@ say() { printf '%s\n' "$*"; }
 plan() {
   say "Settings for GitHub (nothing is saved yet):"
   say "Repo:            $REPO (default branch: $DEFAULT_BRANCH)"
-  say "Merge:           squash only, title = PR title, body = PR body, delete branch, auto-merge on"
+  if [ "$RULESETS" -eq 1 ]; then
+    say "Merge:           squash only, title = PR title, body = PR body, delete branch, auto-merge on"
+  else
+    say "Merge:           squash only, title = PR title, body = PR body, delete branch"
+    say "                 auto-merge: asked for, but GitHub keeps it off without a ruleset or branch protection"
+  fi
   say "Actions:         read-only token by default, may open and approve PRs (release-please, self-update)"
   if [ "$RULESETS" -eq 1 ]; then
     say "Ruleset:         no force-push or deletion, linear history, PR required ($APPROVALS approvals), threads resolved"
@@ -169,9 +174,13 @@ turn_on "secret scanning with push protection" gh api -X PATCH "repos/$REPO" \
   -f "security_and_analysis[secret_scanning_push_protection][status]=enabled"
 turn_on "CodeQL" gh api -X PATCH "repos/$REPO/code-scanning/default-setup" -f state=configured
 
+# GitHub may ignore allow_auto_merge (private repo on Free): report what it kept, not what was asked.
+automerge="$(gh api "repos/$REPO" --jq .allow_auto_merge 2>/dev/null || echo unknown)"
+
 say "---"
 if [ "$RULESETS" -eq 1 ]; then say "Result:    $REPO follows the playbook GitHub standard."
 else say "Result:    $REPO follows the playbook GitHub standard, without the ruleset (needs GitHub Pro, Team or Enterprise)."; fi
+[ "$automerge" = true ] || say "Auto-merge: not available on this plan: GitHub needs a ruleset or branch protection for it."
 say "Security:  on: ${on:-none}${off:+. Not available for this repo: $off}"
 # A person at the terminal needs no advice; an agent reading the output learns how to open PRs here.
 if ask_tty; then say "Next:      nothing for you. GitHub now applies these rules to every PR."
