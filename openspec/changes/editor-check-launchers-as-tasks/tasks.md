@@ -1,0 +1,3 @@
+- [x] 1 `editor-check.sh` compares tasks and debug configs together, ignoring an address suffix
+- [x] 2 `dev-tooling` skill rule 3 explains it
+- [x] 3 Install into this repo, run `scripts/check.sh`
