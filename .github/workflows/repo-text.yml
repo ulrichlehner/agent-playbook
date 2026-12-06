@@ -1,4 +1,5 @@
-# This repo only: commit subjects (ADR 0017) and a migration for changed standards (ADR 0030).
+# This repo only: commit subjects (ADR 0017), a migration for changed standards (ADR 0030)
+# and a reason when the context footprint grows (ADR 0057).
 # The PR title and description are checked by pr-text, installed from kit/.
 # Separate from ci, so an edit of the text does not rebuild anything.
 name: repo-text
@@ -27,3 +28,7 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: sh scripts/check-migration.sh "origin/${{ github.base_ref }}" "$PR_BODY" "$PR_TITLE"
+      - name: Reason for a larger context footprint
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: sh scripts/footprint.sh --growth "origin/${{ github.base_ref }}" "$PR_BODY"

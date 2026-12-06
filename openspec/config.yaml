@@ -2,7 +2,7 @@ schema: spec-driven
 
 context: |
   This repo is public. Never include private data.
-  kit/ is installed into other projects; keep kit/AGENTS.md under 60 lines.
+  kit/ is installed into other projects; keep kit/AGENTS.md under 60 lines and the context footprint in budget (docs/footprint.md).
   install.sh is POSIX sh and must pass shellcheck.
   Write in simplified technical English (see kit/.agents/skills/communicate).
 
