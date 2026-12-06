@@ -78,3 +78,19 @@ jobs:
           ./agent sh .agents/scripts/editor-check.sh
           ./agent openspec init --tools claude,codex,opencode --scope project --no-animation --no-copilot-cloud .
           test -f openspec/config.yaml
+      # Start the dev container the way VS Code does (devcontainer CLI), with the host's Docker on, as a project
+      # enables it (ADR 0050). Once with the socket group of a Linux host, once with group 0 as on Docker Desktop.
+      # No step opens the socket: CI must prove the container the editor gets.
+      - name: Host Docker in the dev container, started like the editor
+        if: steps.changed.outputs.build == 'true'
+        working-directory: /tmp/demo
+        run: |
+          sed -i 's|^  "containerUser": "root",|&\n  "features": { "ghcr.io/devcontainers/features/docker-outside-of-docker:1": { "moby": false } },|' .devcontainer/devcontainer.json
+          grep -q 'docker-outside-of-docker' .devcontainer/devcontainer.json
+          docker buildx use default
+          dc="npx -y @devcontainers/cli@0.92.0"
+          $dc up --workspace-folder . >/tmp/up.log || { tail -40 /tmp/up.log; exit 1; }
+          $dc exec --workspace-folder . sh -c 'test "$(id -un)" = node && docker ps'
+          sudo chgrp root /var/run/docker.sock
+          sudo -E env "PATH=$PATH" $dc up --workspace-folder . --remove-existing-container >/tmp/up.log || { tail -40 /tmp/up.log; exit 1; }
+          sudo -E env "PATH=$PATH" $dc exec --workspace-folder . sh -c 'test "$(id -un)" = node && docker ps'

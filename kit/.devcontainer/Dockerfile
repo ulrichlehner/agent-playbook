@@ -9,7 +9,7 @@ FROM ghcr.io/ulrichlehner/agent-playbook/devcontainer:0.0.0
 #
 # Scripts that run Docker: enable the docker-outside-of-docker feature in devcontainer.json (ADR 0050) and add the CLI:
 # COPY --from=docker:cli /usr/local/bin/docker /usr/local/bin/docker
-# In CI (devcontainers/ci), open the socket first: sudo chmod 666 /var/run/docker.sock (testing skill).
+# Keep "containerUser": "root" there: the feature's start script then gives the user node the socket (the image has no sudo).
 # Files from the project (dependency manifests): set "build": { "context": ".." } there and COPY them by repo path.
 
 # Keep the host user's ids, so files in the project keep their owner (./agent passes them).
