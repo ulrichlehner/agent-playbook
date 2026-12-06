@@ -1,0 +1,3 @@
+- [x] 1 `threads.sh done` replies and resolves in one step
+- [x] 2 Skill: a reply closes the thread; list again before the report
+- [x] 3 Install into this repo, run `scripts/check.sh`
