@@ -15,6 +15,12 @@ For Claude Code, Codex and opencode. Built on [AGENTS.md](https://agents.md), [A
 
 Instructions and skills that make your coding agent work well. It is not a new tool: it uses OpenSpec, your harness and GitHub ([scope](docs/adr/0022-scope-instructions-not-tooling.md)).
 
+## How it works
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><img alt="How you use the playbook. Set up once: you ask your agent to adopt it and merge its pull request. Every change: you say what you want, pick Build it on the spec, then merge; your agent writes the spec, builds it, runs the checks and reports with a next step. Updates: you merge the update PR and approve content updates; your agent opens the PR, updates your docs to the new rules and reminds you until done." src="docs/assets/journey-light.svg" width="100%"></picture>
+
+You talk and merge. Your agent does the rest. You never need to learn OpenSpec, the scripts or the container: your agent runs them for you.
+
 ## Why use it
 
 | Principle | What the agent does |
@@ -73,14 +79,8 @@ The core always applies: how the agent talks, plans, records decisions and prove
 - [**CI speed**](docs/guides.md#ci-speed): PR checks stay under 10 minutes, without weaker checks.
 - [**Dev tooling**](docs/guides.md#dev-tooling): every tool in the dev container, same tasks in VS Code and Zed.
 
-## How it works
+## What it installs
 
-```mermaid
-flowchart LR
-  you([You]) -->|ask| agent[Agent] -->|spec| spec[OpenSpec change] --> code[Code and docs] -->|checks| pr[Pull request] -->|closing block| you
-```
-
-The playbook installs these files:
 
 | Path | Purpose |
 | :-- | :-- |

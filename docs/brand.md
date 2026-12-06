@@ -21,6 +21,7 @@ The build converts all text to paths, so no asset needs a font. `sh scripts/chec
 | `wordmark-dark.svg` | Mark and name, for dark backgrounds. The README uses it. |
 | `before-after-light.svg`, `before-after-dark.svg` | The README's before/after picture. Its rows are `BEFORE_AFTER` in `brand/build.py`. |
 | `chat-light.svg`, `chat-dark.svg` | The README's chat example, built by `chat()` in `brand/build.py`. |
+| `journey-light.svg`, `journey-dark.svg` | The README's "How it works" picture. Its cards are `JOURNEY` in `brand/build.py`. |
 | `social-preview.png` | GitHub social preview, 1280 × 640. `social-preview.svg` is its source. |
 | `favicon.svg`, `favicon.ico` | Browser tab icon. The `.ico` holds 16, 32 and 48 px. |
 | `apple-touch-icon.png` | Home screen icon, 180 px. |
