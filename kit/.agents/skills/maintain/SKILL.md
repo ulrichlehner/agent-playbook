@@ -7,7 +7,7 @@ description: Optional guide. Keep a project's stack current - do the upgrade wor
 
 Dependabot bumps versions. Some bumps need real work: code changes, config, a new runtime. That work is the agent's job, not the user's ([playbook ADR 0044](https://github.com/ulrichlehner/agent-playbook/blob/main/docs/adr/0044-maintenance-standard.md)). The user only merges, and decides when users of the project would notice a change.
 
-Use the stack's own tools. Never write your own codemod or update bot.
+Use the stack's own tools. Never write your own codemod or update bot. This means bumping versions in the repo; a deployed system's own update job (backup, health check, rollback) is part of the deployment and stays.
 
 ## The stack
 
@@ -19,11 +19,12 @@ The project `AGENTS.md` has a `## Stack` section above the playbook block. One l
 - nodejs 22: `.devcontainer/Dockerfile`, `.nvmrc`; guide https://nodejs.org/en/about/previous-releases
 - python 3.12: `.devcontainer/Dockerfile`, `pyproject.toml`
 - django 5.2: `pyproject.toml`; codemod `django-upgrade`
-- postgres 17: `compose.yaml`
+- postgres 17: `compose.yaml`; updates: nightly update job (`ops/update.sh`)
 ```
 
 - Start each line with the product name and release cycle as [endoflife.date](https://endoflife.date) writes them (`nodejs 22`, not `Node 22.11.0`). `due.sh` reads them to find end-of-life dates. A product that endoflife.date does not know is fine; it is skipped.
 - After the colon: every file that sets the version, then the upgrade guide or codemod if known.
+- If a job outside Dependabot applies minor and patch updates (for example images pinned to a major tag, `image: app:2`, and a server update job), add `updates: <job>` with its path. Dependabot then reports only major updates for that ecosystem (see Adopt).
 - Keep one version source per runtime where the stack allows it (for example `.nvmrc` read by the dev container and CI). Where it does not, the line lists every file, and an upgrade changes them all.
 
 ## What is due
@@ -59,7 +60,7 @@ For example, a library that the project needs does not support the new version y
 
 1. Stop. Do not force it with patches or forks.
 2. Write in the PR or issue what blocks it, with a link to the upstream issue.
-3. Tell Dependabot to skip only that version (`ignore` with `versions`, and a comment with the reason and the link). Never ignore a whole dependency. A hold recorded in an ADR needs this entry too; link the ADR in the comment.
+3. Tell Dependabot to skip only that version (`ignore` with `versions`, and a comment with the reason and the link). Never ignore a whole dependency, unless Dependabot cannot model its release scheme (for example a yearly LTS next to rolling majors): then the comment gives the reason and a link to the vendor's release policy, and the dependency keeps its `## Stack` line, so `due.sh` still watches its end of life. A hold recorded in an ADR needs this entry too; link the ADR in the comment.
 4. Add one "Needs you" line only if the user must decide (for example, replace the library). Otherwise put it in `.agents/STATUS.md` FYI and check again at the next maintenance.
 
 ## Drift without a version number
@@ -81,7 +82,7 @@ This is a guide: it applies only when the project adopted it (`guides` skill). S
 1. Find the runtimes, languages, frameworks, databases and major tools, and every file that sets their version: `.devcontainer/Dockerfile`, CI workflows, version files (`.nvmrc`, `.python-version`, `.tool-versions`, `rust-toolchain.toml`, `go.mod`), package manifests, Compose files.
 2. Add the `## Stack` section (see "The stack") to `AGENTS.md`, above the playbook block. Use endoflife.date names where they exist.
 3. Where two files set the same runtime version to different values, list it in the PR. Do not fix it here.
-4. In `.github/dependabot.yml`, add a block for every package ecosystem, with the two groups (minor and patch, major).
+4. In `.github/dependabot.yml`, add a block for every package ecosystem, with the two groups (minor and patch, major). Where a `## Stack` line names an `updates:` job for that ecosystem, ignore minor and patch updates instead (`ignore` with `update-types: ["version-update:semver-minor", "version-update:semver-patch"]`) and leave out the major group, so each major update gets its own PR.
 5. Run `sh .agents/skills/maintain/due.sh`. If it lists anything, add one "Needs you" item: "Pick which upgrades to do now". Do not upgrade here.
 
 In the PR: one line with the stack list and the Dependabot ecosystems added.
