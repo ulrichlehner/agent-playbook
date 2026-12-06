@@ -8,8 +8,8 @@ One commit per workpackage, in one PR.
 
 ## 2. Consistency checks
 
-- [ ] 2.1 `scripts/check.sh`: dead references, orphan skills, unarchived finished changes, repeated sentences
-- [ ] 2.2 Archive the 11 finished OpenSpec changes and sync their specs
+- [x] 2.1 `scripts/check.sh`: dead references, orphan skills, unarchived finished changes, repeated sentences
+- [x] 2.2 Archive the 11 finished OpenSpec changes and sync their specs
 
 ## 3. Trims
 

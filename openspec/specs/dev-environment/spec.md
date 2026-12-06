@@ -20,11 +20,15 @@ Every dev tool of a project SHALL be installed in `.devcontainer/Dockerfile`, wh
 - **THEN** it builds the base image from `.agents/sandbox/Dockerfile` and continues
 
 ### Requirement: Same editor configs
-VS Code and Zed SHALL have tasks and launch configs with the same names. `editor-check.sh` SHALL fail when the names differ.
+VS Code and Zed SHALL offer the same commands. A command is a task or a debug/launch config; `editor-check.sh` SHALL compare the set of all commands of each editor and fail when they differ. A trailing parenthetical that holds an address (`localhost`, `127.0.0.1`, a URL or a `:port`) SHALL be ignored in the comparison.
 
 #### Scenario: Task only in VS Code
-- **WHEN** `.vscode/tasks.json` has a task that `.zed/tasks.json` lacks
+- **WHEN** `.vscode/tasks.json` has a task that no Zed task or debug config matches
 - **THEN** `editor-check.sh` names it and exits with an error
+
+#### Scenario: Launcher in VS Code, task in Zed
+- **WHEN** VS Code has a launch config "Dev server" and Zed has a task "Dev server (localhost:4321)"
+- **THEN** `editor-check.sh` passes
 
 ### Requirement: Shell with lasting history
 The container shell SHALL be zsh with completion and a Starship prompt. Its history SHALL be stored in the project under `.devcontainer/.history/`, which is gitignored.
@@ -32,3 +36,10 @@ The container shell SHALL be zsh with completion and a Starship prompt. Its hist
 #### Scenario: Rebuild the container
 - **WHEN** the container and its volumes are removed and rebuilt
 - **THEN** the shell history is still there
+
+### Requirement: The playbook repo installs no tools on the host
+This repository's own scripts SHALL install tools only inside a container or CI. A script that needs a tool on the host SHALL run itself in the dev container.
+
+#### Scenario: Brand check on the host
+- **WHEN** `sh scripts/check.sh` runs on the host
+- **THEN** the brand step runs through `./agent`, or is skipped with a note, and nothing is written to the host's cache
