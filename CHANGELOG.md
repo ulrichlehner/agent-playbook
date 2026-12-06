@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.35.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.34.1...v0.35.0) (2026-12-06)
+
+
+### Features
+
+* **pr:** open every PR with a context paragraph ([#138](https://github.com/ulrichlehner/agent-playbook/issues/138)) ([4a31356](https://github.com/ulrichlehner/agent-playbook/commit/4a3135615c6ac4390b70d86e47bd1361a25023ca))
+
+
+### Bug Fixes
+
+* **dev-tooling:** accept a launcher that is a task in Zed ([#137](https://github.com/ulrichlehner/agent-playbook/issues/137)) ([3e73f97](https://github.com/ulrichlehner/agent-playbook/commit/3e73f97c242cbf808342afb341d0a9aee8c1945a))
+
 ## [0.34.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.34.0...v0.34.1) (2026-12-06)
 
 
