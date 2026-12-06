@@ -2,13 +2,12 @@
      Write it like a reply: result first, short plain words, one fact per line, bold labels to scan.
      The pr-text check enforces the format and the limits below. Delete the hints. -->
 
+<!-- Context first, no heading: 1-3 plain sentences (12-60 words) for a reader who knows nothing yet.
+     What is this PR for and why: the problem or goal and the area it touches. Link the OpenSpec change, issue or ADR. -->
+
 - **Result:** <!-- one line: what is true after merge -->
 - **Needs you:** <!-- the review focus or a decision; delete the line if nothing -->
 - **Next:** <!-- what happens after merge, and who does it -->
-
-## Why
-
-<!-- Max 3 lines, 60 words: the problem or goal. Link the OpenSpec change, issue or ADR. -->
 
 ## What changes
 
