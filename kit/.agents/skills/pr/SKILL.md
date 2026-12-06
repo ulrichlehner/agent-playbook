@@ -17,8 +17,8 @@ The reviewer is busy. The PR title becomes the squash commit, so it also becomes
 
 A PR is a message to a busy person, often read on a phone. Write it like a reply (`communicate` skill): result first, short plain sentences, bold labels to scan. Use `.github/pull_request_template.md`; its order is the information architecture:
 
-1. **Summary first**, three bold lines before any heading: `- **Result:**` what is true after merge; `- **Needs you:**` the review focus or a decision (omit if none); `- **Next:**` what happens after merge, and who does it. Max 25 words each.
-2. **Why**: max 3 lines, 60 words. The problem or goal, then a link to the OpenSpec change, issue or ADR. Do not repeat their content.
+1. **Context first**: a plain paragraph, no heading, 1-3 sentences, 12-60 words. It tells a reader who knows nothing yet what the PR is for and why: the problem or goal and the area it touches. Link the OpenSpec change, issue or ADR; do not repeat their content. Not "This PR...": start with the situation. Example: `The login form rejected passkeys on iOS Safari, so iPhone users could not sign in. This adds the missing WebAuthn options (openspec/changes/passkey-ios).`
+2. **Summary**, three bold lines right after: `- **Result:**` what is true after merge; `- **Needs you:**` the review focus or a decision (omit if none); `- **Next:**` what happens after merge, and who does it. Max 25 words each. The context says why; the Result says what you get. Do not say the same thing twice.
 3. **What changes**: 3-7 bullets, one line each, max 25 words, most important first. Start each with the area in bold: `- **Login:** passkeys work on iOS Safari.` Behaviour, not files.
 4. **How to check**, only for a change people see: numbered steps (where, which width, what to do, what should happen).
 5. **Checks**: one line per check, the result first in bold, then what was checked in words, then the command: `` - **Pass:** all repo checks (`sh scripts/check.sh`) `` Results: Pass, Fail, Skipped, Not run. No result, no claim (`verify` skill).
@@ -29,7 +29,7 @@ A PR is a message to a busy person, often read on a phone. Write it like a reply
 10. A risky change (data, deploy, security, breaking) has a Notes line `**Risk:** <what could break>; undo: <how>`.
 11. Keep the description true. After new commits, update it in the same turn; in Claude Code a hook reminds you after each push. Describe the state the branch ends in, not the attempts on the way. Also update a PR that someone else opened on your branch.
 
-The required `pr-text` check enforces the title, the summary lines, the filled sections, the bold leads in What changes and Checks, the limits, no em-dashes, and rule 9 (`sh .agents/scripts/pr-text.sh` with `PR_TITLE` and `PR_BODY` set). Run it before you open the PR. It skips bot PRs.
+The required `pr-text` check enforces the title, the context paragraph, the summary lines, the filled sections, the bold leads in What changes and Checks, the limits, no em-dashes, and rule 9 (`sh .agents/scripts/pr-text.sh` with `PR_TITLE` and `PR_BODY` set). Run it before you open the PR. It skips bot PRs.
 
 ## Order
 

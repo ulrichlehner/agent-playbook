@@ -58,5 +58,6 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0050](0050-sandbox-follows-devcontainer-json.md) | The sandbox follows devcontainer.json for build context and host Docker | accepted |
 | [0051](0051-spec-before-code.md) | Spec before code, also when the harness says to act | accepted |
 | [0052](0052-right-size-models.md) | The main model plans and reviews; cheaper sub-agents do the work | accepted |
-| [0053](0053-scannable-pr-text.md) | PR descriptions lead with a bold summary and bold-led lines | accepted |
+| [0053](0053-scannable-pr-text.md) | PR descriptions lead with a bold summary and bold-led lines | accepted, opening amended by [0055](0055-pr-context-first.md) |
 | [0054](0054-text-sounds-human.md) | Text for people sounds human, and dashes are checked | accepted |
+| [0055](0055-pr-context-first.md) | PR descriptions open with a context paragraph | accepted |
