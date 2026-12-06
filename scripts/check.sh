@@ -64,7 +64,8 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ( cd "$tmp" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
 if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
-  && [ -L "$tmp/.claude/skills/migrate" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md"; then
+  && [ -L "$tmp/.claude/skills/migrate" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" \
+  && grep -q 'scripts/after-push.sh' "$tmp/.codex/hooks.json" && grep -q 'scripts/session-start.sh' "$tmp/.codex/hooks.json"; then
   ok "installer smoke test"
 else
   bad "installer smoke test"; (cd "$tmp" && git status --short)
@@ -91,6 +92,31 @@ if out=$(cd "$tmp" && CLAUDE_PROJECT_DIR="$tmp" sh -c "$hook" 2>&1) \
   ok "old installs get the session-start hook that offers pending migrations"
 else
   bad "session-start after an update from an old install: $hook / $out"
+fi
+
+# 8c2. Codex: an existing .codex/hooks.json keeps its own hooks and gains the kit's; after-push.sh finds the
+#      project from the payload's cwd, since Codex sets no project-dir variable.
+printf '%s\n' '{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"echo own"}]}]}}' > "$tmp/.codex/hooks.json"
+( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+branch="$(cd "$tmp" && git rev-parse --abbrev-ref HEAD)"
+out="$(printf '{"cwd":"%s","tool_input":{"command":"git push"},"tool_response":"done"}' "$tmp" | (cd / && env -u CLAUDE_PROJECT_DIR sh "$tmp/.agents/scripts/after-push.sh"))"
+if [ "$(jq -r '[.hooks.Stop[0].hooks[0].command, (.hooks.SessionStart|length|tostring), (.hooks.PostToolUse|length|tostring)] | join(",")' "$tmp/.codex/hooks.json" 2>/dev/null)" = "echo own,1,1" ] \
+  && printf '%s' "$out" | grep -q "pushed branch $branch"; then
+  ok "codex: hooks merged into .codex/hooks.json, after-push reads cwd"
+else
+  bad "codex hooks: $(cat "$tmp/.codex/hooks.json") / $out"
+fi
+
+# 8e. pr-dependencies.sh with a stub gh: closed passes, open fails, a same-repo typo fails, a repo it cannot read is skipped.
+fake="$tmp/fake-gh"; mkdir -p "$fake"
+# shellcheck disable=SC2016 # the stub expands $2 when it runs
+printf '%s\n' '#!/bin/sh' 'case "$2" in' '  repos/me/app/issues/1) echo closed ;;' '  repos/me/app/issues/2) echo open ;;' \
+  '  *) echo "gh: Not Found (HTTP 404)"; exit 1 ;;' 'esac' > "$fake/gh"; chmod +x "$fake/gh"
+dep() { PATH="$fake:$PATH" GITHUB_REPOSITORY=me/app PR_BODY="$1" sh kit/.agents/scripts/pr-dependencies.sh >/dev/null 2>&1; }
+if dep "Depends on #1 and other/private#5" && ! dep "Depends on #2" && ! dep "Depends on https://github.com/me/app/pull/9" && dep "No order."; then
+  ok "pr-dependencies: open fails, unreadable repo skipped"
+else
+  bad "pr-dependencies script"
 fi
 
 # 8d. ./agent version prints one line with the installed version from the lock (works offline too).
@@ -200,10 +226,13 @@ drift=$(cd "$dog" && { git diff -I '^version ' -I ' \.agents/sandbox/' | sed -n 
 if [ -z "$drift" ]; then ok "dogfood: repo matches its own kit"; else bad "dogfood: run 'sh install.sh --no-openspec' and commit:"; printf '%s\n' "$drift" | sed 's/^/  - /'; fi
 
 # 10. Brand assets: everything in docs/assets/ is built from brand/logo.svg. Fix with: sh brand/build.sh
-if python3 -c 'import venv' >/dev/null 2>&1; then
-  if out=$(sh brand/build.sh --check 2>&1); then ok "brand assets match brand/logo.svg"; else bad "brand assets:"; printf '%s\n' "$out" | sed 's/^/  /'; fi
-else
-  printf 'skip  brand assets (python3 with venv not installed)\n'
-fi
+#     brand/build.sh installs its tools only in a container or CI; on the host it runs through ./agent.
+if [ -f /.dockerenv ] || [ -f /run/.containerenv ] || [ -n "${AGENT_SANDBOX:-}" ] || [ -n "${CI:-}" ]; then
+  if python3 -c 'import venv' >/dev/null 2>&1; then brand=run; else brand="python3 with venv not installed"; fi
+elif ./agent true </dev/null >/dev/null 2>&1; then brand=run
+else brand="on the host, and ./agent cannot start the dev container"; fi
+if [ "$brand" != run ]; then printf 'skip  brand assets (%s)\n' "$brand"
+elif out=$(sh brand/build.sh --check 2>&1); then ok "brand assets match brand/logo.svg"
+else bad "brand assets:"; printf '%s\n' "$out" | sed 's/^/  /'; fi
 
 exit "$fail"

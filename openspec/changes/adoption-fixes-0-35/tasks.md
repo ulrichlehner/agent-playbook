@@ -1,0 +1,8 @@
+- [x] 1 Kit `.codex/hooks.json` with SessionStart and PostToolUse (Bash) hooks
+- [x] 2 `after-push.sh`: project dir from `CLAUDE_PROJECT_DIR`, else payload `cwd`
+- [x] 3 Installer: add `.codex/hooks.json` once (user-owned), merge missing kit hooks with jq; summary line about `/hooks` trust
+- [x] 4 Smoke test in `scripts/check.sh`: Codex hooks added and merged, second run changes nothing
+- [x] 5 Kit `.agents/scripts/pr-dependencies.sh` and workflow without the third-party action; same-repo 404 fails, cross-repo 403/404 skips with a notice
+- [x] 6 `pr` skill: one line on skipped cross-repo dependencies
+- [x] 7 `brand/build.sh` runs only in a container or CI, else via `./agent`; `scripts/check.sh` skips with a note
+- [x] 8 Install into this repo, run `sh scripts/check.sh`, shellcheck

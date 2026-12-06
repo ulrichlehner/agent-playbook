@@ -28,7 +28,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0020](0020-self-update-via-github-coding-agents.md) | Self-update through GitHub coding agents when no Claude secret is set | accepted |
 | [0021](0021-answer-every-review-comment.md) | Answer and resolve every review comment | accepted |
 | [0022](0022-scope-instructions-not-tooling.md) | Scope: instructions for agents, not new tooling | accepted |
-| [0023](0023-pr-merge-order.md) | Enforce PR merge order with stacks and a dependency check | accepted |
+| [0023](0023-pr-merge-order.md) | Enforce PR merge order with stacks and a dependency check | accepted, tool replaced by [0056](0056-own-pr-dependency-check.md) |
 | [0024](0024-adopt-through-an-agent-guide.md) | Adopt the playbook through an agent guide | accepted |
 | [0025](0025-automatic-updates-in-projects.md) | Update projects automatically when they are in use | accepted |
 | [0026](0026-tidy-at-session-start.md) | Tidy local branches automatically at session start | accepted |
@@ -61,3 +61,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0053](0053-scannable-pr-text.md) | PR descriptions lead with a bold summary and bold-led lines | accepted, opening amended by [0055](0055-pr-context-first.md) |
 | [0054](0054-text-sounds-human.md) | Text for people sounds human, and dashes are checked | accepted |
 | [0055](0055-pr-context-first.md) | PR descriptions open with a context paragraph | accepted |
+| [0056](0056-own-pr-dependency-check.md) | Own script for the PR dependency check | accepted |

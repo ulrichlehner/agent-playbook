@@ -121,9 +121,10 @@ fi
 has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
 
 # ---------- 4. Kit files ----------
-USER_OWNED=".claude/settings.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .github/dependabot.yml"
+USER_OWNED=".claude/settings.json .codex/hooks.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .github/dependabot.yml"
 ( cd "$KIT" && find . -type f ! -name AGENTS.md ! -name CLAUDE.md | sed 's|^\./||' | sort ) > "$TMP/files"
 while IFS= read -r rel; do
+  case "$rel" in .codex/*) has codex || continue ;; esac
   case " $USER_OWNED " in
     *" $rel "*) install_once "$KIT/$rel" "$rel" ;;
     *) install_file "$KIT/$rel" "$rel" ;;
@@ -161,6 +162,21 @@ if has claude && [ -f "$SETTINGS" ] && ! grep -q 'scripts/after-push.sh' "$SETTI
     cp "$TMP/settings.json" "$SETTINGS"; add_to UPDATED ".claude/settings.json (after-push hook added)"
   fi  # Without jq, the pr skill's rule 11 still asks for it.
 fi
+
+# Codex reads the same hooks from .codex/hooks.json (trusted projects). Merge the kit hooks it lacks.
+CODEX_HOOKS="$TARGET/.codex/hooks.json"
+if has codex && [ -f "$CODEX_HOOKS" ]; then
+  for hook in SessionStart:session-start.sh PostToolUse:after-push.sh; do
+    event="${hook%%:*}"; script="${hook#*:}"
+    grep -q "scripts/$script" "$CODEX_HOOKS" && continue
+    if command -v jq >/dev/null 2>&1 && jq -s --arg e "$event" '.[0] * {hooks: ((.[0].hooks // {}) + {($e): ((.[0].hooks[$e] // []) + .[1].hooks[$e])})}' \
+        "$CODEX_HOOKS" "$KIT/.codex/hooks.json" > "$TMP/hooks.json" 2>/dev/null; then
+      cp "$TMP/hooks.json" "$CODEX_HOOKS"; add_to UPDATED ".codex/hooks.json ($script hook added)"
+    fi
+  done
+fi
+CODEX_TRUST=0
+case "$ADDED$UPDATED" in *.codex/hooks.json*) CODEX_TRUST=1 ;; esac
 
 # ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
 START='<!-- agent-playbook:start'; END='<!-- agent-playbook:end -->'
@@ -277,6 +293,8 @@ NEEDS=""
 [ "$PENDING" -gt 0 ] && NEEDS="${NEEDS}  - Approve $PENDING playbook migration(s): start your agent; it offers them.
 "
 [ "$OPEN_GUIDES" -gt 0 ] && NEEDS="${NEEDS}  - Choose from $OPEN_GUIDES optional guide(s) (testing, UI design ...): run ./agent guides, or ask your agent.
+"
+[ "$CODEX_TRUST" -eq 1 ] && NEEDS="${NEEDS}  - In Codex, run /hooks once and trust the playbook hooks (session start, after push). Codex skips new hooks until then.
 "
 [ -n "$SETUP_HINT" ] && NEEDS="${NEEDS}  - $SETUP_HINT
 "
