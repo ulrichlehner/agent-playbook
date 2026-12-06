@@ -24,6 +24,7 @@ If you find checks that AGENTS.md does not list, propose adding them to a "Check
 3. If a check fails, fix it if your change caused it. Do not skip, disable or weaken a test to make it pass.
 4. If a check was already failing before your change, report it. Do not fix unrelated failures without asking.
 5. For UI changes, add a screenshot or a short description of what you looked at.
+6. After a change to `.devcontainer/`, start the container the way the editor does, not only with `./agent`: the dev container CLI (`devcontainer up`, then `devcontainer exec` the checks) or the CI job with `devcontainers/ci`. Never make it pass with a step the editor does not run.
 
 ## Evidence
 

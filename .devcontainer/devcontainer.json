@@ -2,6 +2,7 @@
   "name": "agent-playbook",
   "build": { "dockerfile": "Dockerfile" },
   "remoteUser": "node",
+  "containerUser": "root",
   "updateRemoteUserUID": true,
   "mounts": ["source=agent-home,target=/home/node,type=volume"],
   "containerEnv": { "AGENT_WORKSPACE": "${containerWorkspaceFolder}" },

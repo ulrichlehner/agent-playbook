@@ -2,6 +2,9 @@
   "name": "dev",
   "build": { "dockerfile": "Dockerfile" },
   "remoteUser": "node",
+  // The container starts as root, so start scripts of features (docker-outside-of-docker) work without sudo.
+  // Editors, terminals and ./agent still run as node.
+  "containerUser": "root",
   "updateRemoteUserUID": true,
   "mounts": ["source=agent-home,target=/home/node,type=volume"],
   "containerEnv": { "AGENT_WORKSPACE": "${containerWorkspaceFolder}" },
