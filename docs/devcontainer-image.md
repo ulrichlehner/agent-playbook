@@ -10,7 +10,7 @@
 - Agent tools: Claude Code, Codex, opencode, OpenSpec.
 - GitHub CLI and gitleaks (secret scan).
 - zsh with completion, suggestions, highlighting, fzf and Starship.
-- A non-root user `node`, with the host user's ids.
+- A non-root user `node`, with the host user's ids on Linux and 1000 with Docker on macOS, as in VS Code.
 
 All versions are pinned. The source is [`kit/.agents/sandbox/`](../kit/.agents/sandbox/Dockerfile).
 

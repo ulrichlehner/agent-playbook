@@ -1,4 +1,4 @@
-version 0.38.0
+version 0.39.0
 harness claude codex
 migrated 0015
 guide ci-speed adopted
@@ -79,5 +79,5 @@ aa7cfcbf8f663373fadc4ab29d9d738cc8af822dabadafaa6c49b1059b42399a .agents/skills/
 c0d2e9f4dc5a15ea5b26e954172b17e90eb4faf78e46eafa0a890bb377c59fcf .github/workflows/pr-dependencies.yml
 1628d60f697bb13d1061c0ecdbf0ae58396eab94c2bfa9cd0fbf1c65cac84328 .github/workflows/pr-text.yml
 cf43a5d1a837fe0d4bc54ecb00669b2c9e5779fcb1e60ec53d307eaca6cf350a .github/workflows/secret-scan.yml
-23f34da38cc6fd62b45a9ce9d46f5c7e2c52e735c4735fea3a738fae5e86bf6b agent
+5450685886ae280ea70b90e52640f2b8ced00ee244fbc4a9d6f12ac53bb79a4a agent
 eef1d5f91cb4453e0d2c6c139e6be7a78c3bdcf7a23236f5cd1bdb5884901e2d docs/adr/0000-template.md
