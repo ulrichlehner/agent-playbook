@@ -259,6 +259,8 @@ fi
 for link in "$TARGET"/.claude/skills/*; do
   if [ -L "$link" ] && [ ! -e "$link" ]; then rm -f "$link"; add_to REMOVED ".claude/skills/$(basename "$link") (link)"; fi
 done
+# Guides: only an adopted guide is a skill (SKILL.md links to guide.md), so the skill list stays short (ADR 0057).
+(cd "$TARGET" && sh .agents/scripts/guides.sh --link) || true
 
 # ---------- 8. Offer the GitHub repo standard (first install, interactive terminals only) ----------
 SETUP_HINT=""

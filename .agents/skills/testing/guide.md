@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Optional guide. Write and run a project's tests - unit, integration and end-to-end - in the dev container, with one command per level, editor configs and a CI gate. Use when you add or change behaviour, fix a bug, apply an OpenSpec change, or set up tests in a project.
+description: Use when you add or change behaviour, fix a bug, apply an OpenSpec change, or set up tests. Unit, integration and end-to-end tests, one command per level, CI gate.
 ---
 
 # Testing
@@ -59,10 +59,10 @@ Run in the dev container: `./agent sh -c '<command>'`.
 
 ## Adopt
 
-This is a guide: it applies only when the project adopted it (`guides` skill). To set it up:
+To set it up:
 
 1. Find the project's test commands: package scripts, `Makefile`, CI workflows, the stack's default runner.
-2. Add a `## Tests` section to `AGENTS.md`, above the playbook block: one command per level (unit, integration, end-to-end, all). A level the project does not have: `none - <reason>`.
+2. Add a `## Tests` section to `AGENTS.md`, above the playbook block: one command per level (unit, integration, end-to-end, all). Same format as in "Run" above.
 3. Make each command run in the dev container: `./agent sh -c '<command>'`. Move missing test tools into `.devcontainer/Dockerfile`.
 4. If the `dev-tooling` guide is adopted: add the test tasks (`Test: unit`, `Test: integration`, `Test: e2e`, `Test: all`) and a `Tests (debug)` config to both editors. Leave out levels the project does not have.
 5. If CI does not run the tests on PRs, add a job that runs them in the dev container, for example with `devcontainers/ci`. Pin the action by commit SHA. It becomes a required check: say so in the PR.

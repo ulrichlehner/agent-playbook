@@ -5,6 +5,7 @@
 # 2. skills that nothing names: no rule, guide or other skill points to them, so agents may never use them
 # 3. finished OpenSpec changes (every task done) that are not archived, so openspec/specs/ lags the kit
 # 4. one sentence of 8 or more words in two places: say it once and point to it
+# shellcheck disable=SC2013,SC2016,SC2020,SC2086 # $docs is a word list of paths without spaces; backticks are literal
 set -eu
 cd "$(dirname "$0")/.."
 fail=0

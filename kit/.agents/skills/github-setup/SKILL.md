@@ -1,6 +1,6 @@
 ---
 name: github-setup
-description: Apply the playbook's GitHub repository standard - squash-only merges with the PR title as commit, branch ruleset with required checks, Actions allowed to open release PRs. Use when the user sets up a new repo, adopts the playbook in an existing repo, or asks about merge strategy, branch protection or release setup.
+description: Use when setting up a new repo, adopting the playbook, or asked about merge strategy, branch protection or releases. Squash merges, ruleset with required checks.
 ---
 
 # GitHub setup

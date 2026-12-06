@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Prove that a change works before reporting it done. Find and run the project's checks (tests, lint, type check, build), and attach the evidence. Use at the end of every task and before any "done" report.
+description: Use at the end of every task and before any "done" report. Find and run the project's checks (tests, lint, type check, build) and attach the evidence.
 ---
 
 # Verify

@@ -1,6 +1,6 @@
 ---
 name: ci-speed
-description: Optional guide. Keep CI fast as a project grows - run only what a change needs, cache dependencies, build outputs and container layers, cancel stale runs, set timeouts - and watch CI times so a slowdown is found and fixed, never weakening a check. Use when session start lists slow CI, when you add or change a CI workflow, when a CI run feels slow, and when the user asks to speed up CI.
+description: Use when session start lists slow CI, when you add or change a CI workflow, or asked to speed up CI. Run only what a change needs, cache, cancel stale runs, never weaken a check.
 ---
 
 # CI speed
@@ -52,7 +52,7 @@ In this order. Use the stack's own tools and official actions; do not write your
 
 ## Adopt
 
-This is a guide: it applies only when the project adopted it (`guides` skill). Session start watches CI times only then. To set it up:
+Session start watches CI times only once the guide is adopted. To set it up:
 
 1. Run `sh .agents/skills/ci-speed/ci-time.sh --report` and keep the output for the PR (times before).
 2. Run `sh .agents/skills/ci-speed/ci-lint.sh` and fix each finding: `cancel-in-progress` in every PR workflow, `timeout-minutes` on every job (about 3 times its normal time).

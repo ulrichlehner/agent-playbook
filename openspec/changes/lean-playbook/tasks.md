@@ -13,10 +13,10 @@ One commit per workpackage, in one PR.
 
 ## 3. Trims
 
-- [ ] 3.1 Guide skills install to `.agents/guides/`; `guides.sh` links adopted ones; installer smoke test covers it
-- [ ] 3.2 Skill descriptions max 200 characters, use case first
-- [ ] 3.3 Playbook block: move details of rules 2, 12 and 14 into their skills
-- [ ] 3.4 `communicate`: key rules first, shorter; run the reply evals
+- [x] 3.1 Guide skills install to `.agents/guides/`; `guides.sh` links adopted ones; installer smoke test covers it
+- [x] 3.2 Skill descriptions max 200 characters, use case first
+- [x] 3.3 Playbook block: move details of rules 2, 12 and 14 into their skills
+- [x] 3.4 `communicate`: key rules first, shorter; run the reply evals
 
 ## 4. Review
 

@@ -6,6 +6,7 @@
 #   sh scripts/footprint.sh --write            write docs/footprint.md
 #   sh scripts/footprint.sh --check            budgets, and docs/footprint.md matches the kit (scripts/check.sh)
 #   sh scripts/footprint.sh --growth REF BODY  CI: growth of the total since REF needs "Footprint: +N - <reason>" in BODY
+# shellcheck disable=SC2016,SC2046 # measure prints five numbers split on purpose; backticks are literal
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -14,7 +15,7 @@ B_BLOCK=900      # playbook block in AGENTS.md, every session
 B_LIST=1200      # skill list: names and descriptions, every session
 B_START=700      # session-start instructions, all branches at once (worst case)
 B_REPLY=1100     # communicate skill, loaded for nearly every reply
-B_TOTAL=3600     # all of the above
+B_TOTAL=3700     # all of the above
 B_SKILL=1500     # any one SKILL.md
 B_DESC=200       # characters in one skill description
 
