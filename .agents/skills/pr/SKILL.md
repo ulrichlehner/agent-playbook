@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Write a pull request title and description that a reviewer understands in one minute. Conventional Commit title, result summary first, why, bold-led bullets, checks with results. Use whenever you open or update a pull request.
+description: Use whenever you open or update a pull request. Conventional Commit title, a context paragraph, bold-led summary lines, checks with results.
 ---
 
 # Pull request

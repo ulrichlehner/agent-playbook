@@ -1,4 +1,10 @@
-## ADDED Requirements
+# context-budget Specification
+
+## Purpose
+
+The playbook measures what it loads into every session of an adopting project, keeps it within budgets, and finds drift in its own content (ADR 0057).
+
+## Requirements
 
 ### Requirement: The playbook measures its context cost
 The repo SHALL measure, in estimated tokens, each part the playbook loads into an adopting project: the playbook block, the skill list, the worst-case session-start output and each skill body. The numbers SHALL be committed in `docs/footprint.md`.
@@ -8,7 +14,7 @@ The repo SHALL measure, in estimated tokens, each part the playbook loads into a
 - **THEN** CI fails until `docs/footprint.md` shows the new numbers
 
 ### Requirement: Budgets limit the context cost
-CI SHALL fail when a part is over its budget: playbook block 900, skill list 1,200, one `SKILL.md` 1,500, total always loaded 2,400 tokens, one description 200 characters.
+CI SHALL fail when a part is over its budget: playbook block 900, skill list 1,200, session-start text 700, `communicate` skill 1,100 and their total 3,700 tokens. One `SKILL.md` SHALL stay within 1,500 tokens and one description within 200 characters.
 
 #### Scenario: The skill list grows over budget
 - **WHEN** a new skill makes the skill list 1,300 tokens

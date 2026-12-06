@@ -1,6 +1,6 @@
 ---
 name: spec-flow
-description: Drive the OpenSpec flow (explore, propose, apply, archive) from normal conversation - detect the phase, run the OpenSpec skill yourself, and guide the user with a phase line and clickable options. Use whenever the user asks for a feature, a behaviour change, or "what next" on a change; never ask them to type an OpenSpec command.
+description: Use whenever the user asks for a feature, a behaviour change, or "what next" on a change. Runs the OpenSpec steps yourself and guides the user with clickable options.
 ---
 
 # Spec flow

@@ -1,6 +1,6 @@
 ---
 name: review-comments
-description: Address every review comment on a pull request - fix, decline or defer it, reply on its thread with what changed or why not, then resolve the thread. Use when a PR gets review comments or the user asks to handle PR feedback.
+description: Use when a PR gets review comments or the user asks to handle PR feedback. Fix, decline or defer each one, reply on its thread, then resolve it.
 ---
 
 # Review comments

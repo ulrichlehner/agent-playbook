@@ -20,7 +20,7 @@ Quality also drifts with no check. 11 finished OpenSpec changes were never archi
 - **Consistency checks in CI:** dead references in the kit (paths, skills, scripts, ADRs) and skills that no rule or guide names. Also finished OpenSpec changes that are not archived, and the same sentence in two kit files.
 - **Logic and practicability review:** a new step in the weekly self-update procedure (`docs/maintenance.md`) reads the loaded set as a new agent would. It opens one PR for contradictions, stale advice, rules that a check could replace, and trims, with the footprint trend.
 - **First trims, no loss of essentials:** list only adopted guide skills, and keep descriptions to 200 characters with the use case first. Move details of the long rules 2, 12 and 14 into the skills they name, and put the key rules of `communicate` first. Archive the 11 finished changes. Every core rule, ADR and check stays.
-- **Targets after the trims:** playbook block ≤ 900 tokens, skill list ≤ 1,200 tokens, each `SKILL.md` ≤ 1,500 tokens, total always loaded ≤ 2,400 tokens (from ~3,250).
+- **Budgets after the trims:** playbook block 900, skill list 1,200, session-start text (all branches) 700, `communicate` 1,100, total 3,700 tokens; each `SKILL.md` 1,500 and each description 200 characters. Measured that way, the total drops from ~5,300 to ~3,600 tokens.
 
 ## Impact
 
