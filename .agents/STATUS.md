@@ -7,13 +7,13 @@ Updated: 2026-12-06 20:30
 
 ## Needs you
 
-- Merge PR 154 (lean playbook: token budgets, drift checks, trims).
+- Merge PR 155 (lean playbook: token budgets, drift checks, trims).
 
 ## Workstreams
 
 | Workstream | State | Next step | Blocker |
 | --- | --- | --- | --- |
-| lean-playbook | review | user merges PR 154 | none |
+| lean-playbook | review | user merges PR 155 | none |
 
 ## FYI
 
