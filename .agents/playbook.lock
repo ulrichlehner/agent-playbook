@@ -1,4 +1,4 @@
-version 0.35.0
+version 0.36.0
 harness claude codex
 migrated 0015
 guide ci-speed adopted
@@ -50,7 +50,7 @@ a939a55904baec57763da1c27206b4891fc3fdb30b1f1c971f3384f1b7571d94 .agents/skills/
 a2f078b751f419cb513c9de0eb4315c12bca5efb69b516ca2fa7653dc24ad442 .agents/skills/dev-tooling/templates/zed/tasks.json
 543d8ad32b57a6c7b72c249cc1785fa083ab6b6fd7f50e74d20ca44caf232e8e .agents/skills/git-hygiene/SKILL.md
 bd432282e8b718b21ad12660e88525f9b466bdeea19fe9819db1d5a09f2bf5c3 .agents/skills/git-hygiene/tidy.sh
-012ca987a408c659dde18a7c4926382928228281407e83144c39ff8f57818a7e .agents/skills/github-setup/SKILL.md
+4c43098710e9dd35cd7938940f7fa13a368707bf83b9f5b3e2e111d9279f978f .agents/skills/github-setup/SKILL.md
 e21415a036ea3b719bed795b666b08f2627492374d84e20cb03496cde993bf9e .agents/skills/github-setup/setup.sh
 91beb84fef396c3452d4f26d257cb8168a4ed09ac8d97275ba1e70ce522ccc8d .agents/skills/guides/SKILL.md
 f347a2f49e796e0c5f85960c0ac6a452c42d9b581d2014bbd4086d8e1e9ee338 .agents/skills/maintain/SKILL.md
@@ -72,7 +72,7 @@ aa7cfcbf8f663373fadc4ab29d9d738cc8af822dabadafaa6c49b1059b42399a .agents/skills/
 4e858d02213776a4d5f452120640db59c8abe4208375c28105443da54ca17411 .agents/skills/verify/SKILL.md
 8a3af69dd773bacfbebf7e6913730d8d84cc0c08062be4687ea6f048dd5e5054 .agents/skills/write-docs/SKILL.md
 240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d .devcontainer/.history/.gitignore
-3a453f9e788309f840ac18ea395d9ea023a71a068739dcdca1295c7c076b4556 .github/workflows/dependabot-automerge.yml
+718dc361a4e555aa678fb5ce79cad36136971357082b4c7fd4cd1a35ea078320 .github/workflows/dependabot-automerge.yml
 6283b402e67970f2258e5e8e0a8b58ef80e8f2eb4babb7e1d495f5ceca2d776f .github/workflows/playbook-check.yml
 77d2a33de99ec292e284230c2ce893bb97bda73f9a3fec5cd5da0238b0f5edf3 .github/workflows/playbook-update.yml
 c0d2e9f4dc5a15ea5b26e954172b17e90eb4faf78e46eafa0a890bb377c59fcf .github/workflows/pr-dependencies.yml
