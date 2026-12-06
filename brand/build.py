@@ -1,4 +1,4 @@
-"""Build every brand asset from brand/logo.svg.
+"""Build every brand asset from brand/logo.svg, plus the README before/after visual.
 
     python brand/build.py            write the assets to docs/assets/
     python brand/build.py --check    exit 1 if the assets are out of date
@@ -129,6 +129,55 @@ def social():
     return svg(1280, 640, inner, f"{NAME}: how to develop with LLM agents. Work in progress.")
 
 
+BEFORE_AFTER = [
+    ("Starts coding at once", "Writes a spec you approve"),
+    ("Walls of text", "Short reply, clear next step"),
+    ("Says done, shows nothing", "Shows the checks it ran"),
+    ("Forgets why it decided", "Records decisions as ADRs"),
+    ("New habits in every repo", "One set of conventions"),
+]
+BA_THEMES = {
+    # GitHub light and dark backgrounds: the cards sit on them.
+    "light": {"card": "#f6f7f8", "line": "#d8dce0", "text": INK, "dim": "#5f666c", "cross": "#9aa1a7"},
+    "dark": {"card": NIGHT, "line": "#2c3136", "text": PAPER, "dim": PAPER_FAINT, "cross": "#6b7278"},
+}
+
+
+def before_after(theme):
+    """README visual: what an agent does without the playbook, and with it. Two cards, one row per problem."""
+    c = BA_THEMES[theme]
+    width, col, rowh, top = 870, 400, 64, 70
+    x2 = width - col
+    height = top + rowh * len(BEFORE_AFTER) + 16
+    sun = '<linearGradient id="ba-sun" x1="0" x2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="0.5" stop-color="#ff6a4d"/><stop offset="1" stop-color="#ff3e8e"/></linearGradient>'
+    teal = '<linearGradient id="ba-teal" y2="1" x2="0"><stop offset="0" stop-color="#6ff3e4"/><stop offset="1" stop-color="#3ac8e0"/></linearGradient>'
+
+    def text(s, wght, size, x, y, fill, tracking=0.0):
+        d, w = text_path(SCHIBSTED, s, wght, size, tracking)
+        if w > col - 92:
+            raise SystemExit(f"before/after text too wide for its card: {s!r}")
+        return f'<path fill="{fill}" transform="translate({x:g} {y:g})" d="{d}"/>'
+
+    p = [f"<defs>{sun}{teal}</defs>",
+         f'<rect x="0.5" y="0.5" width="{col - 1}" height="{height - 1}" rx="18" fill="{c["card"]}" stroke="{c["line"]}"/>',
+         f'<rect x="{x2 + 1.5}" y="1.5" width="{col - 3}" height="{height - 3}" rx="18" fill="{c["card"]}" stroke="url(#ba-sun)" stroke-width="3"/>',
+         text("WITHOUT", 650, 17, 28, 44, c["dim"], 0.16),
+         text("WITH AGENT PLAYBOOK", 650, 17, x2 + 28, 44, c["text"], 0.16)]
+    for i, (before, after) in enumerate(BEFORE_AFTER):
+        y = top + i * rowh + rowh / 2
+        for x in (0, x2):
+            p.append(f'<path d="M{x + 24} {y - rowh / 2}H{x + col - 24}" stroke="{c["line"]}"/>')
+        p.append(f'<path d="M33 {y - 7}l14 14m0 -14l-14 14" stroke="{c["cross"]}" stroke-width="3.2" stroke-linecap="round"/>')
+        p.append(text(before, 450, 23, 66, y + 8, c["dim"]))
+        p.append(f'<circle cx="{x2 + 40}" cy="{y}" r="15" fill="url(#ba-teal)"/>'
+                 f'<path d="M{x2 + 33} {y}l5 5l9 -10" fill="none" stroke="{NIGHT}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
+        p.append(text(after, 550, 23, x2 + 68, y + 8, c["text"]))
+        p.append(f'<path d="M{col + 20} {y}h30m-9 -8l9 8l-9 8" fill="none" stroke="url(#ba-sun)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>')
+    label = "Without the playbook, an agent: " + "; ".join(b.lower() for b, _ in BEFORE_AFTER) + \
+        ". With it: " + "; ".join(a[0].lower() + a[1:] for _, a in BEFORE_AFTER) + "."
+    return svg(width, height, "".join(p), label)
+
+
 def png(svg_text, size):
     return bytes(resvg_py.svg_to_bytes(svg_string=svg_text, width=size, height=size if size else None))
 
@@ -159,6 +208,8 @@ def build():
         "wordmark-light.svg": wordmark(INK).encode(),
         "wordmark-dark.svg": wordmark(PAPER).encode(),
         "social-preview.svg": soc.encode(),
+        "before-after-light.svg": before_after("light").encode(),
+        "before-after-dark.svg": before_after("dark").encode(),
     }
     files["social-preview.png"] = png_wh(soc, 1280)
     for size, name in ((180, "apple-touch-icon.png"), (192, "icon-192.png"), (512, "icon-512.png")):
@@ -196,8 +247,11 @@ def check():
         if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             problems.append(f"{target} differs from brand/assets.sha256 (edited by hand?)")
     # SVGs are text: rebuild them and compare, so a change in the build is caught too.
-    for name in ("wordmark-light.svg", "wordmark-dark.svg", "social-preview.svg"):
-        fresh = (wordmark(INK) if name == "wordmark-light.svg" else wordmark(PAPER) if name == "wordmark-dark.svg" else social()).encode()
+    fresh_svgs = {"wordmark-light.svg": lambda: wordmark(INK), "wordmark-dark.svg": lambda: wordmark(PAPER),
+                  "social-preview.svg": social, "before-after-light.svg": lambda: before_after("light"),
+                  "before-after-dark.svg": lambda: before_after("dark")}
+    for name, make in fresh_svgs.items():
+        fresh = make().encode()
         if not (OUT / name).exists() or (OUT / name).read_bytes() != fresh:
             problems.append(f"docs/assets/{name} does not match a fresh build")
     if problems:
