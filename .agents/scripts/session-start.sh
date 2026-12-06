@@ -39,9 +39,9 @@ if command -v gh >/dev/null 2>&1; then
   # with write access approves them; a push by the agent starts them too.
   update="$(gh pr list --state open --head agent-playbook/update --json url --jq '.[0].url // empty' 2>/dev/null || true)"
   # Only the bot's own commit: nobody finished it yet.
-  if [ -n "$update" ] && gh pr view "$update" --json body --jq .body 2>/dev/null | grep -q '^Workflows:' \
+  if [ -n "$update" ] && gh pr view "$update" --json body --jq .body 2>/dev/null | grep -qE '^(Workflows|OpenSpec):' \
     && [ "$(gh pr view "$update" --json commits --jq '.commits | length' 2>/dev/null)" = 1 ]; then
-    echo "The playbook update PR cannot change workflow files on its own: $update"
+    echo "The playbook update PR cannot change workflow files or refresh the OpenSpec skills on its own: $update"
     echo "Finish it: check out its branch, run ./agent update, commit (chore(deps): ...) and push. The push also starts its checks."
   fi
   prs="$(gh pr list --state open --author app/github-actions --json title,url --jq '.[] | "- \(.title): \(.url)"' 2>/dev/null | head -n 5 || true)"

@@ -5,7 +5,7 @@
 #
 # Options (all optional):
 #   --harness claude,codex,opencode   Harnesses to set up. Default: detect, or all if none found.
-#   --no-openspec                     Do not run `openspec init`.
+#   --no-openspec                     Do not run `openspec init` (first install) or `openspec update`.
 #   --skip-workflows                  Do not add or update files in .github/workflows (for bot updates:
 #                                     the Actions token may not change workflow files).
 #   --help                            Show this help.
@@ -203,7 +203,22 @@ if has claude; then
 fi
 
 # ---------- 6. OpenSpec (runs inside the sandbox; nothing is installed on the host) ----------
-if [ "$RUN_OPENSPEC" -eq 1 ] && [ ! -d "$TARGET/openspec" ]; then
+# A first install sets OpenSpec up. An update refreshes the files OpenSpec generated (its skills), so they match
+# the sandbox's OpenSpec after a version bump; an update never adds OpenSpec to a project without it.
+if [ "$RUN_OPENSPEC" -eq 1 ] && [ -d "$TARGET/openspec" ] && [ -f "$TARGET/.agents/skills/.openspec-target" ]; then
+  if AGENT_NO_INSTALL=1 "$TARGET/${LAUNCHER#./}" doctor >/dev/null 2>&1; then
+    say "Refreshing the OpenSpec skills in the sandbox (rebuilds the image after a tool update, a few minutes)"
+    before="$(git -C "$TARGET" status --porcelain -- .agents .claude .codex .opencode 2>/dev/null || true)"
+    if (cd "$TARGET" && AGENT_NO_INSTALL=1 "$LAUNCHER" openspec update . </dev/null >"$TMP/openspec.log" 2>&1); then
+      after="$(git -C "$TARGET" status --porcelain -- .agents .claude .codex .opencode 2>/dev/null || true)"
+      [ "$before" = "$after" ] || add_to UPDATED "OpenSpec skills (openspec update)"
+    else
+      add_to NOTES "OpenSpec refresh failed (log: run it again with ./agent openspec update)"
+    fi
+  else
+    add_to NOTES "No container runtime: OpenSpec skills not refreshed. Run ./agent openspec update"
+  fi
+elif [ "$RUN_OPENSPEC" -eq 1 ] && [ "$FIRST_INSTALL" -eq 1 ] && [ ! -d "$TARGET/openspec" ]; then
   tools="$(printf '%s' "$HARNESSES" | sed 's/^ *//; s/ *$//; s/  */,/g')"
   init_args="init --tools $tools --scope project --no-animation --no-copilot-cloud ."
   if AGENT_NO_INSTALL=1 "$TARGET/${LAUNCHER#./}" doctor >/dev/null 2>&1; then
