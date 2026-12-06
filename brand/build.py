@@ -181,12 +181,13 @@ def before_after(theme):
 
 # Three stages of using the playbook: what you do, and what your agent does for you.
 JOURNEY = [
-    ("SET UP ONCE", ["Ask your agent to adopt it", "Merge its pull request"],
+    ("SET UP ONCE", ["Ask your agent to adopt it", "Merge its pull request"], "YOUR AGENT",
      ["Installs the playbook", "Keeps your own rules", "Sets up checks and tools"]),
-    ("EVERY CHANGE", ["Say what you want", "Pick \u201cBuild it\u201d, then merge"],
+    ("EVERY CHANGE", ["Say what you want", "Pick \u201cBuild it\u201d, then merge"], "YOUR AGENT",
      ["Writes a spec for you", "Builds it, runs the checks", "Reports with a next step"]),
-    ("UPDATES", ["Merge the update PR", "Approve content updates"],
-     ["Opens a PR per release", "Updates docs to new rules", "Reminds you until done"]),
+    # The update PR comes from the playbook-update workflow in the project, after a push to main (ADR 0025).
+    ("UPDATES", ["Merge the update PR", "Approve content updates"], "AUTOMATIC",
+     ["GitHub opens the update PR", "Agent says what is new", "Agent updates your docs"]),
 ]
 
 
@@ -204,7 +205,7 @@ def journey(theme):
         return f'<path fill="{fill}" transform="translate({x:g} {y:g})" d="{d}"/>'
 
     p = [f"<defs>{sun}{teal}</defs>"]
-    for i, (title, you, agent) in enumerate(JOURNEY):
+    for i, (title, you, who, agent) in enumerate(JOURNEY):
         x = i * (col + gap)
         if i == 1:
             p.append(f'<rect x="{x + 1.5}" y="1.5" width="{col - 3}" height="{height - 3}" rx="18" fill="{c["card"]}" stroke="url(#jo-sun)" stroke-width="3"/>')
@@ -220,7 +221,7 @@ def journey(theme):
             p.append(f'<circle cx="{x + 30}" cy="{y - 6}" r="4" fill="url(#jo-sun)"/>')
             p.append(text(line, 600, 16, x + 44, y, c["text"]))
         p.append(f'<path d="M{x + 24} 200H{x + col - 24}" stroke="{c["line"]}"/>')
-        p.append(text("YOUR AGENT", 650, 13, x + 24, 236, c["dim"], 0.16))
+        p.append(text(who, 650, 13, x + 24, 236, c["dim"], 0.16))
         for j, line in enumerate(agent):
             y = 266 + j * 30
             p.append(f'<path d="M{x + 25} {y - 6}l4 4l7 -8" fill="none" stroke="url(#jo-teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
@@ -228,9 +229,12 @@ def journey(theme):
         if i < len(JOURNEY) - 1:
             ax = x + col + 3
             p.append(f'<path d="M{ax} {height / 2}h{gap - 6}m-7 -6l7 6l-7 6" fill="none" stroke="url(#jo-sun)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+    def lower(t):
+        return t[0].lower() + t[1:]
     label = "How you use the playbook. " + " ".join(
-        f"{t[0] + t[1:].lower()}: you {you[0][0].lower() + you[0][1:]} and {you[1][0].lower() + you[1][1:]}; "
-        f"your agent {', '.join(a[0].lower() + a[1:] for a in agent)}." for t, you, agent in JOURNEY)
+        f"{t[0] + t[1:].lower()}: you {lower(you[0])} and {lower(you[1])}; "
+        + ("your agent " + ", ".join(lower(a) for a in agent) if who == "YOUR AGENT" else ", ".join([agent[0]] + [lower(a) for a in agent[1:]])) + "."
+        for t, you, who, agent in JOURNEY)
     return svg(width, height, "".join(p), label.replace("\u201c", "").replace("\u201d", ""))
 
 

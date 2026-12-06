@@ -17,9 +17,11 @@ Instructions and skills that make your coding agent work well. It is not a new t
 
 ## How it works
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><img alt="How you use the playbook. Set up once: you ask your agent to adopt it and merge its pull request. Every change: you say what you want, pick Build it on the spec, then merge; your agent writes the spec, builds it, runs the checks and reports with a next step. Updates: you merge the update PR and approve content updates; your agent opens the PR, updates your docs to the new rules and reminds you until done." src="docs/assets/journey-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><img alt="How you use the playbook. Set up once: you ask your agent to adopt it and merge its pull request. Every change: you say what you want, pick Build it on the spec, then merge; your agent writes the spec, builds it, runs the checks and reports with a next step. Updates: GitHub opens the update PR, your agent says what is new and updates your docs, and you merge the PR and approve the content updates." src="docs/assets/journey-light.svg" width="100%"></picture>
 
 You talk and merge. Your agent does the rest. You never need to learn OpenSpec, the scripts or the container: your agent runs them for you.
+
+Updates come to you as a pull request. The installer adds a small GitHub workflow to your project. After each push to main, it checks for a new playbook release and, if there is one, opens the PR "chore(deps): update agent-playbook to ...". You review and merge it.
 
 ## Why use it
 
@@ -65,7 +67,7 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
 | `./agent help` | Shows a menu of these commands. Each one asks for what it needs, so there are no options to remember ([ADR 0048](docs/adr/0048-interactive-commands.md)). |
 
-**Updates** need two clicks from you: a PR opens on the next push to main, and you merge it ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent offers to update your content at the start of the next session, and you approve it. Your agent reminds you while either is open ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Until you update, it tells you in every session that a new version exists and what it brings.
+**Updates** need two clicks from you: the `playbook-update` workflow opens a PR on the next push to main, and you merge it ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent offers to update your content at the start of the next session, and you approve it. Your agent reminds you while either is open ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Until you update, it tells you in every session that a new version exists and what it brings.
 
 > [!IMPORTANT]
 > Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.
