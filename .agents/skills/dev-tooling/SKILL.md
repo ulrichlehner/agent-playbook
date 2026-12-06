@@ -11,7 +11,7 @@ Nothing is installed on the host (the developer's own computer). Every dev tool 
 
 1. Put every dev tool (runtimes, compilers, linters, CLIs) in `.devcontainer/Dockerfile`. Never on the host. Do not change its `FROM` line; playbook updates set the tag.
 2. Run commands in the container: `./agent sh -c '<command>'`. After a change to the Dockerfile: `./agent rebuild`.
-3. Give VS Code and Zed the same commands: tasks in `.vscode/tasks.json` and `.zed/tasks.json`, debug configs in `.vscode/launch.json` and `.zed/debug.json`, with the same names. `sh .agents/scripts/editor-check.sh` compares them.
+3. Give VS Code and Zed the same commands, with the same names: tasks in `.vscode/tasks.json` and `.zed/tasks.json`, debug configs in `.vscode/launch.json` and `.zed/debug.json`. A command may be a launch config in one editor and a task in the other (Zed cannot run a VS Code launcher that starts a server). A label may end with its address, for example `(localhost:4321)`. `sh .agents/scripts/editor-check.sh` compares them.
 4. Each task calls one script or command. Add build, test and run tasks for the stack.
 
 ## Pitfalls
