@@ -1,0 +1,4 @@
+- [x] 1 Kit script `after-push.sh`, wired in kit `.claude/settings.json`
+- [x] 2 Installer merges the `PostToolUse` hook into an existing settings file
+- [x] 3 `pr` skill rule 11 names the hook
+- [x] 4 Install into this repo, run `scripts/check.sh`
