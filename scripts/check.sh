@@ -17,8 +17,14 @@ fi
 lines=$(wc -l < kit/AGENTS.md | tr -d ' ')
 if [ "$lines" -le 60 ]; then ok "kit/AGENTS.md is $lines lines (max 60)"; else bad "kit/AGENTS.md is $lines lines (max 60)"; fi
 
+# 2b. Context footprint (ADR 0057): budgets, and docs/footprint.md matches the kit.
+if out=$(sh scripts/footprint.sh --check 2>&1); then ok "context footprint within budget"; else bad "context footprint:"; printf '%s\n' "$out"; fi
+
+# 2c. Drift (ADR 0057): dead references, skills nothing names, finished changes not archived, repeated sentences.
+if out=$(sh scripts/drift.sh 2>&1); then ok "drift: references, skills, changes, repeats"; else bad "drift:"; printf '%s\n' "$out"; fi
+
 # 3. Skill frontmatter: name matches folder, description present and under 1024 chars
-for f in kit/.agents/skills/*/SKILL.md; do
+for f in kit/.agents/skills/*/SKILL.md kit/.agents/skills/*/guide.md; do
   dir=$(basename "$(dirname "$f")")
   name=$(sed -n '2,10s/^name: //p' "$f" | head -n 1)
   desc=$(sed -n '2,10s/^description: //p' "$f" | head -n 1)
@@ -181,6 +187,10 @@ g --check >/dev/null || gfail="$gfail check-with-none-adopted"
 g --set ui-design declined && g --set testing adopted
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
 g | grep -q '^- ui-design (declined)' || gfail="$gfail kept-after-update"
+# Only adopted guides are skills (ADR 0057): SKILL.md links to guide.md, and Claude Code sees the skill.
+{ [ -L "$tmp/.agents/skills/testing/SKILL.md" ] && [ -e "$tmp/.claude/skills/testing/SKILL.md" ]; } || gfail="$gfail adopted-not-listed"
+{ [ -e "$tmp/.agents/skills/ui-design/SKILL.md" ] || [ -e "$tmp/.claude/skills/ui-design" ]; } && gfail="$gfail declined-listed"
+[ -e "$tmp/.agents/skills/maintain/SKILL.md" ] && gfail="$gfail open-listed"
 g --check >/dev/null 2>&1 && gfail="$gfail testing-check-should-fail"
 g --open | grep -q '^- ui-design' && gfail="$gfail declined-still-offered"
 printf -- '---\nid: 0099\ntitle: t\ncheck: true\nguide: ui-design\n---\n' > "$tmp/.agents/migrations/0099-t.md"

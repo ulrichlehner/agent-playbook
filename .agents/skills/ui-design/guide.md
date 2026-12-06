@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: Optional guide. Set up and keep a project's UX/UI standard - design brief, design tokens before components, measured accessibility, browser checks - and change an existing UI only with the user's OK. Use when a project has or gets a user interface (web, app, docs site, email, print), when you add or restyle a screen or component, or when you adopt the standard in an existing project.
+description: Use when you add or restyle a screen or component, or set up a UI. Design brief, tokens before components, measured accessibility, browser checks; existing UI only with the user's OK.
 ---
 
 # UI design
@@ -43,7 +43,7 @@ Use the `verify` and `testing` skills, plus:
 
 ## Adopt
 
-This is a guide: it applies only when the project adopted it (`guides` skill). A project without a user interface declines it. Adopting changes no visible UI; it only writes a document:
+A project without a user interface declines it. Adopting changes no visible UI; it only writes a document:
 
 1. Write `docs/design-system.md` from what the project already has: audience and mood if known, where the tokens live (or "none yet"), themes, and the UI kit in use. Ask the user only for what the code cannot tell you.
 2. Add a section `## Audit`. Run the audit in "Verify" read-only and list the gaps: raw literals (`literals.sh`), missing token groups, contrast failures per theme, overflow at 320 px, missing reduced motion. Change no code.

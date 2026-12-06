@@ -1,6 +1,6 @@
 ---
 name: write-docs
-description: Write and keep project docs (README, docs/, guides) short and plain for a reader who remembers little - essentials first, one idea per sentence, details linked - and make every text people read sound human, not like an LLM. Use whenever you create or change a README or other doc, site copy, a blog post, release notes or PR text, and when adopting the playbook.
+description: Use when you write or change a README, doc, site copy, blog post, release notes or PR text. Short and plain, essentials first, and it must sound human.
 ---
 
 # Write docs

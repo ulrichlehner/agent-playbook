@@ -23,7 +23,7 @@ Tests come with every change, not after it. A bug fix starts with a test that fa
 
 - **You get:** one command each for unit, integration and end-to-end tests, run in the dev container and in CI as a required check.
 - **Setup changes:** a `## Tests` section in `AGENTS.md`, a CI test job if there is none. It writes no new tests.
-- **Read:** [the testing guide](../kit/.agents/skills/testing/SKILL.md) · [ADR 0041](adr/0041-testing-standard.md)
+- **Read:** [the testing guide](../kit/.agents/skills/testing/guide.md) · [ADR 0041](adr/0041-testing-standard.md)
 
 ## UI design
 
@@ -32,7 +32,7 @@ For projects with a user interface: web, app, docs site, email or print. The UI 
 - **You get:** a design brief, design tokens before components, accessibility measured against [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA, and checks in a real browser.
 - **Your UI is safe:** the agent never changes what users see without your OK. Each visible step gets its own PR with before and after screenshots.
 - **Setup changes:** it writes `docs/design-system.md` with a read-only audit. No visible change.
-- **Read:** [the UI design guide](../kit/.agents/skills/ui-design/SKILL.md) · [UX rules](../kit/.agents/skills/ui-design/ux.md) · [UI pitfalls](../kit/.agents/skills/ui-design/pitfalls.md) · [checklist](../kit/.agents/skills/ui-design/checklist.md) · [ADR 0043](adr/0043-ui-design-standard.md)
+- **Read:** [the UI design guide](../kit/.agents/skills/ui-design/guide.md) · [UX rules](../kit/.agents/skills/ui-design/ux.md) · [UI pitfalls](../kit/.agents/skills/ui-design/pitfalls.md) · [checklist](../kit/.agents/skills/ui-design/checklist.md) · [ADR 0043](adr/0043-ui-design-standard.md)
 
 ## Maintenance
 
@@ -40,7 +40,7 @@ Update bots such as Dependabot raise version numbers. The agent does the work th
 
 - **You get:** a short list of due work at session start, and one PR per upgrade, made with the official upgrade guides and codemods and gated by tests. You only merge.
 - **Setup changes:** a `## Stack` section in `AGENTS.md` and Dependabot groups. It upgrades nothing yet.
-- **Read:** [the maintenance guide](../kit/.agents/skills/maintain/SKILL.md) · [ADR 0044](adr/0044-maintenance-standard.md)
+- **Read:** [the maintenance guide](../kit/.agents/skills/maintain/guide.md) · [ADR 0044](adr/0044-maintenance-standard.md)
 
 ## CI speed
 
@@ -48,7 +48,7 @@ CI gets slower in small steps that nobody notices. The agent watches CI times an
 
 - **You get:** PR checks within 10 minutes, runs for outdated pushes cancelled, a time limit on every job, and caches that are really used.
 - **Setup changes:** fixes to your workflows, with CI times before and after.
-- **Read:** [the CI speed guide](../kit/.agents/skills/ci-speed/SKILL.md) · [ADR 0045](adr/0045-ci-speed-standard.md)
+- **Read:** [the CI speed guide](../kit/.agents/skills/ci-speed/guide.md) · [ADR 0045](adr/0045-ci-speed-standard.md)
 
 ## Dev tooling
 
@@ -56,4 +56,4 @@ Nothing is installed on your computer. Every dev tool runs in the dev container:
 
 - **You get:** the same build, test and run tasks and debug configs in VS Code and Zed, checked to match.
 - **Setup changes:** missing tools move into `.devcontainer/Dockerfile`, and editor configs are added. It never overwrites your own files.
-- **Read:** [the dev tooling guide](../kit/.agents/skills/dev-tooling/SKILL.md) (with common pitfalls) · [ADR 0035](adr/0035-dev-container-and-editors.md)
+- **Read:** [the dev tooling guide](../kit/.agents/skills/dev-tooling/guide.md) (with common pitfalls) · [ADR 0035](adr/0035-dev-container-and-editors.md)

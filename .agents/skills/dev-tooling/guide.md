@@ -1,11 +1,11 @@
 ---
 name: dev-tooling
-description: Optional guide. Put every dev tool of the project in the dev container, and give VS Code and Zed the same tasks and debug configs. Use when the guide is adopted or chosen, when you add a tool, build, test or run command, and when a tool is missing on the host.
+description: Use when you add a tool, build, test or run command, or a tool is missing on the host. Every dev tool in the dev container; same tasks in VS Code and Zed.
 ---
 
 # Dev tooling
 
-Nothing is installed on the host (the developer's own computer). Every dev tool runs in the dev container, a Docker container that holds the project's tools (`.devcontainer/`), and both editors offer the same commands ([playbook ADR 0035](https://github.com/ulrichlehner/agent-playbook/blob/main/docs/adr/0035-dev-container-and-editors.md)). This is a guide: it applies only when the project adopted it (`guides` skill).
+Nothing is installed on the host (the developer's own computer). Every dev tool runs in the dev container, a Docker container that holds the project's tools (`.devcontainer/`), and both editors offer the same commands ([playbook ADR 0035](https://github.com/ulrichlehner/agent-playbook/blob/main/docs/adr/0035-dev-container-and-editors.md)).
 
 ## Rules
 
