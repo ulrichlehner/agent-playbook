@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.37.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.36.0...v0.37.0) (2026-12-06)
+
+
+### Features
+
+* **installer:** refresh OpenSpec skills on playbook updates ([#150](https://github.com/ulrichlehner/agent-playbook/issues/150)) ([4acfeba](https://github.com/ulrichlehner/agent-playbook/commit/4acfebaf8214fe4a86db751106a96dcfdec04baf))
+
+
+### Bug Fixes
+
+* **dependabot:** merge only when the base branch requires checks ([#147](https://github.com/ulrichlehner/agent-playbook/issues/147)) ([19ec4e6](https://github.com/ulrichlehner/agent-playbook/commit/19ec4e6ba980cfc28dd60d695f19b8c90351e2aa))
+* **testing:** open the Docker socket before devcontainers/ci ([#148](https://github.com/ulrichlehner/agent-playbook/issues/148)) ([fc21ff4](https://github.com/ulrichlehner/agent-playbook/commit/fc21ff43d8fb1b3d712cebeec5bc4f250fcd74d3))
+
 ## [0.36.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.35.0...v0.36.0) (2026-12-06)
 
 
