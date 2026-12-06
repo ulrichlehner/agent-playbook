@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.39.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.39.0...v0.39.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **agent:** share the login volume with VS Code on macOS ([#159](https://github.com/ulrichlehner/agent-playbook/issues/159)) ([967bccf](https://github.com/ulrichlehner/agent-playbook/commit/967bccfde197dfa59dab0e9cb064207dfab169e6))
+* **devcontainer:** start as root so host Docker works in the editor ([#158](https://github.com/ulrichlehner/agent-playbook/issues/158)) ([2e5bf35](https://github.com/ulrichlehner/agent-playbook/commit/2e5bf353ff8beddfc31cf99c72f0174ecd75fa86))
+
 ## [0.39.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.38.0...v0.39.0) (2026-12-06)
 
 
