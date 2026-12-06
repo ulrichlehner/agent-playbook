@@ -154,6 +154,13 @@ if has claude && [ -f "$SETTINGS" ] && ! grep -q 'scripts/session-start.sh' "$SE
     cp "$TMP/settings.json" "$SETTINGS"; add_to UPDATED ".claude/settings.json (session-start hook added)"
   fi  # Without jq, AGENTS.md rule 12 runs session-start.sh instead.
 fi
+# The after-push hook (keep the open PR current) is a PostToolUse entry. Merge it the same way.
+if has claude && [ -f "$SETTINGS" ] && ! grep -q 'scripts/after-push.sh' "$SETTINGS"; then
+  if command -v jq >/dev/null 2>&1 && jq -s '.[0] * {hooks: ((.[0].hooks // {}) + {PostToolUse: ((.[0].hooks.PostToolUse // []) + .[1].hooks.PostToolUse)})}' \
+      "$SETTINGS" "$KIT/.claude/settings.json" > "$TMP/settings.json" 2>/dev/null; then
+    cp "$TMP/settings.json" "$SETTINGS"; add_to UPDATED ".claude/settings.json (after-push hook added)"
+  fi  # Without jq, the pr skill's rule 11 still asks for it.
+fi
 
 # ---------- 5. AGENTS.md block and CLAUDE.md pointer ----------
 START='<!-- agent-playbook:start'; END='<!-- agent-playbook:end -->'

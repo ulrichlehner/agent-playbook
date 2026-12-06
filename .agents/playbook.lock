@@ -1,4 +1,4 @@
-version 0.32.0
+version 0.33.0
 harness claude codex
 migrated 0015
 guide ci-speed adopted
@@ -22,6 +22,7 @@ da4a2af298ce7304f3ecf1d4a75d9421cf57f84ad74def2f24fa185bcec7ded2 .agents/sandbox
 41004534fdf2ed0ec1d1253f7a01d974f36b38c185762e73df3e5e06f905bc8e .agents/sandbox/package.json
 9da1ec889972becb436a16c8011741fe6bf6da8f83592aaacb4c13133550b5da .agents/sandbox/starship.toml
 4211d6eb518813b71f9874f64d038603ba8f5855c688c7041a2d778cea820ba4 .agents/sandbox/zshrc
+878f6cc0cfce9d04feae1e9faac38cd96a3b00efe8b705efc897f3d04a0b0141 .agents/scripts/after-push.sh
 31155a8eb792746b6c1d11455524dc004057a10c2e1f5284bbe5e6de0e97caaf .agents/scripts/ask.sh
 8832d852369e420987653f471caccd0f1e05aba7383390a2a7a0787a9a2b54b2 .agents/scripts/docs-check.sh
 3dad4a976d83aeee66d16bcec9b516b037d3c13a412e2dcd2eddc5f26307b401 .agents/scripts/editor-check.sh
@@ -54,10 +55,10 @@ a17b720de1cdabb50e7bdd31cba6dbdca5f92c90c460929eeaa828f826ab9d4a .agents/skills/
 8bd3e2f417fb83ab1b9fda51abc086e51f1ab758fe2dd91fef45d18a867e9e6a .agents/skills/maintain/due.sh
 23a1f86748d4bcdb0b51d402b641457ee25a47f0a9737bb4f3f4315ed94f9ed3 .agents/skills/migrate/SKILL.md
 712c755df8921ddc86fe2c698c1db601a5ebf6207563feba39833024aa3d3d91 .agents/skills/migrate/migrate.sh
-886d3d2b4d8de97cdead46f8bc844dab2f6fc6bc6be061b35026161000388ab2 .agents/skills/pr/SKILL.md
+ac1974e117d2aa8bdc6f99f97f1133cae61469ea760efcc41128140c52c64c69 .agents/skills/pr/SKILL.md
 a3fad0a48f4239c007a13337a817b34c3089216a70fee589c55c6c8565093424 .agents/skills/retro/SKILL.md
-e1035ac17e586e6443b88ff9f65ceaa3bf71daf8bf5faf4dcb8a80478b0e0933 .agents/skills/review-comments/SKILL.md
-6f4355dcb7a1a901aec329e303980f11f0ece11589e3e6ee4dd976a67ab78aee .agents/skills/review-comments/threads.sh
+dce7bf01dafbb46646017b7117ffcdf78dfdadad8c5b88739fd2782f543d5bc1 .agents/skills/review-comments/SKILL.md
+dcc91b8215a5c986592353fa06bbce97ce252cbfeecd492078d89b36e0b51707 .agents/skills/review-comments/threads.sh
 04ce5a7c59819cad59f5f938e3dbdde81d552a8a34168285cc9964422787dc31 .agents/skills/spec-flow/SKILL.md
 e2f4aec5de97c8c8c81ffeb28138c0d7f306aa1e960cf3c742840ce0c796adba .agents/skills/status/SKILL.md
 776f6cfa3da83d5084aa845b6cb27703f7d3d5cfc6ec7359106392065c165904 .agents/skills/testing/SKILL.md

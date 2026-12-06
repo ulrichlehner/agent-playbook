@@ -27,7 +27,7 @@ A PR is a message to a busy person, often read on a phone. Write it like a reply
 8. Plain words, one fact per line. Bold only labels, never whole sentences. No internals the reviewer does not need (tool names, session steps). No filler: no "This PR...", no summary of the summary, no emoji. No em-dashes or other LLM tells (`write-docs` skill, "Sound human").
 9. A feature (`feat` or `!`) has a Notes line `**Spec:** openspec/changes/<name>`: the OpenSpec change the user agreed to (`spec-flow` skill). Without OpenSpec in the project: `**Spec:** none - <reason>`.
 10. A risky change (data, deploy, security, breaking) has a Notes line `**Risk:** <what could break>; undo: <how>`.
-11. Keep the description true. After new commits, update it in the same turn. Describe the state the branch ends in, not the attempts on the way. Also update a PR that someone else opened on your branch.
+11. Keep the description true. After new commits, update it in the same turn; in Claude Code a hook reminds you after each push. Describe the state the branch ends in, not the attempts on the way. Also update a PR that someone else opened on your branch.
 
 The required `pr-text` check enforces the title, the summary lines, the filled sections, the bold leads in What changes and Checks, the limits, no em-dashes, and rule 9 (`sh .agents/scripts/pr-text.sh` with `PR_TITLE` and `PR_BODY` set). Run it before you open the PR. It skips bot PRs.
 
