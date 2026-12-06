@@ -1,0 +1,5 @@
+- [ ] 1 `maintain` skill, "The stack": optional `updates: <job>` note on a line, with an example
+- [ ] 2 `maintain` skill, Adopt step 4: major-only block (no major group) when the line names an update job
+- [ ] 3 `maintain` skill, holds: whole-dependency ignore only for release schemes Dependabot cannot model, with reason, link and a `## Stack` line
+- [ ] 4 `maintain` skill: "own update bot" means bumping versions in the repo, not a deployed system's update job
+- [ ] 5 Install into this repo, run `sh scripts/check.sh`
