@@ -1,4 +1,4 @@
-"""Build every brand asset from brand/logo.svg, plus the README before/after visual.
+"""Build every brand asset from brand/logo.svg, plus the README pictures.
 
     python brand/build.py            write the assets to docs/assets/
     python brand/build.py --check    exit 1 if the assets are out of date
@@ -178,6 +178,63 @@ def before_after(theme):
     return svg(width, height, "".join(p), label)
 
 
+
+def chat(theme):
+    """README visual: one request, answered without the playbook and with it, as two chat windows."""
+    c = BA_THEMES[theme]
+    width, col, height = 800, 380, 440
+    bubble_fill = "#e4e7ea" if theme == "light" else "#2c3136"
+    sun = '<linearGradient id="ch-sun" x1="0" x2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="0.5" stop-color="#ff6a4d"/><stop offset="1" stop-color="#ff3e8e"/></linearGradient>'
+    teal = '<linearGradient id="ch-teal" y2="1" x2="0"><stop offset="0" stop-color="#6ff3e4"/><stop offset="1" stop-color="#3ac8e0"/></linearGradient>'
+
+    def text(s, wght, size, x, y, fill, tracking=0.0):
+        d, w = text_path(SCHIBSTED, s, wght, size, tracking)
+        return f'<path fill="{fill}" transform="translate({x:g} {y:g})" d="{d}"/>', w
+
+    def box(x, y, w, h, fill="none", stroke=None, rx=14):
+        line = f' stroke="{stroke}"' if stroke else ""
+        return f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="{rx}" fill="{fill}"{line}/>'
+
+    p = [f"<defs>{sun}{teal}</defs>"]
+    for x, after in ((0, False), (width - col, True)):
+        if after:
+            p.append(f'<rect x="{x + 1.5}" y="1.5" width="{col - 3}" height="{height - 3}" rx="18" fill="{c["card"]}" stroke="url(#ch-sun)" stroke-width="3"/>')
+        else:
+            p.append(f'<rect x="0.5" y="0.5" width="{col - 1}" height="{height - 1}" rx="18" fill="{c["card"]}" stroke="{c["line"]}"/>')
+        p.append(text("WITH AGENT PLAYBOOK" if after else "WITHOUT", 650, 16, x + 24, 42,
+                      c["text"] if after else c["dim"], 0.16)[0])
+        ask, w = text("Add a login page", 500, 19, 0, 0, c["text"])
+        bx = x + col - 24 - w - 32
+        p.append(box(bx, 64, w + 32, 44, bubble_fill))
+        p.append(f'<g transform="translate({bx + 16:g} 92)">{ask}</g>')
+        if not after:
+            # A wall of text, drawn as grey lines of varying length.
+            p.append(box(x + 24, 124, col - 80, 196, stroke=c["line"]))
+            for j, share in enumerate((0.72, 0.87, 0.78, 0.9, 0.91, 0.64, 0.61, 1, 0.5)):
+                p.append(box(x + 44, 142 + j * 19, round((col - 120) * share * 0.9), 8, c["line"], rx=4))
+            p.append(box(x + 24, 336, 230, 44, stroke=c["line"]))
+            p.append(text("All done, should work!", 500, 19, x + 40, 364, c["dim"])[0])
+            p.append(text("No plan, no proof, no next step.", 450, 16, x + 24, 414, c["dim"])[0])
+            continue
+        p.append(box(x + 24, 124, col - 64, 96, stroke=c["line"]))
+        p.append(text("Spec ready: email login, 3 screens.", 500, 18, x + 40, 154, c["text"])[0])
+        for bx, label, primary in ((x + 40, "Build it", True), (x + 160, "Change it", False)):
+            p.append(box(bx, 172, 104, 34, "url(#ch-teal)" if primary else "none", None if primary else c["line"], rx=17))
+            lbl, lw = text(label, 600, 16, 0, 0, NIGHT if primary else c["text"])
+            p.append(f'<g transform="translate({bx + (104 - lw) / 2:.1f} 194)">{lbl}</g>')
+        p.append(box(x + 24, 236, col - 64, 144, stroke=c["line"]))
+        p.append(text("Done: login works.", 600, 18, x + 40, 266, c["text"])[0])
+        p.append(f'<circle cx="{x + 52}" cy="296" r="11" fill="url(#ch-teal)"/>'
+                 f'<path d="M{x + 47} 296l3.5 3.5l6.5 -7" fill="none" stroke="{NIGHT}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
+        p.append(text("24 tests pass", 450, 17, x + 72, 302, c["dim"])[0])
+        p.append(text("Needs you: merge PR #12", 600, 17, x + 40, 336, c["text"])[0])
+        p.append(text("Next: I archive the spec.", 450, 17, x + 40, 362, c["dim"])[0])
+        p.append(text("A plan, proof and one clear next step.", 450, 16, x + 24, 414, c["dim"])[0])
+    label = ("You ask for a login page. Without the playbook, the agent sends a wall of text and says it should work. "
+             "With it, the agent sends a spec to approve, then reports that 24 tests pass, asks you to merge the PR and says what is next.")
+    return svg(width, height, "".join(p), label)
+
+
 def png(svg_text, size):
     return bytes(resvg_py.svg_to_bytes(svg_string=svg_text, width=size, height=size if size else None))
 
@@ -210,6 +267,8 @@ def build():
         "social-preview.svg": soc.encode(),
         "before-after-light.svg": before_after("light").encode(),
         "before-after-dark.svg": before_after("dark").encode(),
+        "chat-light.svg": chat("light").encode(),
+        "chat-dark.svg": chat("dark").encode(),
     }
     files["social-preview.png"] = png_wh(soc, 1280)
     for size, name in ((180, "apple-touch-icon.png"), (192, "icon-192.png"), (512, "icon-512.png")):
@@ -249,7 +308,8 @@ def check():
     # SVGs are text: rebuild them and compare, so a change in the build is caught too.
     fresh_svgs = {"wordmark-light.svg": lambda: wordmark(INK), "wordmark-dark.svg": lambda: wordmark(PAPER),
                   "social-preview.svg": social, "before-after-light.svg": lambda: before_after("light"),
-                  "before-after-dark.svg": lambda: before_after("dark")}
+                  "before-after-dark.svg": lambda: before_after("dark"),
+                  "chat-light.svg": lambda: chat("light"), "chat-dark.svg": lambda: chat("dark")}
     for name, make in fresh_svgs.items():
         fresh = make().encode()
         if not (OUT / name).exists() or (OUT / name).read_bytes() != fresh:
