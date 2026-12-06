@@ -14,7 +14,7 @@ This repo builds the playbook, and follows it too (ADR 0031). The playbook block
 
 ## Checks
 
-- `sh scripts/check.sh` - shellcheck, line budget, frontmatter, migrations, privacy scan, docs limits, installer smoke test, dogfood drift.
+- `sh scripts/check.sh` - shellcheck, line and token budgets, frontmatter, migrations, privacy scan, docs limits, installer smoke test, dogfood drift.
 
 ## Tests
 
@@ -31,7 +31,7 @@ The repo has shell scripts and docs, no app. Its tests are the checks below.
 2. Every new rule in the kit needs a reason. Prefer a check over a sentence.
 3. A change that alters a decision needs a new ADR that supersedes the old one.
 4. A change to a standard (kit `AGENTS.md`, a skill, a check) needs a migration in `kit/.agents/migrations/`, or `Migration: none - <reason>` in the PR body. CI checks this.
-5. Keep `kit/AGENTS.md` under 60 lines.
+5. Keep `kit/AGENTS.md` under 60 lines and the context footprint in budget (`docs/footprint.md`, ADR 0057). A PR that grows it says why in a `Footprint: +N - <reason>` line.
 
 UI: none
 

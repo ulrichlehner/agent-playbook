@@ -17,6 +17,9 @@ fi
 lines=$(wc -l < kit/AGENTS.md | tr -d ' ')
 if [ "$lines" -le 60 ]; then ok "kit/AGENTS.md is $lines lines (max 60)"; else bad "kit/AGENTS.md is $lines lines (max 60)"; fi
 
+# 2b. Context footprint (ADR 0057): budgets, and docs/footprint.md matches the kit.
+if out=$(sh scripts/footprint.sh --check 2>&1); then ok "context footprint within budget"; else bad "context footprint:"; printf '%s\n' "$out"; fi
+
 # 3. Skill frontmatter: name matches folder, description present and under 1024 chars
 for f in kit/.agents/skills/*/SKILL.md; do
   dir=$(basename "$(dirname "$f")")

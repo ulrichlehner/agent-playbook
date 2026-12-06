@@ -1,10 +1,10 @@
-One PR per workpackage.
+One commit per workpackage, in one PR.
 
 ## 1. Measure and budget
 
-- [ ] 1.1 `scripts/footprint.sh` (bytes / 4) and `docs/footprint.md` with today's numbers
-- [ ] 1.2 `scripts/check.sh`: budgets and stale `docs/footprint.md`; CI: `Footprint:` line when the total grows
-- [ ] 1.3 ADR 0057 (extends ADR 0003); `AGENTS.md` repo rule 5 names the token budgets
+- [x] 1.1 `scripts/footprint.sh` (bytes / 4) and `docs/footprint.md` with today's numbers
+- [x] 1.2 `scripts/check.sh`: budgets and stale `docs/footprint.md`; CI: `Footprint:` line when the total grows
+- [x] 1.3 ADR 0057 (extends ADR 0003); `AGENTS.md` repo rule 5 names the token budgets
 
 ## 2. Consistency checks
 

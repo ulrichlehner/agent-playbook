@@ -8,7 +8,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | --- | --- | --- |
 | [0001](0001-use-madr-for-decisions.md) | Record decisions as MADR 4.0 | accepted |
 | [0002](0002-agents-md-single-source.md) | AGENTS.md is the single instruction file | accepted |
-| [0003](0003-minimal-always-loaded-context.md) | Keep always-loaded context minimal | accepted |
+| [0003](0003-minimal-always-loaded-context.md) | Keep always-loaded context minimal | accepted, extended by [0057](0057-measured-context-budget.md) |
 | [0004](0004-agent-skills-as-unit.md) | Package workflows as Agent Skills | accepted |
 | [0005](0005-use-upstream-openspec.md) | Use upstream OpenSpec for changes | accepted |
 | [0006](0006-single-orchestrator.md) | One orchestrator talks to the user | superseded by [0032](0032-delegate-without-roles.md) |
@@ -62,3 +62,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0054](0054-text-sounds-human.md) | Text for people sounds human, and dashes are checked | accepted |
 | [0055](0055-pr-context-first.md) | PR descriptions open with a context paragraph | accepted |
 | [0056](0056-own-pr-dependency-check.md) | Own script for the PR dependency check | accepted |
+| [0057](0057-measured-context-budget.md) | The playbook measures and budgets the context it loads | accepted |
