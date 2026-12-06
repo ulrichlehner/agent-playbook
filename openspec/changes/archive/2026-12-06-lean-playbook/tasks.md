@@ -20,4 +20,4 @@ One commit per workpackage, in one PR.
 
 ## 4. Review
 
-- [ ] 4.1 "Lean review" step in `docs/maintenance.md`; eval for a planted contradiction
+- [x] 4.1 "Lean review" step in `docs/maintenance.md`; eval for a planted contradiction
