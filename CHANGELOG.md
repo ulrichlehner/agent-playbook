@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.36.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.35.0...v0.36.0) (2026-12-06)
+
+
+### Features
+
+* Codex hooks, dependency skip, brand build off the host ([#143](https://github.com/ulrichlehner/agent-playbook/issues/143)) ([24136d3](https://github.com/ulrichlehner/agent-playbook/commit/24136d36b0e6d3cfcc50cb145611c7aafe558fd5))
+
+
+### Bug Fixes
+
+* **github-setup:** report auto-merge as GitHub keeps it ([#141](https://github.com/ulrichlehner/agent-playbook/issues/141)) ([9c0f276](https://github.com/ulrichlehner/agent-playbook/commit/9c0f276ce6311e67e46ac80725da23e35fa2a87f))
+
 ## [0.35.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.34.1...v0.35.0) (2026-12-06)
 
 
