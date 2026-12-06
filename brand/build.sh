@@ -20,4 +20,4 @@ if [ ! -x "$venv/bin/python" ] || ! cmp -s "$dir/requirements.txt" "$stamp"; the
   "$venv/bin/pip" install --quiet --disable-pip-version-check -r "$dir/requirements.txt"
   cp "$dir/requirements.txt" "$stamp"
 fi
-exec "$venv/bin/python" -I "$dir/build.py" "$@"
+exec "$venv/bin/python" -I -B "$dir/build.py" "$@"

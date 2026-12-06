@@ -179,6 +179,65 @@ def before_after(theme):
 
 
 
+# Three stages of using the playbook: what you do, and what your agent does for you.
+JOURNEY = [
+    ("SET UP ONCE", ["Ask your agent to adopt it", "Merge its pull request"], "YOUR AGENT",
+     ["Installs the playbook", "Keeps your own rules", "Sets up checks and tools"]),
+    ("EVERY CHANGE", ["Say what you want", "Pick \u201cBuild it\u201d, then merge"], "YOUR AGENT",
+     ["Writes a spec for you", "Builds it, runs the checks", "Reports with a next step"]),
+    # The update PR comes from the playbook-update workflow in the project, after a push to main (ADR 0025).
+    ("UPDATES", ["Merge the update PR", "Approve content updates"], "AUTOMATIC",
+     ["GitHub opens the update PR", "Agent says what is new", "Agent updates your docs"]),
+]
+
+
+def journey(theme):
+    """README visual: how you use the playbook, in three cards. Your part on top, your agent's below."""
+    c = BA_THEMES[theme]
+    width, col, gap, height = 870, 276, 21, 356
+    sun = '<linearGradient id="jo-sun" x1="0" x2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="0.5" stop-color="#ff6a4d"/><stop offset="1" stop-color="#ff3e8e"/></linearGradient>'
+    teal = '<linearGradient id="jo-teal" y2="1" x2="0"><stop offset="0" stop-color="#6ff3e4"/><stop offset="1" stop-color="#3ac8e0"/></linearGradient>'
+
+    def text(s, wght, size, x, y, fill, tracking=0.0):
+        d, w = text_path(SCHIBSTED, s, wght, size, tracking)
+        if w > col - 60:
+            raise SystemExit(f"journey text too wide for its card: {s!r}")
+        return f'<path fill="{fill}" transform="translate({x:g} {y:g})" d="{d}"/>'
+
+    p = [f"<defs>{sun}{teal}</defs>"]
+    for i, (title, you, who, agent) in enumerate(JOURNEY):
+        x = i * (col + gap)
+        if i == 1:
+            p.append(f'<rect x="{x + 1.5}" y="1.5" width="{col - 3}" height="{height - 3}" rx="18" fill="{c["card"]}" stroke="url(#jo-sun)" stroke-width="3"/>')
+        else:
+            p.append(f'<rect x="{x + 0.5}" y="0.5" width="{col - 1}" height="{height - 1}" rx="18" fill="{c["card"]}" stroke="{c["line"]}"/>')
+        num, nw = text_path(SCHIBSTED, str(i + 1), 700, 17)
+        p.append(f'<circle cx="{x + 40}" cy="44" r="16" fill="url(#jo-teal)"/>'
+                 f'<path fill="{NIGHT}" transform="translate({x + 40 - nw / 2:.1f} 50)" d="{num}"/>')
+        p.append(text(title, 650, 16, x + 66, 50, c["text"], 0.16))
+        p.append(text("YOU", 650, 13, x + 24, 104, c["dim"], 0.16))
+        for j, line in enumerate(you):
+            y = 134 + j * 30
+            p.append(f'<circle cx="{x + 30}" cy="{y - 6}" r="4" fill="url(#jo-sun)"/>')
+            p.append(text(line, 600, 16, x + 44, y, c["text"]))
+        p.append(f'<path d="M{x + 24} 200H{x + col - 24}" stroke="{c["line"]}"/>')
+        p.append(text(who, 650, 13, x + 24, 236, c["dim"], 0.16))
+        for j, line in enumerate(agent):
+            y = 266 + j * 30
+            p.append(f'<path d="M{x + 25} {y - 6}l4 4l7 -8" fill="none" stroke="url(#jo-teal)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
+            p.append(text(line, 450, 16, x + 44, y, c["dim"]))
+        if i < len(JOURNEY) - 1:
+            ax = x + col + 3
+            p.append(f'<path d="M{ax} {height / 2}h{gap - 6}m-7 -6l7 6l-7 6" fill="none" stroke="url(#jo-sun)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+    def lower(t):
+        return t[0].lower() + t[1:]
+    label = "How you use the playbook. " + " ".join(
+        f"{t[0] + t[1:].lower()}: you {lower(you[0])} and {lower(you[1])}; "
+        + ("your agent " + ", ".join(lower(a) for a in agent) if who == "YOUR AGENT" else ", ".join([agent[0]] + [lower(a) for a in agent[1:]])) + "."
+        for t, you, who, agent in JOURNEY)
+    return svg(width, height, "".join(p), label.replace("\u201c", "").replace("\u201d", ""))
+
+
 def chat(theme):
     """README visual: one request, answered without the playbook and with it, as two chat windows."""
     c = BA_THEMES[theme]
@@ -269,6 +328,8 @@ def build():
         "before-after-dark.svg": before_after("dark").encode(),
         "chat-light.svg": chat("light").encode(),
         "chat-dark.svg": chat("dark").encode(),
+        "journey-light.svg": journey("light").encode(),
+        "journey-dark.svg": journey("dark").encode(),
     }
     files["social-preview.png"] = png_wh(soc, 1280)
     for size, name in ((180, "apple-touch-icon.png"), (192, "icon-192.png"), (512, "icon-512.png")):
@@ -309,7 +370,8 @@ def check():
     fresh_svgs = {"wordmark-light.svg": lambda: wordmark(INK), "wordmark-dark.svg": lambda: wordmark(PAPER),
                   "social-preview.svg": social, "before-after-light.svg": lambda: before_after("light"),
                   "before-after-dark.svg": lambda: before_after("dark"),
-                  "chat-light.svg": lambda: chat("light"), "chat-dark.svg": lambda: chat("dark")}
+                  "chat-light.svg": lambda: chat("light"), "chat-dark.svg": lambda: chat("dark"),
+                  "journey-light.svg": lambda: journey("light"), "journey-dark.svg": lambda: journey("dark")}
     for name, make in fresh_svgs.items():
         fresh = make().encode()
         if not (OUT / name).exists() or (OUT / name).read_bytes() != fresh:

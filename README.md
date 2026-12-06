@@ -15,6 +15,14 @@ For Claude Code, Codex and opencode. Built on [AGENTS.md](https://agents.md), [A
 
 Instructions and skills that make your coding agent work well. It is not a new tool: it uses OpenSpec, your harness and GitHub ([scope](docs/adr/0022-scope-instructions-not-tooling.md)).
 
+## How it works
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><img alt="How you use the playbook. Set up once: you ask your agent to adopt it and merge its pull request. Every change: you say what you want, pick Build it on the spec, then merge; your agent writes the spec, builds it, runs the checks and reports with a next step. Updates: GitHub opens the update PR, your agent says what is new and updates your docs, and you merge the PR and approve the content updates." src="docs/assets/journey-light.svg" width="100%"></picture>
+
+You talk and merge. Your agent does the rest. You never need to learn OpenSpec, the scripts or the container: your agent runs them for you.
+
+Updates come to you as a pull request. The installer adds a small GitHub workflow to your project. After each push to main, it checks for a new playbook release and, if there is one, opens the PR "chore(deps): update agent-playbook to ...". You review and merge it.
+
 ## Why use it
 
 | Principle | What the agent does |
@@ -59,7 +67,7 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
 | `./agent help` | Shows a menu of these commands. Each one asks for what it needs, so there are no options to remember ([ADR 0048](docs/adr/0048-interactive-commands.md)). |
 
-**Updates** need two clicks from you: a PR opens on the next push to main, and you merge it ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent offers to update your content at the start of the next session, and you approve it. Your agent reminds you while either is open ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Until you update, it tells you in every session that a new version exists and what it brings.
+**Updates** need two clicks from you: the `playbook-update` workflow opens a PR on the next push to main, and you merge it ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). When a standard changes, your agent offers to update your content at the start of the next session, and you approve it. Your agent reminds you while either is open ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). Until you update, it tells you in every session that a new version exists and what it brings.
 
 > [!IMPORTANT]
 > Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.
@@ -73,14 +81,8 @@ The core always applies: how the agent talks, plans, records decisions and prove
 - [**CI speed**](docs/guides.md#ci-speed): PR checks stay under 10 minutes, without weaker checks.
 - [**Dev tooling**](docs/guides.md#dev-tooling): every tool in the dev container, same tasks in VS Code and Zed.
 
-## How it works
+## What it installs
 
-```mermaid
-flowchart LR
-  you([You]) -->|ask| agent[Agent] -->|spec| spec[OpenSpec change] --> code[Code and docs] -->|checks| pr[Pull request] -->|closing block| you
-```
-
-The playbook installs these files:
 
 | Path | Purpose |
 | :-- | :-- |
