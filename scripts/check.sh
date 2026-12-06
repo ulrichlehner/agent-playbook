@@ -44,7 +44,7 @@ for f in kit/.agents/migrations/*.md; do
   [ -f "$f" ] || continue
   n=$((n + 1)); id=$(basename "$f" | cut -c1-4); num=$(printf '%s' "$id" | sed 's/^0*//')
   case "$id" in [0-9][0-9][0-9][0-9]) ;; *) bad "migration number: $f (expected NNNN-...)"; num=$prev ;; esac
-  case "${num:-0}" in 4|8|9|10|11) bad "migration number: $f uses a retired number (next free: 0016)" ;; esac
+  case "${num:-0}" in 4|8|9|10|11) bad "migration number: $f uses a retired number (next free: 0017)" ;; esac
   [ "${num:-0}" -gt "$prev" ] || bad "migration number: $f (not after $prev)"; prev=${num:-0}
   if [ "$(sed -n '2s/^id: //p' "$f")" != "$id" ] || ! grep -q '^title: ' "$f" || ! grep -q '^check: ' "$f"; then bad "migration front matter: $f"; fi
   g=$(sed -n '2,8s/^guide: //p' "$f"); if [ -n "$g" ] && ! grep -qx "## $g" kit/.agents/guides.md; then bad "migration $f: unknown guide $g"; fi
@@ -173,8 +173,9 @@ ans=$(cd "$tmp" && sh -c '. .agents/scripts/ask.sh; ask_pick q 2 a b c; ask_text
 if [ -z "$raw" ] && [ "$ans" = "2 d y n z" ]; then ok "prompts: one helper, defaults without a terminal"
 else bad "prompts: answers '$ans'; read the terminal through ask.sh instead:"; printf '%s\n' "$raw"; fi
 
-# 8j. PR text (ADR 0049, 0051, 0052): a feature PR needs a Spec line; the layout is summary first, bold leads.
-pt() { PR_TITLE="$1" PR_BODY="$(printf -- '- **Result:** done\n- **Next:** merge\n## Why\nA goal.\n## What changes\n- **Area:** a thing\n## Checks\n- **Pass:** a check\n## Notes\n%s\n' "$2")" \
+# 8j. PR text (ADR 0049, 0051, 0055): a feature PR needs a Spec line; the layout is context, summary, bold leads.
+ctx='Login rejected passkeys on iOS Safari, so iPhone users could not sign in at all.'
+pt() { PR_TITLE="$1" PR_BODY="$(printf -- '%s\n\n- **Result:** done\n- **Next:** merge\n## What changes\n- **Area:** a thing\n## Checks\n- **Pass:** a check\n## Notes\n%s\n' "${3-$ctx}" "$2")" \
   sh kit/.agents/scripts/pr-text.sh >/dev/null 2>&1; }
 sfail=""
 pt "feat: add x" "" && sfail="$sfail feat-without-spec"
@@ -184,7 +185,10 @@ pt "feat: add x" "- **Spec:** none - no OpenSpec here" || sfail="$sfail feat-spe
 pt "fix: repair x" "" || sfail="$sfail fix-without-spec"
 PR_TITLE="fix: x" PR_BODY="$(printf '## Why\nA goal.\n## What changes\n- a thing\n## Checks\n- check -> pass\n---\nResult: done\nNext: merge\n')" \
   sh kit/.agents/scripts/pr-text.sh >/dev/null 2>&1 && sfail="$sfail old-layout-passes"
-if [ -z "$sfail" ]; then ok "pr-text: feature PRs name their spec; summary first, bold leads"; else bad "pr-text:$sfail"; fi
+pt "fix: x" "" "" && sfail="$sfail no-context-passes"
+pt "fix: x" "" "Fixes login." && sfail="$sfail short-context-passes"
+pt "fix: x" "" "$(printf '<!-- by -->\n_Requested by **A** in a thread_\n\n%s' "$ctx")" || sfail="$sfail byline-fails"
+if [ -z "$sfail" ]; then ok "pr-text: context first; feature PRs name their spec; bold leads"; else bad "pr-text:$sfail"; fi
 
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
