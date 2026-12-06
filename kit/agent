@@ -258,7 +258,7 @@ if [ "$cmd" = update ]; then
   fi
   tmp="$(mktemp -d)"
   curl -fsSL -o "$tmp/install.sh" "https://raw.githubusercontent.com/$repo/$tag/install.sh" || die "could not download the installer"
-  AGENT_PLAYBOOK_REF="$tag" sh "$tmp/install.sh" --no-openspec "$@" </dev/null >"$tmp/log" 2>&1 \
+  AGENT_PLAYBOOK_REF="$tag" sh "$tmp/install.sh" "$@" </dev/null >"$tmp/log" 2>&1 \
     || { cat "$tmp/log"; rm -rf "$tmp"; die "update failed"; }
   needs="$(sed -n 's/^Needs you: //p' "$tmp/log")"; rm -rf "$tmp"
   pending="$(sh .agents/skills/migrate/migrate.sh 2>/dev/null | grep -c . || true)"

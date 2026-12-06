@@ -1,0 +1,4 @@
+- [x] 1 Installer: `openspec update` on updates of projects with OpenSpec; `openspec init` on first installs only
+- [x] 2 `./agent update` without `--no-openspec`; `--no-openspec` skips both
+- [x] 3 Update PR body: `OpenSpec:` line when the sandbox pin changes; session start finishes such PRs
+- [x] 4 Install into this repo, run `sh scripts/check.sh`
