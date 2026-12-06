@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.39.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.38.0...v0.39.0) (2026-12-06)
+
+
+### Features
+
+* keep the playbook lean with token budgets and drift checks ([#155](https://github.com/ulrichlehner/agent-playbook/issues/155)) ([457819a](https://github.com/ulrichlehner/agent-playbook/commit/457819af732a07ac27d0e2defaf0e92076debf0a))
+
 ## [0.38.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.37.0...v0.38.0) (2026-12-06)
 
 
