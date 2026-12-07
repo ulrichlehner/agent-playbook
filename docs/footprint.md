@@ -30,7 +30,7 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | ci-speed | 1295 |
 | dev-tooling | 941 |
 | maintain | 1493 |
-| testing | 1145 |
+| testing | 1275 |
 | ui-design | 1431 |
 
 Budget per skill: 1500 tokens. Guide skills (`guide.md`) are listed only once the project adopts the guide.
