@@ -1,4 +1,4 @@
-version 0.40.1
+version 0.41.0
 harness claude codex
 migrated 0015
 guide ci-speed adopted
@@ -28,7 +28,7 @@ a82684b9226d775b10f7ae0b12b5aac0b87402dc9f027b38473435859d4512d5 .agents/sandbox
 da4a2af298ce7304f3ecf1d4a75d9421cf57f84ad74def2f24fa185bcec7ded2 .agents/sandbox/agent-user
 41004534fdf2ed0ec1d1253f7a01d974f36b38c185762e73df3e5e06f905bc8e .agents/sandbox/package.json
 9da1ec889972becb436a16c8011741fe6bf6da8f83592aaacb4c13133550b5da .agents/sandbox/starship.toml
-4211d6eb518813b71f9874f64d038603ba8f5855c688c7041a2d778cea820ba4 .agents/sandbox/zshrc
+037737615beea174b9fffcc6c5ff8b969f00ccd5b0bd6ee23aa98e2cd565e62e .agents/sandbox/zshrc
 a26e3ef32ab8d4e72a8dbb1ec0c7e277865de08ea534bb5d89df464e7cd72cb3 .agents/scripts/after-push.sh
 31155a8eb792746b6c1d11455524dc004057a10c2e1f5284bbe5e6de0e97caaf .agents/scripts/ask.sh
 2906d5ef371b0905d6598cd60f7d25a2db2b35acab27cb50218470898968bbcc .agents/scripts/before-stop.sh
