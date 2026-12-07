@@ -106,7 +106,7 @@ printf '%s\n' '{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"echo own
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
 branch="$(cd "$tmp" && git rev-parse --abbrev-ref HEAD)"
 out="$(printf '{"cwd":"%s","tool_input":{"command":"git push"},"tool_response":"done"}' "$tmp" | (cd / && env -u CLAUDE_PROJECT_DIR sh "$tmp/.agents/scripts/after-push.sh"))"
-if [ "$(jq -r '[.hooks.Stop[0].hooks[0].command, (.hooks.SessionStart|length|tostring), (.hooks.PostToolUse|length|tostring)] | join(",")' "$tmp/.codex/hooks.json" 2>/dev/null)" = "echo own,1,1" ] \
+if [ "$(jq -r '[.hooks.Stop[0].hooks[0].command, (.hooks.SessionStart|length|tostring), (.hooks.PostToolUse|length|tostring), (.hooks.Stop|length|tostring)] | join(",")' "$tmp/.codex/hooks.json" 2>/dev/null)" = "echo own,1,1,2" ] \
   && printf '%s' "$out" | grep -q "pushed branch $branch"; then
   ok "codex: hooks merged into .codex/hooks.json, after-push reads cwd"
 else
@@ -123,6 +123,27 @@ if dep "Depends on #1 and other/private#5" && ! dep "Depends on #2" && ! dep "De
   ok "pr-dependencies: open fails, unreadable repo skipped"
 else
   bad "pr-dependencies script"
+fi
+
+# 8f. before-stop.sh with a stub gh: a failed check blocks once per state, a running one blocks, green and no PR are
+#     silent; --list (session start) names red PRs, and a newer passing run hides an older failed one.
+stub="$tmp/stub-gh"; mkdir -p "$stub"
+# shellcheck disable=SC2016 # the stub expands its own variables
+printf '%s\n' '#!/bin/sh' 'q=""; while [ $# -gt 0 ]; do [ "$1" = --jq ] && q="$2"; shift; done' 'jq -r "$q" "$GH_FIXTURE"' > "$stub/gh"; chmod +x "$stub/gh"
+run_() { c='{"name":"pr-text","status":"COMPLETED","conclusion":"FAILURE","startedAt":"1"},{"name":"pr-text","status":"COMPLETED","conclusion":"SUCCESS","startedAt":"2"}'
+  printf '{"number":7,"headRefOid":"abc","title":"t","url":"u","statusCheckRollup":[%s%s]}' "$c" "$1" > "$stub/pr.json"
+  [ "${2:-}" = list ] && { printf '[%s]' "$(cat "$stub/pr.json")" > "$stub/list.json"; GH_FIXTURE="$stub/list.json" PATH="$stub:$PATH" sh kit/.agents/scripts/before-stop.sh --list; return; }
+  printf '{"cwd":"%s"}' "$tmp" | GH_FIXTURE="$stub/pr.json" PATH="$stub:$PATH" env -u CLAUDE_PROJECT_DIR sh kit/.agents/scripts/before-stop.sh; }
+red=',{"name":"playbook-files","status":"COMPLETED","conclusion":"FAILURE","startedAt":"1"}'
+(cd "$tmp" && git checkout -q -B feat/x)
+o1="$(run_ "$red")"; o2="$(run_ "$red")"; o3="$(run_ ',{"name":"playbook-files","status":"IN_PROGRESS","conclusion":"","startedAt":"3"}')"
+o4="$(run_ '')"; l1="$(run_ "$red" list)"; l2="$(run_ '' list)"
+(cd "$tmp" && git checkout -q -)
+if printf '%s' "$o1" | grep -q '"decision":"block".*failed checks: playbook-files\.' && [ -z "$o2" ] \
+  && printf '%s' "$o3" | grep -q 'still running: playbook-files' && [ -z "$o4" ] && [ "$l1" = "- #7 t: u" ] && [ -z "$l2" ]; then
+  ok "before-stop: red PRs block once per state, session start lists them"
+else
+  bad "before-stop: $o1 | $o2 | $o3 | $o4 | $l1 | $l2"
 fi
 
 # 8d. ./agent version prints one line with the installed version from the lock (works offline too).
