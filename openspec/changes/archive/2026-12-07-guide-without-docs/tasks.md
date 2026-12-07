@@ -1,0 +1,3 @@
+- [x] 1 Rule 1 and ADR 0059; `communicate` skill (what, why now, what you will see; no doc links instead of steps); `reply-check.sh` pattern with tests; footprint within budget
+- [x] 2 `install.sh` writes its "Needs you" items to `.agents/STATUS.md` and ends with "Start your agent"; session start greets on the first session; tests in `scripts/check.sh`
+- [x] 3 README wording, migration 0019 (notice only), eval task, CHANGELOG via release-please

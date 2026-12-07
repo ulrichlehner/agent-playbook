@@ -71,7 +71,10 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
 if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
   && [ -L "$tmp/.claude/skills/migrate" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" \
-  && grep -q 'scripts/after-push.sh' "$tmp/.codex/hooks.json" && grep -q 'scripts/session-start.sh' "$tmp/.codex/hooks.json"; then
+  && grep -q 'scripts/after-push.sh' "$tmp/.codex/hooks.json" && grep -q 'scripts/session-start.sh' "$tmp/.codex/hooks.json" \
+  && [ "$(grep -c '^- In Codex, run /hooks' "$tmp/.agents/STATUS.md")" = 1 ] && ! grep -q '^- (nothing)' "$tmp/.agents/STATUS.md" \
+  && (cd "$tmp" && sh .agents/scripts/session-start.sh) | grep -q 'In Codex, run /hooks' \
+  && (cd "$tmp" && rm -f .git/agent-playbook-seen && sh .agents/scripts/session-start.sh) | grep -q '^First session here'; then
   ok "installer smoke test"
 else
   bad "installer smoke test"; (cd "$tmp" && git status --short)
@@ -167,7 +170,9 @@ fi
 
 # 8g. communicate: reply-check.sh fails the dense sample reply and passes the rewritten one (ADR 0046).
 rc=kit/.agents/skills/communicate/reply-check.sh
-if ! sh "$rc" evals/replies/before-propose.md >/dev/null && sh "$rc" < evals/replies/after-propose.md; then
+if ! sh "$rc" evals/replies/before-propose.md >/dev/null && sh "$rc" < evals/replies/after-propose.md \
+  && printf 'Set up is done. See the README for the next steps.\n\n---\n\n- **Next:** You: read it.\n' | sh "$rc" | grep -q 'sends the user to docs' \
+  && printf 'Done. See the PR for the diff.\n\n---\n\n- **Next:** Nothing for you.\n' | sh "$rc" >/dev/null; then
   ok "communicate: reply-check.sh"
 else
   bad "communicate: reply-check.sh"

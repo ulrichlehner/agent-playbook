@@ -64,3 +64,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0056](0056-own-pr-dependency-check.md) | Own script for the PR dependency check | accepted |
 | [0057](0057-measured-context-budget.md) | The playbook measures and budgets the context it loads | accepted |
 | [0058](0058-agents-report-playbook-problems.md) | Agents report playbook problems upstream on their own | accepted |
+| [0059](0059-user-never-needs-the-docs.md) | The user never needs the docs | accepted |
