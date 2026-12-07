@@ -264,8 +264,11 @@ done
 
 # ---------- 8. Offer the GitHub repo standard (first install, interactive terminals only) ----------
 SETUP_HINT=""
-# Updates skip it: session start reminds when CI checks are not required (required-checks.sh).
-if [ "$FIRST_INSTALL" -eq 1 ] && git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com'; then
+# Updates skip it: session start asks while the live settings differ (github-setup --check). Here too: only
+# when something differs, or when the check cannot tell (no login yet).
+gh_matches() { out="$(cd "$TARGET" && sh .agents/skills/github-setup/setup.sh --check 2>/dev/null)" && [ -z "$out" ]; }
+if [ "$FIRST_INSTALL" -eq 1 ] && git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com' \
+  && ! gh_matches; then
   SETUP_HINT="Optional: run ./agent github-setup to apply the GitHub repo standard (squash merge, ruleset, Actions)."
   # shellcheck source=kit/.agents/scripts/ask.sh
   . "$TARGET/.agents/scripts/ask.sh"
@@ -275,14 +278,16 @@ if [ "$FIRST_INSTALL" -eq 1 ] && git -C "$TARGET" remote get-url origin 2>/dev/n
 fi
 
 # ---------- 9. Lock and report ----------
-# The last applied migration and the guide choices survive updates (ADR 0030, ADR 0047).
+# The last applied migration, the guide choices and a dismissed GitHub setup survive updates (ADR 0030, ADR 0047).
 # A new install starts at none: all migrations are pending, all guides open.
 MIGRATED="$(awk '$1=="migrated" {print $2}' "$LOCK" 2>/dev/null || true)"
 GUIDES="$(awk '$1=="guide"' "$LOCK" 2>/dev/null | sort -k2,2 || true)"
+GHDISMISS="$(awk '$1=="github-setup"' "$LOCK" 2>/dev/null | tail -n 1 || true)"
 {
   printf 'version %s\n' "$VERSION"; printf 'harness %s\n' "$(printf '%s' "$HARNESSES" | sed 's/^ *//')"
   [ -n "$MIGRATED" ] && printf 'migrated %s\n' "$MIGRATED"
   [ -n "$GUIDES" ] && printf '%s\n' "$GUIDES"
+  [ -n "$GHDISMISS" ] && printf '%s\n' "$GHDISMISS"
   sort -k2 "$NEWLOCK"
 } > "$LOCK"
 PENDING="$(cd "$TARGET" && sh .agents/skills/migrate/migrate.sh | wc -l | tr -d ' ')"
