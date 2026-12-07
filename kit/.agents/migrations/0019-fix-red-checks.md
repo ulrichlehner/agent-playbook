@@ -6,7 +6,7 @@ check: test ! -f .claude/settings.json || grep -q 'scripts/before-stop.sh' .clau
 
 # 0019 No turn ends on a red PR
 
-Agents stopped with a failed check on their own PR and reported it done. A stop hook (`.agents/scripts/before-stop.sh`, Claude Code and Codex) now keeps the agent working once per state while the branch's PR has a failed or running check. Session start lists open PRs with a failed check, any author, to fix first. Both use the REST API only, so they also work in cloud sessions that refuse GraphQL (`gh pr ...`). Where hooks do not run (a session started above the repo), `sh .agents/scripts/before-stop.sh --check` is the step before calling a PR ready (`pr`, `verify` skills). `migrate.sh --check` names the migration whose check failed.
+Agents stopped with a failed check on their own PR and reported it done. A stop hook (`.agents/scripts/before-stop.sh`, Claude Code and Codex) now keeps the agent working once per state while the branch's PR has a failed or running check or a merge conflict. Session start lists open PRs with a failed check or a conflict, any author, to fix first. Both use the REST API only, so they also work in cloud sessions that refuse GraphQL (`gh pr ...`). Where hooks do not run (a session started above the repo), `sh .agents/scripts/before-stop.sh --check` is the step before calling a PR ready (`pr`, `verify` skills). `migrate.sh --check` names the migration whose check failed.
 
 ## Do
 
