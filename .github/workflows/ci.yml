@@ -75,6 +75,14 @@ jobs:
           ./agent gitleaks version
           ./agent zsh -ic 'starship --version && echo "history: $HISTFILE"' | tee /tmp/shell.txt
           grep -q '/work/.devcontainer/.history/zsh_history' /tmp/shell.txt
+          # A VS Code terminal sets HISTFILE to ~/.zsh_history after the zshrc (shell integration). History must
+          # still land in the project and come back after the login volume is deleted.
+          ./agent sh -c 'mkdir -p /tmp/vsc && echo "[[ \$VSCODE_INJECTION == 1 ]] && HISTFILE=\$USER_ZDOTDIR/.zsh_history" > /tmp/vsc/.zshrc \
+            && printf "echo vscode-history-check\nexit\n" | VSCODE_INJECTION=1 USER_ZDOTDIR=$HOME ZDOTDIR=/tmp/vsc script -qec "zsh -i" /dev/null | tail -c 400'
+          grep -q 'vscode-history-check' .devcontainer/.history/zsh_history
+          docker volume rm agent-home
+          ./agent sh -c 'printf "fc -ln 1 > /work/recall.txt\nexit\n" | script -qec "zsh -i" /dev/null | tail -c 400'
+          grep -q 'vscode-history-check' recall.txt && rm recall.txt
           ./agent sh .agents/scripts/editor-check.sh
           ./agent openspec init --tools claude,codex,opencode --scope project --no-animation --no-copilot-cloud .
           test -f openspec/config.yaml
