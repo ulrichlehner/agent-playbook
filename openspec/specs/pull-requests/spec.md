@@ -152,3 +152,10 @@ After each push to the default branch, the `pr-conflicts` workflow SHALL label e
 #### Scenario: Another PR merges first
 - **WHEN** PR A merges and open PR B now conflicts with the default branch
 - **THEN** B gets the `conflict` label and one comment, its agent is woken and merges the base, and the label goes after its push
+
+### Requirement: Dependency checks run again after the merge
+After each push to the default branch, the `pr-conflicts` workflow SHALL re-run a PR's failed `dependencies` check once every PR it depends on is closed, so nobody needs "Update branch". Branches SHALL NOT be required to be up to date, since a push by the workflow token starts no CI.
+
+#### Scenario: Dependency merged
+- **WHEN** PR B says "Depends on #A", its check failed, and A merges
+- **THEN** B's `dependencies` check runs again and passes without a push to B
