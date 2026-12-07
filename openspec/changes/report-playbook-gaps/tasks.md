@@ -1,4 +1,0 @@
-- [ ] 1 `upstream-report.sh` (find, new, add, privacy gate, footer, link fallback, `AGENT_PLAYBOOK_REPORTS=link`), with tests in `scripts/check.sh`
-- [ ] 2 Kit rule 13 and the `retro` skill (triggers, no question first, one-line notice), `playbook-check.sh` message
-- [ ] 3 Session start lists open reports when it runs in the playbook source
-- [ ] 4 ADR 0058, migration 0018, eval task, footprint update
