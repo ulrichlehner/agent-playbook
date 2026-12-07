@@ -16,5 +16,5 @@ Generic lessons from the website playbook are reused (flow spacing in multiples 
 
 - Capability: `ui-design` (added requirement). Kit: `ui-design` guide files only; `guide.md` gets one phrase, within its 1500-token budget.
 - Only projects that adopted the optional `ui-design` guide see it; nothing loads for the others.
-- `literals.sh` may now list spacing literals in adopted projects: migration 0022 adds them to the read-only audit, no visible change.
+- `literals.sh` may now list spacing literals in adopted projects: migration 0023 adds them to the read-only audit, no visible change.
 - No ADR: this extends ADR 0043 and changes no decision.

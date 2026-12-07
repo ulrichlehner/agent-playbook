@@ -294,6 +294,25 @@ g --set ui-design adopted
 rm -f "$tmp/.agents/migrations/0099-t.md"; g --set ui-design open; g --set testing open
 if [ -z "$gfail" ]; then ok "guides: offered, kept, checked, gate their migrations"; else bad "guides:$gfail"; fi
 
+# 8j. ui-design (ADR 0043): literals.sh flags raw colours and spacing; spacing-check.js flags bad spacing in a browser.
+ld=$(mktemp -d); lit="sh $PWD/kit/.agents/skills/ui-design/literals.sh"
+lfail=""
+printf 'a{margin: 13px;}\n' > "$ld/bad.css"; printf 'a{color:#fff}\n' > "$ld/colour.css"
+printf 'a{margin: var(--space-4) 13px}\n' > "$ld/mixed.css"; printf 'a{padding: 13px; /* token-ok: why */}\n' > "$ld/ok1.css"
+printf 'a{padding: 0; gap: var(--space-4); margin: 0 auto; border: 1px solid; margin: 1px; inset: calc(var(--a) * 2) 0; padding-inline: 5%%}\n' > "$ld/ok2.css"
+printf ':root{--space-3: 12px; padding: 13px; color:#fff}\n' > "$ld/tokens.css"
+for f in bad colour mixed; do mkdir "$ld/$f" && mv "$ld/$f.css" "$ld/$f/"; $lit "$ld/tokens.css" -- "$ld/$f" >/dev/null && lfail="$lfail $f-passes"; done
+for f in ok1 ok2; do mkdir "$ld/$f" && mv "$ld/$f.css" "$ld/$f/"; $lit "$ld/tokens.css" -- "$ld/$f" >/dev/null || lfail="$lfail $f-flagged"; done
+mkdir "$ld/tok" && cp "$ld/tokens.css" "$ld/tok/"; (cd "$ld" && sh "$OLDPWD/kit/.agents/skills/ui-design/literals.sh" tok/tokens.css -- tok >/dev/null) || lfail="$lfail token-file-flagged"
+rm -rf "$ld"
+if command -v node >/dev/null 2>&1 && node -e "require('playwright')" >/dev/null 2>&1; then
+  sout=$(node scripts/fixtures/spacing-test.js 2>&1) && src=0 || src=$?
+else sout="node with playwright not installed"; src=2; fi
+if [ -n "$lfail" ]; then bad "ui-design: literals.sh:$lfail"
+elif [ "$src" -eq 2 ]; then printf 'skip  ui-design: spacing-check.js (%s)\n' "$sout"; ok "ui-design: literals.sh spacing"
+elif [ "$src" -eq 0 ]; then ok "ui-design: literals.sh spacing, spacing-check.js"
+else bad "ui-design: spacing-check.js:"; printf '%s\n' "$sout" | sed 's/^/  /'; fi
+
 # 8i. Prompts (ADR 0048): user-run scripts ask through ask.sh, which never waits without a terminal.
 raw=$(grep -nE 'read [^|;]*< *"?/dev/tty|read -r [a-z_]+ *$' install.sh kit/agent kit/.agents/scripts/*.sh kit/.agents/skills/*/*.sh \
   | grep -v '^kit/.agents/scripts/ask.sh:' || true)
