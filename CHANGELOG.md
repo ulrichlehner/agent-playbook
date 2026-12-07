@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.41.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.40.1...v0.41.0) (2026-12-07)
+
+
+### Features
+
+* **agents:** guide the user without any docs ([#186](https://github.com/ulrichlehner/agent-playbook/issues/186)) ([8ce7810](https://github.com/ulrichlehner/agent-playbook/commit/8ce7810de177814dca0f4b5d293cf52c3627683b))
+* **github-setup:** ask only when GitHub settings drift ([#189](https://github.com/ulrichlehner/agent-playbook/issues/189)) ([1201fcd](https://github.com/ulrichlehner/agent-playbook/commit/1201fcdb0bfbb9660ad391e58b25103f2b56183d))
+* **pr:** agents fix red PR checks before they stop ([#185](https://github.com/ulrichlehner/agent-playbook/issues/185)) ([b6f19d4](https://github.com/ulrichlehner/agent-playbook/commit/b6f19d4ca1de5623dfbd96c108b0716f30524708))
+* **pr:** flag PRs that a merge left in conflict ([#191](https://github.com/ulrichlehner/agent-playbook/issues/191)) ([cffb0f7](https://github.com/ulrichlehner/agent-playbook/commit/cffb0f7ab8c21f7d6e04a40746dc745f533e7a9e))
+
+
+### Bug Fixes
+
+* **pr:** catch red PR checks and conflicts in cloud sessions ([#190](https://github.com/ulrichlehner/agent-playbook/issues/190)) ([953ce89](https://github.com/ulrichlehner/agent-playbook/commit/953ce89b34b6537a5a131c4e7296cda39676d2f9))
+
 ## [0.40.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.40.0...v0.40.1) (2026-12-07)
 
 
