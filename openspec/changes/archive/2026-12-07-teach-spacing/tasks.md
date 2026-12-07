@@ -1,0 +1,3 @@
+- [x] 1 `ux.md` section "Spacing and grouping" (absorbs 4.4) and its check line; `checklist.md` and `pitfalls.md` updates; `guide.md` Verify names the visual spacing inspection and `spacing-check.js`; footprint within budget
+- [x] 2 `spacing-check.js` (findings and overlay) with a test page in `scripts/check.sh`; `literals.sh` spacing pattern with tests
+- [x] 3 Migration 0023 (spacing literals go into the read-only audit), eval task, `sh install.sh --no-openspec`
