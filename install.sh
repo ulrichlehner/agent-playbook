@@ -162,11 +162,18 @@ if has claude && [ -f "$SETTINGS" ] && ! grep -q 'scripts/after-push.sh' "$SETTI
     cp "$TMP/settings.json" "$SETTINGS"; add_to UPDATED ".claude/settings.json (after-push hook added)"
   fi  # Without jq, the pr skill's rule 11 still asks for it.
 fi
+# The before-stop hook (no turn ends on a red PR) is a Stop entry. Merge it the same way.
+if has claude && [ -f "$SETTINGS" ] && ! grep -q 'scripts/before-stop.sh' "$SETTINGS"; then
+  if command -v jq >/dev/null 2>&1 && jq -s '.[0] * {hooks: ((.[0].hooks // {}) + {Stop: ((.[0].hooks.Stop // []) + .[1].hooks.Stop)})}' \
+      "$SETTINGS" "$KIT/.claude/settings.json" > "$TMP/settings.json" 2>/dev/null; then
+    cp "$TMP/settings.json" "$SETTINGS"; add_to UPDATED ".claude/settings.json (before-stop hook added)"
+  fi  # Without jq, session start still lists red PRs.
+fi
 
 # Codex reads the same hooks from .codex/hooks.json (trusted projects). Merge the kit hooks it lacks.
 CODEX_HOOKS="$TARGET/.codex/hooks.json"
 if has codex && [ -f "$CODEX_HOOKS" ]; then
-  for hook in SessionStart:session-start.sh PostToolUse:after-push.sh; do
+  for hook in SessionStart:session-start.sh PostToolUse:after-push.sh Stop:before-stop.sh; do
     event="${hook%%:*}"; script="${hook#*:}"
     grep -q "scripts/$script" "$CODEX_HOOKS" && continue
     if command -v jq >/dev/null 2>&1 && jq -s --arg e "$event" '.[0] * {hooks: ((.[0].hooks // {}) + {($e): ((.[0].hooks[$e] // []) + .[1].hooks[$e])})}' \
