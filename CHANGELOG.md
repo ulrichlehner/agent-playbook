@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.40.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.40.0...v0.40.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **agents:** make rule 14 a standing user request ([#180](https://github.com/ulrichlehner/agent-playbook/issues/180)) ([df2c964](https://github.com/ulrichlehner/agent-playbook/commit/df2c96455cda03c54af44d120b1e306e96e5d389))
+* **retro:** keep the prefilled report link whole ([#178](https://github.com/ulrichlehner/agent-playbook/issues/178)) ([cb09276](https://github.com/ulrichlehner/agent-playbook/commit/cb0927626aacfa8595fb12855a98a04eeca145e8))
+
 ## [0.40.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.39.4...v0.40.0) (2026-12-07)
 
 
