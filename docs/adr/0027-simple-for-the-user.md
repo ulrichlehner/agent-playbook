@@ -24,3 +24,7 @@ This extends ADR 0014 (protect human attention). It applies to the kit and to th
 
 - Good: less to learn and remember; fewer interrupts.
 - Bad: more automation to keep safe. Every automatic step must be safe to repeat and must never lose user work.
+
+## More information
+
+Extended by [ADR 0059](0059-user-never-needs-the-docs.md): the agent also brings each step to the user, so they never need the docs.
