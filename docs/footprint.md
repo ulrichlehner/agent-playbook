@@ -25,7 +25,7 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | review-comments | 570 |
 | spec-flow | 888 |
 | status | 369 |
-| verify | 376 |
+| verify | 425 |
 | write-docs | 858 |
 | ci-speed | 1295 |
 | dev-tooling | 941 |
