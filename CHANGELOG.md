@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.42.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.41.0...v0.42.0) (2026-12-07)
+
+
+### Features
+
+* **pr:** re-run dependency checks after the dependency merges ([#192](https://github.com/ulrichlehner/agent-playbook/issues/192)) ([77ec3a1](https://github.com/ulrichlehner/agent-playbook/commit/77ec3a13e3b183e06e4876c85aec5bacb45d416a))
+
+
+### Bug Fixes
+
+* **sandbox:** keep VS Code terminal history in the project ([#193](https://github.com/ulrichlehner/agent-playbook/issues/193)) ([63d2f55](https://github.com/ulrichlehner/agent-playbook/commit/63d2f55618be5e27c0e2ff6ba76049b69758f508))
+
 ## [0.41.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.40.1...v0.41.0) (2026-12-07)
 
 
