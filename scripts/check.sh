@@ -226,6 +226,20 @@ pt "fix: x" "" "Fixes login." && sfail="$sfail short-context-passes"
 pt "fix: x" "" "$(printf '<!-- by -->\n_Requested by **A** in a thread_\n\n%s' "$ctx")" || sfail="$sfail byline-fails"
 if [ -z "$sfail" ]; then ok "pr-text: context first; feature PRs name their spec; bold leads"; else bad "pr-text:$sfail"; fi
 
+# 8k. Upstream reports (ADR 0058): the privacy gate blocks project details; without access, a link and exit 0.
+up=$(mktemp -d); ur() { (cd "$up" && AGENT_PLAYBOOK_REPORTS="link" sh "$OLDPWD/kit/.agents/scripts/upstream-report.sh" "$@" 2>&1); }
+( cd "$up" && git init -q . && git remote add origin git@github.com:acme-corp/sample-shop.git && git config user.name "Jane Example" )
+printf 'pr-text rejects valid fix titles; see https://github.com/ulrichlehner/agent-playbook/issues/1\n' > "$up/ok.md"
+printf 'In sample-shop it fails.\n' > "$up/repo.md"; printf 'Jane Example saw it.\n' > "$up/name.md"
+printf 'Log in /home/dev/x and ask a@example.com\n' > "$up/path.md"
+ufail=""
+ur check ok.md >/dev/null || ufail="$ufail clean-blocked"
+for f in repo name path; do ur check "$f.md" >/dev/null && ufail="$ufail $f-passes"; done
+ur new "pr-text: x & y" ok.md | grep -q 'issues/new?title=pr-text%3A%20x%20%26%20y&body=' || ufail="$ufail no-link"
+ur new "sample-shop broke" ok.md >/dev/null && ufail="$ufail title-passes"
+rm -rf "$up"
+if [ -z "$ufail" ]; then ok "upstream-report: privacy gate, link fallback"; else bad "upstream-report:$ufail"; fi
+
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
 dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT

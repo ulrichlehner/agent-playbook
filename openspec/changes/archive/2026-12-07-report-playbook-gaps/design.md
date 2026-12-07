@@ -32,7 +32,7 @@ An agent in a project does not see the playbook's source layout (`kit/` versus t
 - `new <title> <file>` or `add <number> <file>`: opens an issue or adds a "seen again" comment with the new context.
 - Before it sends anything it fails on: a gitleaks finding (`secret-scan.sh`), the project's remote owner or repo name, the git user name or email, the host name, or an absolute path of the project.
 - It appends one footer line: playbook version and harness, no project name.
-- The target repo comes from where the project installs the playbook, so forks report to their own source.
+- The target repo is `ulrichlehner/agent-playbook`; `AGENT_PLAYBOOK_REPO` points a fork to its own source, as in `install.sh`.
 - No `gh`, no login, or no access (some cloud sessions scope GitHub to the project's repos): it prints a prefilled `issues/new` link. The agent gives the user that link in one line; that is the only case where the user acts.
 
 A "seen again" comment counts how often a problem shows up, which helps triage more than duplicate issues.

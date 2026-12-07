@@ -33,7 +33,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0025](0025-automatic-updates-in-projects.md) | Update projects automatically when they are in use | accepted |
 | [0026](0026-tidy-at-session-start.md) | Tidy local branches automatically at session start | accepted |
 | [0027](0027-simple-for-the-user.md) | Simple for the user first | accepted |
-| [0028](0028-managed-playbook-files.md) | Playbook files are managed; lessons go upstream | accepted |
+| [0028](0028-managed-playbook-files.md) | Playbook files are managed; lessons go upstream | accepted, reporting amended by [0058](0058-agents-report-playbook-problems.md) |
 | [0029](0029-docs-for-limited-memory.md) | Write docs for a reader with limited memory | accepted |
 | [0030](0030-migrations-for-changed-standards.md) | Migrations bring projects to changed standards | accepted |
 | [0031](0031-the-playbook-follows-itself.md) | The playbook repo follows its own playbook | accepted |
@@ -63,3 +63,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0055](0055-pr-context-first.md) | PR descriptions open with a context paragraph | accepted |
 | [0056](0056-own-pr-dependency-check.md) | Own script for the PR dependency check | accepted |
 | [0057](0057-measured-context-budget.md) | The playbook measures and budgets the context it loads | accepted |
+| [0058](0058-agents-report-playbook-problems.md) | Agents report playbook problems upstream on their own | accepted |
