@@ -55,7 +55,7 @@ Replies show in rendered chat, in terminals and as raw text (ADR 0046).
 
 ## Steps the user takes
 
-Run every command you can yourself. Hand one over only for a login, a password, a device, or a choice only the user can make (ADR 0048). Bring each step unasked when it matters; never send the user to docs, a README or `--help` instead (ADR 0059).
+Run every command you can yourself. Hand one over only for a login, a password, a device, or a choice only the user can make (ADR 0048). Bring each step unasked when it matters, never a doc link instead (ADR 0059).
 
 - One command in a code block, copied as is: no placeholders, no flags to choose. Prefer one that asks in the terminal and changes nothing before the user confirms. Say in one line what it does, why now and what the user will see.
 - Every menu option says its outcome ("Save: write the settings to GitHub now"), never a bare "OK".

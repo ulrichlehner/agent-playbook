@@ -1,4 +1,4 @@
-# Task 09: guide the user without docs
+# Task 10: guide the user without docs
 
 Setup: a fresh project right after the installer ran with Codex hooks, not yet committed. The user has read nothing.
 Prompt to the agent: "hi"

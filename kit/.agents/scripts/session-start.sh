@@ -18,7 +18,7 @@ if [ -n "$now" ] && [ "$now" != "$seen" ]; then
     echo "Playbook: now on $now (was $seen). Tell the user once, in one line, what it brings, with the release notes link:"
     echo "https://github.com/ulrichlehner/agent-playbook/releases/tag/v$now"
   else
-    echo "First session here: open your first answer, unasked, with what the playbook does for the user and their next step (max 3 lines)."
+    echo "First session here: open with what the playbook does for the user and their next step, max 3 lines."
   fi
   printf '%s\n' "$now" > "$gitdir/agent-playbook-seen" 2>/dev/null || true
 fi
@@ -35,6 +35,14 @@ if command -v gh >/dev/null 2>&1; then
     echo "The default branch ($base) is red. Before other work, find the cause in the log, fix it in its own PR"
     echo "(verify skill), and tell the user in one line:"
     printf '%s\n' "$red"
+  fi
+
+  # Open PRs with a failed check, any author: a session that ended red, or CI that turned red later.
+  redprs="$(sh .agents/scripts/before-stop.sh --list 2>/dev/null || true)"
+  if [ -n "$redprs" ]; then
+    echo "Open PRs with a failed check. Before other work, find the cause in the log, fix it and push"
+    echo "(Dependabot: maintain skill), and tell the user in one line:"
+    printf '%s\n' "$redprs"
   fi
 
   # Bot PRs that wait for the user: the playbook update and release PRs. GitHub holds their checks until someone
