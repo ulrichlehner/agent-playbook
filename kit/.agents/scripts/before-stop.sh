@@ -5,53 +5,67 @@
 # running check, it keeps the agent working: "Ready means green" (pr skill) as a
 # sentence lost to the harness's "done" default. It blocks once per head commit
 # and check state, so an agent that cannot fix a check is not held in a loop.
-# Silent when green, with no PR, or without gh.
+# Silent when green, with no PR, or without gh. REST only: some cloud sessions refuse
+# GraphQL, so `gh pr view` and `gh pr checks` fail there.
 #
 #   before-stop.sh          hook mode: reads the hook payload on stdin
 #   before-stop.sh --list   one line per open PR whose newest run of a check failed (session start)
-
-# Per check name only the newest run counts: a cancelled older run that failed does not.
-checks='[.statusCheckRollup[] | {n: (.name // .context), s: (.conclusion // .state // ""), st: (.status // "COMPLETED"), t: (.startedAt // "")}]
-  | group_by(.n) | map(max_by(.t))'
-failed='.s == "FAILURE" or .s == "TIMED_OUT" or .s == "ERROR" or .s == "STARTUP_FAILURE"'
+#   before-stop.sh --check  before you call a PR ready, in any harness: exit 1 while its checks fail or run.
+#                           Hooks may not run at all, for example when the session starts above the repo.
 
 command -v gh >/dev/null 2>&1 || exit 0
 
+# "failed <names>", "pending <names>" or "green" for a commit. Per check name only the
+# newest run counts: a cancelled older run that failed does not.
+state_of() {
+  # shellcheck disable=SC2016 # jq variables, not shell
+  gh api "repos/{owner}/{repo}/commits/$1/check-runs?per_page=100" --jq '
+    [.check_runs[] | {n: .name, s: (.conclusion // ""), st: .status, t: (.started_at // "")}]
+    | group_by(.n) | map(max_by(.t)) as $c
+    | ($c | map(select(.s == "failure" or .s == "timed_out" or .s == "startup_failure") | .n)) as $f
+    | ($c | map(select(.st != "completed") | .n)) as $p
+    | if ($f | length) > 0 then "failed " + ($f | join(", "))
+      elif ($p | length) > 0 then "pending " + ($p | join(", ")) else "green" end' 2>/dev/null
+}
+# "<number> <head sha> <head branch> <title...>" per open PR.
+open_prs() {
+  gh api "repos/{owner}/{repo}/pulls?state=open&per_page=100" \
+    --jq '.[] | "\(.number) \(.head.sha) \(.head.ref) \(.title)"' 2>/dev/null
+}
+
 if [ "${1:-}" = --list ]; then
-  gh pr list --state open --limit 30 --json number,title,url,statusCheckRollup \
-    --jq ".[] | select($checks | any($failed)) | \"- #\(.number) \(.title): \(.url)\"" 2>/dev/null | head -n 5
+  open_prs | head -n 20 | while read -r num sha _ title; do
+    case "$(state_of "$sha")" in failed*) echo "- #$num $title" ;; esac
+  done | head -n 5
   exit 0
 fi
 
-input="$(cat)"
+input=""; [ "${1:-}" = --check ] || input="$(cat)"
 # Claude Code sets CLAUDE_PROJECT_DIR; Codex sends the session's cwd in the payload.
 dir="${CLAUDE_PROJECT_DIR:-}"
 [ -n "$dir" ] || dir="$(printf '%s' "$input" | tr '\n' ' ' | sed -n -E 's/.*"cwd": *"(([^"\\]|\\.)*)".*/\1/p')"
 cd "${dir:-.}" 2>/dev/null || exit 0
-git symbolic-ref -q HEAD >/dev/null 2>&1 || exit 0
+branch="$(git symbolic-ref -q --short HEAD 2>/dev/null)" || exit 0
 
-# "<number> <head sha> green|pending|failed <names>"
-state="$(gh pr view --json number,headRefOid,statusCheckRollup --jq "($checks) as \$c
-  | (\$c | map(select($failed) | .n)) as \$f
-  | (\$c | map(select(.st != \"COMPLETED\" or .s == \"PENDING\" or .s == \"EXPECTED\") | .n)) as \$p
-  | \"\(.number) \(.headRefOid) \" + (if (\$f | length) > 0 then \"failed \" + (\$f | join(\", \"))
-      elif (\$p | length) > 0 then \"pending \" + (\$p | join(\", \")) else \"green\" end)" 2>/dev/null)" || exit 0
-
-# shellcheck disable=SC2086 # split the state into words
-set -- $state
-[ $# -ge 3 ] || exit 0
-pr="$1"; kind="$3"; shift 3; names="$(printf '%s' "$*" | sed 's/["\\]//g')"
-[ "$kind" = green ] && exit 0
+pr="$(open_prs | awk -v b="$branch" '$3 == b {print $1, $2; exit}')"
+[ -n "$pr" ] || exit 0
+sha="${pr#* }"; pr="${pr%% *}"
+checks="$(state_of "$sha")" || exit 0
+kind="${checks%% *}"; names="$(printf '%s' "${checks#* }" | sed 's/["\\]//g')"
+if [ "${1:-}" = --check ]; then
+  echo "PR #$pr: $checks"; [ "$kind" = green ]; exit
+fi
+case "$kind" in failed | pending) ;; *) exit 0 ;; esac
 
 # Once per state: a new push or a pending check that turns red blocks again.
 memo="$(git rev-parse --git-dir 2>/dev/null)/agent-playbook-stop"
-[ "$(cat "$memo" 2>/dev/null)" = "$state" ] && exit 0
-printf '%s\n' "$state" > "$memo" 2>/dev/null || exit 0
+[ "$(cat "$memo" 2>/dev/null)" = "$pr $sha $checks" ] && exit 0
+printf '%s\n' "$pr $sha $checks" > "$memo" 2>/dev/null || exit 0
 
 if [ "$kind" = failed ]; then
-  reason="PR #$pr has failed checks: $names. Before you report: find the cause (gh pr checks $pr, gh run view <run id> --log-failed), fix it and push. If your change did not cause it or it needs the user, say so in your reply."
+  reason="PR #$pr has failed checks: $names. Do not call it ready. Find the cause in the log (gh api repos/{owner}/{repo}/commits/$sha/check-runs, then gh api repos/{owner}/{repo}/actions/jobs/<id>/logs), fix it and push. If your change did not cause it or it needs the user, say so in your reply."
 else
-  reason="PR #$pr has checks still running: $names. Wait for them (gh pr checks $pr --watch), then fix what fails before you report."
+  reason="PR #$pr has checks still running: $names. Do not call it ready yet. Wait for them, then fix what fails; if you must answer first, say which checks still run."
 fi
 printf '{"decision":"block","reason":"%s"}\n' "$reason"
 exit 0

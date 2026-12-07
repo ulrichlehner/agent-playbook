@@ -125,25 +125,31 @@ else
   bad "pr-dependencies script"
 fi
 
-# 8f. before-stop.sh with a stub gh: a failed check blocks once per state, a running one blocks, green and no PR are
-#     silent; --list (session start) names red PRs, and a newer passing run hides an older failed one.
+# 8f. before-stop.sh with a stub gh (REST only, as in cloud sessions without GraphQL): a failed check blocks once
+#     per state, a running one blocks, green and no PR are silent; --list (session start) names red PRs, and a
+#     newer passing run hides an older failed one.
 stub="$tmp/stub-gh"; mkdir -p "$stub"
 # shellcheck disable=SC2016 # the stub expands its own variables
-printf '%s\n' '#!/bin/sh' 'q=""; while [ $# -gt 0 ]; do [ "$1" = --jq ] && q="$2"; shift; done' 'jq -r "$q" "$GH_FIXTURE"' > "$stub/gh"; chmod +x "$stub/gh"
-run_() { c='{"name":"pr-text","status":"COMPLETED","conclusion":"FAILURE","startedAt":"1"},{"name":"pr-text","status":"COMPLETED","conclusion":"SUCCESS","startedAt":"2"}'
-  printf '{"number":7,"headRefOid":"abc","title":"t","url":"u","statusCheckRollup":[%s%s]}' "$c" "$1" > "$stub/pr.json"
-  [ "${2:-}" = list ] && { printf '[%s]' "$(cat "$stub/pr.json")" > "$stub/list.json"; GH_FIXTURE="$stub/list.json" PATH="$stub:$PATH" sh kit/.agents/scripts/before-stop.sh --list; return; }
-  printf '{"cwd":"%s"}' "$tmp" | GH_FIXTURE="$stub/pr.json" PATH="$stub:$PATH" env -u CLAUDE_PROJECT_DIR sh kit/.agents/scripts/before-stop.sh; }
-red=',{"name":"playbook-files","status":"COMPLETED","conclusion":"FAILURE","startedAt":"1"}'
+printf '%s\n' '#!/bin/sh' 'case "$1 $2" in' '  "api "*pulls*) f=pulls ;;' '  "api "*check-runs*) f=runs ;;' '  *) exit 1 ;;' 'esac' \
+  'q=""; while [ $# -gt 0 ]; do [ "$1" = --jq ] && q="$2"; shift; done' 'jq -r "$q" "$GH_FIXTURE/$f.json"' > "$stub/gh"; chmod +x "$stub/gh"
+printf '[{"number":7,"title":"t","head":{"sha":"abc","ref":"feat/x"}}]' > "$stub/pulls.json"
+run_() { printf '{"check_runs":[{"name":"pr-text","status":"completed","conclusion":"failure","started_at":"1"},{"name":"pr-text","status":"completed","conclusion":"success","started_at":"2"}%s]}' "$1" > "$stub/runs.json"
+  if [ "${2:-}" = list ]; then GH_FIXTURE="$stub" PATH="$stub:$PATH" sh kit/.agents/scripts/before-stop.sh --list; return; fi
+  printf '{"cwd":"%s"}' "$tmp" | GH_FIXTURE="$stub" PATH="$stub:$PATH" env -u CLAUDE_PROJECT_DIR sh kit/.agents/scripts/before-stop.sh; }
+red=',{"name":"playbook-files","status":"completed","conclusion":"failure","started_at":"1"}'
 (cd "$tmp" && git checkout -q -B feat/x)
-o1="$(run_ "$red")"; o2="$(run_ "$red")"; o3="$(run_ ',{"name":"playbook-files","status":"IN_PROGRESS","conclusion":"","startedAt":"3"}')"
+o1="$(run_ "$red")"; o2="$(run_ "$red")"; o3="$(run_ ',{"name":"playbook-files","status":"in_progress","conclusion":null,"started_at":"3"}')"
 o4="$(run_ '')"; l1="$(run_ "$red" list)"; l2="$(run_ '' list)"
+run_ "$red" >/dev/null; c1="$(cd "$tmp" && GH_FIXTURE="$stub" PATH="$stub:$PATH" sh "$OLDPWD/kit/.agents/scripts/before-stop.sh" --check)" && c1=passed
+run_ '' >/dev/null; c2="$(cd "$tmp" && GH_FIXTURE="$stub" PATH="$stub:$PATH" sh "$OLDPWD/kit/.agents/scripts/before-stop.sh" --check)" || c2=failed
 (cd "$tmp" && git checkout -q -)
+o5="$(printf '{"cwd":"%s"}' "$tmp" | GH_FIXTURE="$stub" PATH="$stub:$PATH" env -u CLAUDE_PROJECT_DIR sh kit/.agents/scripts/before-stop.sh)"
 if printf '%s' "$o1" | grep -q '"decision":"block".*failed checks: playbook-files\.' && [ -z "$o2" ] \
-  && printf '%s' "$o3" | grep -q 'still running: playbook-files' && [ -z "$o4" ] && [ "$l1" = "- #7 t: u" ] && [ -z "$l2" ]; then
-  ok "before-stop: red PRs block once per state, session start lists them"
+  && printf '%s' "$o3" | grep -q 'still running: playbook-files' && [ -z "$o4" ] && [ "$l1" = "- #7 t" ] && [ -z "$l2" ] && [ -z "$o5" ] \
+  && [ "$c1" = "PR #7: failed playbook-files" ] && [ "$c2" = "PR #7: green" ]; then
+  ok "before-stop: red PRs block once per state, --check fails, session start lists them"
 else
-  bad "before-stop: $o1 | $o2 | $o3 | $o4 | $l1 | $l2"
+  bad "before-stop: $o1 | $o2 | $o3 | $o4 | $l1 | $l2 | $o5 | $c1 | $c2"
 fi
 
 # 8d. ./agent version prints one line with the installed version from the lock (works offline too).
