@@ -1,0 +1,3 @@
+- [x] 1 Check every source in `docs/maintenance.md` and record "Last checked"
+- [x] 2 Bump Starship, actions/checkout and fetch-metadata in the kit
+- [x] 3 Lean review: footprint and trend; findings in the PR body
