@@ -1,4 +1,4 @@
-version 0.40.0
+version 0.40.1
 harness claude codex
 migrated 0015
 guide ci-speed adopted
@@ -14,7 +14,7 @@ guide ui-design declined
 02a207ab7f39addb79d241b49ba67867d78848bfc963dbae8157e0caf71eefe5 .agents/migrations/0006-devcontainer-image-name.md
 07bce185957d1396e13a01c777c291bc69b7801830686e48860f13afa6ac10bb .agents/migrations/0007-conversational-spec-flow.md
 db87fbaddebaed5be99fe0f381181cdc01be90bfee3b5f2f7abf69d6c3ec03c9 .agents/migrations/0012-pr-text-check.md
-f3e00a91edcc3ebe8bf80c53e4f02368ed056295e221a016e0869e26864eb3e7 .agents/migrations/0013-spec-before-code.md
+ae92395aeb511c8f3e0010c21eb04ec8577ccfb9b073f277f61ff6d988e47d0b .agents/migrations/0013-spec-before-code.md
 35bbbd808bfd539ddb73968017ff07160661466ead79ecd7439b0bb1abcda811 .agents/migrations/0014-scannable-pr-text.md
 3511d667847b7a484e5be6391fb05844ab0f4019d3155a8de35939795cb1f33d .agents/migrations/0015-text-sounds-human.md
 99e48cf5008816d8979b04d506901de41ffe039b13af494894b4051b40f49ec9 .agents/migrations/0016-pr-context-first.md
