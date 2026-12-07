@@ -81,8 +81,10 @@ jobs:
             && printf "echo vscode-history-check\nexit\n" | VSCODE_INJECTION=1 USER_ZDOTDIR=$HOME ZDOTDIR=/tmp/vsc script -qec "zsh -i" /dev/null | tail -c 400'
           grep -q 'vscode-history-check' .devcontainer/.history/zsh_history
           docker volume rm agent-home
-          ./agent sh -c 'printf "fc -ln 1 > /work/recall.txt\nexit\n" | script -qec "zsh -i" /dev/null | tail -c 400'
-          grep -q 'vscode-history-check' recall.txt && rm recall.txt
+          # The first keys typed ahead of a new shell can be lost, so a no-op line goes first.
+          ./agent sh -c 'printf ": warm-up\nfc -ln 1 > /work/recall.txt\nexit\n" | script -qec "zsh -i" /dev/null | tail -c 400'
+          grep -q 'vscode-history-check' recall.txt
+          rm recall.txt
           ./agent sh .agents/scripts/editor-check.sh
           ./agent openspec init --tools claude,codex,opencode --scope project --no-animation --no-copilot-cloud .
           test -f openspec/config.yaml
