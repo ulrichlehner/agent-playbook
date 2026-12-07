@@ -1,4 +1,0 @@
-- [ ] 1 `before-stop.sh` (block once per state, failed and pending, silent otherwise), wired in kit `.claude/settings.json` and `.codex/hooks.json`, merged by `install.sh`; tests with a stub `gh` in `scripts/check.sh`
-- [ ] 2 Session start lists open PRs with a failed check (newest run per check); test with a stub `gh`
-- [ ] 3 `migrate.sh --check` prints `FAIL <id>`
-- [ ] 4 Migration 0019, eval task, footprint update, `sh install.sh --no-openspec`
