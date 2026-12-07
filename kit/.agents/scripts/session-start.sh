@@ -35,6 +35,14 @@ if command -v gh >/dev/null 2>&1; then
     printf '%s\n' "$red"
   fi
 
+  # Open PRs with a failed check, any author: a session that ended red, or CI that turned red later.
+  redprs="$(sh .agents/scripts/before-stop.sh --list 2>/dev/null || true)"
+  if [ -n "$redprs" ]; then
+    echo "Open PRs with a failed check. Before other work, find the cause in the log, fix it and push"
+    echo "(Dependabot: maintain skill), and tell the user in one line:"
+    printf '%s\n' "$redprs"
+  fi
+
   # Bot PRs that wait for the user: the playbook update and release PRs. GitHub holds their checks until someone
   # with write access approves them; a push by the agent starts them too.
   update="$(gh pr list --state open --head agent-playbook/update --json url --jq '.[0].url // empty' 2>/dev/null || true)"

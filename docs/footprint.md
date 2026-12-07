@@ -6,9 +6,9 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | --- | --- | --- | --- |
 | Playbook block in `AGENTS.md` | every session | 899 | 900 |
 | Skill list (names and descriptions) | every session | 1103 | 1200 |
-| Session-start instructions (all at once) | session start | 621 | 700 |
+| Session-start instructions (all at once) | session start | 659 | 700 |
 | `communicate` skill | nearly every reply | 996 | 1100 |
-| **Total** | | **3619** | 3700 |
+| **Total** | | **3657** | 3700 |
 
 ## Skills, loaded on use
 
