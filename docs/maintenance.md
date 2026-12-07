@@ -21,17 +21,17 @@ Keep the kit correct when the tools it builds on change. Open a PR only when a c
 
 | Source | How to check | Last checked |
 | --- | --- | --- |
-| OpenSpec | `npm view @fission-ai/openspec version`, then its GitHub releases | 2.3.0 |
-| Agent Skills standard | https://agentskills.io (specification page) | 2026-12-04 |
-| AGENTS.md | https://agents.md | 2026-12-04 |
-| Claude Code skills, sub-agents, memory | https://code.claude.com/docs/en/skills.md, `/sub-agents.md`, `/memory.md` | 2026-12-04 |
-| Codex skills | https://learn.chatgpt.com/docs/build-skills.md | 2026-12-04 |
-| opencode skills and agents | https://opencode.ai/docs/skills.md, https://opencode.ai/docs/agents.md | 2026-12-04 |
-| Claude Code GitHub Action | https://github.com/anthropics/claude-code-action/releases | v1 |
-| Starship in `kit/.agents/sandbox/Dockerfile` (`ARG STARSHIP_VERSION`) | https://github.com/starship/starship/releases. Dependabot bumps every other sandbox pin and the workflow actions in `.github/workflows/` (ADR 0036). | 1.27.0 |
+| OpenSpec | `npm view @fission-ai/openspec version`, then its GitHub releases | 2.3.0 (2026-12-07) |
+| Agent Skills standard | https://agentskills.io (specification page) | 2026-12-07 |
+| AGENTS.md | https://agents.md | 2026-12-07 |
+| Claude Code skills, sub-agents, memory | https://code.claude.com/docs/en/skills.md, `/sub-agents.md`, `/memory.md` | 2026-12-07 |
+| Codex skills | https://learn.chatgpt.com/docs/build-skills.md | 2026-12-07 |
+| opencode skills and agents | https://opencode.ai/docs/skills.md, https://opencode.ai/docs/agents.md | 2026-12-07 |
+| Claude Code GitHub Action | https://github.com/anthropics/claude-code-action/releases | v1 (v1.0.296) |
+| Starship in `kit/.agents/sandbox/Dockerfile` (`ARG STARSHIP_VERSION`) | https://github.com/starship/starship/releases. Dependabot bumps every other sandbox pin and the workflow actions in `.github/workflows/` (ADR 0036). | 1.28.0 |
 | GitHub CLI in `kit/.agents/sandbox/Dockerfile` (`ARG GH_VERSION`) | https://github.com/cli/cli/releases | 2.106.1 |
-| Actions in `kit/.github/workflows/` (pinned by commit SHA, ADR 0039) | Release pages of each `uses:` action | 2026-12-04 |
-| Apple container | https://github.com/apple/container/releases | 1.0.0 |
+| Actions in `kit/.github/workflows/` (pinned by commit SHA, ADR 0039) | Release pages of each `uses:` action | 2026-12-07 |
+| Apple container | https://github.com/apple/container/releases | 1.7.1 |
 
 ## Steps
 
