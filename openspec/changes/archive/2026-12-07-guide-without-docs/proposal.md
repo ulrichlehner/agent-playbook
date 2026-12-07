@@ -22,6 +22,6 @@ Out of scope, owned elsewhere: when to ask for `./agent github-setup` (PR 177), 
 
 - Capability: `communication` and `installer` (added requirements). Kit: `AGENTS.md` rule 1, `communicate` skill and `reply-check.sh`, `install.sh`, `session-start.sh`. README.
 - ADR 0059 "The user never needs the docs" extends ADR 0027.
-- Migration 0019, notice only: nothing to change in the project.
+- Migration 0021, notice only: nothing to change in the project.
 - Footprint: about 0 on the block (reworded within budget), about +40 tokens in `communicate`, +30 once on a first session.
 - Eval: a task checks that the agent gives a step with its reason instead of a doc link.

@@ -11,7 +11,7 @@
 For Claude Code, Codex and opencode. Built on [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) and [OpenSpec](https://github.com/Fission-AI/OpenSpec).
 
 > [!WARNING]
-> **Work in progress.** Version 0.x: rules, files and commands still change between releases, sometimes in breaking ways. Try it, but expect changes and read the release notes before you update.
+> **Work in progress.** Version 0.x: rules, files and commands still change between releases, sometimes in breaking ways. Try it, but expect changes. Before each update, your agent tells you what it brings.
 
 Instructions and skills that make your coding agent work well. It is not a new tool: it uses OpenSpec, your harness and GitHub ([scope](docs/adr/0022-scope-instructions-not-tooling.md)).
 
@@ -19,7 +19,7 @@ Instructions and skills that make your coding agent work well. It is not a new t
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><img alt="How you use the playbook. Set up once: you ask your agent to adopt it and merge its pull request. Every change: you say what you want, pick Build it on the spec, then merge; your agent writes the spec, builds it, runs the checks and reports with a next step. Updates: GitHub opens the update PR, your agent says what is new and updates your docs, and you merge the PR and approve the content updates." src="docs/assets/journey-light.svg" width="100%"></picture>
 
-You talk and merge. Your agent does the rest. You never need to learn OpenSpec, the scripts or the container: your agent runs them for you.
+You talk and merge. Your agent does the rest. You never need to read a manual or learn OpenSpec, the scripts or the container: your agent runs them and tells you, unasked, what to do and why when a step needs you ([ADR 0059](docs/adr/0059-user-never-needs-the-docs.md)).
 
 Updates come to you as a pull request. The installer adds a small GitHub workflow to your project. After each push to main, it checks for a new playbook release and, if there is one, opens the PR "chore(deps): update agent-playbook to ...". You review and merge it.
 
@@ -57,6 +57,8 @@ curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/in
 > **Self-contained.** It changes only your project folder. All tools run in a container, not on your computer. To remove it, run `./agent uninstall` and delete the playbook files ([details](docs/helpers.md)).
 
 ## Daily use
+
+You never need to learn these. Your agent runs them, or hands you the one you need, when it matters and with the reason. They are here for reference.
 
 | Command | Does |
 | :-- | :-- |

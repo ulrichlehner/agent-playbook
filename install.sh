@@ -328,4 +328,25 @@ NEEDS=""
 [ -n "$SETUP_HINT" ] && NEEDS="${NEEDS}  - $SETUP_HINT
 "
 if [ -n "$NEEDS" ]; then say "Needs you:"; printf '%s' "$NEEDS"; else say "Needs you: nothing."; fi
-say "Next: you review with 'git diff' and commit, then run ./agent to start Claude Code in the sandbox (./agent codex, ./agent opencode). Ask it: \"where are we?\""
+# Steps that no session-start check finds on its own go to STATUS.md, so the agent reminds them until done (ADR 0059).
+REMIND=""
+[ -n "$SKIPPED" ] && REMIND="${REMIND}- Run the playbook installer once by hand to update the skipped workflow files.
+"
+[ "$CODEX_TRUST" -eq 1 ] && REMIND="${REMIND}- In Codex, run /hooks once and trust the playbook hooks, so session start and after-push run.
+"
+STATUS="$TARGET/.agents/STATUS.md"
+if [ -n "$REMIND" ] && [ -f "$STATUS" ] && grep -q '^## Needs you' "$STATUS"; then
+  printf '%s' "$REMIND" | while IFS= read -r item; do
+    grep -qxF -- "$item" "$STATUS" && continue
+    awk -v item="$item" '
+      sec && /^## / { print (first ? "\n" : "") item "\n"; sec = 0 }
+      sec && /^[ \t]*$/ { b++; next }
+      sec && $0 == "- (nothing)" { next }
+      sec { if (first) print ""; else for (; b > 0; b--) print ""; first = 0; b = 0 }
+      { print }
+      /^## Needs you/ { sec = 1; first = 1; b = 0 }
+      END { if (sec) print (first ? "\n" : "") item }' "$STATUS" \
+      > "$STATUS.tmp" && mv "$STATUS.tmp" "$STATUS"
+  done
+fi
+say "Next: you review with 'git diff' and commit, then start your agent with ./agent (or ./agent codex, ./agent opencode). It guides you from there."
