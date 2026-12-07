@@ -29,7 +29,7 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | write-docs | 858 |
 | ci-speed | 1295 |
 | dev-tooling | 941 |
-| maintain | 1493 |
+| maintain | 1499 |
 | testing | 1275 |
 | ui-design | 1431 |
 
