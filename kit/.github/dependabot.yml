@@ -31,8 +31,10 @@ updates:
   #
   # Tools in .devcontainer/Dockerfile. The playbook image line is set by playbook updates.
   # Dependabot names the image without its registry, so the ignore rule uses a wildcard.
+  # A tag suffix can name a runtime (maven:3.9-<jdk>-21): Dependabot calls a jump to -27 "minor". Pin such images
+  # to an exact tag and ignore them, so the runtime changes only through the maintain guide.
   # - package-ecosystem: docker
   #   directory: /.devcontainer
-  #   ignore: [{ dependency-name: "*agent-playbook/devcontainer" }]
+  #   ignore: [{ dependency-name: "*agent-playbook/devcontainer" }, { dependency-name: "maven" }]
   #   schedule: { interval: weekly }
   #   commit-message: { prefix: chore, include: scope }
