@@ -157,6 +157,23 @@ else
   bad "before-stop: $o1 | $o2 | $o3 | $o4 | $l1 | $l2 | $o5 | $c1 | $c2 | $m1 | $m2"
 fi
 
+# 8g. pr-conflicts.sh with a stub gh: waits out "unknown", labels and comments a new conflict once, leaves a
+#     labelled one alone, and removes the label when the PR is clean again.
+cstub="$tmp/conflict-gh"; mkdir -p "$cstub"; : > "$cstub/calls"
+# shellcheck disable=SC2016 # the stub expands its own variables
+printf '%s\n' '#!/bin/sh' 'echo "$*" >> "$STUB/calls"' 'case "$*" in' \
+  '  *"-X "*) exit 0 ;;' \
+  '  *pulls/1*) c=$(cat "$STUB/n1" 2>/dev/null || echo 0); echo $((c + 1)) > "$STUB/n1"; [ "$c" -lt 1 ] && echo "unknown main false" || echo "dirty main false" ;;' \
+  '  *pulls/2*) echo "dirty main true" ;;' '  *pulls/3*) echo "clean main true" ;;' 'esac' > "$cstub/gh"; chmod +x "$cstub/gh"
+cout="$(STUB="$cstub" PATH="$cstub:$PATH" GITHUB_REPOSITORY=me/app WAIT=0 sh kit/.agents/scripts/pr-conflicts.sh 1 2 3 2>&1)"
+if [ "$cout" = "$(printf '#1: conflict, labelled\n#3: clean, label removed')" ] \
+  && [ "$(grep -c 'issues/1/labels\|issues/1/comments' "$cstub/calls")" = 2 ] && ! grep -q 'issues/2/' "$cstub/calls" \
+  && grep -q 'DELETE repos/me/app/issues/3/labels/conflict' "$cstub/calls"; then
+  ok "pr-conflicts: flags a new conflict once, clears it when clean"
+else
+  bad "pr-conflicts: $cout / $(cat "$cstub/calls")"
+fi
+
 # 8d. ./agent version prints one line with the installed version from the lock (works offline too).
 if out=$(cd "$tmp" && ./agent version 2>&1) && printf '%s\n' "$out" | grep -Eq "^agent-playbook $(awk '$1=="version" {print $2}' "$tmp/.agents/playbook.lock") \("; then
   ok "agent version: $out"

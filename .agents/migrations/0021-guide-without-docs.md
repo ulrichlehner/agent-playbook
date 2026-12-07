@@ -1,10 +1,10 @@
 ---
-id: 0020
+id: 0021
 title: Guide the user without docs
 check: grep -q 'never need docs or commands' AGENTS.md
 ---
 
-# 0020 Guide the user without docs
+# 0021 Guide the user without docs
 
 The user never needs to read docs or learn commands. The agent brings each step to them, unasked, when it matters: what to do, why now and what they will see (AGENTS.md rule 1, `communicate` skill, ADR 0059 upstream).
 
