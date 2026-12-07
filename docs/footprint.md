@@ -6,18 +6,18 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | --- | --- | --- | --- |
 | Playbook block in `AGENTS.md` | every session | 899 | 900 |
 | Skill list (names and descriptions) | every session | 1103 | 1200 |
-| Session-start instructions (all at once) | session start | 684 | 700 |
-| `communicate` skill | nearly every reply | 1010 | 1100 |
-| **Total** | | **3696** | 3700 |
+| Session-start instructions (all at once) | session start | 696 | 700 |
+| `communicate` skill | nearly every reply | 999 | 1100 |
+| **Total** | | **3697** | 3700 |
 
 ## Skills, loaded on use
 
 | Skill | Tokens |
 | --- | --- |
 | adr | 304 |
-| communicate | 1010 |
+| communicate | 999 |
 | git-hygiene | 655 |
-| github-setup | 938 |
+| github-setup | 949 |
 | guides | 977 |
 | migrate | 597 |
 | pr | 1256 |

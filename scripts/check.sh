@@ -156,6 +156,43 @@ else
   bad "agent version: $out"
 fi
 
+# 8e2. github-setup --check with a stub gh: silent when the repo matches, one line per difference; session start
+#      asks while differences remain, stays silent after --dismiss, and asks again when something new differs.
+ghs="$tmp/ghs"; gd="$ghs/data"; mkdir -p "$gd" "$ghs/bin" "$ghs/p/.github/workflows"
+# shellcheck disable=SC2016 # the stub expands its variables when it runs
+printf '%s\n' '#!/bin/sh' '[ "$1" = api ] || exit 1; shift; [ "$1" = -X ] && exit 0' 'p="$1"; shift; f=""' \
+  'while [ $# -gt 0 ]; do case "$1" in --jq) f="$2"; shift 2 ;; *) shift ;; esac; done' \
+  'd="$GHS_DATA/$(printf %s "$p" | tr "/?=&" "____").json"' \
+  '[ -f "$d" ] || { echo "gh: Not Found (HTTP 404)" >&2; exit 1; }' \
+  'if [ -n "$f" ]; then jq -r "$f" "$d"; else cat "$d"; fi' > "$ghs/bin/gh"; chmod +x "$ghs/bin/gh"
+w() { printf '%s\n' "$2" > "$gd/$(printf %s "$1" | tr '/?=&' '____').json"; }
+w user '{"login":"me"}'
+w repos/me/app '{"default_branch":"main","allow_squash_merge":true,"allow_merge_commit":false,"allow_rebase_merge":false,"squash_merge_commit_title":"PR_TITLE","squash_merge_commit_message":"PR_BODY","delete_branch_on_merge":true,"allow_auto_merge":true,"private":false,"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}'
+w repos/me/app/rulesets '[]'
+w 'repos/me/app/pulls?state=all&per_page=5' '[{"head":{"sha":"abc"}}]'
+w repos/me/app/commits/abc/check-runs '{"check_runs":[{"name":"ci","app":{"slug":"github-actions"}},{"name":"Analyze (actions)","app":{"slug":"github-actions"}}]}'
+w repos/me/app/actions/permissions/workflow '{"default_workflow_permissions":"read","can_approve_pull_request_reviews":true}'
+w repos/me/app/automated-security-fixes '{"enabled":true}'
+w repos/me/app/code-scanning/default-setup '{"state":"configured"}'
+rules='[{"type":"deletion"},{"type":"non_fast_forward"},{"type":"required_linear_history"},{"type":"pull_request","parameters":{"required_review_thread_resolution":true}},{"type":"required_status_checks","parameters":{"required_status_checks":[{"context":"ci"}CHECKS]}}]'
+w repos/me/app/rules/branches/main "$(printf %s "$rules" | sed 's/CHECKS/,{"context":"secrets"}/')"
+cp -R "$tmp/.agents" "$ghs/p/" && cp "$tmp/.github/workflows/secret-scan.yml" "$ghs/p/.github/workflows/"
+(cd "$ghs/p" && git init -q && git remote add origin https://github.com/me/app.git)
+gchk() { (cd "$ghs/p" && PATH="$ghs/bin:$PATH" GHS_DATA="$gd" GH_TOKEN=x sh .agents/skills/github-setup/setup.sh "$@" 2>&1); }
+gss() { rm -f "$ghs/p/.git/agent-playbook-github"; (cd "$ghs/p" && PATH="$ghs/bin:$PATH" GHS_DATA="$gd" GH_TOKEN=x sh .agents/scripts/session-start.sh 2>&1); }
+gfail=""
+[ -z "$(gchk --check)" ] || gfail="$gfail matches:$(gchk --check)"
+gss | grep -q 'GitHub settings differ' && gfail="$gfail asked-when-matching"
+w repos/me/app/rules/branches/main "$(printf %s "$rules" | sed 's/CHECKS//')"
+[ "$(gchk --check)" = "Required checks: not required yet: secrets" ] || gfail="$gfail drift:$(gchk --check)"
+gss | grep -q '^- Required checks: not required yet: secrets' || gfail="$gfail not-asked"
+gchk --dismiss >/dev/null && grep -q '^github-setup dismissed ' "$ghs/p/.agents/playbook.lock" || gfail="$gfail dismiss"
+(cd "$ghs/p" && sh .agents/scripts/playbook-check.sh) >"$ghs/pc" 2>&1 || gfail="$gfail lock-check:$(cat "$ghs/pc")"
+gss | grep -q 'GitHub settings differ' && gfail="$gfail asked-after-dismiss"
+w repos/me/app/actions/permissions/workflow '{"default_workflow_permissions":"write","can_approve_pull_request_reviews":true}'
+gss | grep -q '^- Actions: ' || gfail="$gfail new-drift-not-asked"
+if [ -z "$gfail" ]; then ok "github-setup: asks only on drift, until applied or dismissed"; else bad "github-setup:$gfail"; fi
+
 # 8e. due.sh (maintain skill) reads `## Stack` lines and reports end of life, offline from a local copy of the API.
 eol="$tmp/eol/products"; mkdir -p "$eol/nodejs/releases" "$eol/python/releases"
 printf '{"result":{"name":"18","isEol":true,"eolFrom":"2025-04-30"}}' > "$eol/nodejs/releases/18"

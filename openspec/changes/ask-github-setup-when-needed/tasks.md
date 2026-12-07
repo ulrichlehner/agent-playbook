@@ -1,3 +1,0 @@
-- [ ] 1 `setup.sh --check` and `--dismiss`, menu choice "Don't ask again for these"; remove `required-checks.sh`; tests in `scripts/check.sh` with a stubbed `gh`
-- [ ] 2 Session start: daily cached check, offer every session until applied or dismissed; `install.sh` hint only on differences
-- [ ] 3 Skill text, migrations 0003/0005/0012 without the ask step, CHANGELOG, footprint, dogfood install
