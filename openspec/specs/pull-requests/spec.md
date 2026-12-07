@@ -134,3 +134,14 @@ Session start SHALL list open PRs whose newest run of a check failed, from any a
 #### Scenario: Failure replaced by a newer run
 - **WHEN** a cancelled run of `pr-text` failed and a newer run passed
 - **THEN** the PR is not listed
+
+### Requirement: Ready check without hooks or GraphQL
+`before-stop.sh --check` SHALL exit non-zero while the current branch's PR has a failed or running check or a merge conflict (`mergeable_state` dirty), and the `pr` and `verify` skills SHALL name it as the step before calling a PR ready. The hook, the check and the session-start list SHALL use only the REST API.
+
+#### Scenario: Cloud session above the repo
+- **WHEN** the session starts in a folder above the repo, so the repo's hooks never run, and `gh pr` is refused
+- **THEN** `before-stop.sh --check` still names the failed check and exits 1
+
+#### Scenario: Merge conflict
+- **WHEN** another PR merges first and the agent's PR now conflicts with the base branch
+- **THEN** the stop hook, `--check` and the session-start list report the conflict, and the agent merges the base and resolves it before it calls the PR ready

@@ -37,11 +37,10 @@ if command -v gh >/dev/null 2>&1; then
     printf '%s\n' "$red"
   fi
 
-  # Open PRs with a failed check, any author: a session that ended red, or CI that turned red later.
+  # Open PRs with a failed check or a merge conflict, any author: a session that ended red, or CI that turned red later.
   redprs="$(sh .agents/scripts/before-stop.sh --list 2>/dev/null || true)"
   if [ -n "$redprs" ]; then
-    echo "Open PRs with a failed check. Before other work, find the cause, fix it and push"
-    echo "(Dependabot: maintain skill), and tell the user in one line:"
+    echo "Open PRs with a failed check or a conflict. Fix them first (read the log or merge the base), push, tell the user in one line:"
     printf '%s\n' "$redprs"
   fi
 
