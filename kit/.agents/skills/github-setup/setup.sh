@@ -68,9 +68,9 @@ gh api "repos/$REPO/rulesets" >/dev/null 2>&1 || RULESETS=0
 # (GitHub check runs, not build files). Bot PRs often run none, so one PR is not enough.
 # CodeQL default setup (Analyze jobs) reports to the Security tab and is not a gate.
 if [ -z "$CHECKS" ]; then
-  # The Dependabot auto-merge job is a helper, not a gate: it runs only on Dependabot PRs.
+  # Helpers, not gates: the Dependabot auto-merge job runs only on Dependabot PRs, the conflicts job only after pushes.
   gates='.check_runs[] | select(.app.slug == "github-actions" and (.name | startswith("Analyze (") | not)
-    and .name != "automerge") | .name'
+    and .name != "automerge" and .name != "conflicts") | .name'
   CHECKS="$(for sha in $(gh api "repos/$REPO/pulls?state=all&per_page=5" --jq '.[].head.sha'); do
     gh api "repos/$REPO/commits/$sha/check-runs" --jq "$gates"; done | sort -u | paste -sd, -)"
   # PR order (ADR 0023): the dependencies check is always required when its workflow exists.

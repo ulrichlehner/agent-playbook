@@ -145,3 +145,10 @@ Session start SHALL list open PRs whose newest run of a check failed, from any a
 #### Scenario: Merge conflict
 - **WHEN** another PR merges first and the agent's PR now conflicts with the base branch
 - **THEN** the stop hook, `--check` and the session-start list report the conflict, and the agent merges the base and resolves it before it calls the PR ready
+
+### Requirement: PRs left in conflict by a merge are flagged
+After each push to the default branch, the `pr-conflicts` workflow SHALL label every open PR that now conflicts `conflict` and comment once with what to do, and SHALL remove the label when the PR is clean again. The `pr` skill SHALL make the owning agent resolve it unasked.
+
+#### Scenario: Another PR merges first
+- **WHEN** PR A merges and open PR B now conflicts with the default branch
+- **THEN** B gets the `conflict` label and one comment, its agent is woken and merges the base, and the label goes after its push
