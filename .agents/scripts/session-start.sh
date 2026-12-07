@@ -91,9 +91,21 @@ if [ -n "$needs" ]; then
   printf '%s\n' "$needs"
 fi
 
-# CI checks that run on PRs but are not required: a PR could merge while they are red (once a day).
-missing="$(sh .agents/scripts/required-checks.sh --daily 2>/dev/null | paste -sd, - || true)"
-[ -n "$missing" ] && echo "CI checks not required, so a PR can merge while they fail: $missing. Tell the user once: run ./agent github-setup (it asks before it changes anything)."
+# GitHub settings that differ from the playbook standard (github-setup --check, at most once a day; the result is
+# kept, so every session asks again until the user applies them or dismisses these differences).
+cache="$gitdir/agent-playbook-github"
+if [ "$(sed -n 1p "$cache" 2>/dev/null)" != "$(date +%Y-%m-%d)" ]; then
+  d="$(sh .agents/skills/github-setup/setup.sh --check 2>/dev/null)" \
+    && { date +%Y-%m-%d; printf '%s\n' "$d"; } > "$cache" 2>/dev/null || true
+fi
+drift="$(sed '1d' "$cache" 2>/dev/null | grep . || true)"
+hash="$(printf '%s\n' "$drift" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -d' ' -f1)"
+if [ -n "$drift" ] && ! grep -qx "github-setup dismissed $hash" "$lockfile" 2>/dev/null; then
+  echo "GitHub settings differ from the playbook standard (github-setup skill):"
+  printf '%s\n' "$drift" | sed 's/^/- /'
+  echo "In your first answer, every session until decided: offer \"Apply now (recommended)\": run ./agent github-setup --yes,"
+  echo "or give the user ./agent github-setup if you lack admin rights; and \"Don't ask again\": run ./agent github-setup --dismiss."
+fi
 
 # A newer playbook: shown every session until updated, with what it brings (GitHub is asked at most once a day).
 ver="$(sh .agents/scripts/playbook-version.sh --outdated 2>/dev/null || true)"

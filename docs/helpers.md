@@ -42,9 +42,11 @@ One command applies the repo standard: squash-only merges with the PR title (a C
 ```sh
 ./agent github-setup             # log in if needed, show the plan, then apply, adjust or cancel from a menu
 ./agent github-setup --dry-run   # only show the plan
+./agent github-setup --check     # read-only: list what differs from the standard
+./agent github-setup --dismiss   # stop the reminder until something new differs
 ```
 
-Everything runs in the sandbox, including `gh` and the GitHub login. The installer offers to run it for you.
+Everything runs in the sandbox, including `gh` and the GitHub login. You are asked only when the live settings differ: the installer on a first install, then the agent at session start, every session until you apply them or choose "Don't ask again".
 
 Why and details: [ADR 0018](adr/0018-github-repo-standard.md), [ADR 0036](adr/0036-dependabot-and-security-reports.md).
 
