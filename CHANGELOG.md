@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.43.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.42.0...v0.43.0) (2026-12-07)
+
+
+### Features
+
+* **ui-design:** spacing that shows grouping, checked visually ([#198](https://github.com/ulrichlehner/agent-playbook/issues/198)) ([40a3b7d](https://github.com/ulrichlehner/agent-playbook/commit/40a3b7d17ec482e0863e2a86db9eb52beff5e052))
+
+
+### Bug Fixes
+
+* **deps:** weekly self-update, Starship 1.28.0 and kit action pins ([#199](https://github.com/ulrichlehner/agent-playbook/issues/199)) ([2553dd3](https://github.com/ulrichlehner/agent-playbook/commit/2553dd3e59e8dd91e9d2a781c06cdae67b882a10))
+
 ## [0.42.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.41.0...v0.42.0) (2026-12-07)
 
 
