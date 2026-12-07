@@ -24,7 +24,8 @@ If you find checks that AGENTS.md does not list, propose adding them to a "Check
 3. If a check fails, fix it if your change caused it. Do not skip, disable or weaken a test to make it pass.
 4. If a check was already failing before your change, report it. Do not fix unrelated failures without asking.
 5. For UI changes, add a screenshot or a short description of what you looked at.
-6. After a change to `.devcontainer/`, also start it the way the editor does (`devcontainer up`, then `devcontainer exec` the checks, or CI with `devcontainers/ci`), never with a step the editor lacks.
+6. A change with a pull request is done only when its CI checks are green too, not only the local checks (`pr` skill, "Ready means green").
+7. After a change to `.devcontainer/`, also start it the way the editor does (`devcontainer up`, then `devcontainer exec` the checks, or CI with `devcontainers/ci`), never with a step the editor lacks.
 
 ## Evidence
 
