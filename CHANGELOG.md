@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.39.2](https://github.com/ulrichlehner/agent-playbook/compare/v0.39.1...v0.39.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **dependabot:** hold Docker updates that change the runtime suffix ([#168](https://github.com/ulrichlehner/agent-playbook/issues/168)) ([21472fa](https://github.com/ulrichlehner/agent-playbook/commit/21472fa59585523649c063394aeaf97ad9f4fe82))
+* **devcontainer:** fix login volume owner at start, prove it in CI ([#162](https://github.com/ulrichlehner/agent-playbook/issues/162)) ([a33d2fe](https://github.com/ulrichlehner/agent-playbook/commit/a33d2fea355a4e5e0ab8e1293fc11cc053036dcf))
+* **pr:** wait for green checks before calling a PR ready ([#163](https://github.com/ulrichlehner/agent-playbook/issues/163)) ([6f32651](https://github.com/ulrichlehner/agent-playbook/commit/6f32651566ca30135182397a3fac0ec99e5bc7b1))
+
 ## [0.39.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.39.0...v0.39.1) (2026-12-06)
 
 
