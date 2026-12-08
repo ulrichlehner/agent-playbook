@@ -126,7 +126,8 @@ fi
 # GitHub settings that differ from the playbook standard (github-setup --check, at most once a day). Asked once:
 # an offer the user left open is in "Needs you" by then, and that reminder covers it.
 cache="$gitdir/agent-playbook-github"
-if [ "$(sed -n 1p "$cache" 2>/dev/null)" != "$(date +%Y-%m-%d)" ]; then
+# Only where the project chose the github-setup guide.
+if sh .agents/scripts/guides.sh --adopted github-setup 2>/dev/null && [ "$(sed -n 1p "$cache" 2>/dev/null)" != "$(date +%Y-%m-%d)" ]; then
   d="$(sh .agents/skills/github-setup/setup.sh --check 2>/dev/null)" \
     && { date +%Y-%m-%d; printf '%s\n' "$d"; } > "$cache" 2>/dev/null || true
 fi

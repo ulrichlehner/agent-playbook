@@ -42,13 +42,13 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 
 ## 6. Guides as the home for opinionated setups
 
-- [ ] 6.1 New guide `github` in `kit/.agents/guides.md`: `github-setup`, ruleset, required checks, `dependabot-automerge`, `pr-dependencies`, `pr-conflicts`, `review-replies`
-- [ ] 6.2 Core install keeps `pr-text`, `secret-scan`, `playbook-check`, `playbook-update`; the installer adds the other workflows only when the guide is adopted
-- [ ] 6.3 `guides.sh --keep-met`: a project that has the ruleset keeps the guide without a question
-- [ ] 6.4 Rule 11 and the skill list: `github-setup` listed only when adopted
-- [ ] 6.5 Adoption (`ADOPT.md`, `guides` skill, `./agent guides`): one question with "The full set (recommended)", "Let me pick", "Core only"
-- [ ] 6.6 `docs/guides.md` and README: what the core is, what a guide is, and that guides are the author's opinionated setups
-- [ ] 6.7 `CONTRIBUTING.md`: a new guide needs the setup in use in two projects
+- [x] 6.1 New guide `github-setup` in `kit/.agents/guides.md`: `github-setup`, ruleset, required checks, `dependabot-automerge`, `pr-dependencies`, `pr-conflicts`, `review-replies`
+- [x] 6.2 Core install keeps `pr-text`, `secret-scan`, `playbook-check`, `playbook-update`; the installer adds the other workflows only when the guide is adopted
+- [x] 6.3 `guides.sh --keep-met`: a project that has the ruleset keeps the guide without a question
+- [x] 6.4 Rule 11 and the skill list: `github-setup` listed only when adopted
+- [x] 6.5 Adoption (`ADOPT.md`, `guides` skill, `./agent guides`): one question with "The full set (recommended)", "Let me pick", "Core only"
+- [x] 6.6 `docs/guides.md` and README: what the core is, what a guide is, and that guides are the author's opinionated setups
+- [x] 6.7 `CONTRIBUTING.md`: a new guide needs the setup in use in two projects
 
 ## 7. README and blog post match the facts
 

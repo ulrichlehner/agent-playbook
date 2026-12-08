@@ -1,18 +1,18 @@
 # Guides
 
-The playbook has a small core and five optional guides.
+The playbook has a small core and six guides.
 
 - **Core** applies to every project. It covers how the agent talks to you, plans with specs, records decisions, proves results, and handles git and PRs.
-- **Guides** are standards for parts that not every project has, such as tests, a user interface or CI. A guide applies only after you choose it.
+- **Guides** are the author's opinionated setups: proven ways to do one kind of work, such as tests, a user interface, CI or the GitHub repo settings. A guide may bring workflows, scripts and settings. It applies only after you choose it.
 
 Why the split: [ADR 0047](adr/0047-core-and-optional-guides.md).
 
 ## Choose guides
 
-Your agent asks in chat, as one list where you tick the guides you want. In a terminal, run `./agent guides`.
+Your agent asks once in chat: the full set, your own pick, or the core only. In a terminal, run `./agent guides`.
 
 - **Ticked:** the agent sets the guide up in one PR. From then on it follows the guide, and CI checks it.
-- **Not ticked:** nothing changes. The agent asks again next session, until you decide.
+- **Not ticked:** nothing changes. The agent does not ask again; `./agent guides` still lists the guide.
 - **Already met:** a guide your project already follows is kept without a question.
 
 Your choices are stored in `.agents/playbook.lock`. Change them any time with `./agent guides`.
@@ -57,3 +57,11 @@ Nothing is installed on your computer. Every dev tool runs in the dev container:
 - **You get:** the same build, test and run tasks and debug configs in VS Code and Zed, checked to match.
 - **Setup changes:** missing tools move into `.devcontainer/Dockerfile`, and editor configs are added. It never overwrites your own files.
 - **Read:** [the dev tooling guide](../kit/.agents/skills/dev-tooling/guide.md) (with common pitfalls) · [ADR 0035](adr/0035-dev-container-and-editors.md)
+
+## GitHub setup
+
+One standard for every repository, so commits, releases and agents work together.
+
+- **You get:** squash-only merges, a default-branch ruleset with required checks, Dependabot PRs merged on green CI, checks for PR order, conflicts and unanswered review threads, and GitHub's security features.
+- **Setup changes:** four workflows in `.github/workflows/`, and repository settings after you confirm the plan.
+- **Read:** [the GitHub setup guide](../kit/.agents/skills/github-setup/guide.md) · [commands](helpers.md#github-setup)
