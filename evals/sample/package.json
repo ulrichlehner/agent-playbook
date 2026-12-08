@@ -1,0 +1,8 @@
+{
+  "name": "sample-cli",
+  "version": "1.4.2",
+  "private": true,
+  "type": "module",
+  "bin": { "sample": "cli.js" },
+  "scripts": { "test": "node --test" }
+}

@@ -19,4 +19,5 @@ The playbook grew faster than its proof. These rules hold until they are changed
 3. Changed decision: add an ADR in `docs/adr/` that supersedes the old one.
 4. A kit change that needs a step in projects: add the step to `kit/.agents/UPDATING.md` under the next version. Most changes need none.
 5. Run `sh install.sh --no-openspec` to update the installed copies.
-6. Run `sh scripts/check.sh`. Write commits and the PR title as Conventional Commits.
+6. Changed text that every session loads (kit `AGENTS.md`, `communicate`, session start, a skill description): run the evals and add an `Eval:` line to the PR body (`evals/README.md`). CI checks this.
+7. Run `sh scripts/check.sh`. Write commits and the PR title as Conventional Commits.

@@ -1,4 +1,4 @@
-# This repo only: commit subjects (ADR 0017)
+# This repo only: commit subjects (ADR 0017), an eval for changed always-loaded text (ADR 0061)
 # and a reason when the context footprint grows (ADR 0057).
 # The PR title and description are checked by pr-text, installed from kit/.
 # Separate from ci, so an edit of the text does not rebuild anything.
@@ -23,6 +23,10 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: sh scripts/check-commits.sh "origin/${{ github.base_ref }}" "$PR_TITLE"
+      - name: Eval for changed always-loaded text
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: sh scripts/check-eval.sh "origin/${{ github.base_ref }}" "$PR_BODY"
       - name: Reason for a larger context footprint
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
