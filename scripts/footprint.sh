@@ -11,11 +11,11 @@ set -eu
 cd "$(dirname "$0")/.."
 
 # Budgets in tokens. Raise one only in a PR that says why (ADR 0057).
-B_BLOCK=900      # playbook block in AGENTS.md, every session
-B_LIST=1200      # skill list: names and descriptions, every session
-B_START=700      # session-start instructions, all branches at once (worst case)
-B_REPLY=1100     # communicate skill, loaded for nearly every reply
-B_TOTAL=3700     # all of the above
+B_BLOCK=800      # playbook block in AGENTS.md, every session
+B_LIST=1100      # skill list: names and descriptions, every session
+B_START=650      # session-start instructions, all branches at once (worst case)
+B_REPLY=1050     # communicate skill, loaded for nearly every reply
+B_TOTAL=3500     # all of the above
 B_SKILL=1500     # any one SKILL.md
 B_DESC=200       # characters in one skill description
 
