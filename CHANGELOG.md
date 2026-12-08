@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.48.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.47.0...v0.48.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* **update:** remove migrations; updates replace the managed files ([#213](https://github.com/ulrichlehner/agent-playbook/issues/213))
+
+### Features
+
+* **evals:** run eval tasks headless, with and without the kit ([#217](https://github.com/ulrichlehner/agent-playbook/issues/217)) ([b6411b9](https://github.com/ulrichlehner/agent-playbook/commit/b6411b90f4a6773c989142daad684047fa5e76ec))
+* **guides:** GitHub setup becomes a guide; one answer adopts all ([#216](https://github.com/ulrichlehner/agent-playbook/issues/216)) ([f6cfc21](https://github.com/ulrichlehner/agent-playbook/commit/f6cfc21e65240fc6ef362cde1e553443ebf2bdf1))
+* **kit:** delegation leaves the rule block; rule 3 drops rank claim ([#222](https://github.com/ulrichlehner/agent-playbook/issues/222)) ([ddfaff6](https://github.com/ulrichlehner/agent-playbook/commit/ddfaff69c564f98e75a37a48a3cf14c11468fce8))
+* **session-start:** at most three items, optional offers made once ([#215](https://github.com/ulrichlehner/agent-playbook/issues/215)) ([baf6756](https://github.com/ulrichlehner/agent-playbook/commit/baf67567cc5d308cef2d6e4a60374db4fccfb405))
+* **update:** remove migrations; updates replace the managed files ([#213](https://github.com/ulrichlehner/agent-playbook/issues/213)) ([4c22c3f](https://github.com/ulrichlehner/agent-playbook/commit/4c22c3fa737a03acdb4f0b2587950a5b4f1f05bb))
+
 ## [0.47.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.46.0...v0.47.0) (2026-12-08)
 
 
