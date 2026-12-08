@@ -149,9 +149,9 @@ fi
 #     newer passing run hides an older failed one.
 stub="$tmp/stub-gh"; mkdir -p "$stub"
 # shellcheck disable=SC2016 # the stub expands its own variables
-printf '%s\n' '#!/bin/sh' 'case "$1 $2" in' '  "api "*pulls/*) f=pr ;;' '  "api "*pulls*) f=pulls ;;' '  "api "*check-runs*) f=runs ;;' '  *) exit 1 ;;' 'esac' \
+printf '%s\n' '#!/bin/sh' 'case "$1 $2" in' '  "api "*/comments*) f=comments ;;' '  "api "*pulls/*) f=pr ;;' '  "api "*pulls*) f=pulls ;;' '  "api "*check-runs*) f=runs ;;' '  *) exit 1 ;;' 'esac' \
   'q=""; while [ $# -gt 0 ]; do [ "$1" = --jq ] && q="$2"; shift; done' 'jq -r "$q" "$GH_FIXTURE/$f.json"' > "$stub/gh"; chmod +x "$stub/gh"
-printf '[{"number":7,"title":"t","head":{"sha":"abc","ref":"feat/x"}}]' > "$stub/pulls.json"; printf '{"mergeable_state":"clean","head":{"sha":"abc"}}' > "$stub/pr.json"
+printf '[{"number":7,"title":"t","head":{"sha":"abc","ref":"feat/x"}}]' > "$stub/pulls.json"; printf '[]' > "$stub/comments.json"; printf '{"mergeable_state":"clean","head":{"sha":"abc"}}' > "$stub/pr.json"
 run_() { printf '{"check_runs":[{"name":"pr-text","status":"completed","conclusion":"failure","started_at":"1"},{"name":"pr-text","status":"completed","conclusion":"success","started_at":"2"}%s]}' "$1" > "$stub/runs.json"
   if [ "${2:-}" = list ]; then GH_FIXTURE="$stub" PATH="$stub:$PATH" sh kit/.agents/scripts/before-stop.sh --list; return; fi
   printf '{"cwd":"%s"}' "$tmp" | GH_FIXTURE="$stub" PATH="$stub:$PATH" env -u CLAUDE_PROJECT_DIR sh kit/.agents/scripts/before-stop.sh; }
@@ -174,6 +174,24 @@ if printf '%s' "$o1" | grep -q '"decision":"block".*failed checks: playbook-file
   ok "before-stop: red PRs block once per state, --check fails, conflicts count, session start lists them"
 else
   bad "before-stop: $o1 | $o2 | $o3 | $o4 | $l1 | $l2 | $o5 | $c1 | $c2 | $c3 | $c4 | $m1 | $m2"
+fi
+
+# 8g. review-replies.sh: a thread counts as answered only with a reply by someone else, resolved or not;
+#     before-stop.sh treats unanswered threads as not ready (ADR 0060).
+rr_() { GH_FIXTURE="$stub" PATH="$stub:$PATH" sh kit/.agents/scripts/review-replies.sh 7; }
+printf '%s' '[{"id":1,"in_reply_to_id":null,"user":{"login":"bot"},"html_url":"u1","body":"Fix this\nmore"},
+  {"id":2,"in_reply_to_id":1,"user":{"login":"me"},"html_url":"u2","body":"Fixed in abc."},
+  {"id":3,"in_reply_to_id":null,"user":{"login":"bot"},"html_url":"u3","body":"Outdated, resolved by GitHub"},
+  {"id":4,"in_reply_to_id":3,"user":{"login":"bot"},"html_url":"u4","body":"Still there"}]' > "$stub/comments.json"
+r1="$(rr_)" && r1=passed; run_ '' >/dev/null; r2="$(bs_ 7)" && r2=passed
+(cd "$tmp" && git checkout -q -B feat/x); r3="$(printf '{"cwd":"%s"}' "$tmp" | GH_FIXTURE="$stub" PATH="$stub:$PATH" env -u CLAUDE_PROJECT_DIR sh kit/.agents/scripts/before-stop.sh)"; (cd "$tmp" && git checkout -q -)
+printf '[{"id":1,"in_reply_to_id":null,"user":{"login":"bot"},"html_url":"u1","body":"x"},{"id":2,"in_reply_to_id":1,"user":{"login":"me"},"html_url":"u2","body":"y"}]' > "$stub/comments.json"
+r4="$(rr_)" || r4=failed; printf '[]' > "$stub/comments.json"
+if [ "$r1" = "u3 bot: Outdated, resolved by GitHub" ] && [ "$r2" = "PR #7: unanswered review threads: 1" ] \
+  && printf '%s' "$r3" | grep -q '"decision":"block".*no reply' && [ -z "$r4" ]; then
+  ok "review-replies: silent threads found, resolved or not; before-stop holds the PR"
+else
+  bad "review-replies: $r1 | $r2 | $r3 | $r4"
 fi
 
 # 8g. pr-conflicts.sh with a stub gh: waits out "unknown", labels and comments a new conflict once, leaves a
