@@ -98,3 +98,7 @@ The `status` and `spec-flow` skills got sharper text for these two answers; no a
 | 07 reply format | 2.0 of 5 | 3.0 | 223 | 172 |
 
 Task 02 passes in every run. In task 07 two of three replies now pass `reply-check.sh`. No reply starts with the step line: in a first session, a sentence about the playbook comes first. That part of issue 223 stays open.
+
+## Step line first
+
+One more sentence in `spec-flow`: nothing comes before the step line, also in a first session. Three runs of task 07 (`results/0.48.0-fix-223-step-line.md`): 4.3 of 5 points, up from 3.0. Every reply starts with the step line and passes `reply-check.sh`. Issue 223 is closed.
