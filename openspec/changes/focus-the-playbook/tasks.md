@@ -63,4 +63,4 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 
 - [x] 8.1 Prototype: the core skills and hooks as a Claude Code plugin in a scratch branch
 - [x] 8.2 Compare installer, plugin and plain skills folder: update path, harness reach, files in the project (see `distribution.md`)
-- [ ] 8.3 The user decides; record it as an ADR; a build is its own change
+- [x] 8.3 The user decides; record it as an ADR; a build is its own change (decided 2026-12-08: keep the installer, ADR 0062)
