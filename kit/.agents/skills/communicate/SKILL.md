@@ -63,4 +63,4 @@ Run every command you can yourself. Hand one over only for a login, a password, 
 
 ## Before you send
 
-Can the user act on it in under a minute? Is every FYI in STATUS.md? For a long reply: `sh .agents/skills/communicate/reply-check.sh draft.md`.
+Can the user act on it in under a minute? Is every FYI in STATUS.md? Plan, report or long reply: `sh .agents/skills/communicate/reply-check.sh draft.md`, then fix what it prints.

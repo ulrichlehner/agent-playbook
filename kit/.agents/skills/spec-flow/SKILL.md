@@ -32,15 +32,16 @@ Write no product code, open no code PR, until the user agrees to the plan: they 
 
 ## Guide the user
 
-1. Start each phase message with one step line in plain words and ASCII, so every harness shows it the same:
+1. The first line of each phase message is the step line, alone, in plain words and ASCII:
    `Step 2/4: Plan (add-dark-mode)`. The steps are Explore, Plan, Build, Done (OpenSpec: explore, propose, apply, archive).
-2. Then the result of the phase in at most 6 short bullets: what you found, planned, built or archived. Details stay in the OpenSpec files.
-3. At a phase change, offer 2-4 options, each with one line on what happens. Mark one as recommended, first.
+2. Then one sentence with the result, and at most 6 bullets of one line each: what you found, planned, built or archived. No nested lists, no list of files or tasks. Details stay in the OpenSpec files.
+3. Save the message as a draft and run `sh .agents/skills/communicate/reply-check.sh draft.md`. Send it only when the check prints nothing.
+4. At a phase change, offer 2-4 options, each with one line on what happens. Mark one as recommended, first.
    - Claude Code: use the `AskUserQuestion` tool, so the user clicks. "Needs you" names the choice in a few words; do not ask it again as a sentence.
    - Other harnesses: a numbered list under "Needs you"; the user answers with the number.
    Example after Plan: "1. Build it (recommended): I implement the tasks and open a PR. 2. Change the plan: tell me what to adjust. 3. Stop here: the plan stays for later."
-4. Show a diagram only when it explains more than text: a Mermaid flow for a new process, a small table for a choice.
-5. Ask only when the answer changes the result. Otherwise go on with the recommended option and say so in one line.
+5. Show a diagram only when it explains more than text: a Mermaid flow for a new process, a small table for a choice.
+6. Ask only when the answer changes the result. Otherwise go on with the recommended option and say so in one line.
 
 ## Rules
 
