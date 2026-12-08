@@ -14,7 +14,7 @@ The repo SHALL measure, in estimated tokens, each part the playbook loads into a
 - **THEN** CI fails until `docs/footprint.md` shows the new numbers
 
 ### Requirement: Budgets limit the context cost
-CI SHALL fail when a part is over its budget: playbook block 900, skill list 1,200, session-start text 700, `communicate` skill 1,100 and their total 3,700 tokens. One `SKILL.md` SHALL stay within 1,500 tokens and one description within 200 characters.
+CI SHALL fail when a part is over its budget: playbook block 800, skill list 1,100, session-start text 650, `communicate` skill 1,050 and their total 3,500 tokens. One `SKILL.md` SHALL stay within 1,500 tokens and one description within 200 characters.
 
 #### Scenario: The skill list grows over budget
 - **WHEN** a new skill makes the skill list 1,300 tokens
@@ -47,3 +47,10 @@ The skill list SHALL contain a guide skill only when the project adopted that gu
 #### Scenario: A project adopts testing
 - **WHEN** the user adopts the testing guide
 - **THEN** the `testing` skill appears in the harness skill list from the next session, and the other open guides stay out of it
+
+### Requirement: The cost of a whole task is measured
+`docs/footprint.md` SHALL show the tokens of one whole small feature (eval task 01), with and without the kit, taken from the latest eval baseline.
+
+#### Scenario: New baseline
+- **WHEN** a baseline run finishes
+- **THEN** `docs/footprint.md` shows its task cost and the date

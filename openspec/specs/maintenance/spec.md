@@ -11,8 +11,8 @@ These requirements apply where the project adopted the guide (see `guides`, ADR 
 ### Requirement: Stack list
 The project `AGENTS.md` SHALL have a `## Stack` section with one line per runtime, language, framework and major tool: the endoflife.date name and release cycle, the files that set the version, and the upgrade guide if known.
 
-#### Scenario: Adopted project after migration 0010
-- **WHEN** migration 0010 is applied
+#### Scenario: Project that adopted the guide
+- **WHEN** the project adopted the `maintain` guide
 - **THEN** `AGENTS.md` has a `## Stack` section and no code was upgraded
 
 ### Requirement: Due maintenance surfaces at session start

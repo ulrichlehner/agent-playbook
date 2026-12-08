@@ -9,7 +9,7 @@ These requirements apply where the project adopted the guide (see `guides`, ADR 
 ## Requirements
 
 ### Requirement: CI hygiene check
-Every GitHub Actions workflow that runs on pull requests SHALL cancel the run of an older push, and every job SHALL have a timeout. `ci-lint.sh` SHALL fail otherwise, and run in CI once migration 0011 is applied.
+Every GitHub Actions workflow that runs on pull requests SHALL cancel the run of an older push, and every job SHALL have a timeout. `ci-lint.sh` SHALL fail otherwise, and run in CI once the project adopted the `ci-speed` guide.
 
 #### Scenario: Job without a timeout
 - **WHEN** a workflow has a job without `timeout-minutes` that does not call a reusable workflow

@@ -2,21 +2,21 @@
 
 ## Purpose
 
-The main model plans, decides and reviews; sub-agents on cheaper models do the work (ADR 0052).
+Delegation to sub-agents is advice, not a rule, and stays only where an eval shows that it saves tokens (ADR 0061). At 0.47.0 the eval showed no saving, so the kit has no tip.
 
 ## Requirements
 
-### Requirement: The main model plans, cheaper sub-agents work
-The main agent SHALL plan, decide, review and talk to the user. It SHALL give searches, reading, edits that follow a clear plan, and check runs to sub-agents on a cheaper model when the harness has sub-agents.
+### Requirement: Delegation is advice, kept only where measured
+The playbook SHALL NOT state delegation as an always-loaded rule and SHALL NOT word it as a request of the user. It SHALL keep delegation as a tip in a skill only while the eval baseline shows that it saves tokens at equal task success.
 
-#### Scenario: Search across the code
-- **WHEN** the agent must find where a function is used in many files
-- **THEN** a sub-agent on a cheaper model searches and reports the places in a few lines
+#### Scenario: Baseline shows a saving
+- **WHEN** the eval shows fewer tokens with the tip and the same success
+- **THEN** the `spec-flow` skill keeps a short tip: give searches and check runs to a cheaper sub-agent where the harness offers one
 
-#### Scenario: One small step
-- **WHEN** the work is one small step, such as reading one known file
-- **THEN** the main agent does it itself
+#### Scenario: Baseline shows no saving
+- **WHEN** the eval shows no saving
+- **THEN** the tip is removed and the harness default applies
 
-#### Scenario: Cheap model fails
-- **WHEN** a sub-agent fails the same task twice
-- **THEN** the task goes to the next stronger model
+#### Scenario: Harness asks before sub-agents start
+- **WHEN** the harness starts sub-agents only on the user's request
+- **THEN** the playbook text does not claim that the user asked

@@ -32,6 +32,6 @@ Tests SHALL run only in the dev container: through `./agent`, an editor task, or
 ### Requirement: One command per level
 The project `AGENTS.md` SHALL list one test command per level in a `## Tests` section. VS Code and Zed SHALL offer the same test tasks.
 
-#### Scenario: Adopted project after migration 0008
-- **WHEN** migration 0008 is applied
+#### Scenario: Project that adopted the guide
+- **WHEN** the project adopted the `testing` guide
 - **THEN** `AGENTS.md` has a `## Tests` section and `editor-check.sh` passes

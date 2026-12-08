@@ -48,19 +48,6 @@ The installer SHALL delete each file listed in the old `.agents/playbook.lock` t
 - **THEN** the installer deletes it and its `.claude/skills/old` link
 - **AND** the report lists both under "Removed"
 
-### Requirement: Migrations follow changed standards
-The installer SHALL keep the `migrated` line in `.agents/playbook.lock` on update, and a new install SHALL start with no migration applied.
-
-#### Scenario: New install
-- **WHEN** the installer runs in a project without `.agents/playbook.lock`
-- **THEN** `migrate.sh` lists every file in `.agents/migrations/` as pending
-- **AND** the report says how many migrations are pending
-
-#### Scenario: Update after a migration
-- **WHEN** the lock has `migrated 0001` and the installer runs again
-- **THEN** the lock still has `migrated 0001`
-- **AND** `migrate.sh` lists only migrations after 0001
-
 ### Requirement: The playbook repo installs its own kit
 Installing `kit/` into the playbook repo SHALL change no files.
 
@@ -131,3 +118,14 @@ The installer SHALL make sure the project ignores `.DS_Store` files, without cou
 #### Scenario: Project already ignores it
 - **WHEN** `.gitignore` already has a line that covers or negates `.DS_Store`
 - **THEN** the installer does not change `.gitignore`
+
+### Requirement: Updates need no migrations
+An update SHALL replace the managed files and need no further bookkeeping. A release that needs a step in projects SHALL name it under "After updating" in its release notes, and session start SHALL point the agent at these notes once after the update. A breaking step SHALL be marked, and the agent SHALL ask the user before it applies one.
+
+#### Scenario: Update with a content step
+- **WHEN** a project updates to a release whose notes have an "After updating" step
+- **THEN** the first session after the update tells the agent to read the notes and do the step in its own PR
+
+#### Scenario: Update from a version with migrations
+- **WHEN** the installer runs in a project whose lock has a `migrated` line
+- **THEN** the line, `.agents/migrations/` and the `migrate` skill are removed
