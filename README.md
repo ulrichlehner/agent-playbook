@@ -8,18 +8,18 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/ulrichlehner/agent-playbook/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ulrichlehner/agent-playbook/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-For Claude Code, Codex and opencode. Built on [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) and [OpenSpec](https://github.com/Fission-AI/OpenSpec).
+Tested with Claude Code. Codex and opencode get the same rules, but are not yet tested. Built on [AGENTS.md](https://agents.md), [Agent Skills](https://agentskills.io) and [OpenSpec](https://github.com/Fission-AI/OpenSpec).
 
 > [!WARNING]
 > **Work in progress.** Version 0.x: rules, files and commands still change between releases, sometimes in breaking ways. Try it, but expect changes. Before each update, your agent tells you what it brings.
 
-Instructions and skills that make your coding agent work well. It is not a new tool: it uses OpenSpec, your harness and GitHub.
+A personal working agreement for coding agents, in progress: one developer's instructions and skills, shared as they are. It is not a new tool: it uses OpenSpec, your harness and GitHub.
 
 ## How it works
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><img alt="How you use the playbook. Set up once: you ask your agent to adopt it and merge its pull request. Every change: you say what you want, pick Build it on the spec, then merge; your agent writes the spec, builds it, runs the checks and reports with a next step. Updates: GitHub opens the update PR, your agent says what is new and updates your docs, and you merge the PR and approve the content updates." src="docs/assets/journey-light.svg" width="100%"></picture>
 
-You talk and merge. Your agent does the rest. You never need to read a manual or learn OpenSpec, the scripts or the container: your agent runs them and tells you, unasked, what to do and why when a step needs you.
+You talk and merge. Your agent does the rest. You never need to read a manual or learn OpenSpec, the scripts or the container: your agent runs them and tells you, unasked, what to do and why when a step needs you. A few steps stay yours, such as merging and repo settings ([the list](docs/helpers.md#what-only-you-do)).
 
 Updates come to you as a pull request, and you never run an update yourself. When a new playbook version is out, a small GitHub workflow in your project updates the playbook files on the next push to main and opens the PR "chore(deps): update agent-playbook to ...". At the start of a session, your agent tells you what the new version brings and offers "Update now", which means: merge that PR. If there is no PR yet, or it needs a step the workflow cannot do, your agent runs the update itself and pushes it.
 
@@ -31,7 +31,7 @@ Updates come to you as a pull request, and you never run an update yourself. Whe
 | **Minimal messages** | Tells you only what you must do or decide: max 3 items, each with a recommendation. |
 | **Done means proven** | Reports the checks it ran. |
 | **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
-| **One voice** | Only the main agent talks to you. It plans and reviews; cheaper sub-agents do the work, to save tokens. |
+| **One voice** | Only the main agent talks to you. It plans and reviews; sub-agents can do the work. |
 
 ## See it in action
 
