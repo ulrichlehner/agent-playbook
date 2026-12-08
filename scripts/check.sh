@@ -80,6 +80,20 @@ else
   bad "installer smoke test"; (cd "$tmp" && git status --short)
 fi
 
+# 8a. macOS Finder files: a fresh install ignores .DS_Store; a project that covers or negates it keeps its .gitignore.
+ds=$(mktemp -d); dsok=1
+grep -qx '.DS_Store' "$tmp/.gitignore" || dsok=0
+for rule in '**/.DS_Store' '!.DS_Store' '.DS_*'; do
+  rm -rf "$ds/p" && mkdir "$ds/p" && git -C "$ds/p" init -q && printf 'node_modules/\n%s' "$rule" > "$ds/p/.gitignore" && cp "$ds/p/.gitignore" "$ds/want"
+  ( cd "$ds/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+  cmp -s "$ds/want" "$ds/p/.gitignore" || dsok=0
+done
+rm -rf "$ds/p" && mkdir "$ds/p" && git -C "$ds/p" init -q && printf 'node_modules/' > "$ds/p/.gitignore"
+( cd "$ds/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+[ "$(cat "$ds/p/.gitignore")" = "$(printf 'node_modules/\n.DS_Store')" ] || dsok=0
+rm -rf "$ds"
+if [ "$dsok" -eq 1 ]; then ok "installer: projects ignore .DS_Store, own rules kept"; else bad "installer: .DS_Store ignore rule"; fi
+
 # shellcheck disable=SC2016 # the inner shell expands $AGENT_WORKSPACE
 # 8b. Inside a container, ./agent runs commands directly (no nested build), and the GitHub login never waits for a browser.
 if out=$(cd "$tmp" && AGENT_SANDBOX=1 AGENT_RUNTIME=no-such-runtime ./agent sh -c 'echo "$AGENT_WORKSPACE"' 2>&1) \

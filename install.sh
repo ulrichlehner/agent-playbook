@@ -209,6 +209,19 @@ if has claude; then
   fi
 fi
 
+# macOS Finder writes .DS_Store into every folder it opens: make sure the project ignores it. The user's global
+# excludes do not count, since other clones lack them. A .DS_Store line of any kind (even !.DS_Store) is kept as is.
+GITIGNORE="$TARGET/.gitignore"
+if ! { [ -f "$GITIGNORE" ] && grep -Eq '^!?(\*\*)?/?\.DS_Store/?[[:space:]]*$' "$GITIGNORE"; } \
+  && ! git -C "$TARGET" -c core.excludesFile=/dev/null check-ignore -q --no-index .DS_Store 2>/dev/null; then
+  if [ -s "$GITIGNORE" ]; then
+    [ -n "$(tail -c 1 "$GITIGNORE")" ] && printf '\n' >> "$GITIGNORE"
+    printf '.DS_Store\n' >> "$GITIGNORE"; add_to UPDATED ".gitignore (.DS_Store)"
+  else
+    printf '.DS_Store\n' >> "$GITIGNORE"; add_to ADDED ".gitignore (.DS_Store)"
+  fi
+fi
+
 # ---------- 6. OpenSpec (runs inside the sandbox; nothing is installed on the host) ----------
 # A first install sets OpenSpec up. An update refreshes the files OpenSpec generated (its skills), so they match
 # the sandbox's OpenSpec after a version bump; an update never adds OpenSpec to a project without it.
