@@ -13,13 +13,13 @@ For Claude Code, Codex and opencode. Built on [AGENTS.md](https://agents.md), [A
 > [!WARNING]
 > **Work in progress.** Version 0.x: rules, files and commands still change between releases, sometimes in breaking ways. Try it, but expect changes. Before each update, your agent tells you what it brings.
 
-Instructions and skills that make your coding agent work well. It is not a new tool: it uses OpenSpec, your harness and GitHub ([scope](docs/adr/0022-scope-instructions-not-tooling.md)).
+Instructions and skills that make your coding agent work well. It is not a new tool: it uses OpenSpec, your harness and GitHub.
 
 ## How it works
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/journey-dark.svg"><img alt="How you use the playbook. Set up once: you ask your agent to adopt it and merge its pull request. Every change: you say what you want, pick Build it on the spec, then merge; your agent writes the spec, builds it, runs the checks and reports with a next step. Updates: GitHub opens the update PR, your agent says what is new and updates your docs, and you merge the PR and approve the content updates." src="docs/assets/journey-light.svg" width="100%"></picture>
 
-You talk and merge. Your agent does the rest. You never need to read a manual or learn OpenSpec, the scripts or the container: your agent runs them and tells you, unasked, what to do and why when a step needs you ([ADR 0059](docs/adr/0059-user-never-needs-the-docs.md)).
+You talk and merge. Your agent does the rest. You never need to read a manual or learn OpenSpec, the scripts or the container: your agent runs them and tells you, unasked, what to do and why when a step needs you.
 
 Updates come to you as a pull request, and you never run an update yourself. When a new playbook version is out, a small GitHub workflow in your project updates the playbook files on the next push to main and opens the PR "chore(deps): update agent-playbook to ...". At the start of a session, your agent tells you what the new version brings and offers "Update now", which means: merge that PR. If there is no PR yet, or it needs a step the workflow cannot do, your agent runs the update itself and pushes it.
 
@@ -27,7 +27,7 @@ Updates come to you as a pull request, and you never run an update yourself. Whe
 
 | Principle | What the agent does |
 | :-- | :-- |
-| **Specs before code** | Plans features with OpenSpec while you just talk: it runs each step and offers clickable choices. Records hard decisions as [ADRs](https://github.com/adr/madr). |
+| **Specs before code** | Plans features with OpenSpec while you just talk: it runs each step and offers clickable choices. Writes down hard decisions and why they were made. |
 | **Minimal messages** | Tells you only what you must do or decide: max 3 items, each with a recommendation. |
 | **Done means proven** | Reports the checks it ran. |
 | **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
@@ -67,9 +67,9 @@ You never need to learn these. Your agent runs them, or hands you the one you ne
 | `./agent update` | Installs the latest release, then applies pending migrations. |
 | `./agent github-setup` | Applies the repo standard and GitHub's security features ([details](docs/helpers.md#github-setup)). |
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
-| `./agent help` | Shows a menu of these commands. Each one asks for what it needs, so there are no options to remember ([ADR 0048](docs/adr/0048-interactive-commands.md)). |
+| `./agent help` | Shows a menu of these commands. Each one asks for what it needs, so there are no options to remember. |
 
-**Updates**, from your side: your agent tells you every session that a new version is out and what it brings. You merge the update PR, which the `playbook-update` workflow opened and your agent finished if needed; if GitHub holds its checks, your agent starts them or names the one click ([ADR 0025](docs/adr/0025-automatic-updates-in-projects.md)). If a standard changed, your agent offers in the next session to bring your content up to it; you approve and merge its PR, and a breaking change comes on its own with a preview ([ADR 0030](docs/adr/0030-migrations-for-changed-standards.md)). `./agent update` does the same by hand; your agent runs it when the workflow cannot.
+**Updates**, from your side: your agent tells you every session that a new version is out and what it brings. You merge the update PR, which the `playbook-update` workflow opened and your agent finished if needed; if GitHub holds its checks, your agent starts them. If a standard changed, your agent offers in the next session to bring your content up to it; you approve and merge its PR, and a breaking change comes on its own with a preview. `./agent update` does the same by hand; your agent runs it when the workflow cannot.
 
 > [!IMPORTANT]
 > Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.
@@ -88,7 +88,7 @@ The core always applies: how the agent talks, plans, records decisions and prove
 
 | Path | Purpose |
 | :-- | :-- |
-| `AGENTS.md`, `CLAUDE.md` | Short rules for every harness (max 60 lines, [why](docs/adr/0003-minimal-always-loaded-context.md)). |
+| `AGENTS.md`, `CLAUDE.md` | Short rules for every harness (max 60 lines). |
 | `.agents/skills/` | Core: `communicate`, `spec-flow`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `guides`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. Guides: `testing`, `ui-design`, `maintain`, `ci-speed`, `dev-tooling`. |
 | `.devcontainer/` | One container with every dev tool, for agents and editors. |
 | `.github/` | PR template, secret scan, PR order check, Dependabot with merge on green CI. |
@@ -96,4 +96,4 @@ The core always applies: how the agent talks, plans, records decisions and prove
 
 ## This repository
 
-This repo follows its own playbook: `kit/` is the source, and CI fails if the repo drifts from it ([ADR 0031](docs/adr/0031-the-playbook-follows-itself.md)). **More:** [maintenance](docs/maintenance.md) (Dependabot, weekly tool check) · [decisions](docs/adr/README.md) · [contributing](CONTRIBUTING.md) · [changelog](CHANGELOG.md) · [MIT license](LICENSE)
+This repo follows its own playbook: `kit/` is the source, and CI fails if the repo drifts from it. **More:** [maintenance](docs/maintenance.md) (Dependabot, weekly tool check) · [decisions](docs/adr/README.md) · [contributing](CONTRIBUTING.md) · [changelog](CHANGELOG.md) · [MIT license](LICENSE)

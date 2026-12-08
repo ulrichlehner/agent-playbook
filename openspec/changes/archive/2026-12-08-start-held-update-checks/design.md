@@ -14,7 +14,11 @@ Runs are approved only when the PR author is `github-actions[bot]` and the head 
 
 ### Fallback keeps today's line
 
-GitHub documents the endpoint for fork PRs. If it answers with an error for a bot PR, session start prints the current reminder with the PR link and the button name.
+GitHub documents the endpoint for fork PRs. On 2026-12-08 it also approved a held run of this repo's release PR (opened by `github-actions[bot]`): the run went from `action_required` to `in_progress`. If it answers with an error, for example without write access, session start prints the reminder with the PR link and the button name.
+
+### Its own script
+
+The approval lives in `.agents/scripts/approve-bot-checks.sh`, so it can be tested with a stub `gh` without running all of session start.
 
 ## Risks
 

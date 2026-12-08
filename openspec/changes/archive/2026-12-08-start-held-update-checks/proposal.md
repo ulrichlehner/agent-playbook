@@ -11,6 +11,6 @@ On 2026-12-08 the user asked whether their agent runs `./agent update` after eac
 ## Impact
 
 - New capability `playbook-updates`: how an update reaches a project and what the user does.
-- Kit: `session-start.sh`, `playbook-update.sh` (PR body text). No skill or `AGENTS.md` text, so the context footprint does not change.
+- Kit: new `approve-bot-checks.sh`, `session-start.sh`, `playbook-update.sh` (PR body text). No skill or `AGENTS.md` text, so the context footprint does not change.
 - Migration: none needed; the next playbook update brings the scripts.
 - Proof: first task proves the approval call on a real held bot PR (this repo's next release PR). If GitHub refuses it, the plan stops at the fallback and the docs say so.

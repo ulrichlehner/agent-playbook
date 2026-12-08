@@ -1,0 +1,6 @@
+- [x] 1 Prove `actions/runs/{id}/approve` on a held run of a `github-actions[bot]` PR (this repo's release PR); record the answer in design.md
+- [x] 2 `session-start.sh`: approve held runs of same-repo bot PRs; keep the reminder as the fallback
+- [x] 3 `playbook-update.sh`: Checks line says the agent starts the checks at the next session start
+- [x] 4 Tests in `scripts/check.sh` with a stubbed `gh`: approves held runs, skips forks, falls back on an error
+- [x] 5 README and blog: drop "or names the one click" once task 1 passes
+- [x] 6 `sh install.sh --no-openspec`, footprint unchanged
