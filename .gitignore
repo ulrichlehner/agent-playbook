@@ -1,3 +1,6 @@
 # Python bytecode from brand/build.py
 __pycache__/
 *.pyc
+
+# macOS Finder metadata
+.DS_Store
