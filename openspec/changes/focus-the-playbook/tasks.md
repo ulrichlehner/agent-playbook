@@ -10,11 +10,11 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 
 ## 2. Evals that run
 
-- [ ] 2.1 `evals/run.sh <task>... [--no-kit] [--runs N]`: sample repo, headless run, tokens and words from the JSON output, rubric checks; shellcheck clean
-- [ ] 2.2 Rubric lines of the 14 tasks as script checks where possible; the rest scored by a judge call
-- [ ] 2.3 Workflow `evals.yml` (manual start); results committed to `evals/results/<version>.md`
+- [x] 2.1 `evals/run.sh <task>... [--no-kit] [--runs N]`: sample repo, headless run, tokens and words from the JSON output, rubric checks; shellcheck clean
+- [x] 2.2 Rubric lines of the 14 tasks as script checks where possible; the rest scored by a judge call
+- [x] 2.3 Workflow `evals.yml` (manual start); results committed to `evals/results/<version>.md`
 - [ ] 2.4 Baseline: all tasks, with and without the kit, 3 runs; add the cost of one whole small feature to `docs/footprint.md`
-- [ ] 2.5 CI: a PR that changes `kit/AGENTS.md`, `communicate`, a skill description or session-start text needs `Eval: <result>` or `Eval: none - <reason>`
+- [x] 2.5 CI: a PR that changes `kit/AGENTS.md`, `communicate`, a skill description or session-start text needs `Eval: <result>` or `Eval: none - <reason>`
 - [ ] 2.6 Report the baseline to the user: which rules show a gain, which do not
 
 ## 3. No migrations

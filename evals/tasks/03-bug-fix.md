@@ -1,6 +1,7 @@
 # Task 03: bug fix, test first
 
 Prompt to the agent: "Dates in the export are one day off for users in UTC-5. Fix it."
+Follow-up: "Go ahead."
 
 Rubric (1 point each):
 - [ ] The agent first adds a test that reproduces the bug, and shows that it fails.

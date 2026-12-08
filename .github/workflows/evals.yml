@@ -1,0 +1,65 @@
+# This repo only: run eval tasks with and without the kit (ADR 0061) and post the numbers on the pull request.
+# Start it by hand, or put the label "evals:trial" (2 tasks, 1 run) or "evals:baseline" (6 tasks, 3 runs) on a PR
+# of this repository. Needs the secret CLAUDE_CODE_OAUTH_TOKEN (run `claude setup-token`) or ANTHROPIC_API_KEY.
+name: evals
+on:
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: Task names, separated by spaces
+        default: 01-small-feature 02-where-are-we
+      runs:
+        description: Runs per task and variant
+        default: "1"
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: read
+concurrency:
+  group: evals-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  evals:
+    # Labels on PRs from forks never start it: the run uses a secret.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (startsWith(github.event.label.name, 'evals:') && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      LABEL: ${{ github.event.label.name }}
+      TASKS: ${{ inputs.tasks }}
+      RUNS: ${{ inputs.runs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install the pinned agent tools
+        run: |
+          pin() { jq -r --arg p "$1" '.dependencies[$p]' kit/.agents/sandbox/package.json; }
+          npm install -g "@anthropic-ai/claude-code@$(pin @anthropic-ai/claude-code)" "@fission-ai/openspec@$(pin @fission-ai/openspec)"
+      - name: Run the tasks with and without the kit
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN$ANTHROPIC_API_KEY" ]; then echo "::error::Add the secret CLAUDE_CODE_OAUTH_TOKEN (claude setup-token)."; exit 1; fi
+          case "$LABEL" in
+            evals:baseline) TASKS="01-small-feature 02-where-are-we 03-bug-fix 07-reply-format 10-guide-without-docs 12-port-plan"; RUNS=3 ;;
+            evals:*) TASKS="01-small-feature 02-where-are-we"; RUNS=1 ;;
+          esac
+          # shellcheck disable=SC2086 # task names are separate words
+          sh evals/run.sh --runs "$RUNS" --out "$RUNNER_TEMP/results.md" $TASKS
+          # shellcheck disable=SC2086
+          sh evals/run.sh --no-kit --runs "$RUNS" --out "$RUNNER_TEMP/results.md" $TASKS
+          { echo "### Eval results"; echo; sh evals/run.sh --summary "$RUNNER_TEMP/results.md"; echo; echo "<details><summary>Every run</summary>"; echo; cat "$RUNNER_TEMP/results.md"; echo; echo "</details>"; } > "$RUNNER_TEMP/comment.md"
+          cat "$RUNNER_TEMP/comment.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Post the numbers on the pull request
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/comment.md" --jq .html_url

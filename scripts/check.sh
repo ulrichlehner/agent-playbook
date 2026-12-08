@@ -419,6 +419,21 @@ ur new "sample-shop broke" ok.md >/dev/null && ufail="$ufail title-passes"
 rm -rf "$up"
 if [ -z "$ufail" ]; then ok "upstream-report: privacy gate, link fallback"; else bad "upstream-report:$ufail"; fi
 
+# 8k. Evals (ADR 0061): run.sh records one row per run with a stub in place of Claude; check-eval.sh wants an Eval line.
+ev="$(mktemp -d)"
+cat > "$ev/claude" <<'STUB'
+#!/bin/sh
+case "$2" in *"You score one run"*) r='[1,0,1,1]' ;; *) r='Done.\n\n---\n\n- **Next:** You: merge.' ;; esac
+printf '{"is_error":false,"result":"%s","total_cost_usd":0.5,"num_turns":2,"usage":{"input_tokens":10,"cache_creation_input_tokens":20,"cache_read_input_tokens":30,"output_tokens":40}}\n' "$r"
+STUB
+chmod +x "$ev/claude"; efail=""
+EVAL_CLAUDE="$ev/claude" sh evals/run.sh --runs 1 --out "$ev/r.md" 02-where-are-we >/dev/null 2>&1 || efail="$efail run"
+EVAL_CLAUDE="$ev/claude" sh evals/run.sh --no-kit --runs 1 --out "$ev/r.md" 02-where-are-we >/dev/null 2>&1 || efail="$efail run-no-kit"
+grep -q '^| 02-where-are-we | yes | 1 | 3 | 4 | 100 | 1.0000 | 2 | 6 | yes |$' "$ev/r.md" || efail="$efail row:$(tail -n 2 "$ev/r.md" | head -n 1)"
+sh evals/run.sh --summary "$ev/r.md" | grep -q '^| 02-where-are-we | no | 1 | 3.0 of 4 | 100 | 1.00 | 6 |$' || efail="$efail summary"
+if [ -z "$efail" ]; then ok "evals: one row per run, summary per task and variant"; else bad "evals:$efail"; fi
+rm -rf "$ev"
+
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
 dog=$(mktemp -d); trap 'rm -rf "$tmp" "$dog"' EXIT
