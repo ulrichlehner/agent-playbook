@@ -1,0 +1,4 @@
+- [x] 1 This repo's `.gitignore` ignores `.DS_Store` (small fix, same PR as the plan)
+- [ ] 2 `install.sh`: append `.DS_Store` to `.gitignore` when not covered; report it
+- [ ] 3 Smoke tests in `scripts/check.sh`: fresh project, already ignored, second run unchanged
+- [ ] 4 `sh install.sh --no-openspec`, footprint unchanged
