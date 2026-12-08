@@ -87,3 +87,14 @@ After the fixes to these three tasks, 18 runs (`results/0.47.0-rerun-02-07-10.md
 - **Guiding without docs works.** The kit gains a point in task 10.
 
 The first two are open issues (223 and 224 in this repository), not new rules: a fix must show a gain on these tasks.
+
+## After the fixes for issues 223 and 224
+
+The `status` and `spec-flow` skills got sharper text for these two answers; no always-loaded text changed. Six runs (`results/0.48.0-fix-223-224.md`):
+
+| Task | Points before | After | Words before | After |
+| --- | --- | --- | --- | --- |
+| 02 where are we | 1.7 of 4 | 4.0 | 120 | 48 |
+| 07 reply format | 2.0 of 5 | 3.0 | 223 | 172 |
+
+Task 02 passes in every run. In task 07 two of three replies now pass `reply-check.sh`. No reply starts with the step line: in a first session, a sentence about the playbook comes first. That part of issue 223 stays open.
