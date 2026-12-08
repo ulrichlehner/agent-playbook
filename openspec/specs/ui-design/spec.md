@@ -26,7 +26,7 @@ The agent SHALL check WCAG 2.2 AA contrast for every theme and every interactive
 The agent SHALL NOT change what users of an existing UI see without the user's OK. It SHALL audit read-only first, show each visible step with its impact, and apply each agreed step in its own PR with before and after screenshots.
 
 #### Scenario: Adopting the standard
-- **WHEN** migration 0009 runs in a project with a UI
+- **WHEN** a project with a UI adopts the `ui-design` guide
 - **THEN** it writes only the brief and the audit, and the user picks which visible steps to apply
 
 ### Requirement: UX rules

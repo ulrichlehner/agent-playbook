@@ -21,20 +21,27 @@ Agents ask the user to apply the GitHub repo standard only when the live setting
 - **WHEN** the login cannot read the rulesets or security settings
 - **THEN** those areas are skipped and not reported as differences
 
-### Requirement: Ask only when needed, remind until decided
-Session start SHALL ask the user to apply the settings only when the check found differences that are not dismissed, and SHALL ask again every session until the user applies them or dismisses them. Updates, the update PR and migrations SHALL NOT ask for `github-setup` on their own.
-
-#### Scenario: Differences found
-- **WHEN** the check found differences and no matching dismissal is recorded
-- **THEN** the agent's first answer offers "Apply now (recommended)" and "Don't ask again"
-
-#### Scenario: User ignores the offer
-- **WHEN** the user neither applies nor dismisses
-- **THEN** the next session offers it again
-
 ### Requirement: Record a dismissal
 `github-setup --dismiss` SHALL record the current differences in `.agents/playbook.lock`. Session start SHALL stay silent while the differences match that record, and SHALL ask again when they change.
 
 #### Scenario: New difference after a dismissal
 - **WHEN** the user dismissed the differences and later a new CI job is not required
 - **THEN** session start offers `github-setup` again
+
+### Requirement: GitHub settings are an optional guide
+The ruleset, required checks, `github-setup`, Dependabot auto-merge and the `pr-dependencies`, `pr-conflicts` and `review-replies` workflows SHALL be installed only where the project adopted the guide `github-setup`. The core SHALL install no workflow that changes repository settings or merges a pull request.
+
+#### Scenario: New project, guide open
+- **WHEN** the installer runs in a project that did not adopt `github-setup`
+- **THEN** it adds `pr-text`, `secret-scan`, `playbook-check` and `playbook-update` only
+
+#### Scenario: Project that already has the ruleset
+- **WHEN** an update reaches a project whose ruleset matches the standard
+- **THEN** the guide is kept as adopted without a question
+
+### Requirement: Drift is asked once
+Where the guide is adopted, session start SHALL ask the user to apply differing settings once per set of differences, and SHALL NOT ask again until the differences change.
+
+#### Scenario: User ignores the offer
+- **WHEN** the user neither applies nor dismisses
+- **THEN** the item goes to "Needs you" in `.agents/STATUS.md` and the next session does not offer it in the first answer

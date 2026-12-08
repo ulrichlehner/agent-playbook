@@ -23,7 +23,7 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 - [x] 3.2 Installer: drop the `migrated` lock line; update removes the old files in projects
 - [x] 3.3 Remove `scripts/check-migration.sh`, repo rule 4 and the `Migration:` line from the PR template and `pr` skill
 - [x] 3.4 Release notes: an "After updating" section for steps in projects; session start points the agent at it; breaking steps ask first
-- [ ] 3.5 Reword spec scenarios that name a migration (`ui-design`, `maintenance`, `testing`, `guides`)
+- [x] 3.5 Reword spec scenarios that name a migration (`ui-design`, `maintenance`, `testing`, `guides`)
 
 ## 4. Quiet session start
 
@@ -56,8 +56,8 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 - [x] 7.2 README and `docs/helpers.md`: the steps only the user can do, listed once
 - [x] 7.3 Workpackages 3, 4, 5 and 6 each update their README lines in their own PR: updates without migrations, the quiet session start, no "cheaper sub-agents" principle, core and guides with the `github-setup` guide and the full set
 - [x] 7.4 README pictures (`journey`, `before-after`, `chat`) where their text names a removed part; the user reviews visuals in chat before merge (checked: none names a removed part, no change)
-- [ ] 7.5 Blog post in the owner's website repo: one PR after workpackages 3 to 6 are released, with the same wording as the README, the work-in-progress notice, and no ADR names
-- [ ] 7.6 Repo description on GitHub to match (the user applies it)
+- [x] 7.5 Blog post in the owner's website repo: one PR after workpackages 3 to 6 are released, with the same wording as the README, the work-in-progress notice, and no ADR names
+- [x] 7.6 Repo description on GitHub to match (the user applies it)
 
 ## 8. Decide distribution
 
