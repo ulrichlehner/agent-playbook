@@ -42,19 +42,19 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 
 ## 6. Guides as the home for opinionated setups
 
-- [ ] 6.1 New guide `github` in `kit/.agents/guides.md`: `github-setup`, ruleset, required checks, `dependabot-automerge`, `pr-dependencies`, `pr-conflicts`, `review-replies`
-- [ ] 6.2 Core install keeps `pr-text`, `secret-scan`, `playbook-check`, `playbook-update`; the installer adds the other workflows only when the guide is adopted
-- [ ] 6.3 `guides.sh --keep-met`: a project that has the ruleset keeps the guide without a question
-- [ ] 6.4 Rule 11 and the skill list: `github-setup` listed only when adopted
-- [ ] 6.5 Adoption (`ADOPT.md`, `guides` skill, `./agent guides`): one question with "The full set (recommended)", "Let me pick", "Core only"
-- [ ] 6.6 `docs/guides.md` and README: what the core is, what a guide is, and that guides are the author's opinionated setups
-- [ ] 6.7 `CONTRIBUTING.md`: a new guide needs the setup in use in two projects
+- [x] 6.1 New guide `github-setup` in `kit/.agents/guides.md`: `github-setup`, ruleset, required checks, `dependabot-automerge`, `pr-dependencies`, `pr-conflicts`, `review-replies`
+- [x] 6.2 Core install keeps `pr-text`, `secret-scan`, `playbook-check`, `playbook-update`; the installer adds the other workflows only when the guide is adopted
+- [x] 6.3 `guides.sh --keep-met`: a project that has the ruleset keeps the guide without a question
+- [x] 6.4 Rule 11 and the skill list: `github-setup` listed only when adopted
+- [x] 6.5 Adoption (`ADOPT.md`, `guides` skill, `./agent guides`): one question with "The full set (recommended)", "Let me pick", "Core only"
+- [x] 6.6 `docs/guides.md` and README: what the core is, what a guide is, and that guides are the author's opinionated setups
+- [x] 6.7 `CONTRIBUTING.md`: a new guide needs the setup in use in two projects
 
 ## 7. README and blog post match the facts
 
 - [ ] 7.1 README: what it installs in plain words; "tested with Claude Code; Codex and opencode get the same rules, not yet tested"; no "to save tokens" until 2.4 shows it; "a personal working agreement, in progress"
 - [ ] 7.2 README and `docs/helpers.md`: the steps only the user can do, listed once
-- [ ] 7.3 Workpackages 3, 4, 5 and 6 each update their README lines in their own PR: updates without migrations, the quiet session start, no "cheaper sub-agents" principle, core and guides with the `github` guide and the full set
+- [ ] 7.3 Workpackages 3, 4, 5 and 6 each update their README lines in their own PR: updates without migrations, the quiet session start, no "cheaper sub-agents" principle, core and guides with the `github-setup` guide and the full set
 - [ ] 7.4 README pictures (`journey`, `before-after`, `chat`) where their text names a removed part; the user reviews visuals in chat before merge
 - [ ] 7.5 Blog post in the owner's website repo: one PR after workpackages 3 to 6 are released, with the same wording as the README, the work-in-progress notice, and no ADR names
 - [ ] 7.6 Repo description on GitHub to match (the user applies it)

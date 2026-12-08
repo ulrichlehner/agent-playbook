@@ -10,7 +10,7 @@ Instructions for a coding agent. The user asked you to adopt this playbook in th
 - No git repo yet: run `git init -b main`.
 - No commit yet: install on `main` (skip the branch in step 2), and skip steps 3, 4 and 7: there is nothing to merge.
 - No README yet: write one from the `write-docs` skeleton, with only facts you know. Ask the user one question if the project's purpose is unclear.
-- No remote: commit, and skip the PR and step 9. Tell the user how to connect a GitHub repo, then run `./agent github-setup`.
+- No remote: commit, and skip the PR and step 9. Tell the user how to connect a GitHub repo.
 
 ## 1. Read the project first
 
@@ -56,9 +56,9 @@ Add above the block, only facts you verified:
 
 Run `sh .agents/scripts/docs-check.sh` and fix what it names (`write-docs` skill): a README of at most 100 lines, short sentences, no em-dashes. CI runs this check on every PR. List what changed in the PR.
 
-## 6b. Offer the optional guides
+## 6b. Offer the guides
 
-Guides (testing, UI design, maintenance, CI speed, dev tooling) are optional. Offer them as one multi-select question, with your recommendation per guide (`guides` skill). Set up the chosen ones on this branch, or in their own PR if the setup is large. A guide the user leaves open is not offered again; `./agent guides` lists it.
+Guides are opinionated setups: testing, UI design, maintenance, CI speed, dev tooling and the GitHub setup (squash merges, ruleset, required checks, Dependabot merged on green CI). Ask one question (`guides` skill): "The full set (recommended)", "Let me pick" or "Core only". Set up the chosen ones on this branch, or in their own PR if the setup is large. A guide the user leaves open is not offered again; `./agent guides` lists it.
 
 ## 7. Keep project rules out of playbook files
 
@@ -76,9 +76,6 @@ Files listed in `.agents/playbook.lock` belong to the playbook and are replaced 
 4. Put every open user action in "Needs you" in `.agents/STATUS.md` (merge this PR, decisions, secrets to add), so the agent reminds the user in later sessions.
 5. End your answer to the user with the closing block from the `communicate` skill. "Next" says who acts: usually "You: review and merge the PR."
 
-## 9. GitHub setup (GitHub repos only)
+## 9. GitHub setup (only with the `github-setup` guide, GitHub repos only)
 
-1. Run `./agent github-setup --dry-run` and show the user the plan (merge method, ruleset, required checks).
-2. Ask once: "Apply these GitHub settings?" Recommend yes.
-3. On yes, run `./agent github-setup --yes`. Report the result in one line.
-4. If it cannot run (no container runtime, no GitHub login), do not work around it. Add "run `./agent github-setup`" to Needs you in the PR and in `.agents/STATUS.md`.
+Follow the "Adopt" section of `.agents/skills/github-setup/guide.md`. If the command cannot run (no container runtime, no GitHub login), do not work around it. Add "run `./agent github-setup`" to Needs you in the PR and in `.agents/STATUS.md`.

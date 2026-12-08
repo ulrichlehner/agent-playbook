@@ -122,9 +122,24 @@ has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
 
 # ---------- 4. Kit files ----------
 USER_OWNED=".claude/settings.json .codex/hooks.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .github/dependabot.yml"
+# Guide files (ADR 0061): a guide may bring workflows ("files:" in guides.md). They are installed only where the
+# guide is wanted or adopted, or where one of them is already there (an install from before guides owned files).
+GUIDE_SKIP=""
+awk '/^## / {n = substr($0, 4)} /^files: / {print n, substr($0, 8)}' "$KIT/.agents/guides.md" > "$TMP/guidefiles"
+while read -r gname gfiles; do
+  gstate="$(awk -v n="$gname" '$1=="guide" && $2==n {print $3}' "$LOCK" 2>/dev/null | tail -n 1)"
+  gon=0
+  case "$gstate" in
+    adopted|wanted) gon=1 ;;
+    declined) ;;
+    *) for gf in $gfiles; do if [ -e "$TARGET/$gf" ]; then gon=1; fi; done ;;
+  esac
+  [ "$gon" -eq 1 ] || GUIDE_SKIP="$GUIDE_SKIP $gfiles"
+done < "$TMP/guidefiles"
 ( cd "$KIT" && find . -type f ! -name AGENTS.md ! -name CLAUDE.md | sed 's|^\./||' | sort ) > "$TMP/files"
 while IFS= read -r rel; do
   case "$rel" in .codex/*) has codex || continue ;; esac
+  case " $GUIDE_SKIP " in *" $rel "*) continue ;; esac
   case " $USER_OWNED " in
     *" $rel "*) install_once "$KIT/$rel" "$rel" ;;
     *) install_file "$KIT/$rel" "$rel" ;;
@@ -282,20 +297,6 @@ done
 # Guides: only an adopted guide is a skill (SKILL.md links to guide.md), so the skill list stays short (ADR 0057).
 (cd "$TARGET" && sh .agents/scripts/guides.sh --link) || true
 
-# ---------- 8. Offer the GitHub repo standard (first install, interactive terminals only) ----------
-SETUP_HINT=""
-# Updates skip it: session start asks while the live settings differ (github-setup --check). Here too: only
-# when something differs, or when the check cannot tell (no login yet).
-gh_matches() { out="$(cd "$TARGET" && sh .agents/skills/github-setup/setup.sh --check 2>/dev/null)" && [ -z "$out" ]; }
-if [ "$FIRST_INSTALL" -eq 1 ] && git -C "$TARGET" remote get-url origin 2>/dev/null | grep -q 'github\.com' \
-  && ! gh_matches; then
-  SETUP_HINT="Optional: run ./agent github-setup to apply the GitHub repo standard (squash merge, ruleset, Actions)."
-  # shellcheck source=kit/.agents/scripts/ask.sh
-  . "$TARGET/.agents/scripts/ask.sh"
-  if ask_tty && ask_yes "Set up the GitHub repo standard now (squash merge, ruleset, Actions)? It shows the plan first." y; then
-    (cd "$TARGET" && ./agent github-setup < /dev/tty > /dev/tty 2>&1) && SETUP_HINT=""
-  fi
-fi
 
 # ---------- 9. Lock and report ----------
 # The guide choices and a dismissed GitHub setup survive updates (ADR 0047). A new install starts with all guides open.
@@ -329,11 +330,9 @@ fi
 NEEDS=""
 [ -n "$SKIPPED" ] && NEEDS="${NEEDS}  - Run the installer once by hand to update the skipped workflow files.
 "
-[ "$OPEN_GUIDES" -gt 0 ] && NEEDS="${NEEDS}  - Choose from $OPEN_GUIDES optional guide(s) (testing, UI design ...): run ./agent guides, or ask your agent.
+[ "$OPEN_GUIDES" -gt 0 ] && NEEDS="${NEEDS}  - Choose your guides ($OPEN_GUIDES open; \"the full set\" takes them all): run ./agent guides, or ask your agent.
 "
 [ "$CODEX_TRUST" -eq 1 ] && NEEDS="${NEEDS}  - In Codex, run /hooks once and trust the playbook hooks (session start, after push). Codex skips new hooks until then.
-"
-[ -n "$SETUP_HINT" ] && NEEDS="${NEEDS}  - $SETUP_HINT
 "
 if [ -n "$NEEDS" ]; then say "Needs you:"; printf '%s' "$NEEDS"; else say "Needs you: nothing."; fi
 # Steps that no session-start check finds on its own go to STATUS.md, so the agent reminds them until done (ADR 0059).

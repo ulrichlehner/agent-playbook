@@ -76,12 +76,13 @@ You never need to learn these. Your agent runs them, or hands you the one you ne
 
 ## Core and guides
 
-The core always applies: how the agent talks, plans, records decisions and proves results. Guides are optional standards that apply only once you choose them, in chat or with `./agent guides` ([how it works](docs/guides.md)):
+The core always applies: how the agent talks, plans, records decisions and proves results. Guides are the author's opinionated setups, each a proven way to do one kind of work. A guide applies only once you choose it, and one answer ("the full set") takes them all ([how it works](docs/guides.md)):
 - [**Testing**](docs/guides.md#testing): unit, integration and end-to-end tests with every change, run in CI.
 - [**UI design**](docs/guides.md#ui-design): design tokens, measured accessibility, [UX rules](kit/.agents/skills/ui-design/ux.md) and [pitfalls](kit/.agents/skills/ui-design/pitfalls.md). No visible change without your OK.
 - [**Maintenance**](docs/guides.md#maintenance): the agent does the upgrades that update bots cannot.
 - [**CI speed**](docs/guides.md#ci-speed): PR checks stay under 10 minutes, without weaker checks.
 - [**Dev tooling**](docs/guides.md#dev-tooling): every tool in the dev container, same tasks in VS Code and Zed.
+- [**GitHub setup**](docs/guides.md#github-setup): squash merges, required checks, Dependabot merged on green CI.
 
 ## What it installs
 
@@ -89,9 +90,9 @@ The core always applies: how the agent talks, plans, records decisions and prove
 | Path | Purpose |
 | :-- | :-- |
 | `AGENTS.md`, `CLAUDE.md` | Short rules for every harness (max 60 lines). |
-| `.agents/skills/` | Core: `communicate`, `spec-flow`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `guides`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. Guides: `testing`, `ui-design`, `maintain`, `ci-speed`, `dev-tooling`. |
+| `.agents/skills/` | Core: `communicate`, `spec-flow`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `guides`, `git-hygiene`, plus OpenSpec's skills. Guides: `testing`, `ui-design`, `maintain`, `ci-speed`, `dev-tooling`, `github-setup`. |
 | `.devcontainer/` | One container with every dev tool, for agents and editors. |
-| `.github/` | PR template, secret scan, PR order check, Dependabot with merge on green CI. |
+| `.github/` | PR template, secret scan and PR text check. More workflows come with the GitHub setup guide. |
 | `docs/adr/`, `openspec/` | Your decisions and specs. |
 
 ## This repository

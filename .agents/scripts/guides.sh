@@ -68,12 +68,22 @@ passes() { [ -n "$1" ] && sh -c "$1" >/dev/null 2>&1; }
 pick() {
   ask_tty || { echo "No terminal. Ask your agent: \"which guides fit this project?\"" >&2; exit 1; }
   entries > "${TMPDIR:-/tmp}/guides.$$"
-  echo "Optional guides. Choose the ones that fit this project."
-  chose=0
+  echo "Guides: opinionated setups for this project. The core applies either way."
+  chose=0; all=2
+  # One answer for the usual case (ADR 0061): the same setups in every project.
+  if [ "$(awk -F '\t' '{print $1}' "${TMPDIR:-/tmp}/guides.$$" | while IFS= read -r n; do case "$(state "$n")" in open|offered) echo x ;; esac; done | grep -c .)" -gt 1 ]; then
+    ask_pick "Which guides?" 1 "The full set: the agent sets up every guide in a PR you merge, then CI checks them" \
+      "Let me pick: one question per guide" "Core only: no guide; nobody asks again"
+    all="$ASK_PICK"
+  fi
   while IFS="$(printf '\t')" read -r name sum chk; do
     st="$(state "$name")"
     case "$st" in adopted|wanted) printf -- '- %s: %s (%s)\n' "$name" "$sum" "$st"; continue ;; esac
     if passes "$chk"; then set_state "$name" adopted; printf -- '- %s: %s (already set up, kept)\n' "$name" "$sum"; continue; fi
+    case "$all" in
+      1) set_state "$name" wanted; chose=1; printf -- '- %s: %s (chosen)\n' "$name" "$sum"; continue ;;
+      3) set_state "$name" declined; continue ;;
+    esac
     ask_pick "- $name: $sum" 3 "Adopt: the agent sets it up in a PR you merge, then CI checks it" \
       "Not for this project: nothing changes, nobody asks again" "Later: nothing changes now; ./agent guides lists it"
     case "$ASK_PICK" in

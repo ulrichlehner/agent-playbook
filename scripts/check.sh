@@ -261,13 +261,15 @@ gfail=""
 gss | grep -q 'GitHub settings differ' && gfail="$gfail asked-when-matching"
 w repos/me/app/rules/branches/main "$(printf %s "$rules" | sed 's/CHECKS//')"
 [ "$(gchk --check)" = "Required checks: not required yet: secrets" ] || gfail="$gfail drift:$(gchk --check)"
+gss | grep -q 'GitHub settings differ' && gfail="$gfail asked-without-the-guide"
+(cd "$ghs/p" && sh .agents/scripts/guides.sh --set github-setup adopted)
 gss | grep -q '^- Required checks: not required yet: secrets' || gfail="$gfail not-asked"
 gchk --dismiss >/dev/null && grep -q '^github-setup dismissed ' "$ghs/p/.agents/playbook.lock" || gfail="$gfail dismiss"
 (cd "$ghs/p" && sh .agents/scripts/playbook-check.sh) >"$ghs/pc" 2>&1 || gfail="$gfail lock-check:$(cat "$ghs/pc")"
 gss | grep -q 'GitHub settings differ' && gfail="$gfail asked-after-dismiss"
 w repos/me/app/actions/permissions/workflow '{"default_workflow_permissions":"write","can_approve_pull_request_reviews":true}'
 gss | grep -q '^- Actions: ' || gfail="$gfail new-drift-not-asked"
-if [ -z "$gfail" ]; then ok "github-setup: asks only on drift, until applied or dismissed"; else bad "github-setup:$gfail"; fi
+if [ -z "$gfail" ]; then ok "github-setup: asks only with the guide and on drift, until applied or dismissed"; else bad "github-setup:$gfail"; fi
 
 # 8e. due.sh (maintain skill) reads `## Stack` lines and reports end of life, offline from a local copy of the API.
 eol="$tmp/eol/products"; mkdir -p "$eol/nodejs/releases" "$eol/python/releases"
@@ -345,7 +347,18 @@ g | grep -q '^- ui-design (declined)' || gfail="$gfail kept-after-update"
 g --check >/dev/null 2>&1 && gfail="$gfail testing-check-should-fail"
 g --open | grep -q '^- ui-design' && gfail="$gfail declined-still-offered"
 g --set ui-design open; g --set testing open
-if [ -z "$gfail" ]; then ok "guides: offered once, kept, checked"; else bad "guides:$gfail"; fi
+# Guide files (ADR 0061): the GitHub setup workflows come only with the chosen guide, and go when it is declined.
+gw="$tmp/.github/workflows/dependabot-automerge.yml"
+[ -e "$gw" ] && gfail="$gfail guide-files-in-core"
+[ -f "$tmp/.github/workflows/pr-text.yml" ] || gfail="$gfail core-workflow-missing"
+g --set github-setup wanted; ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+{ [ -f "$gw" ] && [ -f "$tmp/.github/workflows/review-replies.yml" ]; } || gfail="$gfail wanted-guide-files-missing"
+g --set github-setup open; ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+g | grep -q '^- github-setup (adopted)' || gfail="$gfail existing-files-not-kept"
+g --set github-setup declined; ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+[ -e "$gw" ] && gfail="$gfail declined-guide-files-stay"
+g --set github-setup open; reopen
+if [ -z "$gfail" ]; then ok "guides: offered once, kept, checked, bring their files only when chosen"; else bad "guides:$gfail"; fi
 
 # 8j. ui-design (ADR 0043): literals.sh flags raw colours and spacing; spacing-check.js flags bad spacing in a browser.
 ld=$(mktemp -d); lit="sh $PWD/kit/.agents/skills/ui-design/literals.sh"
