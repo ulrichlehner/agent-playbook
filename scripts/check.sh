@@ -135,7 +135,7 @@ stub="$tmp/stub-gh"; mkdir -p "$stub"
 # shellcheck disable=SC2016 # the stub expands its own variables
 printf '%s\n' '#!/bin/sh' 'case "$1 $2" in' '  "api "*pulls/*) f=pr ;;' '  "api "*pulls*) f=pulls ;;' '  "api "*check-runs*) f=runs ;;' '  *) exit 1 ;;' 'esac' \
   'q=""; while [ $# -gt 0 ]; do [ "$1" = --jq ] && q="$2"; shift; done' 'jq -r "$q" "$GH_FIXTURE/$f.json"' > "$stub/gh"; chmod +x "$stub/gh"
-printf '[{"number":7,"title":"t","head":{"sha":"abc","ref":"feat/x"}}]' > "$stub/pulls.json"; printf '{"mergeable_state":"clean"}' > "$stub/pr.json"
+printf '[{"number":7,"title":"t","head":{"sha":"abc","ref":"feat/x"}}]' > "$stub/pulls.json"; printf '{"mergeable_state":"clean","head":{"sha":"abc"}}' > "$stub/pr.json"
 run_() { printf '{"check_runs":[{"name":"pr-text","status":"completed","conclusion":"failure","started_at":"1"},{"name":"pr-text","status":"completed","conclusion":"success","started_at":"2"}%s]}' "$1" > "$stub/runs.json"
   if [ "${2:-}" = list ]; then GH_FIXTURE="$stub" PATH="$stub:$PATH" sh kit/.agents/scripts/before-stop.sh --list; return; fi
   printf '{"cwd":"%s"}' "$tmp" | GH_FIXTURE="$stub" PATH="$stub:$PATH" env -u CLAUDE_PROJECT_DIR sh kit/.agents/scripts/before-stop.sh; }
@@ -144,17 +144,20 @@ red=',{"name":"playbook-files","status":"completed","conclusion":"failure","star
 o1="$(run_ "$red")"; o2="$(run_ "$red")"; o3="$(run_ ',{"name":"playbook-files","status":"in_progress","conclusion":null,"started_at":"3"}')"
 o4="$(run_ '')"; l1="$(run_ "$red" list)"; l2="$(run_ '' list)"
 run_ "$red" >/dev/null; c1="$(cd "$tmp" && GH_FIXTURE="$stub" PATH="$stub:$PATH" sh "$OLDPWD/kit/.agents/scripts/before-stop.sh" --check)" && c1=passed
-printf '{"mergeable_state":"dirty"}' > "$stub/pr.json"; m1="$(run_ '')"; m2="$(run_ '' list)"; printf '{"mergeable_state":"clean"}' > "$stub/pr.json"
+printf '{"mergeable_state":"dirty","head":{"sha":"abc"}}' > "$stub/pr.json"; m1="$(run_ '')"; m2="$(run_ '' list)"; printf '{"mergeable_state":"clean","head":{"sha":"abc"}}' > "$stub/pr.json"
 run_ '' >/dev/null; c2="$(cd "$tmp" && GH_FIXTURE="$stub" PATH="$stub:$PATH" sh "$OLDPWD/kit/.agents/scripts/before-stop.sh" --check)" || c2=failed
+bs_() { GH_FIXTURE="$stub" PATH="$stub:$PATH" sh kit/.agents/scripts/before-stop.sh --check "$@"; }
+run_ ',{"name":"e2e","status":"queued","conclusion":null,"started_at":"4"}' >/dev/null; c3="$(bs_ 7 8)" && c3=passed; run_ '' >/dev/null; c4="$(bs_ 7 8)" || c4=failed
 (cd "$tmp" && git checkout -q -)
 o5="$(printf '{"cwd":"%s"}' "$tmp" | GH_FIXTURE="$stub" PATH="$stub:$PATH" env -u CLAUDE_PROJECT_DIR sh kit/.agents/scripts/before-stop.sh)"
 if printf '%s' "$o1" | grep -q '"decision":"block".*failed checks: playbook-files\.' && [ -z "$o2" ] \
   && printf '%s' "$o3" | grep -q 'still running: playbook-files' && [ -z "$o4" ] && [ "$l1" = "- #7 t" ] && [ -z "$l2" ] && [ -z "$o5" ] \
   && [ "$c1" = "PR #7: failed playbook-files" ] && [ "$c2" = "PR #7: green" ] \
+  && [ "$c3" = "$(printf 'PR #7: pending e2e\nPR #8: pending e2e')" ] && [ "$c4" = "$(printf 'PR #7: green\nPR #8: green')" ] \
   && printf '%s' "$m1" | grep -q '"decision":"block".*merge conflict' && [ "$m2" = "- #7 t" ]; then
   ok "before-stop: red PRs block once per state, --check fails, conflicts count, session start lists them"
 else
-  bad "before-stop: $o1 | $o2 | $o3 | $o4 | $l1 | $l2 | $o5 | $c1 | $c2 | $m1 | $m2"
+  bad "before-stop: $o1 | $o2 | $o3 | $o4 | $l1 | $l2 | $o5 | $c1 | $c2 | $c3 | $c4 | $m1 | $m2"
 fi
 
 # 8g. pr-conflicts.sh with a stub gh: waits out "unknown", labels and comments a new conflict once, leaves a

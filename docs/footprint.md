@@ -20,10 +20,10 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | github-setup | 949 |
 | guides | 977 |
 | migrate | 597 |
-| pr | 1337 |
+| pr | 1359 |
 | retro | 620 |
 | review-comments | 570 |
-| spec-flow | 888 |
+| spec-flow | 943 |
 | status | 369 |
 | verify | 473 |
 | write-docs | 858 |
