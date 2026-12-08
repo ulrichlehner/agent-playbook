@@ -2,6 +2,16 @@
 
 You can use the playbook without these.
 
+## What only you do
+
+Your agent does the rest, and tells you when one of these is due.
+
+- **Decide:** pick "Build it" on a spec, and choose which guides apply.
+- **Merge:** pull requests, the update PR included. Your agent merges nothing unless you tell it to.
+- **Repo settings:** run `./agent github-setup` once, if you chose that guide. It needs your GitHub admin rights.
+- **Secrets:** add tokens in the GitHub settings, when a workflow you chose needs one.
+- **Held checks:** click "Approve workflows to run" on a bot's PR, when your agent cannot start them.
+
 ## Sandbox: nothing on your host
 
 If you want it, all agent tools run in one container image with pinned versions. Your machine needs only a container runtime.
