@@ -54,7 +54,7 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 
 - [ ] 7.1 README: what it installs in plain words; "tested with Claude Code; Codex and opencode get the same rules, not yet tested"; no "to save tokens" until 2.4 shows it; "a personal working agreement, in progress"
 - [ ] 7.2 README and `docs/helpers.md`: the steps only the user can do, listed once
-- [ ] 7.3 Workpackages 3, 4, 5 and 6 each update their README lines in their own PR: updates without migrations, the quiet session start, no "cheaper sub-agents" principle, core and guides with the `github` guide and the full set
+- [ ] 7.3 Workpackages 3, 4, 5 and 6 each update their README lines in their own PR: updates without migrations, the quiet session start, no "cheaper sub-agents" principle, core and guides with the `github-setup` guide and the full set
 - [ ] 7.4 README pictures (`journey`, `before-after`, `chat`) where their text names a removed part; the user reviews visuals in chat before merge
 - [ ] 7.5 Blog post in the owner's website repo: one PR after workpackages 3 to 6 are released, with the same wording as the README, the work-in-progress notice, and no ADR names
 - [ ] 7.6 Repo description on GitHub to match (the user applies it)
