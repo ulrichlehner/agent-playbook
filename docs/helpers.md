@@ -46,7 +46,7 @@ One command applies the repo standard: squash-only merges with the PR title (a C
 ./agent github-setup --dismiss   # stop the reminder until something new differs
 ```
 
-Everything runs in the sandbox, including `gh` and the GitHub login. You are asked only when the live settings differ: the installer on a first install, then the agent at session start, every session until you apply them or choose "Don't ask again".
+Everything runs in the sandbox, including `gh` and the GitHub login. You are asked only when the live settings differ: the installer on a first install, then the agent once at session start. If you do not answer, it stays on your list of open actions.
 
 Why and details: [ADR 0018](adr/0018-github-repo-standard.md), [ADR 0036](adr/0036-dependabot-and-security-reports.md).
 

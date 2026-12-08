@@ -69,7 +69,7 @@ You never need to learn these. Your agent runs them, or hands you the one you ne
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
 | `./agent help` | Shows a menu of these commands. Each one asks for what it needs, so there are no options to remember. |
 
-**Updates**, from your side: your agent tells you every session that a new version is out and what it brings. You merge the update PR, which the `playbook-update` workflow opened and your agent finished if needed; if GitHub holds its checks, your agent starts them. If a release needs a change in your own content, your agent does it in the next session and opens a PR; it asks you first when the change is a breaking one. `./agent update` does the same by hand; your agent runs it when the workflow cannot.
+**Updates**, from your side: your agent tells you once that a new version is out and what it brings. You merge the update PR, which the `playbook-update` workflow opened and your agent finished if needed; if GitHub holds its checks, your agent starts them. If a release needs a change in your own content, your agent does it in the next session and opens a PR; it asks you first when the change is a breaking one. `./agent update` does the same by hand; your agent runs it when the workflow cannot.
 
 > [!IMPORTANT]
 > Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.

@@ -263,10 +263,6 @@ if [ "$cmd" = update ]; then
   needs="$(sed -n 's/^Needs you: //p' "$tmp/log")"; rm -rf "$tmp"
   printf 'agent-playbook %s -> %s. Steps for your content, if any: .agents/UPDATING.md (your agent does them).\n' "${old:-none}" "${tag#v}"
   [ -n "$needs" ] && [ "$needs" != nothing. ] && printf 'Needs you: %s\n' "$needs"
-  # New or still open guides: choose now, so they are never missed.
-  if sh .agents/scripts/guides.sh --open | grep -q . && ask_tty; then
-    sh .agents/scripts/guides.sh --pick || true
-  fi
   exit 0
 fi
 
