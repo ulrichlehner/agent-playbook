@@ -1,5 +1,0 @@
-- [ ] 1 `.agents/scripts/review-replies.sh [<pr>]` (REST only): unanswered review threads, exit 1 if any; stub-`gh` tests in `scripts/check.sh`
-- [ ] 2 `before-stop.sh`: hook, `--check` and `--list` treat unanswered threads as not ready
-- [ ] 3 Workflow `review-replies.yml`; `github-setup` adds `review-replies` to the required checks
-- [ ] 4 `review-comments` skill: reply on threads GitHub resolved, fixed security findings are Fixed, final step runs `review-replies.sh`
-- [ ] 5 ADR 0060 (supersedes 0021), migration 0025, eval task 13, footprint update, `sh install.sh --no-openspec`

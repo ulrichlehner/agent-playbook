@@ -26,7 +26,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0018](0018-github-repo-standard.md) | One GitHub repository standard: squash merge, rulesets, short PRs | accepted |
 | [0019](0019-clean-local-branches.md) | Keep local branches clean with one command | accepted |
 | [0020](0020-self-update-via-github-coding-agents.md) | Self-update through GitHub coding agents when no Claude secret is set | accepted |
-| [0021](0021-answer-every-review-comment.md) | Answer and resolve every review comment | accepted |
+| [0021](0021-answer-every-review-comment.md) | Answer and resolve every review comment | superseded by [0060](0060-every-review-thread-gets-a-reply.md) |
 | [0022](0022-scope-instructions-not-tooling.md) | Scope: instructions for agents, not new tooling | accepted |
 | [0023](0023-pr-merge-order.md) | Enforce PR merge order with stacks and a dependency check | accepted, tool replaced by [0056](0056-own-pr-dependency-check.md) |
 | [0024](0024-adopt-through-an-agent-guide.md) | Adopt the playbook through an agent guide | accepted |
@@ -65,3 +65,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0057](0057-measured-context-budget.md) | The playbook measures and budgets the context it loads | accepted |
 | [0058](0058-agents-report-playbook-problems.md) | Agents report playbook problems upstream on their own | accepted |
 | [0059](0059-user-never-needs-the-docs.md) | The user never needs the docs | accepted |
+| [0060](0060-every-review-thread-gets-a-reply.md) | Every review thread gets a reply, checked in CI | accepted |
