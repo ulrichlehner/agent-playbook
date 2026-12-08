@@ -1,10 +1,12 @@
 ---
-status: accepted
+status: superseded by ADR 0061
 date: 2026-12-05
 supersedes: 0032
 ---
 
 # The main model plans and reviews; cheaper sub-agents do the work
+
+Superseded by [ADR 0061](0061-focus-the-playbook.md).
 
 ## Context and problem
 

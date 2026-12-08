@@ -1,9 +1,11 @@
 ---
-status: accepted
+status: superseded by ADR 0061
 date: 2026-12-04
 ---
 
 # Migrations bring projects to changed standards
+
+Superseded by [ADR 0061](0061-focus-the-playbook.md).
 
 ## Context and problem
 

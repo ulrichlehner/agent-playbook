@@ -67,7 +67,7 @@ if command -v gh >/dev/null 2>&1; then
   if [ -d kit ] && [ -f install.sh ]; then
     reports="$(gh api -X GET search/issues -f q='repo:{owner}/{repo} is:issue is:open "Reported by an agent"' \
       --jq '.items[] | "- #\(.number) \(.title)"' 2>/dev/null | head -n 5 || true)"
-    [ -n "$reports" ] && { echo "Reports from projects. Triage: plan a fix (spec-flow) or close with a reason:"; printf '%s\n' "$reports"; }
+    [ -n "$reports" ] && { echo "Reports from projects. Plan a fix only when CONTRIBUTING.md allows it; else comment the sighting or close:"; printf '%s\n' "$reports"; }
   fi
   deps="$(gh pr list --state open --author app/dependabot --json title,url --jq '.[] | "- \(.title): \(.url)"' 2>/dev/null | head -n 5 || true)"
   if [ -n "$deps" ]; then

@@ -48,6 +48,10 @@ Keep the kit correct when the tools it builds on change. Open a PR only when a c
    6. Commit with Conventional Commits (`fix:` for a broken kit, `chore(deps):` for version bumps, `feat:` for new support), push the branch, and open a PR with a Conventional Commits title. A coding agent that works from an issue may use its own branch name.
 5. Write the PR body with the `pr` skill and `.github/pull_request_template.md`: result summary first, then Why, What changes and Checks. Name the upstream release notes and docs under Why.
 
+## Releases
+
+The release PR collects merged changes. The user merges it once a week, on Monday. A fix that an adopting project waits for is released at once. An agent never merges the release PR.
+
 ## Lean review
 
 Every adopting project loads the kit into every session, so it must stay short, consistent and practical ([ADR 0057](adr/0057-measured-context-budget.md)). Scripts check budgets and drift; this review covers what they cannot see.
@@ -59,7 +63,7 @@ Every adopting project loads the kit into every session, so it must stay short, 
    - **Unclear or stale rules:** a rule an agent could read two ways, or one that names a tool, flag or file that changed.
    - **Rules a check could replace:** a sentence that a script in `scripts/check.sh` or CI could enforce instead.
    - **Trims:** the three largest cuts that keep every essential (core rules, ADRs, checks, the spec gate, the closing block).
-4. Fix what is clear in the same PR, with an eval from `evals/` for each changed rule. Name the rest in the PR body under "Notes" for the user to decide.
+4. Fix what is clear in the same PR, with an eval from `evals/` for each changed rule. Add no rule; `CONTRIBUTING.md` says when a new one may be planned. Name the rest in the PR body under "Notes" for the user to decide.
 5. The PR body states the footprint before and after.
 
 ## Limits
