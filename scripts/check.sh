@@ -42,6 +42,8 @@ if [ -z "$leaks" ]; then ok "privacy scan"; else bad "privacy scan:"; printf '%s
 
 # 6. Docs limits (write-docs skill, ADR 0029): this repo follows them too.
 if sh kit/.agents/scripts/docs-check.sh README.md ADOPT.md CONTRIBUTING.md docs/*.md; then ok "docs limits"; else bad "docs limits"; fi
+# The README is for users: decision records are internal, so it names none (user, 2026-12-08).
+if grep -nE '\bADRs?\b|docs/adr/[0-9]' README.md; then bad "README names ADRs; say it in plain words"; else ok "README names no ADRs"; fi
 
 # 7. Migrations (ADR 0030): numbered 0001, 0002 ... in order; front matter id, title and check.
 #    Numbers of removed migrations stay retired (ADR 0047): a number is never reused, so the lock's "migrated" stays true.
@@ -195,6 +197,27 @@ if [ "$cout" = "$(printf '#1: conflict, labelled\n#3: clean, label removed\n#4: 
   ok "pr-conflicts: flags a new conflict once, clears it when clean, re-runs a stale dependencies check"
 else
   bad "pr-conflicts: $cout / $(cat "$cstub/calls")"
+fi
+
+# 8g2. approve-bot-checks.sh with a stub gh: approves held runs of same-repo bot PRs, skips forks and other
+#      authors, and lists a PR whose approval GitHub refused.
+astub="$tmp/approve-gh"; mkdir -p "$astub"; : > "$astub/calls"
+printf '%s' '[{"user":{"login":"github-actions[bot]"},"head":{"sha":"s1","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}},"html_url":"u1","title":"update"},
+ {"user":{"login":"github-actions[bot]"},"head":{"sha":"s2","repo":{"full_name":"x/app"}},"base":{"repo":{"full_name":"me/app"}},"html_url":"u2","title":"fork"},
+ {"user":{"login":"someone"},"head":{"sha":"s3","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}},"html_url":"u3","title":"human"},
+ {"user":{"login":"github-actions[bot]"},"head":{"sha":"s4","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}},"html_url":"u4","title":"release"}]' > "$astub/pulls.json"
+printf '{"workflow_runs":[{"id":11},{"id":12}]}' > "$astub/s1.json"; printf '{"workflow_runs":[{"id":13}]}' > "$astub/s4.json"
+# shellcheck disable=SC2016 # the stub expands its own variables
+printf '%s\n' '#!/bin/sh' 'echo "$*" >> "$STUB/calls"' 'q=""; for a; do [ "$p" = --jq ] && q="$a"; p="$a"; done' 'case "$*" in' \
+  '  *runs/13/approve*) exit 1 ;;' '  *"-X POST"*) exit 0 ;;' \
+  '  *head_sha=s1*) jq -r "$q" "$STUB/s1.json" ;;' '  *head_sha=s4*) jq -r "$q" "$STUB/s4.json" ;;' \
+  '  *pulls*) jq -r "$q" "$STUB/pulls.json" ;;' 'esac' > "$astub/gh"; chmod +x "$astub/gh"
+aout="$(STUB="$astub" PATH="$astub:$PATH" GITHUB_REPOSITORY=me/app sh kit/.agents/scripts/approve-bot-checks.sh)"
+if [ "$aout" = "- release: u4" ] && grep -q 'runs/11/approve' "$astub/calls" && grep -q 'runs/12/approve' "$astub/calls" \
+  && ! grep -q 'head_sha=s2\|head_sha=s3' "$astub/calls"; then
+  ok "approve-bot-checks: approves held runs of same-repo bot PRs, skips forks, lists refusals"
+else
+  bad "approve-bot-checks: $aout / $(cat "$astub/calls")"
 fi
 
 # 8d. ./agent version prints one line with the installed version from the lock (works offline too).
