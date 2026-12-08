@@ -67,3 +67,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0059](0059-user-never-needs-the-docs.md) | The user never needs the docs | accepted |
 | [0060](0060-every-review-thread-gets-a-reply.md) | Every review thread gets a reply, checked in CI | accepted |
 | [0061](0061-focus-the-playbook.md) | Focus the playbook: prove rules, cut upkeep, guides for setups | accepted |
+| [0062](0062-keep-the-installer.md) | Keep the installer as the one way to distribute the playbook | accepted |
