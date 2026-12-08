@@ -1,0 +1,30 @@
+## ADDED Requirements
+
+### Requirement: A new rule needs repeated evidence
+A new kit rule, skill, check or guide SHALL be planned only when the slip it answers was seen at least three times or in two projects, or when an eval task fails without it. A single slip SHALL stay an open issue.
+
+#### Scenario: One slip in one session
+- **WHEN** an agent in a project reports a slip that was seen once
+- **THEN** the report stays open as an issue and no change is planned
+
+#### Scenario: Third sighting
+- **WHEN** the same slip is reported a third time
+- **THEN** the agent offers the user a plan for a fix
+
+### Requirement: Growth is frozen until the baseline exists
+Until the eval baseline is committed, the repo SHALL accept only bug fixes, removals and the work of this change.
+
+#### Scenario: Idea for a new guide during the freeze
+- **WHEN** the user asks for a new guide before the baseline exists
+- **THEN** the agent records it as an issue and says when it can be planned
+
+### Requirement: One pull request per change, one release per week
+A change whose plan the user agreed to in chat SHALL be one pull request that holds plan and build. Releases SHALL go out once a week, or at once for a fix that a project waits for.
+
+#### Scenario: Small agreed change
+- **WHEN** the user picks "Build it" in chat
+- **THEN** the agent opens one PR with the OpenSpec files and the build
+
+#### Scenario: Three merges in a day
+- **WHEN** three feature PRs merge on one day
+- **THEN** the release PR stays open and collects them until the weekly release
