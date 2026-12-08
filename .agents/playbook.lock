@@ -1,4 +1,4 @@
-version 0.45.0
+version 0.47.0
 harness claude codex
 migrated 0015
 guide ci-speed adopted
@@ -49,7 +49,7 @@ d2bdc24d41349bf312663e2493578958c7132000323c17adccde8c45ae3ea930 .agents/scripts
 d47aff2e9f468bfd7b4860dd047f18ec5831a29745f08b45df31888c5214d17f .agents/scripts/pr-text.sh
 84664614ba23fcc32b67707477206a3ac8689503c9a099cb7d55c33c0f5c1ab0 .agents/scripts/review-replies.sh
 2b55383f219c6af4cb7e6d43b491cedfccfec34d50887f0ec9bea50d12a2fab5 .agents/scripts/secret-scan.sh
-e6edfe3cacfa7b8bff5d867d1dbab7b1debf158fbc8bdeeb0f688fa3daa474d5 .agents/scripts/session-start.sh
+63663b20e0aa87747532bcf63fdf7d20ca4f0f30c61742cbde234205aeb746a4 .agents/scripts/session-start.sh
 2fe3d6af8e81aa82e390dfbf64ee39f5f50d82dd3b9ed3e3077e27079c362bf9 .agents/scripts/upstream-report.sh
 9c82aa1b0c8beaeb7f015de52e2ebc49850aa16d2c07ca4b098ae3e925b97d2c .agents/skills/adr/SKILL.md
 d104419fd8bdb9522b07f1ae78eda05efd6f0fcaa0299c2dedb21a0725733dd0 .agents/skills/ci-speed/ci-lint.sh

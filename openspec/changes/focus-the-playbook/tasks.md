@@ -2,11 +2,11 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 
 ## 1. Process: freeze, bar for rules, fewer PRs and releases
 
-- [ ] 1.1 `CONTRIBUTING.md` and the repo's own rules in `AGENTS.md` (above the block): the freeze until the baseline, the bar for a new rule, one PR for plan and build after a go in chat
-- [ ] 1.2 `retro` skill and session start in this repo: a report from a project stays an open issue until the bar is met; no fix is planned for a single slip
-- [ ] 1.3 Release: merge the release PR once a week; `docs/maintenance.md` says when a fix release goes out at once
-- [ ] 1.4 Refresh this repo's stale `.agents/STATUS.md`
-- [ ] 1.5 ADR 0061 "Focus the playbook" (supersedes 0030, 0042, 0052; amends 0025, 0047)
+- [x] 1.1 `CONTRIBUTING.md` and the repo's own rules in `AGENTS.md` (above the block): the freeze until the baseline, the bar for a new rule, one PR for plan and build after a go in chat
+- [x] 1.2 `retro` skill and session start in this repo: a report from a project stays an open issue until the bar is met; no fix is planned for a single slip
+- [x] 1.3 Release: merge the release PR once a week; `docs/maintenance.md` says when a fix release goes out at once
+- [x] 1.4 Refresh this repo's stale `.agents/STATUS.md`
+- [x] 1.5 ADR 0061 "Focus the playbook" (supersedes 0030, 0042, 0052; amends 0025, 0047)
 
 ## 2. Evals that run
 

@@ -1,9 +1,11 @@
 ---
-status: accepted
+status: superseded by ADR 0061
 date: 2026-12-04
 ---
 
 # Breaking migrations: never silent, previewed, and a major release
+
+Superseded by [ADR 0061](0061-focus-the-playbook.md).
 
 Refines [ADR 0030](0030-migrations-for-changed-standards.md).
 

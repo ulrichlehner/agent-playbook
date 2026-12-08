@@ -2,7 +2,7 @@
 
 Why the playbook is the way it is. One file per decision, in [MADR 4.0](https://github.com/adr/madr) format.
 
-Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, [0022](0022-scope-instructions-not-tooling.md) scope, [0028](0028-managed-playbook-files.md) managed files, [0030](0030-migrations-for-changed-standards.md) migrations.
+Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, [0022](0022-scope-instructions-not-tooling.md) scope, [0028](0028-managed-playbook-files.md) managed files, [0061](0061-focus-the-playbook.md) focus.
 
 | # | Decision | Status |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0027](0027-simple-for-the-user.md) | Simple for the user first | accepted |
 | [0028](0028-managed-playbook-files.md) | Playbook files are managed; lessons go upstream | accepted, reporting amended by [0058](0058-agents-report-playbook-problems.md) |
 | [0029](0029-docs-for-limited-memory.md) | Write docs for a reader with limited memory | accepted |
-| [0030](0030-migrations-for-changed-standards.md) | Migrations bring projects to changed standards | accepted |
+| [0030](0030-migrations-for-changed-standards.md) | Migrations bring projects to changed standards | superseded by [0061](0061-focus-the-playbook.md) |
 | [0031](0031-the-playbook-follows-itself.md) | The playbook repo follows its own playbook | accepted |
 | [0032](0032-delegate-without-roles.md) | Delegate in one rule; no roles, tiers or budgets | superseded by [0052](0052-right-size-models.md) |
 | [0033](0033-intent-not-dictation.md) | Treat user input as intent, not dictation | accepted |
@@ -47,7 +47,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0039](0039-low-noise-security-findings.md) | Keep the Security tab to findings we can act on | accepted |
 | [0040](0040-clear-next-action.md) | Every answer names the next action; open user actions are reminded | accepted |
 | [0041](0041-testing-standard.md) | Testing standard: three levels, written with the change, run in the dev container | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
-| [0042](0042-breaking-migrations.md) | Breaking migrations: never silent, previewed, and a major release | accepted |
+| [0042](0042-breaking-migrations.md) | Breaking migrations: never silent, previewed, and a major release | superseded by [0061](0061-focus-the-playbook.md) |
 | [0043](0043-ui-design-standard.md) | UI design standard: tokens first, measured accessibility, no silent visual change | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
 | [0044](0044-maintenance-standard.md) | Maintenance standard: agents do the upgrade work, the user merges | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
 | [0045](0045-ci-speed-standard.md) | CI speed standard: fast by default, watched over time | accepted, made optional by [0047](0047-core-and-optional-guides.md) |
@@ -57,7 +57,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0049](0049-check-pr-text-in-projects.md) | Check the PR title and description in every project | accepted |
 | [0050](0050-sandbox-follows-devcontainer-json.md) | The sandbox follows devcontainer.json for build context and host Docker | accepted |
 | [0051](0051-spec-before-code.md) | Spec before code, also when the harness says to act | accepted |
-| [0052](0052-right-size-models.md) | The main model plans and reviews; cheaper sub-agents do the work | accepted |
+| [0052](0052-right-size-models.md) | The main model plans and reviews; cheaper sub-agents do the work | superseded by [0061](0061-focus-the-playbook.md) |
 | [0053](0053-scannable-pr-text.md) | PR descriptions lead with a bold summary and bold-led lines | accepted, opening amended by [0055](0055-pr-context-first.md) |
 | [0054](0054-text-sounds-human.md) | Text for people sounds human, and dashes are checked | accepted |
 | [0055](0055-pr-context-first.md) | PR descriptions open with a context paragraph | accepted |
@@ -66,3 +66,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0058](0058-agents-report-playbook-problems.md) | Agents report playbook problems upstream on their own | accepted |
 | [0059](0059-user-never-needs-the-docs.md) | The user never needs the docs | accepted |
 | [0060](0060-every-review-thread-gets-a-reply.md) | Every review thread gets a reply, checked in CI | accepted |
+| [0061](0061-focus-the-playbook.md) | Focus the playbook: prove rules, cut upkeep, guides for setups | accepted |

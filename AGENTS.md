@@ -32,6 +32,8 @@ The repo has shell scripts and docs, no app. Its tests are the checks below.
 3. A change that alters a decision needs a new ADR that supersedes the old one.
 4. A change to a standard (kit `AGENTS.md`, a skill, a check) needs a migration in `kit/.agents/migrations/`, or `Migration: none - <reason>` in the PR body. CI checks this.
 5. Keep `kit/AGENTS.md` under 60 lines and the context footprint in budget (`docs/footprint.md`, ADR 0057). A PR that grows it says why in a `Footprint: +N - <reason>` line.
+6. Growth needs proof (`CONTRIBUTING.md`, ADR 0061). Until the eval baseline exists: bug fixes and removals only. After it: a core rule needs three sightings, two projects or a failing eval; a guide needs a setup in use in two projects. A single slip stays an open issue.
+7. One PR holds plan and build when the user agreed to the plan in chat. Never merge the release PR yourself; the user merges it once a week.
 
 UI: none
 
