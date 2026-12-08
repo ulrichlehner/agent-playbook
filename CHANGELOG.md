@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.45.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.44.0...v0.45.0) (2026-12-08)
+
+
+### Features
+
+* **installer:** ignore macOS .DS_Store files in every project ([#204](https://github.com/ulrichlehner/agent-playbook/issues/204)) ([36128a3](https://github.com/ulrichlehner/agent-playbook/commit/36128a30ee646db0a6a0fb975f8af83872fcb226))
+
 ## [0.44.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.43.0...v0.44.0) (2026-12-08)
 
 
