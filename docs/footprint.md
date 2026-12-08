@@ -21,7 +21,7 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | pr | 1359 |
 | retro | 620 |
 | review-comments | 633 |
-| spec-flow | 989 |
+| spec-flow | 1012 |
 | status | 428 |
 | verify | 473 |
 | write-docs | 858 |
