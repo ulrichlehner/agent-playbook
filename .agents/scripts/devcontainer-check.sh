@@ -26,7 +26,7 @@ user="$(grep -v '^[[:space:]]*//' "$cfg" | sed -n 's/.*"remoteUser"[[:space:]]*:
 user="${user:-node}"
 # shellcheck disable=SC2016 # expands in the container
 probe='test "$(id -un)" = '"$user"' && mkdir -p "$HOME/.vscode-server/bin" && touch "$HOME/.vscode-server/.check" && echo "home: writable"'
-grep -q 'docker-outside-of-docker\|docker-in-docker' "$cfg" && probe="$probe && docker ps >/dev/null && echo 'docker: answers'"
+grep -v '^[[:space:]]*//' "$cfg" | grep -q 'docker-outside-of-docker\|docker-in-docker' && probe="$probe && docker ps >/dev/null && echo 'docker: answers'"
 # shellcheck disable=SC2086
 $CLI exec --workspace-folder . sh -c "$probe"
 echo "devcontainer-check: the dev container starts like the editor"

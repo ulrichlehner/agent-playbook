@@ -22,6 +22,16 @@ if [ "v${current#v}" = "$latest" ]; then
   exit 0
 fi
 
+# The open update PR already carries this release: leave it alone. A rerun would reset the branch and drop
+# the agent's commit that finished it (workflow files, OpenSpec), and hold its checks again.
+pr_ver="$(gh api "repos/${GITHUB_REPOSITORY:-none}/contents/.agents/playbook.lock?ref=agent-playbook/update" --jq .content 2>/dev/null \
+  | base64 -d 2>/dev/null | awk '$1=="version" {print $2}' || true)"
+if [ -n "$pr_ver" ] && [ "v${pr_ver#v}" = "$latest" ]; then
+  echo "update=false" >> "$out"
+  echo "::notice::The update PR for $latest is open already."
+  exit 0
+fi
+
 report="$(mktemp)"
 osver() { sed -n 's/.*"@fission-ai\/openspec": *"\([^"]*\)".*/\1/p' .agents/sandbox/package.json 2>/dev/null; }
 os_old="$(osver)"
