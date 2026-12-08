@@ -5,7 +5,7 @@ description: Use when session start lists open or wanted guides, after an update
 
 # Guides
 
-The playbook has a small core that every project follows (`AGENTS.md`) and optional guides ([playbook ADR 0047](https://github.com/ulrichlehner/agent-playbook/blob/main/docs/adr/0047-core-and-optional-guides.md)). A guide is `.agents/skills/<name>/guide.md`, with an "Adopt" section, plus a check. Until a project adopts it, a guide changes nothing and blocks nothing: no migration, no CI check, no session-start work, no entry in the skill list. Adopting it links `SKILL.md` to `guide.md`, so it becomes a skill.
+The playbook has a small core that every project follows (`AGENTS.md`) and optional guides ([playbook ADR 0047](https://github.com/ulrichlehner/agent-playbook/blob/main/docs/adr/0047-core-and-optional-guides.md)). A guide is `.agents/skills/<name>/guide.md`, with an "Adopt" section, plus a check. Until a project adopts it, a guide changes nothing and blocks nothing: no CI check, no session-start work, no entry in the skill list. Adopting it links `SKILL.md` to `guide.md`, so it becomes a skill.
 
 `.agents/guides.md` lists the guides. `sh .agents/scripts/guides.sh` shows each one with its state. Choices live in `.agents/playbook.lock` as `guide <name> <state>` lines:
 

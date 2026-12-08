@@ -140,7 +140,7 @@ if [ -f "$DEVFILE" ] && grep -Eq '^FROM ghcr.io/ulrichlehner/agent-playbook(-san
   if ! cmp -s "$TMP/devfile" "$DEVFILE"; then put "$TMP/devfile" "$DEVFILE"; add_to UPDATED ".devcontainer/Dockerfile (image $VERSION)"; fi
 fi
 
-# The session-start hook (tidy, pending migrations) lives in .claude/settings.json. Merge it into an existing file.
+# The session-start hook (tidy, what to tell the user) lives in .claude/settings.json. Merge it into an existing file.
 # Older installs ran tidy.sh only: point it at session-start.sh, which also runs tidy.
 SETTINGS="$TARGET/.claude/settings.json"
 if has claude && [ -f "$SETTINGS" ] && grep -q 'git-hygiene/tidy.sh' "$SETTINGS"; then
@@ -298,19 +298,16 @@ if [ "$FIRST_INSTALL" -eq 1 ] && git -C "$TARGET" remote get-url origin 2>/dev/n
 fi
 
 # ---------- 9. Lock and report ----------
-# The last applied migration, the guide choices and a dismissed GitHub setup survive updates (ADR 0030, ADR 0047).
-# A new install starts at none: all migrations are pending, all guides open.
-MIGRATED="$(awk '$1=="migrated" {print $2}' "$LOCK" 2>/dev/null || true)"
+# The guide choices and a dismissed GitHub setup survive updates (ADR 0047). A new install starts with all guides open.
+# A "migrated" line of an older install is dropped (ADR 0061).
 GUIDES="$(awk '$1=="guide"' "$LOCK" 2>/dev/null | sort -k2,2 || true)"
 GHDISMISS="$(awk '$1=="github-setup"' "$LOCK" 2>/dev/null | tail -n 1 || true)"
 {
   printf 'version %s\n' "$VERSION"; printf 'harness %s\n' "$(printf '%s' "$HARNESSES" | sed 's/^ *//')"
-  [ -n "$MIGRATED" ] && printf 'migrated %s\n' "$MIGRATED"
   [ -n "$GUIDES" ] && printf '%s\n' "$GUIDES"
   [ -n "$GHDISMISS" ] && printf '%s\n' "$GHDISMISS"
   sort -k2 "$NEWLOCK"
 } > "$LOCK"
-PENDING="$(cd "$TARGET" && sh .agents/skills/migrate/migrate.sh | wc -l | tr -d ' ')"
 # Guides the project already meets are kept, so an update never asks about what is already there (ADR 0047).
 KEPT="$(cd "$TARGET" && sh .agents/scripts/guides.sh --keep-met | sed 's/^- //' | paste -sd, - | sed 's/,/, /g' || true)"
 [ -n "$KEPT" ] && add_to NOTES "Guides kept because the project already meets them: $KEPT"
@@ -331,8 +328,6 @@ fi
 # What the user must do, then the next step (ADR 0040). The agent reminds them at each session start.
 NEEDS=""
 [ -n "$SKIPPED" ] && NEEDS="${NEEDS}  - Run the installer once by hand to update the skipped workflow files.
-"
-[ "$PENDING" -gt 0 ] && NEEDS="${NEEDS}  - Approve $PENDING playbook migration(s): start your agent; it offers them.
 "
 [ "$OPEN_GUIDES" -gt 0 ] && NEEDS="${NEEDS}  - Choose from $OPEN_GUIDES optional guide(s) (testing, UI design ...): run ./agent guides, or ask your agent.
 "

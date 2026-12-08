@@ -19,10 +19,10 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 
 ## 3. No migrations
 
-- [ ] 3.1 Remove `kit/.agents/migrations/`, the `migrate` skill, `migrate.sh`, the session-start migration block, `./agent version` migration output
-- [ ] 3.2 Installer: drop the `migrated` lock line; update removes the old files in projects
-- [ ] 3.3 Remove `scripts/check-migration.sh`, repo rule 4 and the `Migration:` line from the PR template and `pr` skill
-- [ ] 3.4 Release notes: an "After updating" section for steps in projects; session start points the agent at it; breaking steps ask first
+- [x] 3.1 Remove `kit/.agents/migrations/`, the `migrate` skill, `migrate.sh`, the session-start migration block, `./agent version` migration output
+- [x] 3.2 Installer: drop the `migrated` lock line; update removes the old files in projects
+- [x] 3.3 Remove `scripts/check-migration.sh`, repo rule 4 and the `Migration:` line from the PR template and `pr` skill
+- [x] 3.4 Release notes: an "After updating" section for steps in projects; session start points the agent at it; breaking steps ask first
 - [ ] 3.5 Reword spec scenarios that name a migration (`ui-design`, `maintenance`, `testing`, `guides`)
 
 ## 4. Quiet session start

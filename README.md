@@ -63,13 +63,13 @@ You never need to learn these. Your agent runs them, or hands you the one you ne
 | Command | Does |
 | :-- | :-- |
 | `./agent` | Starts Claude Code in the dev container. Also `./agent codex`, `./agent opencode`. |
-| `./agent version` | Shows the installed playbook version, the latest release and pending migrations. |
-| `./agent update` | Installs the latest release, then applies pending migrations. |
+| `./agent version` | Shows the installed playbook version and the latest release. |
+| `./agent update` | Installs the latest release. |
 | `./agent github-setup` | Applies the repo standard and GitHub's security features ([details](docs/helpers.md#github-setup)). |
 | `./agent tidy` | Returns to an up-to-date main and deletes merged branches. |
 | `./agent help` | Shows a menu of these commands. Each one asks for what it needs, so there are no options to remember. |
 
-**Updates**, from your side: your agent tells you every session that a new version is out and what it brings. You merge the update PR, which the `playbook-update` workflow opened and your agent finished if needed; if GitHub holds its checks, your agent starts them. If a standard changed, your agent offers in the next session to bring your content up to it; you approve and merge its PR, and a breaking change comes on its own with a preview. `./agent update` does the same by hand; your agent runs it when the workflow cannot.
+**Updates**, from your side: your agent tells you every session that a new version is out and what it brings. You merge the update PR, which the `playbook-update` workflow opened and your agent finished if needed; if GitHub holds its checks, your agent starts them. If a release needs a change in your own content, your agent does it in the next session and opens a PR; it asks you first when the change is a breaking one. `./agent update` does the same by hand; your agent runs it when the workflow cannot.
 
 > [!IMPORTANT]
 > Playbook files are managed, and updates replace them. Put project rules above the playbook block in `AGENTS.md` or in your own skills.
@@ -89,7 +89,7 @@ The core always applies: how the agent talks, plans, records decisions and prove
 | Path | Purpose |
 | :-- | :-- |
 | `AGENTS.md`, `CLAUDE.md` | Short rules for every harness (max 60 lines). |
-| `.agents/skills/` | Core: `communicate`, `spec-flow`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `migrate`, `guides`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. Guides: `testing`, `ui-design`, `maintain`, `ci-speed`, `dev-tooling`. |
+| `.agents/skills/` | Core: `communicate`, `spec-flow`, `write-docs`, `verify`, `adr`, `pr`, `review-comments`, `status`, `retro`, `guides`, `github-setup`, `git-hygiene`, plus OpenSpec's skills. Guides: `testing`, `ui-design`, `maintain`, `ci-speed`, `dev-tooling`. |
 | `.devcontainer/` | One container with every dev tool, for agents and editors. |
 | `.github/` | PR template, secret scan, PR order check, Dependabot with merge on green CI. |
 | `docs/adr/`, `openspec/` | Your decisions and specs. |
