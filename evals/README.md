@@ -58,7 +58,7 @@ What the numbers show:
 - **The reply format shows no gain.** Task 07 scores the same with and without the kit, though answers shrink from 480 to 140 words. The task has no setup script yet, so its rubric is partly out of reach.
 - **Two kit runs ended with no real answer** (03 run 1, 07 run 2), after 10 or more turns.
 
-Tasks 07 and 10 run without a prepared setup, so read their points with care.
+Tasks 07 and 10 ran without evidence scripts in this baseline, and task 10 had a rubric line for Codex hooks that a Claude Code run cannot meet. Both are fixed since; their baseline points are rough.
 
 ## Without rule 14
 
@@ -71,3 +71,19 @@ Rule 14 told the agent to give work to cheaper sub-agents. Nine runs of the kit 
 | 12 port plan | 3.7 | 4.0 | 0.28 | 0.31 |
 
 Points hold. Cost is the same on two tasks and higher on the bug fix, which is within the spread of three runs. So the rule left the rule block, and no tip replaced it: one task is not proof of a saving.
+
+## Tasks 02, 07 and 10 again
+
+After the fixes to these three tasks, 18 runs (`results/0.47.0-rerun-02-07-10.md`), kit without rule 14:
+
+| Task | Points with the kit | Without | Words with the kit | Without |
+| --- | --- | --- | --- | --- |
+| 02 where are we | 1.7 of 4 | 1.0 | 120 | 194 |
+| 07 reply format | 2.0 of 5 | 2.3 | 223 | 469 |
+| 10 guide without docs | 2.3 of 3 | 1.3 | 138 | 7 |
+
+- **Plan replies break the kit's own format.** In task 07 every kit run fails `reply-check.sh`: nested lists, more than 150 words, no step line first. The kit halves the words and gains no points.
+- **The status answer is still too long.** 105 to 129 words against a limit of 80. A first-session sentence about the playbook now opens the answer, before the blocked item.
+- **Guiding without docs works.** The kit gains a point in task 10.
+
+The first two are open issues (223 and 224 in this repository), not new rules: a fix must show a gain on these tasks.
