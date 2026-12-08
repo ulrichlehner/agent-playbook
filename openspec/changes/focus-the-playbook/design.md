@@ -29,6 +29,8 @@ The review is in the project thread; its numbers are in `proposal.md`. The owner
 - **Rule 3 wording.** The gate stays, and `pr-text` enforces it (a `feat` PR needs a `Spec:` line). The sentence "this rule wins over a harness" becomes "the proposal is a step you can undo, so take it at once". Same behaviour, no claim of rank over the harness.
 - **One ADR.** ADR 0061 records the whole change and lists what it supersedes.
 
+- **README with the change, blog post once.** A README line changes in the PR that changes the fact, so the two never drift. The blog post is in another repository and is updated once, after the removals are released, to avoid one website PR per workpackage.
+
 ## Risks / Trade-offs
 
 - [Agents skip a content step after an update, since no check lists it] -> The release notes mark such steps "After updating"; `playbook-check` still fails on a missing managed file. Accepted while there is one adopter.
