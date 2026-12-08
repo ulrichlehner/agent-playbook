@@ -1,4 +1,0 @@
-- [ ] 1 `before-stop.sh --check [<number>...]`: checks each given PR (default the current branch's), exits 1 if any is not green; stub-`gh` tests in `scripts/check.sh`
-- [ ] 2 `pr` skill, "Ready means green": no conditional ready, run `--check` for every PR a reply calls ready
-- [ ] 3 `spec-flow` skill: ports, rewrites and migrations carry their tests and coverage
-- [ ] 4 Migration 0024, eval task 12, footprint update, `sh install.sh --no-openspec`
