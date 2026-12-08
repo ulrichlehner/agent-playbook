@@ -40,12 +40,15 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 - [ ] 5.3 Rule 3: replace "wins over a harness" with "the proposal is a step you can undo, so take it at once"
 - [ ] 5.4 Lower the always-loaded budgets in `scripts/footprint.sh` to the new numbers
 
-## 6. GitHub settings as an opt-in guide
+## 6. Guides as the home for opinionated setups
 
 - [ ] 6.1 New guide `github` in `kit/.agents/guides.md`: `github-setup`, ruleset, required checks, `dependabot-automerge`, `pr-dependencies`, `pr-conflicts`, `review-replies`
 - [ ] 6.2 Core install keeps `pr-text`, `secret-scan`, `playbook-check`, `playbook-update`; the installer adds the other workflows only when the guide is adopted
 - [ ] 6.3 `guides.sh --keep-met`: a project that has the ruleset keeps the guide without a question
 - [ ] 6.4 Rule 11 and the skill list: `github-setup` listed only when adopted
+- [ ] 6.5 Adoption (`ADOPT.md`, `guides` skill, `./agent guides`): one question with "The full set (recommended)", "Let me pick", "Core only"
+- [ ] 6.6 `docs/guides.md` and README: what the core is, what a guide is, and that guides are the author's opinionated setups
+- [ ] 6.7 `CONTRIBUTING.md`: a new guide needs the setup in use in two projects
 
 ## 7. Honest claims
 

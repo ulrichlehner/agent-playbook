@@ -17,6 +17,20 @@ Session start SHALL list open guides for the agent to offer only once per projec
 - **WHEN** an update brings a guide the project has not seen
 - **THEN** the next session offers that guide once
 
+### Requirement: Guides hold the opinionated setups
+The core SHALL hold only how the agent works. A setup that brings workflows, scripts or repository settings SHALL be a guide, with a check, and SHALL be installed only where the project adopted it.
+
+#### Scenario: Core-only project
+- **WHEN** a project adopted no guide
+- **THEN** it has no playbook workflow that changes repository settings or merges a pull request
+
+### Requirement: One answer adopts the full set
+At adoption the agent SHALL ask one question with the options "The full set (recommended)", "Let me pick" and "Core only". `./agent guides` SHALL offer the same.
+
+#### Scenario: The full set
+- **WHEN** the user picks "The full set"
+- **THEN** every guide that fits the project is adopted and set up, and no guide is offered later
+
 ## MODIFIED Requirements
 
 ### Requirement: New versions are announced with what they bring
