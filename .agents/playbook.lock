@@ -1,4 +1,4 @@
-version 0.47.0
+version 0.48.0
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -56,8 +56,8 @@ e133e63dd7e011a592cfa818a200a8e671ed6f80f4552f2669c7de663c2b1c16 .agents/skills/
 2996ab78cd234a450c064adef54d96aeeedca6e68df7d563aa30d0899764d567 .agents/skills/retro/SKILL.md
 60586bb52e367b13ace306660d389b7a07f14237d74c68ac65fb919256de8de5 .agents/skills/review-comments/SKILL.md
 0f76075a87c591caab6de4e3315786cd5aed0f8a4438ef9c607e9a5d8f7fa1dc .agents/skills/review-comments/threads.sh
-897d75012dc5aa89293d144523bf479f3df90c7a5227b371b9779c2dc9471758 .agents/skills/spec-flow/SKILL.md
-adce1693e6aee52668a111fe2da7ed841dbe231a9ac340b296e0fddd66cd76ed .agents/skills/status/SKILL.md
+9f31e8f4b79279f6efcb70216ec9838dbde6cae136abc30b72b6aa40b9792a00 .agents/skills/spec-flow/SKILL.md
+2609dd3198a9fc2281cdf8571fc854c3de7309d688e6840d22c90797e28e8599 .agents/skills/status/SKILL.md
 c195ff6d29c35eab9bb7c70857b11296db53e0367c17a9bf404387680016d09e .agents/skills/testing/guide.md
 7afab446b6a995155c83c6a4aa30c03d5687bc2c2e3351e1102d5d6270ae9dcf .agents/skills/ui-design/checklist.md
 3b983d292005446c7d8c9b0e27d4d553f1fe51b9cb55ee975a0cbcfa48ee2f2f .agents/skills/ui-design/guide.md
