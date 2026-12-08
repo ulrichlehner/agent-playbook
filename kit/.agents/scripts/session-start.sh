@@ -1,7 +1,7 @@
 #!/bin/sh
 # Session start (AGENTS.md rule 12): tidy git, then tell the agent once what the user should know or do:
 # a new playbook version and what it brings, an update PR to merge, upgrade work, open "Needs you" items,
-# optional guides to choose or set up, pending migrations. Offers repeat every session until the user decides.
+# optional guides to choose or set up, steps after an update. Offers repeat every session until the user decides.
 # Claude Code runs it as a SessionStart hook; its output reaches the agent. Other harnesses run it by rule.
 # Prints nothing when there is nothing to do.
 cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null || true
@@ -17,6 +17,7 @@ if [ -n "$now" ] && [ "$now" != "$seen" ]; then
   if [ -n "$seen" ]; then
     echo "Playbook: now on $now (was $seen). Tell the user in one line what it brings, with this link:"
     echo "https://github.com/ulrichlehner/agent-playbook/releases/tag/v$now"
+    echo "Then do the steps in .agents/UPDATING.md for every version after $seen, in their own PR. Ask before a BREAKING one."
   else
     echo "First session here: open with what the playbook does for the user and their next step, max 3 lines."
   fi
@@ -142,18 +143,3 @@ if [ -n "$open" ]; then
   printf '%s\n' "$open"
 fi
 
-pending="$(sh .agents/skills/migrate/migrate.sh 2>/dev/null || true)"
-[ -n "$pending" ] || exit 0
-n="$(printf '%s\n' "$pending" | grep -c .)"
-echo "Playbook: $n migration(s) pending after an update:"
-for f in $pending; do
-  impact="$(sed -n '2,8s/^breaking: //p' "$f" | head -n 1)"
-  printf -- '- %s %s%s\n' "$(sed -n '2,8s/^id: //p' "$f" | head -n 1)" "$(sed -n '2,8s/^title: //p' "$f" | head -n 1)" \
-    "${impact:+  [BREAKING: $impact]}"
-done
-echo "In your first answer, before other work, offer \"Apply now (recommended)\" and \"Later\" (migrate skill),"
-echo "with one line on what they change. Apply them in their own PR."
-if sh .agents/skills/migrate/migrate.sh --breaking 2>/dev/null | grep -q .; then
-  echo "BREAKING migrations: never apply one silently or with others. For each, explain"
-  echo "the impact, offer \"Preview first (recommended)\", \"Apply now\", \"Later\", and apply it in its own PR (migrate skill)."
-fi

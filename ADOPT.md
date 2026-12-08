@@ -52,9 +52,9 @@ Add above the block, only facts you verified:
 - Terms with a project meaning: `.agents/glossary.md`.
 - Current work, if any: `.agents/STATUS.md`.
 
-## 6. Apply the migrations
+## 6. Bring the docs to the standard
 
-Migrations bring the project's own content to the playbook standards, for example simple docs. Adopting applies all of them. Follow the `migrate` skill on this branch. List what changed in the PR.
+Run `sh .agents/scripts/docs-check.sh` and fix what it names (`write-docs` skill): a README of at most 100 lines, short sentences, no em-dashes. CI runs this check on every PR. List what changed in the PR.
 
 ## 6b. Offer the optional guides
 
@@ -70,7 +70,7 @@ Files listed in `.agents/playbook.lock` belong to the playbook and are replaced 
 2. Commit: `chore: adopt agent-playbook <version>` (version from `.agents/playbook.lock`).
 3. Open a PR with the `pr` skill (now in `.agents/skills/pr/`). The PR body names:
    - what was added, and what was merged into existing files,
-   - the replaced rules, and what each migration changed,
+   - the replaced rules, and what you changed in the docs,
    - the guides chosen and declined,
    - Needs you: decisions you could not make.
 4. Put every open user action in "Needs you" in `.agents/STATUS.md` (merge this PR, decisions, secrets to add), so the agent reminds the user in later sessions.

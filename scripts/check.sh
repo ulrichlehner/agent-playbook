@@ -45,20 +45,6 @@ if sh kit/.agents/scripts/docs-check.sh README.md ADOPT.md CONTRIBUTING.md docs/
 # The README is for users: decision records are internal, so it names none (user, 2026-12-08).
 if grep -nE '\bADRs?\b|docs/adr/[0-9]' README.md; then bad "README names ADRs; say it in plain words"; else ok "README names no ADRs"; fi
 
-# 7. Migrations (ADR 0030): numbered 0001, 0002 ... in order; front matter id, title and check.
-#    Numbers of removed migrations stay retired (ADR 0047): a number is never reused, so the lock's "migrated" stays true.
-n=0; prev=0
-for f in kit/.agents/migrations/*.md; do
-  [ -f "$f" ] || continue
-  n=$((n + 1)); id=$(basename "$f" | cut -c1-4); num=$(printf '%s' "$id" | sed 's/^0*//')
-  case "$id" in [0-9][0-9][0-9][0-9]) ;; *) bad "migration number: $f (expected NNNN-...)"; num=$prev ;; esac
-  case "${num:-0}" in 4|8|9|10|11) bad "migration number: $f uses a retired number (next free: 0017)" ;; esac
-  [ "${num:-0}" -gt "$prev" ] || bad "migration number: $f (not after $prev)"; prev=${num:-0}
-  if [ "$(sed -n '2s/^id: //p' "$f")" != "$id" ] || ! grep -q '^title: ' "$f" || ! grep -q '^check: ' "$f"; then bad "migration front matter: $f"; fi
-  g=$(sed -n '2,8s/^guide: //p' "$f"); if [ -n "$g" ] && ! grep -qx "## $g" kit/.agents/guides.md; then bad "migration $f: unknown guide $g"; fi
-  if grep -q '^breaking:' "$f" && ! grep -qE '^breaking: .{10,}' "$f"; then bad "migration $f: 'breaking:' needs a one-line impact"; fi
-done
-ok "$n migrations checked"
 
 # 7b. Work-in-progress notice (user rule): README and ADOPT.md show it while the version is 0.x, never after.
 wip=0; case "$(cat version.txt)" in 0.*) wip=1 ;; esac
@@ -72,7 +58,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ( cd "$tmp" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
 if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
-  && [ -L "$tmp/.claude/skills/migrate" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" \
+  && [ -L "$tmp/.claude/skills/verify" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" \
   && grep -q 'scripts/after-push.sh' "$tmp/.codex/hooks.json" && grep -q 'scripts/session-start.sh' "$tmp/.codex/hooks.json" \
   && [ "$(grep -c '^- In Codex, run /hooks' "$tmp/.agents/STATUS.md")" = 1 ] && ! grep -q '^- (nothing)' "$tmp/.agents/STATUS.md" \
   && (cd "$tmp" && sh .agents/scripts/session-start.sh) | grep -q 'In Codex, run /hooks' \
@@ -105,18 +91,19 @@ else
   bad "agent inside a container: $out"
 fi
 
-# 8c. An update from an old install (tidy-only hook, no migrations applied) runs the new session-start hook,
-#     which tells the agent to offer the pending migrations.
+# 8c. An update from an old install (tidy-only hook, migrations, a "migrated" lock line) gets the session-start hook
+#     and loses the migration files and the lock line (ADR 0061).
 # shellcheck disable=SC2016 # the hook expands $CLAUDE_PROJECT_DIR later
 printf '%s\n' '{"hooks":{"SessionStart":[{"matcher":"startup","hooks":[{"type":"command","command":"sh \"$CLAUDE_PROJECT_DIR/.agents/skills/git-hygiene/tidy.sh\" --quiet || true"}]}]}}' > "$tmp/.claude/settings.json"
-sed '/^migrated /d' "$tmp/.agents/playbook.lock" > "$tmp/lock" && mv "$tmp/lock" "$tmp/.agents/playbook.lock"
+mkdir -p "$tmp/.agents/migrations" && echo old > "$tmp/.agents/migrations/0001-simple-docs.md"
+{ sed -n '1,2p' "$tmp/.agents/playbook.lock"; echo "migrated 0021"; echo "0000 .agents/migrations/0001-simple-docs.md"; sed '1,2d' "$tmp/.agents/playbook.lock"; } > "$tmp/lock" && mv "$tmp/lock" "$tmp/.agents/playbook.lock"
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
 hook="$(jq -r '.hooks.SessionStart[0].hooks[0].command' "$tmp/.claude/settings.json" 2>/dev/null || true)"
-if out=$(cd "$tmp" && CLAUDE_PROJECT_DIR="$tmp" sh -c "$hook" 2>&1) \
-  && printf '%s\n' "$out" | grep -q 'migration(s) pending' && printf '%s\n' "$out" | grep -q 'Apply now'; then
-  ok "old installs get the session-start hook that offers pending migrations"
+if printf '%s' "$hook" | grep -q 'session-start.sh' && ! grep -q '^migrated ' "$tmp/.agents/playbook.lock" \
+  && [ ! -e "$tmp/.agents/migrations" ] && [ -f "$tmp/.agents/UPDATING.md" ]; then
+  ok "old installs get the session-start hook and lose their migration files"
 else
-  bad "session-start after an update from an old install: $hook / $out"
+  bad "update from an old install: $hook"
 fi
 
 # 8c2. Codex: an existing .codex/hooks.json keeps its own hooks and gains the kit's; after-push.sh finds the
@@ -326,7 +313,7 @@ else
 fi
 
 # 8h. Guides (ADR 0047): open guides are offered at session start and block nothing; choices survive an update;
-#     adopted guides are checked; a guide migration applies only where its guide is adopted.
+#     adopted guides are checked.
 g() { (cd "$tmp" && sh .agents/scripts/guides.sh "$@"); }
 gfail=""
 g --set maintain open
@@ -345,12 +332,8 @@ g | grep -q '^- ui-design (declined)' || gfail="$gfail kept-after-update"
 [ -e "$tmp/.agents/skills/maintain/SKILL.md" ] && gfail="$gfail open-listed"
 g --check >/dev/null 2>&1 && gfail="$gfail testing-check-should-fail"
 g --open | grep -q '^- ui-design' && gfail="$gfail declined-still-offered"
-printf -- '---\nid: 0099\ntitle: t\ncheck: true\nguide: ui-design\n---\n' > "$tmp/.agents/migrations/0099-t.md"
-(cd "$tmp" && sh .agents/skills/migrate/migrate.sh) | grep -q 0099 && gfail="$gfail guide-migration-pending"
-g --set ui-design adopted
-(cd "$tmp" && sh .agents/skills/migrate/migrate.sh) | grep -q 0099 || gfail="$gfail guide-migration-missing"
-rm -f "$tmp/.agents/migrations/0099-t.md"; g --set ui-design open; g --set testing open
-if [ -z "$gfail" ]; then ok "guides: offered, kept, checked, gate their migrations"; else bad "guides:$gfail"; fi
+g --set ui-design open; g --set testing open
+if [ -z "$gfail" ]; then ok "guides: offered, kept, checked"; else bad "guides:$gfail"; fi
 
 # 8j. ui-design (ADR 0043): literals.sh flags raw colours and spacing; spacing-check.js flags bad spacing in a browser.
 ld=$(mktemp -d); lit="sh $PWD/kit/.agents/skills/ui-design/literals.sh"

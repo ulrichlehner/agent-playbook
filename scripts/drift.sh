@@ -11,8 +11,8 @@ cd "$(dirname "$0")/.."
 fail=0
 bad() { printf '%s\n' "$1"; fail=1; }
 
-# Kit text an agent reads. Migrations name removed files on purpose, so they are left out of 1 and 4.
-docs=$(find kit/AGENTS.md kit/.agents kit/.github/pull_request_template.md -name '*.md' -not -path '*/migrations/*' | sort)
+# Kit text an agent reads.
+docs=$(find kit/AGENTS.md kit/.agents kit/.github/pull_request_template.md -name '*.md' | sort)
 
 # Files a project creates itself; the kit names them but does not ship them.
 made='docs/design-system.md .agents/status.html .agents/playbook.lock docs/adr/0001-record-architecture-decisions.md'
