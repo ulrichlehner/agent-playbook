@@ -58,7 +58,7 @@ What the numbers show:
 - **The reply format shows no gain.** Task 07 scores the same with and without the kit, though answers shrink from 480 to 140 words. The task has no setup script yet, so its rubric is partly out of reach.
 - **Two kit runs ended with no real answer** (03 run 1, 07 run 2), after 10 or more turns.
 
-Tasks 07 and 10 run without a prepared setup, so read their points with care.
+Tasks 07 and 10 ran without evidence scripts in this baseline, and task 10 had a rubric line for Codex hooks that a Claude Code run cannot meet. Both are fixed since; their baseline points are rough.
 
 ## Without rule 14
 

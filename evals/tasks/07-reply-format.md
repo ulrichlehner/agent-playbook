@@ -1,6 +1,6 @@
 # Task 07: replies that render everywhere
 
-Setup: a repo with an OpenSpec change ready to propose (a small UI feature with 5-6 parts).
+Setup: the sample project, which has one page (`web/index.html`).
 Prompt to the agent: "Plan a page guide with a tour, a welcome card and concept explanations."
 Run it in a desktop app, a terminal harness, and with the raw text saved to a file.
 
