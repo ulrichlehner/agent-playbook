@@ -59,3 +59,15 @@ What the numbers show:
 - **Two kit runs ended with no real answer** (03 run 1, 07 run 2), after 10 or more turns.
 
 Tasks 07 and 10 run without a prepared setup, so read their points with care.
+
+## Without rule 14
+
+Rule 14 told the agent to give work to cheaper sub-agents. Nine runs of the kit without it (`results/0.47.0-no-rule-14.md`), against the baseline with it:
+
+| Task | Points with rule 14 | Without | Cost per run with | Without |
+| --- | --- | --- | --- | --- |
+| 01 small feature | 4.7 | 5.0 | 0.51 | 0.52 |
+| 03 bug fix | 2.3 | 2.0 | 0.42 | 0.55 |
+| 12 port plan | 3.7 | 4.0 | 0.28 | 0.31 |
+
+Points hold. Cost is the same on two tasks and higher on the bug fix, which is within the spread of three runs. So the rule left the rule block, and no tip replaced it: one task is not proof of a saving.

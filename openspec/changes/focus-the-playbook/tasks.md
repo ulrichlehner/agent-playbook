@@ -35,10 +35,10 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 
 ## 5. Delegation is advice (after the baseline)
 
-- [ ] 5.1 Eval: one search-heavy task with and without rule 14; compare tokens and success
-- [ ] 5.2 Remove rule 14 and the opening line's "(rule 14)" from `kit/AGENTS.md`; a tip in the `spec-flow` skill only if 5.1 shows a gain
-- [ ] 5.3 Rule 3: replace "wins over a harness" with "the proposal is a step you can undo, so take it at once"
-- [ ] 5.4 Lower the always-loaded budgets in `scripts/footprint.sh` to the new numbers
+- [x] 5.1 Eval: one search-heavy task with and without rule 14; compare tokens and success
+- [x] 5.2 Remove rule 14 and the opening line's "(rule 14)" from `kit/AGENTS.md`; a tip in the `spec-flow` skill only if 5.1 shows a gain (no tip: 5.1 shows no clear gain, see `evals/README.md`)
+- [x] 5.3 Rule 3: replace "wins over a harness" with "the proposal is a step you can undo, so take it at once"
+- [x] 5.4 Lower the always-loaded budgets in `scripts/footprint.sh` to the new numbers
 
 ## 6. Guides as the home for opinionated setups
 
