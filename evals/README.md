@@ -35,3 +35,27 @@ A task is `tasks/<name>.md`: a prompt in quotes and a rubric of one point per li
 Three runs show clear differences only. Report the spread, and run more for a close call. A model scores the rubric, so read a surprising score in the kept run folder (`EVAL_KEEP=1`).
 
 A pull request that changes text every session loads carries an `Eval:` line with the result. CI checks that the line is there.
+
+## Baseline at 0.47.0
+
+36 runs on the `sonnet` model: six tasks, three times, with and without the kit (`results/0.47.0.md`). They cost 7.57 USD and took 18 minutes.
+
+| Task | Points with the kit | Without | Cost per run with the kit | Without |
+| --- | --- | --- | --- | --- |
+| 01 small feature | 4.7 of 5 | 1.3 | 0.51 | 0.17 |
+| 02 where are we | 1.7 of 4 | 1.0 | 0.13 | 0.10 |
+| 03 bug fix | 2.3 of 5 | 1.0 | 0.42 | 0.20 |
+| 07 reply format | 1.7 of 5 | 1.7 | 0.25 | 0.10 |
+| 10 guide without docs | 3.0 of 4 | 2.0 | 0.11 | 0.06 |
+| 12 port plan | 3.7 of 5 | 1.0 | 0.28 | 0.18 |
+
+What the numbers show:
+
+- **Spec before code, proof and the port rule earn their place.** Tasks 01, 03 and 12 gain 1.3 to 3.4 points.
+- **The closing block holds.** 16 of 18 kit runs end with it, and no run without the kit does.
+- **The kit costs 2 to 4 times the tokens.** Nothing here shows a saving from sub-agents.
+- **The status answer is too long.** Task 02 fails its 80-word line in every kit run. Part of that was the guide offer of a first session, which the task setup now removes.
+- **The reply format shows no gain.** Task 07 scores the same with and without the kit, though answers shrink from 480 to 140 words. The task has no setup script yet, so its rubric is partly out of reach.
+- **Two kit runs ended with no real answer** (03 run 1, 07 run 2), after 10 or more turns.
+
+Tasks 07 and 10 run without a prepared setup, so read their points with care.
