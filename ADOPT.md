@@ -58,7 +58,7 @@ Run `sh .agents/scripts/docs-check.sh` and fix what it names (`write-docs` skill
 
 ## 6b. Offer the optional guides
 
-Guides (testing, UI design, maintenance, CI speed, dev tooling) are optional. Offer them as one multi-select question, with your recommendation per guide (`guides` skill). Set up the chosen ones on this branch, or in their own PR if the setup is large. Record "Not now" as nothing: the agent asks again next session.
+Guides (testing, UI design, maintenance, CI speed, dev tooling) are optional. Offer them as one multi-select question, with your recommendation per guide (`guides` skill). Set up the chosen ones on this branch, or in their own PR if the setup is large. A guide the user leaves open is not offered again; `./agent guides` lists it.
 
 ## 7. Keep project rules out of playbook files
 

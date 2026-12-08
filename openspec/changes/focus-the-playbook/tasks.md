@@ -27,11 +27,11 @@ One PR per numbered group. Order: 1, then 2, then the rest; 5 waits for the base
 
 ## 4. Quiet session start
 
-- [ ] 4.1 `session-start.sh`: at most 3 items for the user, in a fixed order of urgency; the rest go to `STATUS.md`
-- [ ] 4.2 Guides, a new version and GitHub settings drift: offered once, recorded in the lock; remove "every session" and "never skip it"
-- [ ] 4.3 `AGENTS.md` rule 9: drop "Offer open guides every session until the user decides"
-- [ ] 4.4 One line when `gh` is missing or hooks cannot run: "PR checks are not watched here"
-- [ ] 4.5 Stub tests in `scripts/check.sh` for the cap and for offered-once
+- [x] 4.1 `session-start.sh`: at most 3 items for the user, in a fixed order of urgency; the rest go to `STATUS.md`
+- [x] 4.2 Guides, a new version and GitHub settings drift: offered once, recorded in the lock; remove "every session" and "never skip it"
+- [x] 4.3 `AGENTS.md` rule 9: drop "Offer open guides every session until the user decides"
+- [x] 4.4 One line when `gh` is missing or hooks cannot run: "PR checks are not watched here"
+- [x] 4.5 Stub tests in `scripts/check.sh` for the cap and for offered-once
 
 ## 5. Delegation is advice (after the baseline)
 

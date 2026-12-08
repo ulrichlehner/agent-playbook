@@ -37,7 +37,6 @@ skipped="$(sed -n '/^Skipped workflow files/,/^---/p' "$report" | grep '^  - ' |
 steps="$(awk -v old="${current#v}" '
   function newer(a, b,   x, y, i) { split(a, x, "."); split(b, y, "."); for (i = 1; i <= 3; i++) { if (x[i] + 0 > y[i] + 0) return 1; if (x[i] + 0 < y[i] + 0) return 0 } return 0 }
   /^## / { on = newer($2, old); next } on && /^- /' .agents/UPDATING.md 2>/dev/null || true)"
-guides="$(sh .agents/scripts/guides.sh --open 2>/dev/null | sed 's/^- \([^:]*\):.*/\1/' | paste -sd, - | sed 's/,/, /g' || true)"
 notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed 's/^#/###/' || true)"
 
 {
@@ -68,9 +67,6 @@ notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed
   if [ -n "$steps" ]; then
     echo "After updating: steps for the project's own content. Your agent does them in its next session, in their own PR:"
     printf '%s\n' "$steps" | sed 's/^/           /'
-  fi
-  if [ -n "$guides" ]; then
-    echo "Guides:    optional standards not chosen yet ($guides). After the merge, your agent offers them; you pick."
   fi
   echo "Next:      you merge this PR. Nothing else to do."
 } > "$body"

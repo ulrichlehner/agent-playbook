@@ -316,12 +316,24 @@ fi
 #     adopted guides are checked.
 g() { (cd "$tmp" && sh .agents/scripts/guides.sh "$@"); }
 gfail=""
+reopen() { for n in $(g | sed -n 's/^- \([a-z-]*\) (offered).*/\1/p'); do g --set "$n" open; done; }
+reopen # earlier session starts in this project already offered the guides
 g --set maintain open
 [ "$(g --open | grep -c .)" = "$(( $(grep -c '^## ' kit/.agents/guides.md) - $(g | grep -c '(adopted)') ))" ] || gfail="$gfail open-list"
 (cd "$tmp" && printf '## Tests\n' >> AGENTS.md && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'already meets them: testing' || gfail="$gfail keep-met"
 g --open | grep -q '^- testing' && gfail="$gfail met-still-offered"
 (cd "$tmp" && git checkout -q AGENTS.md); g --set testing open
 (cd "$tmp" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'Optional guides not chosen yet' || gfail="$gfail session-start-offer"
+# Offered once (ADR 0061): the second session is quiet, the guide stays listed for ./agent guides, and can be reopened.
+(cd "$tmp" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'Optional guides not chosen yet' && gfail="$gfail offered-twice"
+g | grep -q '^- testing (offered)' || gfail="$gfail not-marked-offered"
+g --undecided | grep -q '^- testing' || gfail="$gfail offered-not-undecided"
+reopen
+# The cap: with room for one item, "Needs you" prints and the guide offer is held for STATUS.md.
+out="$(cd "$tmp" && SESSION_START_MAX=1 sh .agents/scripts/session-start.sh 2>&1)"
+printf '%s\n' "$out" | grep -q 'More than 3 items' || gfail="$gfail cap-not-held"
+[ "$(printf '%s\n' "$out" | grep -n 'Optional guides not chosen yet' | cut -d: -f1)" -gt "$(printf '%s\n' "$out" | grep -n 'More than 3 items' | cut -d: -f1)" ] || gfail="$gfail cap-order"
+reopen
 g --check >/dev/null || gfail="$gfail check-with-none-adopted"
 g --set ui-design declined && g --set testing adopted
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
@@ -333,7 +345,7 @@ g | grep -q '^- ui-design (declined)' || gfail="$gfail kept-after-update"
 g --check >/dev/null 2>&1 && gfail="$gfail testing-check-should-fail"
 g --open | grep -q '^- ui-design' && gfail="$gfail declined-still-offered"
 g --set ui-design open; g --set testing open
-if [ -z "$gfail" ]; then ok "guides: offered, kept, checked"; else bad "guides:$gfail"; fi
+if [ -z "$gfail" ]; then ok "guides: offered once, kept, checked"; else bad "guides:$gfail"; fi
 
 # 8j. ui-design (ADR 0043): literals.sh flags raw colours and spacing; spacing-check.js flags bad spacing in a browser.
 ld=$(mktemp -d); lit="sh $PWD/kit/.agents/skills/ui-design/literals.sh"
