@@ -78,7 +78,12 @@ notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed
     echo "After updating: steps for the project's own content. Your agent does them in its next session, in their own PR:"
     printf '%s\n' "$steps" | sed 's/^/           /'
   fi
-  echo "Next:      you merge this PR. Nothing else to do."
+  # Merged before the agent finished it, the old workflows call scripts the release removed, and every PR fails.
+  if [ -n "$skipped" ] || [ -n "$openspec" ]; then
+    echo "Next:      do not merge yet. Your agent finishes this PR first (Workflows, OpenSpec above), then you merge it."
+  else
+    echo "Next:      you merge this PR. Nothing else to do."
+  fi
 } > "$body"
 
 { echo "update=true"; echo "version=$latest"; } >> "$out"
