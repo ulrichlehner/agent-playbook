@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.48.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.48.0...v0.48.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **kit:** keep finished update PRs and ignore devcontainer comments ([#229](https://github.com/ulrichlehner/agent-playbook/issues/229)) ([d5420d3](https://github.com/ulrichlehner/agent-playbook/commit/d5420d39072606a9562e36100e0a5eaaf5dfd102))
+* **kit:** status answers and plan replies follow their own format ([#226](https://github.com/ulrichlehner/agent-playbook/issues/226)) ([3400ea6](https://github.com/ulrichlehner/agent-playbook/commit/3400ea6b68ee937b7a22d9dc36acdc5fa0c8577f))
+* **kit:** the step line comes first, also in a first session ([#230](https://github.com/ulrichlehner/agent-playbook/issues/230)) ([8cee60b](https://github.com/ulrichlehner/agent-playbook/commit/8cee60ba064fee81716839879c7072ff9ee6bff1))
+* **kit:** update PR says to wait while workflows are pending ([#232](https://github.com/ulrichlehner/agent-playbook/issues/232)) ([2bc829d](https://github.com/ulrichlehner/agent-playbook/commit/2bc829da67d2ca5bc1e1323d994ad2d81d3bfce9))
+
 ## [0.48.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.47.0...v0.48.0) (2026-12-08)
 
 
