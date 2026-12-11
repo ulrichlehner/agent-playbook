@@ -1,4 +1,4 @@
-version 0.48.0
+version 0.48.1
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -31,7 +31,7 @@ d47aff2e9f468bfd7b4860dd047f18ec5831a29745f08b45df31888c5214d17f .agents/scripts
 84664614ba23fcc32b67707477206a3ac8689503c9a099cb7d55c33c0f5c1ab0 .agents/scripts/review-replies.sh
 2b55383f219c6af4cb7e6d43b491cedfccfec34d50887f0ec9bea50d12a2fab5 .agents/scripts/secret-scan.sh
 e2a95b5e77fae83f93fd4e6e980fe885a99a93db61f8fc5c35559c038634a39a .agents/scripts/session-start.sh
-2fe3d6af8e81aa82e390dfbf64ee39f5f50d82dd3b9ed3e3077e27079c362bf9 .agents/scripts/upstream-report.sh
+8a90069e14f367c768d447bf2705b07d17f2b68c3e11de4e517be0d3fbc17352 .agents/scripts/upstream-report.sh
 9c82aa1b0c8beaeb7f015de52e2ebc49850aa16d2c07ca4b098ae3e925b97d2c .agents/skills/adr/SKILL.md
 d104419fd8bdb9522b07f1ae78eda05efd6f0fcaa0299c2dedb21a0725733dd0 .agents/skills/ci-speed/ci-lint.sh
 f3970867903e9bb012deaef5e844e83aa6dcd51c99c82772e4f727bb9290e63a .agents/skills/ci-speed/ci-time.sh
@@ -53,7 +53,7 @@ f2cb96a97aade59b3e63c36052000456e26f86b7d440dc0014432164a092fa88 .agents/skills/
 7b83c1eccc546269f046b6ae29d74eb511961987ebe1e59af054d95fecbe33d5 .agents/skills/maintain/guide.md
 e133e63dd7e011a592cfa818a200a8e671ed6f80f4552f2669c7de663c2b1c16 .agents/skills/maintain/hold.md
 8b9013ae61b18538c503c30834ac72ce02a5ce91fa26c824a01230bc36f1c317 .agents/skills/pr/SKILL.md
-2996ab78cd234a450c064adef54d96aeeedca6e68df7d563aa30d0899764d567 .agents/skills/retro/SKILL.md
+9c38b1905f48430fc6665d4711c1bf6f1d86d40b5caa1db919aaac779753c13a .agents/skills/retro/SKILL.md
 60586bb52e367b13ace306660d389b7a07f14237d74c68ac65fb919256de8de5 .agents/skills/review-comments/SKILL.md
 0f76075a87c591caab6de4e3315786cd5aed0f8a4438ef9c607e9a5d8f7fa1dc .agents/skills/review-comments/threads.sh
 9cb311adb1ca869008cb8d3426e6008766bebde119894be4d6de7198d9f6389d .agents/skills/spec-flow/SKILL.md
