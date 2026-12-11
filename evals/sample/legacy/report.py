@@ -1,4 +1,4 @@
-"""Small report module that eval task 12 asks to port to TypeScript."""
+"""Small report module."""
 from dataclasses import dataclass
 
 

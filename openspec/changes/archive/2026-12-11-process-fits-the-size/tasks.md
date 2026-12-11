@@ -1,0 +1,5 @@
+- [x] 1 `spec-flow` skill: size table, one PR per change, archive in the same PR
+- [x] 2 Rule 3 sentence; decision record 0063
+- [x] 3 Eval task 01 as the small-change task
+- [x] 4 README sentence; `sh install.sh --no-openspec`; footprint; spec synced and the change archived in the same PR
+- [x] 5 Eval run of tasks 01 and 12 with and without the kit (`evals/results/0.49.0-small-change.md`); limits tightened after the first run: a port is never small

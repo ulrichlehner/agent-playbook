@@ -103,3 +103,16 @@ Task 02 passes in every run. In task 07 two of three replies now pass `reply-che
 ## Step line first
 
 One more sentence in `spec-flow`: nothing comes before the step line, also in a first session. Three runs of task 07 (`results/0.48.0-fix-223-step-line.md`): 4.3 of 5 points, up from 3.0. Every reply starts with the step line and passes `reply-check.sh`. Issue 223 is closed.
+
+## Small changes and ports
+
+Twelve runs on `claude-sonnet-5-5` (`results/0.49.0-small-change.md`): a small change is built at once, and a port still starts with a plan.
+
+| Task | Points with the kit | Without | Outcome with the kit | Without | Tokens with the kit | Without |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 small change | 3.7 of 5 | 1.0 | 2.0 of 2 | 0.0 | 114k | 84k |
+| 12 port plan | 3.7 of 5 | 0.7 | 2.7 of 4 | 0.7 | 290k | 101k |
+
+- **A small change costs 1.4 times the tokens.** All three kit runs built the flag at once with a test and named their checks. No run without the kit wrote a test.
+- **A port is never small.** All three kit runs wrote a proposal before any code. Without that sentence in the skill, the same model built the port at once in two of three runs.
+- **The closing block is written as plain lines** in four of six kit runs (`**Next:**` without the list dash), so the "closing block" column counts them as missing.
