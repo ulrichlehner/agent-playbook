@@ -1,0 +1,5 @@
+- [x] 1 `kit/.github/dependabot.yml` and this repo's copy: exclude all nine managed workflows; `UPDATING.md` step
+- [x] 2 `scripts/check-workflows.sh` in the `repo-text` workflow; monthly pin bumps in `docs/maintenance.md`
+- [x] 3 `install.sh` writes `workflows behind`; session start asks the agent to catch up; update PR text
+- [x] 4 Tests in `scripts/check.sh`: exclude list complete, scripts of the last release's workflows exist, reason line, lock line, catch-up
+- [x] 5 `sh install.sh --no-openspec`; spec synced and the change archived in the same PR

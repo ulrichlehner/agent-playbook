@@ -5,7 +5,7 @@ description: Use whenever the user asks for a feature, a behaviour change, or "w
 
 # Spec flow
 
-The user talks; you run OpenSpec (ADR 0038). They never type `/opsx` or `openspec` commands, and they never need to know the step names.
+The user talks; you run OpenSpec. They never type `/opsx` or `openspec` commands, and they never need to know the step names.
 
 ## Detect the phase
 
@@ -33,7 +33,7 @@ Write no product code, open no code PR, until the user agrees to the plan: they 
 ## Guide the user
 
 1. The first line of each phase message is the step line, alone, in plain words and ASCII:
-   `Step 2/4: Plan (add-dark-mode)`. Nothing comes before it. In a first session, the sentence about the playbook goes after it. The steps are Explore, Plan, Build, Done (OpenSpec: explore, propose, apply, archive).
+   `Step 2/4: Plan (add-dark-mode)`. Nothing comes before it. The steps are Explore, Plan, Build, Done (OpenSpec: explore, propose, apply, archive).
 2. Then one sentence with the result, and at most 6 bullets of one line each: what you found, planned, built or archived. No nested lists, no list of files or tasks. Details stay in the OpenSpec files.
 3. Save the message as a draft and run `sh .agents/skills/communicate/reply-check.sh draft.md`. Send it only when the check prints nothing.
 4. At a phase change, offer 2-4 options, each with one line on what happens. Mark one as recommended, first.

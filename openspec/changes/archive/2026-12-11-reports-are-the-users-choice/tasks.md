@@ -1,0 +1,3 @@
+- [x] 1 `upstream-report.sh`: file only with write access to the playbook repo; link otherwise
+- [x] 2 `retro` skill sentence; spec; test with a `gh` stub in `scripts/check.sh`
+- [x] 3 `sh install.sh --no-openspec`; change archived in the same PR

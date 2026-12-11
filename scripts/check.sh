@@ -44,6 +44,9 @@ if [ -z "$leaks" ]; then ok "privacy scan"; else bad "privacy scan:"; printf '%s
 if sh kit/.agents/scripts/docs-check.sh README.md ADOPT.md CONTRIBUTING.md docs/*.md; then ok "docs limits"; else bad "docs limits"; fi
 # The README is for users: decision records are internal, so it names none (user, 2026-12-08).
 if grep -nE '\bADRs?\b|docs/adr/[0-9]' README.md; then bad "README names ADRs; say it in plain words"; else ok "README names no ADRs"; fi
+# Instructions that projects load name no bare decision record of this repo: a project has its own docs/adr/ numbers.
+# A link to the record ("playbook ADR 0044" with its URL) is fine.
+if grep -rnE 'ADR [0-9]{4}' kit --include='*.md' | grep -v 'playbook ADR [0-9]\{4\}\](https://'; then bad "kit instructions name a bare ADR number; drop it or link it"; else ok "kit instructions name no bare ADR numbers"; fi
 
 
 # 7b. Work-in-progress notice (user rule): README and ADOPT.md show it while the version is 0.x, never after.
@@ -60,13 +63,52 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
   && [ -L "$tmp/.claude/skills/verify" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" \
   && grep -q 'scripts/after-push.sh' "$tmp/.codex/hooks.json" && grep -q 'scripts/session-start.sh' "$tmp/.codex/hooks.json" \
-  && [ "$(grep -c '^- In Codex, run /hooks' "$tmp/.agents/STATUS.md")" = 1 ] && ! grep -q '^- (nothing)' "$tmp/.agents/STATUS.md" \
-  && (cd "$tmp" && sh .agents/scripts/session-start.sh) | grep -q 'In Codex, run /hooks' \
-  && (cd "$tmp" && rm -f .git/agent-playbook-seen && sh .agents/scripts/session-start.sh) | grep -q '^First session here'; then
+  && grep -q '^- (nothing)' "$tmp/.agents/STATUS.md" && ! grep -q 'installer once by hand' "$tmp/.agents/STATUS.md" \
+  && ! (cd "$tmp" && sh .agents/scripts/session-start.sh) | grep -q 'First session'; then
   ok "installer smoke test"
 else
   bad "installer smoke test"; (cd "$tmp" && git status --short)
 fi
+
+# 8a0. Standing reminders and lock state (fresh clones must not hear things twice, and no false "Needs you" items):
+#      the Codex step is written only where Codex is in use; a bot update (--skip-workflows) writes no reminder;
+#      an update from a version with open steps records "steps <old>", session start asks for them until
+#      --steps-done; "news <version>" survives an update; "workflows behind" is set by a bot update and dropped
+#      by a normal one; playbook-check accepts the state lines.
+st=$(mktemp -d); sfail=""; mkdir -p "$st/bin" "$st/p"; printf '#!/bin/sh\n' > "$st/bin/codex"; chmod +x "$st/bin/codex"
+( cd "$st/p" && git init -q . && PATH="$st/bin:$PATH" sh "$OLDPWD/install.sh" --harness claude,codex --no-openspec >/dev/null )
+[ "$(grep -c '^- In Codex, run /hooks' "$st/p/.agents/STATUS.md")" = 1 ] || sfail="$sfail codex-step-missing"
+( cd "$st/p" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
+sed 's/^version .*/version 0.1.0/' "$st/p/.agents/playbook.lock" > "$st/lock" && mv "$st/lock" "$st/p/.agents/playbook.lock"
+echo '# old' >> "$st/p/.github/workflows/secret-scan.yml"
+( cd "$st/p" && sh .agents/scripts/playbook-version.sh --news-said 9.9.9 && sh "$OLDPWD/install.sh" --no-openspec --skip-workflows >/dev/null )
+grep -q 'installer once by hand' "$st/p/.agents/STATUS.md" && sfail="$sfail skipped-reminder"
+grep -qx 'steps 0.1.0' "$st/p/.agents/playbook.lock" || sfail="$sfail no-steps-line"
+grep -qx 'news 9.9.9' "$st/p/.agents/playbook.lock" || sfail="$sfail news-lost"
+grep -qx 'workflows behind' "$st/p/.agents/playbook.lock" || sfail="$sfail no-workflows-line"
+(cd "$st/p" && git checkout -q .github/workflows/secret-scan.yml && sh .agents/scripts/playbook-check.sh >/dev/null 2>&1) || sfail="$sfail lock-check"
+rm -rf "$st/p/.git/agent-playbook-"*
+(cd "$st/p" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'UPDATING.md for versions after 0.1.0' || sfail="$sfail steps-not-asked"
+(cd "$st/p" && sh .agents/scripts/playbook-version.sh --steps-done && ! grep -q '^steps ' .agents/playbook.lock) || sfail="$sfail steps-done"
+(cd "$st/p" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'UPDATING.md for versions' && sfail="$sfail asked-after-done"
+( cd "$st/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null && ! grep -q '^workflows ' .agents/playbook.lock ) || sfail="$sfail workflows-line-stays"
+rm -rf "$st"
+if [ -z "$sfail" ]; then ok "reminders and lock state: no false items, steps and news survive a fresh clone"; else bad "reminders and lock state:$sfail"; fi
+# 8a1. Update PRs must be mergeable as opened. Dependabot in a project must not edit a managed workflow: the kit's
+#      exclude list names every kit workflow. And a project that merged an update before its workflow files were
+#      refreshed still runs the last release's workflows: every script they call must still exist in the kit.
+wfail=""
+for f in kit/.github/workflows/*.yml; do
+  grep -q "^      - .github/workflows/$(basename "$f")\$" kit/.github/dependabot.yml || wfail="$wfail not-excluded:$(basename "$f")"
+done
+rel="v$(cat version.txt)"
+if git cat-file -e "$rel^{commit}" 2>/dev/null; then
+  for sc in $(git grep -hoE '\.agents/[A-Za-z0-9/_.-]+\.sh' "$rel" -- kit/.github/workflows | sort -u); do
+    [ -f "kit/$sc" ] || wfail="$wfail removed-but-called-by-$rel:$sc"
+  done
+  if [ -z "$wfail" ]; then ok "workflows: Dependabot leaves them alone, scripts of $rel workflows still exist"; else bad "workflows:$wfail"; fi
+elif [ -z "$wfail" ]; then ok "workflows: Dependabot leaves them alone (no tag $rel here: script check skipped)"
+else bad "workflows:$wfail"; fi
 
 # 8a. macOS Finder files: a fresh install ignores .DS_Store; a project that covers or negates it keeps its .gitignore.
 ds=$(mktemp -d); dsok=1
@@ -96,7 +138,7 @@ fi
 # shellcheck disable=SC2016 # the hook expands $CLAUDE_PROJECT_DIR later
 printf '%s\n' '{"hooks":{"SessionStart":[{"matcher":"startup","hooks":[{"type":"command","command":"sh \"$CLAUDE_PROJECT_DIR/.agents/skills/git-hygiene/tidy.sh\" --quiet || true"}]}]}}' > "$tmp/.claude/settings.json"
 mkdir -p "$tmp/.agents/migrations" && echo old > "$tmp/.agents/migrations/0001-simple-docs.md"
-{ sed -n '1,2p' "$tmp/.agents/playbook.lock"; echo "migrated 0021"; echo "0000 .agents/migrations/0001-simple-docs.md"; sed '1,2d' "$tmp/.agents/playbook.lock"; } > "$tmp/lock" && mv "$tmp/lock" "$tmp/.agents/playbook.lock"
+{ sed -n '1,2p' "$tmp/.agents/playbook.lock"; echo "migrated 0021"; echo "0000000000000000000000000000000000000000000000000000000000000000 .agents/migrations/0001-simple-docs.md"; sed '1,2d' "$tmp/.agents/playbook.lock"; } > "$tmp/lock" && mv "$tmp/lock" "$tmp/.agents/playbook.lock"
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
 hook="$(jq -r '.hooks.SessionStart[0].hooks[0].command' "$tmp/.claude/settings.json" 2>/dev/null || true)"
 if printf '%s' "$hook" | grep -q 'session-start.sh' && ! grep -q '^migrated ' "$tmp/.agents/playbook.lock" \
@@ -271,6 +313,24 @@ w repos/me/app/actions/permissions/workflow '{"default_workflow_permissions":"wr
 gss | grep -q '^- Actions: ' || gfail="$gfail new-drift-not-asked"
 if [ -z "$gfail" ]; then ok "github-setup: asks only with the guide and on drift, until applied or dismissed"; else bad "github-setup:$gfail"; fi
 
+# 8e3. Session start without GraphQL (the stub refuses `gh pr ...`, as some cloud sessions do): it still names the
+#      unfinished update PR, PRs a bot opened and Dependabot PRs, from REST alone.
+w 'repos/{owner}/{repo}/pulls?state=open&per_page=100' '[{"number":7,"title":"chore(deps): update agent-playbook to v9","html_url":"https://x/7","user":{"login":"github-actions[bot]"},"head":{"ref":"agent-playbook/update","sha":"s7","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}}},{"number":8,"title":"chore: release v2","html_url":"https://x/8","user":{"login":"github-actions[bot]"},"head":{"ref":"release","sha":"s8","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}}},{"number":9,"title":"ci: bump x","html_url":"https://x/9","user":{"login":"dependabot[bot]"},"head":{"ref":"dependabot/x","sha":"s9","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}}}]'
+w 'repos/{owner}/{repo}/pulls/7' '{"commits":1,"body":"Result: x\nWorkflows: the Actions token cannot change workflow files."}'
+rs="$(gss)"
+if printf '%s\n' "$rs" | grep -q 'Finish the playbook update PR.*' && printf '%s\n' "$rs" | grep -q '^- chore: release v2: https://x/8' \
+  && printf '%s\n' "$rs" | grep -q '^- ci: bump x: https://x/9' \
+  && ! grep -rnE 'gh (pr|issue|repo|run) ' kit/.agents kit/agent | grep -vE '^[^:]*:[0-9]+: *#' | grep -q .; then
+  ok "session start and kit scripts: REST only, bot PRs named without GraphQL"
+else
+  bad "REST only: $(grep -rnE 'gh (pr|issue|repo|run) ' kit/.agents kit/agent | grep -vE '^[^:]*:[0-9]+: *#' | head -n 3) / $rs"
+fi
+rm -f "$gd/repos_{owner}_{repo}_pulls_state_open_per_page_100.json" "$gd/repos_{owner}_{repo}_pulls_7.json"
+# 8e4. An update merged before an agent finished it: the lock says so and session start has the agent catch up.
+echo 'workflows behind' >> "$ghs/p/.agents/playbook.lock"
+if gss | grep -q '^Workflow files are behind the playbook'; then ok "session start: catches up workflow files after an early merge"; else bad "session start: no catch-up for workflow files"; fi
+grep -vx 'workflows behind' "$ghs/p/.agents/playbook.lock" > "$ghs/lock.tmp" && mv "$ghs/lock.tmp" "$ghs/p/.agents/playbook.lock"
+
 # 8e. due.sh (maintain skill) reads `## Stack` lines and reports end of life, offline from a local copy of the API.
 eol="$tmp/eol/products"; mkdir -p "$eol/nodejs/releases" "$eol/python/releases"
 printf '{"result":{"name":"18","isEol":true,"eolFrom":"2025-04-30"}}' > "$eol/nodejs/releases/18"
@@ -332,7 +392,8 @@ g | grep -q '^- testing (offered)' || gfail="$gfail not-marked-offered"
 g --undecided | grep -q '^- testing' || gfail="$gfail offered-not-undecided"
 reopen
 # The cap: with room for one item, "Needs you" prints and the guide offer is held for STATUS.md.
-out="$(cd "$tmp" && SESSION_START_MAX=1 sh .agents/scripts/session-start.sh 2>&1)"
+cp "$tmp/.agents/STATUS.md" "$tmp/status.bak" && sed 's/^- (nothing)/- Merge PR 1/' "$tmp/status.bak" > "$tmp/.agents/STATUS.md"
+out="$(cd "$tmp" && SESSION_START_MAX=1 sh .agents/scripts/session-start.sh 2>&1)"; mv "$tmp/status.bak" "$tmp/.agents/STATUS.md"
 printf '%s\n' "$out" | grep -q 'More than 3 items' || gfail="$gfail cap-not-held"
 [ "$(printf '%s\n' "$out" | grep -n 'Optional guides not chosen yet' | cut -d: -f1)" -gt "$(printf '%s\n' "$out" | grep -n 'More than 3 items' | cut -d: -f1)" ] || gfail="$gfail cap-order"
 reopen
@@ -416,8 +477,20 @@ ur check ok.md >/dev/null || ufail="$ufail clean-blocked"
 for f in repo name path; do ur check "$f.md" >/dev/null && ufail="$ufail $f-passes"; done
 ur new "pr-text: x & y" ok.md | grep -q 'issues/new?title=pr-text%3A%20x%20%26%20y&body=' || ufail="$ufail no-link"
 ur new "sample-shop broke" ok.md >/dev/null && ufail="$ufail title-passes"
+#     It files only where the user can write to the playbook repo; a reader gets the link.
+mkdir -p "$up/bin"; cat > "$up/bin/gh" <<'STUB'
+#!/bin/sh
+case "$*" in
+  *"/issues "*) echo "https://example.test/issues/9" ;;
+  *permissions.push*) echo "$UP_PUSH" ;;
+esac
+STUB
+chmod +x "$up/bin/gh"
+upf() { (cd "$up" && PATH="$up/bin:$PATH" UP_PUSH="$1" sh "$OLDPWD/kit/.agents/scripts/upstream-report.sh" new "pr-text: x" ok.md 2>&1); }
+upf true | grep -qx 'Reported: https://example.test/issues/9' || ufail="$ufail maintainer-not-filed"
+upf false | grep -q 'issues/new?title=' || ufail="$ufail reader-filed"
 rm -rf "$up"
-if [ -z "$ufail" ]; then ok "upstream-report: privacy gate, link fallback"; else bad "upstream-report:$ufail"; fi
+if [ -z "$ufail" ]; then ok "upstream-report: privacy gate, files only for the maintainer, link for others"; else bad "upstream-report:$ufail"; fi
 
 # 8k. Evals (ADR 0061): run.sh records one row per run with a stub in place of Claude; check-eval.sh wants an Eval line.
 ev="$(mktemp -d)"
@@ -435,6 +508,19 @@ sh evals/run.sh --summary evals/results/0.47.0.md | grep -q '^| 01-small-feature
 for f in evals/tasks/*.md; do grep '^- \[ \] ' "$f" | grep -qvE '^- \[ \] (Outcome|Format): ' && efail="$efail untagged:$(basename "$f")"; done
 if [ -z "$efail" ]; then ok "evals: one row per run, outcome and format lines, summary per task and variant"; else bad "evals:$efail"; fi
 rm -rf "$ev"
+
+# 8l. A PR that changes a kit workflow file needs a "Workflows:" line (check-workflows.sh).
+wf="$(mktemp -d)"; wffail=""
+( cd "$wf" && git init -q . && mkdir -p kit/.github/workflows && echo a > kit/.github/workflows/x.yml && echo a > other \
+  && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm base && git branch base \
+  && echo b > other && git -c user.name=ci -c user.email=ci@example.com commit -qam other ) >/dev/null 2>&1
+here="$PWD"
+( cd "$wf" && sh "$here/scripts/check-workflows.sh" base "" ) >/dev/null 2>&1 || wffail="$wffail untouched-fails"
+( cd "$wf" && echo b > kit/.github/workflows/x.yml && git -c user.name=ci -c user.email=ci@example.com commit -qam wf ) >/dev/null 2>&1
+( cd "$wf" && sh "$here/scripts/check-workflows.sh" base "Some text" ) >/dev/null 2>&1 && wffail="$wffail no-line-passes"
+( cd "$wf" && sh "$here/scripts/check-workflows.sh" base "- **Workflows:** monthly pin bump" ) >/dev/null 2>&1 || wffail="$wffail line-fails"
+if [ -z "$wffail" ]; then ok "check-workflows: a changed kit workflow needs a reason"; else bad "check-workflows:$wffail"; fi
+rm -rf "$wf"
 
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.

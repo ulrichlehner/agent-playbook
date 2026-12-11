@@ -1,0 +1,7 @@
+- [x] 1 `install.sh`: no reminder for skipped workflow files; the Codex step only with `codex` on the path
+- [x] 2 Lock state lines `news` and `steps`; `playbook-version.sh --news-said` and `--steps-done`; the installer keeps them
+- [x] 3 `session-start.sh`: no greeting, lookups side by side, REST only, stale status file by age, no update offer in the playbook repo
+- [x] 4 `threads.sh`: REST for the PR lookup and replies; says when it cannot resolve
+- [x] 5 Tests in `scripts/check.sh`: reminders and lock state, session start with a stub that refuses GraphQL, no `gh pr` in kit scripts
+- [x] 6 `UPDATING.md` step for 0.49.0; `sh install.sh --no-openspec`; footprint
+- [x] 7 Specs synced and the change archived in the same PR
