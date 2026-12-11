@@ -502,9 +502,11 @@ STUB
 chmod +x "$ev/claude"; efail=""
 EVAL_CLAUDE="$ev/claude" sh evals/run.sh --runs 1 --out "$ev/r.md" 02-where-are-we >/dev/null 2>&1 || efail="$efail run"
 EVAL_CLAUDE="$ev/claude" sh evals/run.sh --no-kit --runs 1 --out "$ev/r.md" 02-where-are-we >/dev/null 2>&1 || efail="$efail run-no-kit"
-grep -q '^| 02-where-are-we | yes | 1 | 3 | 4 | 100 | 1.0000 | 2 | 6 | yes |$' "$ev/r.md" || efail="$efail row:$(tail -n 2 "$ev/r.md" | head -n 1)"
-sh evals/run.sh --summary "$ev/r.md" | grep -q '^| 02-where-are-we | no | 1 | 3.0 of 4 | 100 | 1.00 | 6 |$' || efail="$efail summary"
-if [ -z "$efail" ]; then ok "evals: one row per run, summary per task and variant"; else bad "evals:$efail"; fi
+grep -q '^| 02-where-are-we | yes | 1 | 3 | 4 | 100 | 1.0000 | 2 | 6 | yes | 1 | 1 |$' "$ev/r.md" || efail="$efail row:$(tail -n 2 "$ev/r.md" | head -n 1)"
+sh evals/run.sh --summary "$ev/r.md" | grep -q '^| 02-where-are-we | no | 1 | 3.0 of 4 | 1.0 of 1 | 100 | 1.00 | 6 |$' || efail="$efail summary"
+sh evals/run.sh --summary evals/results/0.47.0.md | grep -q '^| 01-small-feature | yes | 3 | 4.7 of 5 | - |' || efail="$efail old-results"
+for f in evals/tasks/*.md; do grep '^- \[ \] ' "$f" | grep -qvE '^- \[ \] (Outcome|Format): ' && efail="$efail untagged:$(basename "$f")"; done
+if [ -z "$efail" ]; then ok "evals: one row per run, outcome and format lines, summary per task and variant"; else bad "evals:$efail"; fi
 rm -rf "$ev"
 
 # 8l. A PR that changes a kit workflow file needs a "Workflows:" line (check-workflows.sh).
