@@ -42,6 +42,9 @@ if [ -z "$leaks" ]; then ok "privacy scan"; else bad "privacy scan:"; printf '%s
 
 # 6. Docs limits (write-docs skill, ADR 0029): this repo follows them too.
 if sh kit/.agents/scripts/docs-check.sh README.md ADOPT.md CONTRIBUTING.md docs/*.md; then ok "docs limits"; else bad "docs limits"; fi
+# The kit asks for short sentences in replies and docs. Its own instructions keep the same limit.
+# shellcheck disable=SC2046 # file names without spaces
+if sh kit/.agents/scripts/docs-check.sh kit/AGENTS.md kit/.agents/guides.md kit/.agents/UPDATING.md $(find kit/.agents/skills -name '*.md' | sort); then ok "kit instructions: sentence length"; else bad "kit instructions: split the long sentences"; fi
 # The README is for users: decision records are internal, so it names none (user, 2026-12-08).
 if grep -nE '\bADRs?\b|docs/adr/[0-9]' README.md; then bad "README names ADRs; say it in plain words"; else ok "README names no ADRs"; fi
 

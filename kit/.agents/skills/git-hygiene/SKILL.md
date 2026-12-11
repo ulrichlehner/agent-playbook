@@ -31,4 +31,11 @@ History keeps every byte: a file deleted later stays in every clone and every CI
 
 ## What `./agent tidy` does
 
-Fetch with prune → leave a merged branch if the tree is clean → fast-forward `main` → delete local branches whose remote branch is gone, only if all their commits were pushed → list what it kept. It works because GitHub deletes the remote branch after a merge (`github-setup` turns this on).
+It does five things in order:
+
+1. Fetch with prune.
+2. Leave a merged branch if the tree is clean.
+3. Fast-forward `main`.
+4. Delete local branches whose remote branch is gone, only if all their commits were pushed.
+5. List what it kept.
+ It works because GitHub deletes the remote branch after a merge (`github-setup` turns this on).
