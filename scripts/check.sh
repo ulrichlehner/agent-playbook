@@ -113,6 +113,18 @@ if git cat-file -e "$rel^{commit}" 2>/dev/null; then
 elif [ -z "$wfail" ]; then ok "workflows: Dependabot leaves them alone (no tag $rel here: script check skipped)"
 else bad "workflows:$wfail"; fi
 
+# 8a2. Harness choice without --harness: only what the project has files for, else Claude Code alone. A tool on
+#      the PATH does not count.
+hc=$(mktemp -d); hfail=""; mkdir -p "$hc/bin" "$hc/a" "$hc/b/.codex"; printf '#!/bin/sh\n' > "$hc/bin/codex"; chmod +x "$hc/bin/codex"
+( cd "$hc/a" && git init -q . && PATH="$hc/bin:$PATH" sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+grep -qx 'harness claude' "$hc/a/.agents/playbook.lock" || hfail="$hfail default:$(grep '^harness' "$hc/a/.agents/playbook.lock")"
+[ ! -e "$hc/a/.codex" ] && [ ! -e "$hc/a/.opencode" ] || hfail="$hfail other-harness-files"
+grep -q 'In Codex' "$hc/a/.agents/STATUS.md" && hfail="$hfail codex-reminder"
+( cd "$hc/b" && git init -q . && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+grep -qx 'harness codex' "$hc/b/.agents/playbook.lock" || hfail="$hfail existing:$(grep '^harness' "$hc/b/.agents/playbook.lock")"
+rm -rf "$hc"
+if [ -z "$hfail" ]; then ok "harness choice: project files decide, default Claude Code"; else bad "harness choice:$hfail"; fi
+
 # 8a. macOS Finder files: a fresh install ignores .DS_Store; a project that covers or negates it keeps its .gitignore.
 ds=$(mktemp -d); dsok=1
 grep -qx '.DS_Store' "$tmp/.gitignore" || dsok=0
