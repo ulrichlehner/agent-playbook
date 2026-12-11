@@ -4,30 +4,30 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 
 | Part | When | Tokens | Budget |
 | --- | --- | --- | --- |
-| Playbook block in `AGENTS.md` | every session | 747 | 800 |
+| Playbook block in `AGENTS.md` | every session | 729 | 800 |
 | Skill list (names and descriptions) | every session | 1013 | 1100 |
 | Session-start instructions (all at once) | session start | 630 | 650 |
-| `communicate` skill | nearly every reply | 999 | 1050 |
-| **Total** | | **3389** | 3500 |
+| `communicate` skill | nearly every reply | 988 | 1050 |
+| **Total** | | **3360** | 3500 |
 
 ## Skills, loaded on use
 
 | Skill | Tokens |
 | --- | --- |
 | adr | 304 |
-| communicate | 999 |
-| git-hygiene | 655 |
+| communicate | 988 |
+| git-hygiene | 653 |
 | guides | 1085 |
-| pr | 1359 |
-| retro | 620 |
-| review-comments | 647 |
-| spec-flow | 995 |
+| pr | 1356 |
+| retro | 617 |
+| review-comments | 644 |
+| spec-flow | 992 |
 | status | 421 |
 | verify | 473 |
-| write-docs | 858 |
+| write-docs | 852 |
 | ci-speed | 1300 |
 | dev-tooling | 941 |
-| github-setup | 1130 |
+| github-setup | 1125 |
 | maintain | 1499 |
 | testing | 1275 |
 | ui-design | 1455 |
