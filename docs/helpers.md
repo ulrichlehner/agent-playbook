@@ -62,7 +62,7 @@ Why and details: [ADR 0018](adr/0018-github-repo-standard.md), [ADR 0036](adr/00
 
 ## Installer options
 
-- `--harness claude,codex,opencode`: harnesses to set up. Default: detect, or the last install's choice.
+- `--harness claude,codex,opencode`: harnesses to set up. Default: the last install's choice, else the ones the project has files for, else `claude`.
 - `--no-openspec`: skip `openspec init` on a first install and `openspec update` on later ones.
 - `AGENT_PLAYBOOK_REF=vX.Y.Z`: install a specific [release](https://github.com/ulrichlehner/agent-playbook/releases).
 - Update by hand: `./agent update`, or run the install command again.
