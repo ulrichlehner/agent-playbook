@@ -1,5 +1,5 @@
-# This repo only: commit subjects (ADR 0017), an eval for changed always-loaded text (ADR 0061)
-# and a reason when the context footprint grows (ADR 0057).
+# This repo only: commit subjects (ADR 0017), an eval for changed always-loaded text (ADR 0061),
+# a reason when the context footprint grows (ADR 0057) and when a kit workflow file changes (ADR 0025).
 # The PR title and description are checked by pr-text, installed from kit/.
 # Separate from ci, so an edit of the text does not rebuild anything.
 name: repo-text
@@ -31,3 +31,7 @@ jobs:
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: sh scripts/footprint.sh --growth "origin/${{ github.base_ref }}" "$PR_BODY"
+      - name: Reason for a changed kit workflow
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: sh scripts/check-workflows.sh "origin/${{ github.base_ref }}" "$PR_BODY"
