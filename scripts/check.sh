@@ -63,13 +63,34 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
   && [ -L "$tmp/.claude/skills/verify" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" \
   && grep -q 'scripts/after-push.sh' "$tmp/.codex/hooks.json" && grep -q 'scripts/session-start.sh' "$tmp/.codex/hooks.json" \
-  && [ "$(grep -c '^- In Codex, run /hooks' "$tmp/.agents/STATUS.md")" = 1 ] && ! grep -q '^- (nothing)' "$tmp/.agents/STATUS.md" \
-  && (cd "$tmp" && sh .agents/scripts/session-start.sh) | grep -q 'In Codex, run /hooks' \
-  && (cd "$tmp" && rm -f .git/agent-playbook-seen && sh .agents/scripts/session-start.sh) | grep -q '^First session here'; then
+  && grep -q '^- (nothing)' "$tmp/.agents/STATUS.md" && ! grep -q 'installer once by hand' "$tmp/.agents/STATUS.md" \
+  && ! (cd "$tmp" && sh .agents/scripts/session-start.sh) | grep -q 'First session'; then
   ok "installer smoke test"
 else
   bad "installer smoke test"; (cd "$tmp" && git status --short)
 fi
+
+# 8a0. Standing reminders and lock state (fresh clones must not hear things twice, and no false "Needs you" items):
+#      the Codex step is written only where Codex is in use; a bot update (--skip-workflows) writes no reminder;
+#      an update from a version with open steps records "steps <old>", session start asks for them until
+#      --steps-done; "news <version>" survives an update; playbook-check accepts the state lines.
+st=$(mktemp -d); sfail=""; mkdir -p "$st/bin" "$st/p"; printf '#!/bin/sh\n' > "$st/bin/codex"; chmod +x "$st/bin/codex"
+( cd "$st/p" && git init -q . && PATH="$st/bin:$PATH" sh "$OLDPWD/install.sh" --harness claude,codex --no-openspec >/dev/null )
+[ "$(grep -c '^- In Codex, run /hooks' "$st/p/.agents/STATUS.md")" = 1 ] || sfail="$sfail codex-step-missing"
+( cd "$st/p" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
+sed 's/^version .*/version 0.1.0/' "$st/p/.agents/playbook.lock" > "$st/lock" && mv "$st/lock" "$st/p/.agents/playbook.lock"
+echo '# old' >> "$st/p/.github/workflows/secret-scan.yml"
+( cd "$st/p" && sh .agents/scripts/playbook-version.sh --news-said 9.9.9 && sh "$OLDPWD/install.sh" --no-openspec --skip-workflows >/dev/null )
+grep -q 'installer once by hand' "$st/p/.agents/STATUS.md" && sfail="$sfail skipped-reminder"
+grep -qx 'steps 0.1.0' "$st/p/.agents/playbook.lock" || sfail="$sfail no-steps-line"
+grep -qx 'news 9.9.9' "$st/p/.agents/playbook.lock" || sfail="$sfail news-lost"
+(cd "$st/p" && git checkout -q .github/workflows/secret-scan.yml && sh .agents/scripts/playbook-check.sh >/dev/null 2>&1) || sfail="$sfail lock-check"
+rm -rf "$st/p/.git/agent-playbook-"*
+(cd "$st/p" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'UPDATING.md for versions after 0.1.0' || sfail="$sfail steps-not-asked"
+(cd "$st/p" && sh .agents/scripts/playbook-version.sh --steps-done && ! grep -q '^steps ' .agents/playbook.lock) || sfail="$sfail steps-done"
+(cd "$st/p" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'UPDATING.md for versions' && sfail="$sfail asked-after-done"
+rm -rf "$st"
+if [ -z "$sfail" ]; then ok "reminders and lock state: no false items, steps and news survive a fresh clone"; else bad "reminders and lock state:$sfail"; fi
 
 # 8a. macOS Finder files: a fresh install ignores .DS_Store; a project that covers or negates it keeps its .gitignore.
 ds=$(mktemp -d); dsok=1
@@ -99,7 +120,7 @@ fi
 # shellcheck disable=SC2016 # the hook expands $CLAUDE_PROJECT_DIR later
 printf '%s\n' '{"hooks":{"SessionStart":[{"matcher":"startup","hooks":[{"type":"command","command":"sh \"$CLAUDE_PROJECT_DIR/.agents/skills/git-hygiene/tidy.sh\" --quiet || true"}]}]}}' > "$tmp/.claude/settings.json"
 mkdir -p "$tmp/.agents/migrations" && echo old > "$tmp/.agents/migrations/0001-simple-docs.md"
-{ sed -n '1,2p' "$tmp/.agents/playbook.lock"; echo "migrated 0021"; echo "0000 .agents/migrations/0001-simple-docs.md"; sed '1,2d' "$tmp/.agents/playbook.lock"; } > "$tmp/lock" && mv "$tmp/lock" "$tmp/.agents/playbook.lock"
+{ sed -n '1,2p' "$tmp/.agents/playbook.lock"; echo "migrated 0021"; echo "0000000000000000000000000000000000000000000000000000000000000000 .agents/migrations/0001-simple-docs.md"; sed '1,2d' "$tmp/.agents/playbook.lock"; } > "$tmp/lock" && mv "$tmp/lock" "$tmp/.agents/playbook.lock"
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
 hook="$(jq -r '.hooks.SessionStart[0].hooks[0].command' "$tmp/.claude/settings.json" 2>/dev/null || true)"
 if printf '%s' "$hook" | grep -q 'session-start.sh' && ! grep -q '^migrated ' "$tmp/.agents/playbook.lock" \
@@ -274,6 +295,20 @@ w repos/me/app/actions/permissions/workflow '{"default_workflow_permissions":"wr
 gss | grep -q '^- Actions: ' || gfail="$gfail new-drift-not-asked"
 if [ -z "$gfail" ]; then ok "github-setup: asks only with the guide and on drift, until applied or dismissed"; else bad "github-setup:$gfail"; fi
 
+# 8e3. Session start without GraphQL (the stub refuses `gh pr ...`, as some cloud sessions do): it still names the
+#      unfinished update PR, PRs a bot opened and Dependabot PRs, from REST alone.
+w 'repos/{owner}/{repo}/pulls?state=open&per_page=100' '[{"number":7,"title":"chore(deps): update agent-playbook to v9","html_url":"https://x/7","user":{"login":"github-actions[bot]"},"head":{"ref":"agent-playbook/update","sha":"s7","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}}},{"number":8,"title":"chore: release v2","html_url":"https://x/8","user":{"login":"github-actions[bot]"},"head":{"ref":"release","sha":"s8","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}}},{"number":9,"title":"ci: bump x","html_url":"https://x/9","user":{"login":"dependabot[bot]"},"head":{"ref":"dependabot/x","sha":"s9","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}}}]'
+w 'repos/{owner}/{repo}/pulls/7' '{"commits":1,"body":"Result: x\nWorkflows: the Actions token cannot change workflow files."}'
+rs="$(gss)"
+if printf '%s\n' "$rs" | grep -q 'Finish the playbook update PR.*' && printf '%s\n' "$rs" | grep -q '^- chore: release v2: https://x/8' \
+  && printf '%s\n' "$rs" | grep -q '^- ci: bump x: https://x/9' \
+  && ! grep -rnE 'gh (pr|issue|repo|run) ' kit/.agents kit/agent | grep -vE '^[^:]*:[0-9]+: *#' | grep -q .; then
+  ok "session start and kit scripts: REST only, bot PRs named without GraphQL"
+else
+  bad "REST only: $(grep -rnE 'gh (pr|issue|repo|run) ' kit/.agents kit/agent | grep -vE '^[^:]*:[0-9]+: *#' | head -n 3) / $rs"
+fi
+rm -f "$gd/repos_{owner}_{repo}_pulls_state_open_per_page_100.json" "$gd/repos_{owner}_{repo}_pulls_7.json"
+
 # 8e. due.sh (maintain skill) reads `## Stack` lines and reports end of life, offline from a local copy of the API.
 eol="$tmp/eol/products"; mkdir -p "$eol/nodejs/releases" "$eol/python/releases"
 printf '{"result":{"name":"18","isEol":true,"eolFrom":"2025-04-30"}}' > "$eol/nodejs/releases/18"
@@ -335,7 +370,8 @@ g | grep -q '^- testing (offered)' || gfail="$gfail not-marked-offered"
 g --undecided | grep -q '^- testing' || gfail="$gfail offered-not-undecided"
 reopen
 # The cap: with room for one item, "Needs you" prints and the guide offer is held for STATUS.md.
-out="$(cd "$tmp" && SESSION_START_MAX=1 sh .agents/scripts/session-start.sh 2>&1)"
+cp "$tmp/.agents/STATUS.md" "$tmp/status.bak" && sed 's/^- (nothing)/- Merge PR 1/' "$tmp/status.bak" > "$tmp/.agents/STATUS.md"
+out="$(cd "$tmp" && SESSION_START_MAX=1 sh .agents/scripts/session-start.sh 2>&1)"; mv "$tmp/status.bak" "$tmp/.agents/STATUS.md"
 printf '%s\n' "$out" | grep -q 'More than 3 items' || gfail="$gfail cap-not-held"
 [ "$(printf '%s\n' "$out" | grep -n 'Optional guides not chosen yet' | cut -d: -f1)" -gt "$(printf '%s\n' "$out" | grep -n 'More than 3 items' | cut -d: -f1)" ] || gfail="$gfail cap-order"
 reopen

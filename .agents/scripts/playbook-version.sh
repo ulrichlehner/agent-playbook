@@ -5,11 +5,26 @@
 #   sh .agents/scripts/playbook-version.sh --outdated  print only when an update is due, every session
 #                                                      until it is done; asks GitHub at most once a day (session start)
 #   sh .agents/scripts/playbook-version.sh --news      what the newer releases bring: up to 5 "- " lines
+#   sh .agents/scripts/playbook-version.sh --news-said VERSION   record in the lock that the user heard of VERSION
+#   sh .agents/scripts/playbook-version.sh --steps-done          the steps of .agents/UPDATING.md are done: drop the lock's "steps" line
 # Needs only curl; jq adds the notes of every release in between. Offline: the latest release shows as unknown.
 set -eu
 repo="ulrichlehner/agent-playbook"
 mode="${1:-}"
-installed="$(awk '$1=="version" {print $2}' .agents/playbook.lock 2>/dev/null || true)"
+lock=.agents/playbook.lock
+installed="$(awk '$1=="version" {print $2}' "$lock" 2>/dev/null || true)"
+
+# State lines of the lock ("news 0.50.0", "steps 0.48.0") stand before its file lines (64-character hash, path).
+# lockset KEY [VALUE]: replace the line, or drop it without a value. They are committed, so a fresh clone knows them.
+lockset() {
+  [ -f "$lock" ] || return 0
+  { awk -v k="$1" 'length($1) != 64 && $1 != k' "$lock"; [ $# -lt 2 ] || printf '%s %s\n' "$1" "$2"
+    awk 'length($1) == 64' "$lock"; } > "$lock.tmp" && mv "$lock.tmp" "$lock"
+}
+case "$mode" in
+  --news-said) [ -n "${2:-}" ] || { echo "usage: $0 --news-said VERSION" >&2; exit 2; }; lockset news "$2"; exit 0 ;;
+  --steps-done) lockset steps; exit 0 ;;
+esac
 
 # Cache: line 1 the day of the last check, line 2 the latest version, then its news lines.
 cache="$(git rev-parse --git-dir 2>/dev/null || echo .git)/agent-playbook-latest"
