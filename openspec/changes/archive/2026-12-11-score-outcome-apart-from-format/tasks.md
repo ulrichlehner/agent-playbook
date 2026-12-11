@@ -1,0 +1,3 @@
+- [x] 1 Mark every rubric line in `evals/tasks/`
+- [x] 2 `evals/run.sh`: outcome columns per run and in the summary; old files still read
+- [x] 3 `evals/README.md`; tests in `scripts/check.sh`; spec synced and the change archived in the same PR

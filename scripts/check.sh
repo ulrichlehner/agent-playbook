@@ -44,6 +44,9 @@ if [ -z "$leaks" ]; then ok "privacy scan"; else bad "privacy scan:"; printf '%s
 if sh kit/.agents/scripts/docs-check.sh README.md ADOPT.md CONTRIBUTING.md docs/*.md; then ok "docs limits"; else bad "docs limits"; fi
 # The README is for users: decision records are internal, so it names none (user, 2026-12-08).
 if grep -nE '\bADRs?\b|docs/adr/[0-9]' README.md; then bad "README names ADRs; say it in plain words"; else ok "README names no ADRs"; fi
+# Instructions that projects load name no bare decision record of this repo: a project has its own docs/adr/ numbers.
+# A link to the record ("playbook ADR 0044" with its URL) is fine.
+if grep -rnE 'ADR [0-9]{4}' kit --include='*.md' | grep -v 'playbook ADR [0-9]\{4\}\](https://'; then bad "kit instructions name a bare ADR number; drop it or link it"; else ok "kit instructions name no bare ADR numbers"; fi
 
 
 # 7b. Work-in-progress notice (user rule): README and ADOPT.md show it while the version is 0.x, never after.
@@ -474,8 +477,20 @@ ur check ok.md >/dev/null || ufail="$ufail clean-blocked"
 for f in repo name path; do ur check "$f.md" >/dev/null && ufail="$ufail $f-passes"; done
 ur new "pr-text: x & y" ok.md | grep -q 'issues/new?title=pr-text%3A%20x%20%26%20y&body=' || ufail="$ufail no-link"
 ur new "sample-shop broke" ok.md >/dev/null && ufail="$ufail title-passes"
+#     It files only where the user can write to the playbook repo; a reader gets the link.
+mkdir -p "$up/bin"; cat > "$up/bin/gh" <<'STUB'
+#!/bin/sh
+case "$*" in
+  *"/issues "*) echo "https://example.test/issues/9" ;;
+  *permissions.push*) echo "$UP_PUSH" ;;
+esac
+STUB
+chmod +x "$up/bin/gh"
+upf() { (cd "$up" && PATH="$up/bin:$PATH" UP_PUSH="$1" sh "$OLDPWD/kit/.agents/scripts/upstream-report.sh" new "pr-text: x" ok.md 2>&1); }
+upf true | grep -qx 'Reported: https://example.test/issues/9' || ufail="$ufail maintainer-not-filed"
+upf false | grep -q 'issues/new?title=' || ufail="$ufail reader-filed"
 rm -rf "$up"
-if [ -z "$ufail" ]; then ok "upstream-report: privacy gate, link fallback"; else bad "upstream-report:$ufail"; fi
+if [ -z "$ufail" ]; then ok "upstream-report: privacy gate, files only for the maintainer, link for others"; else bad "upstream-report:$ufail"; fi
 
 # 8k. Evals (ADR 0061): run.sh records one row per run with a stub in place of Claude; check-eval.sh wants an Eval line.
 ev="$(mktemp -d)"
@@ -487,9 +502,11 @@ STUB
 chmod +x "$ev/claude"; efail=""
 EVAL_CLAUDE="$ev/claude" sh evals/run.sh --runs 1 --out "$ev/r.md" 02-where-are-we >/dev/null 2>&1 || efail="$efail run"
 EVAL_CLAUDE="$ev/claude" sh evals/run.sh --no-kit --runs 1 --out "$ev/r.md" 02-where-are-we >/dev/null 2>&1 || efail="$efail run-no-kit"
-grep -q '^| 02-where-are-we | yes | 1 | 3 | 4 | 100 | 1.0000 | 2 | 6 | yes |$' "$ev/r.md" || efail="$efail row:$(tail -n 2 "$ev/r.md" | head -n 1)"
-sh evals/run.sh --summary "$ev/r.md" | grep -q '^| 02-where-are-we | no | 1 | 3.0 of 4 | 100 | 1.00 | 6 |$' || efail="$efail summary"
-if [ -z "$efail" ]; then ok "evals: one row per run, summary per task and variant"; else bad "evals:$efail"; fi
+grep -q '^| 02-where-are-we | yes | 1 | 3 | 4 | 100 | 1.0000 | 2 | 6 | yes | 1 | 1 |$' "$ev/r.md" || efail="$efail row:$(tail -n 2 "$ev/r.md" | head -n 1)"
+sh evals/run.sh --summary "$ev/r.md" | grep -q '^| 02-where-are-we | no | 1 | 3.0 of 4 | 1.0 of 1 | 100 | 1.00 | 6 |$' || efail="$efail summary"
+sh evals/run.sh --summary evals/results/0.47.0.md | grep -q '^| 01-small-feature | yes | 3 | 4.7 of 5 | - |' || efail="$efail old-results"
+for f in evals/tasks/*.md; do grep '^- \[ \] ' "$f" | grep -qvE '^- \[ \] (Outcome|Format): ' && efail="$efail untagged:$(basename "$f")"; done
+if [ -z "$efail" ]; then ok "evals: one row per run, outcome and format lines, summary per task and variant"; else bad "evals:$efail"; fi
 rm -rf "$ev"
 
 # 8l. A PR that changes a kit workflow file needs a "Workflows:" line (check-workflows.sh).

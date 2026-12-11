@@ -31,7 +31,6 @@ Updates come to you as a pull request, and you never run an update yourself. Whe
 | **Minimal messages** | Tells you only what you must do or decide: max 3 items, each with a recommendation. |
 | **Done means proven** | Reports the checks it ran. |
 | **One set of conventions** | Conventional Commits, SemVer, short PRs, every review comment answered. |
-| **One voice** | Only the main agent talks to you. |
 
 ## See it in action
 
