@@ -4,9 +4,8 @@ This repo follows its own playbook. Change the playbook in `kit/`, never in the 
 
 ## Before you add something
 
-The playbook grew faster than its proof. These rules hold until they are changed by a decision record.
+Growth needs proof. These rules hold until a decision record changes them.
 
-- **Freeze.** Until the eval baseline is committed in `evals/results/`, only bug fixes, removals and the work of `openspec/changes/focus-the-playbook` are accepted.
 - **Core rule, skill or check.** Plan one only when the slip it answers was seen three times or in two projects, or when an eval task fails without it. A single slip stays an open issue; add each new sighting to it as a comment.
 - **Guide.** A guide is an opinionated setup that a project chooses. Plan one only for a setup that is in use in two projects. It may bring workflows, scripts and settings.
 - **One pull request per change.** When the user agreed to the plan in chat, the OpenSpec files and the build go into one PR. A large change still gets a plan PR first.
