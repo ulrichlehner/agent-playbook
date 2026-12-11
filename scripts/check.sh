@@ -477,8 +477,20 @@ ur check ok.md >/dev/null || ufail="$ufail clean-blocked"
 for f in repo name path; do ur check "$f.md" >/dev/null && ufail="$ufail $f-passes"; done
 ur new "pr-text: x & y" ok.md | grep -q 'issues/new?title=pr-text%3A%20x%20%26%20y&body=' || ufail="$ufail no-link"
 ur new "sample-shop broke" ok.md >/dev/null && ufail="$ufail title-passes"
+#     It files only where the user can write to the playbook repo; a reader gets the link.
+mkdir -p "$up/bin"; cat > "$up/bin/gh" <<'STUB'
+#!/bin/sh
+case "$*" in
+  *"/issues "*) echo "https://example.test/issues/9" ;;
+  *permissions.push*) echo "$UP_PUSH" ;;
+esac
+STUB
+chmod +x "$up/bin/gh"
+upf() { (cd "$up" && PATH="$up/bin:$PATH" UP_PUSH="$1" sh "$OLDPWD/kit/.agents/scripts/upstream-report.sh" new "pr-text: x" ok.md 2>&1); }
+upf true | grep -qx 'Reported: https://example.test/issues/9' || ufail="$ufail maintainer-not-filed"
+upf false | grep -q 'issues/new?title=' || ufail="$ufail reader-filed"
 rm -rf "$up"
-if [ -z "$ufail" ]; then ok "upstream-report: privacy gate, link fallback"; else bad "upstream-report:$ufail"; fi
+if [ -z "$ufail" ]; then ok "upstream-report: privacy gate, files only for the maintainer, link for others"; else bad "upstream-report:$ufail"; fi
 
 # 8k. Evals (ADR 0061): run.sh records one row per run with a stub in place of Claude; check-eval.sh wants an Eval line.
 ev="$(mktemp -d)"

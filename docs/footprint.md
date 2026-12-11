@@ -19,7 +19,7 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | git-hygiene | 653 |
 | guides | 1085 |
 | pr | 1356 |
-| retro | 617 |
+| retro | 647 |
 | review-comments | 644 |
 | spec-flow | 992 |
 | status | 421 |
