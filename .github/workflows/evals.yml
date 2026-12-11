@@ -1,7 +1,10 @@
 # This repo only: run eval tasks with and without the kit (ADR 0061) and post the numbers on the pull request.
 # Start it by hand, or put the label "evals:trial" (2 tasks, 1 run) or "evals:baseline" (6 tasks, 3 runs) on a PR
 # of this repository. Needs the secret CLAUDE_CODE_OAUTH_TOKEN (run `claude setup-token`) or ANTHROPIC_API_KEY.
+# Spending cap: the runs of one month stay under EVALS_MONTHLY_CAP_USD (a repository variable, default 20).
+# Earlier runs count by their kind: a baseline as 8 USD, any other run as 2 USD.
 name: evals
+run-name: evals ${{ github.event.label.name || 'manual' }}
 on:
   workflow_dispatch:
     inputs:
@@ -29,6 +32,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+      actions: read
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -36,6 +40,16 @@ jobs:
       TASKS: ${{ inputs.tasks }}
       RUNS: ${{ inputs.runs }}
     steps:
+      - name: Stay under the monthly cap
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CAP: ${{ vars.EVALS_MONTHLY_CAP_USD || '20' }}
+        run: |
+          case "$LABEL" in evals:baseline) this=8 ;; *) this=2 ;; esac
+          spent="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/evals.yml/runs?created=%3E%3D$(date -u +%Y-%m-01)&per_page=100" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .status != \"completed\") | if (.display_title | test(\"baseline\")) then 8 else 2 end] | add // 0")"
+          echo "This month so far: about $spent USD. This run: about $this USD. Cap: $CAP USD."
+          if [ "$((spent + this))" -gt "$CAP" ]; then echo "::error::The monthly eval cap of $CAP USD is reached. Raise the variable EVALS_MONTHLY_CAP_USD or wait for next month."; exit 1; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

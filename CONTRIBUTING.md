@@ -14,8 +14,8 @@ Growth needs proof. These rules hold until a decision record changes them.
 ## Steps
 
 1. Open an issue. State the problem in two or three sentences.
-2. Behaviour change: add an OpenSpec change (`/openspec-propose`).
-3. Changed decision: add an ADR in `docs/adr/` that supersedes the old one.
+2. Behaviour change: add an OpenSpec change (`/openspec-propose`). A text fix or a small change needs none.
+3. Changed decision: add an ADR in `docs/adr/` that supersedes the old one. A decision that is easy to reverse needs no ADR.
 4. A kit change that needs a step in projects: add the step to `kit/.agents/UPDATING.md` under the next version. Most changes need none.
 5. Run `sh install.sh --no-openspec` to update the installed copies.
 6. Changed text that every session loads (kit `AGENTS.md`, `communicate`, session start, a skill description): run the evals and add an `Eval:` line to the PR body (`evals/README.md`). CI checks this.

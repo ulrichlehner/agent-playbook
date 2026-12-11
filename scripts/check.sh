@@ -42,6 +42,9 @@ if [ -z "$leaks" ]; then ok "privacy scan"; else bad "privacy scan:"; printf '%s
 
 # 6. Docs limits (write-docs skill, ADR 0029): this repo follows them too.
 if sh kit/.agents/scripts/docs-check.sh README.md ADOPT.md CONTRIBUTING.md docs/*.md; then ok "docs limits"; else bad "docs limits"; fi
+# The kit asks for short sentences in replies and docs. Its own instructions keep the same limit.
+# shellcheck disable=SC2046 # file names without spaces
+if sh kit/.agents/scripts/docs-check.sh kit/AGENTS.md kit/.agents/guides.md kit/.agents/UPDATING.md $(find kit/.agents/skills -name '*.md' | sort); then ok "kit instructions: sentence length"; else bad "kit instructions: split the long sentences"; fi
 # The README is for users: decision records are internal, so it names none (user, 2026-12-08).
 if grep -nE '\bADRs?\b|docs/adr/[0-9]' README.md; then bad "README names ADRs; say it in plain words"; else ok "README names no ADRs"; fi
 # Instructions that projects load name no bare decision record of this repo: a project has its own docs/adr/ numbers.
@@ -109,6 +112,27 @@ if git cat-file -e "$rel^{commit}" 2>/dev/null; then
   if [ -z "$wfail" ]; then ok "workflows: Dependabot leaves them alone, scripts of $rel workflows still exist"; else bad "workflows:$wfail"; fi
 elif [ -z "$wfail" ]; then ok "workflows: Dependabot leaves them alone (no tag $rel here: script check skipped)"
 else bad "workflows:$wfail"; fi
+
+# 8a3. A large project part of AGENTS.md gets a warning with its largest sections, never a failure.
+bg=$(mktemp -d); ( cd "$bg" && git init -q . && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+{ printf '# Project\n\n## Small\n\nA line.\n\n## Big part\n\n'; awk 'BEGIN { for (i = 0; i < 700; i++) print "words that fill the file" }'; cat "$bg/AGENTS.md"; } > "$bg/A" && mv "$bg/A" "$bg/AGENTS.md"
+if bout="$(cd "$bg" && sh .agents/scripts/playbook-check.sh 2>&1)" && printf '%s' "$bout" | grep -q 'Largest sections: Big part (' \
+  && [ -z "$(cd "$tmp" && sh .agents/scripts/playbook-check.sh 2>&1)" ]; then
+  ok "playbook-check: warns on a large project part of AGENTS.md"
+else bad "playbook-check size warning: $bout"; fi
+rm -rf "$bg"
+
+# 8a2. Harness choice without --harness: only what the project has files for, else Claude Code alone. A tool on
+#      the PATH does not count.
+hc=$(mktemp -d); hfail=""; mkdir -p "$hc/bin" "$hc/a" "$hc/b/.codex"; printf '#!/bin/sh\n' > "$hc/bin/codex"; chmod +x "$hc/bin/codex"
+( cd "$hc/a" && git init -q . && PATH="$hc/bin:$PATH" sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+grep -qx 'harness claude' "$hc/a/.agents/playbook.lock" || hfail="$hfail default:$(grep '^harness' "$hc/a/.agents/playbook.lock")"
+[ ! -e "$hc/a/.codex" ] && [ ! -e "$hc/a/.opencode" ] || hfail="$hfail other-harness-files"
+grep -q 'In Codex' "$hc/a/.agents/STATUS.md" && hfail="$hfail codex-reminder"
+( cd "$hc/b" && git init -q . && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+grep -qx 'harness codex' "$hc/b/.agents/playbook.lock" || hfail="$hfail existing:$(grep '^harness' "$hc/b/.agents/playbook.lock")"
+rm -rf "$hc"
+if [ -z "$hfail" ]; then ok "harness choice: project files decide, default Claude Code"; else bad "harness choice:$hfail"; fi
 
 # 8a. macOS Finder files: a fresh install ignores .DS_Store; a project that covers or negates it keeps its .gitignore.
 ds=$(mktemp -d); dsok=1
@@ -508,6 +532,20 @@ sh evals/run.sh --summary evals/results/0.47.0.md | grep -q '^| 01-small-feature
 for f in evals/tasks/*.md; do grep '^- \[ \] ' "$f" | grep -qvE '^- \[ \] (Outcome|Format): ' && efail="$efail untagged:$(basename "$f")"; done
 if [ -z "$efail" ]; then ok "evals: one row per run, outcome and format lines, summary per task and variant"; else bad "evals:$efail"; fi
 rm -rf "$ev"
+
+# 8k2. check-eval.sh: changed always-loaded text needs "Eval: none - reason", or a result with proof of the run.
+ce="$(mktemp -d)"; cefail=""; here="$PWD"; cg() { git -c user.name=ci -c user.email=ci@example.com "$@"; }
+( cd "$ce" && git init -q . && mkdir -p kit evals/results && echo a > kit/AGENTS.md && cg add -A && cg commit -qm base && git branch base \
+  && echo b > kit/AGENTS.md && cg commit -qam rule ) >/dev/null 2>&1
+cev() { ( cd "$ce" && sh "$here/scripts/check-eval.sh" base "$1" ) >/dev/null 2>&1; }
+cev "text" && cefail="$cefail no-line-passes"
+cev "- **Eval:** none - a typo" || cefail="$cefail none-fails"
+cev "Eval: task 01 scores 5 of 5" && cefail="$cefail claim-without-proof-passes"
+cev "Eval: 5 of 5, https://github.com/o/r/actions/runs/12" || cefail="$cefail run-link-fails"
+( cd "$ce" && echo r > evals/results/x.md && cg add -A && cg commit -qm results ) >/dev/null 2>&1
+cev "Eval: task 01 scores 5 of 5" || cefail="$cefail results-file-fails"
+if [ -z "$cefail" ]; then ok "check-eval: a result needs proof of the run"; else bad "check-eval:$cefail"; fi
+rm -rf "$ce"
 
 # 8l. A PR that changes a kit workflow file needs a "Workflows:" line (check-workflows.sh).
 wf="$(mktemp -d)"; wffail=""

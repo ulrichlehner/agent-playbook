@@ -9,6 +9,10 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | Session-start instructions (all at once) | session start | 630 | 650 |
 | `communicate` skill | nearly every reply | 988 | 1050 |
 | **Total** | | **3378** | 3500 |
+| Skill list of all guides, once adopted | every session | 273 | |
+| **Total with every guide adopted** | | **3651** | |
+
+The project's own part of `AGENTS.md` and its own skills come on top. `playbook-check.sh` warns when that part of `AGENTS.md` passes 1500 tokens.
 
 ## Skills, loaded on use
 
@@ -16,21 +20,21 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | --- | --- |
 | adr | 304 |
 | communicate | 988 |
-| git-hygiene | 653 |
+| git-hygiene | 661 |
 | guides | 1085 |
-| pr | 1356 |
+| pr | 1320 |
 | retro | 647 |
 | review-comments | 644 |
 | spec-flow | 1290 |
 | status | 421 |
-| verify | 473 |
+| verify | 490 |
 | write-docs | 852 |
-| ci-speed | 1300 |
+| ci-speed | 1299 |
 | dev-tooling | 941 |
 | github-setup | 1125 |
 | maintain | 1499 |
 | testing | 1275 |
-| ui-design | 1455 |
+| ui-design | 1458 |
 
 Budget per skill: 1500 tokens. Guide skills (`guide.md`) are listed only once the project adopts the guide.
 
