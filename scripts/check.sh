@@ -392,7 +392,8 @@ fi
 rc=kit/.agents/skills/communicate/reply-check.sh
 if ! sh "$rc" evals/replies/before-propose.md >/dev/null && sh "$rc" < evals/replies/after-propose.md \
   && printf 'Set up is done. See the README for the next steps.\n\n---\n\n- **Next:** You: read it.\n' | sh "$rc" | grep -q 'sends the user to docs' \
-  && printf 'Done. See the PR for the diff.\n\n---\n\n- **Next:** Nothing for you.\n' | sh "$rc" >/dev/null; then
+  && printf 'Done. See the PR for the diff.\n\n---\n\n- **Next:** Nothing for you.\n' | sh "$rc" >/dev/null \
+  && printf 'Done.\n\n---\n\n**Next:** Nothing for you.\n' | sh "$rc" | grep -q 'without the list dash'; then
   ok "communicate: reply-check.sh"
 else
   bad "communicate: reply-check.sh"

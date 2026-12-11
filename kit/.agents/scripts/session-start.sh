@@ -175,16 +175,15 @@ if [ -n "$ver" ] && [ -z "${update:-}" ] && [ "$(awk '$1=="news" {print $2}' "$l
     echo "Playbook update available: $ver. What it brings:"
     [ -z "$news" ] || printf '%s\n' "$news"
     echo "Say it once: \"Update now (recommended)\" (./agent update on a branch, then a PR) or \"Later\"."
-    echo "Recorded as said: commit .agents/playbook.lock with your next change."
   )"
-  sh .agents/scripts/playbook-version.sh --news-said "$latest" 2>/dev/null || true
+  sh .agents/scripts/playbook-version.sh --news-said "$latest" 2>/dev/null || true; lockchanged=1
 fi
 
 # Optional guides (ADR 0047): kept when already met, then chosen but not set up yet, then not chosen yet.
 kept="$(sh .agents/scripts/guides.sh --keep-met 2>/dev/null | sed 's/^- //' | paste -sd, - | sed 's/,/, /g' || true)"
 if [ -n "$kept" ]; then
   echo "Guides kept because the project already meets them: $kept. Tell the user in one line; do not ask."
-  echo "Commit .agents/playbook.lock with your next change."
+  lockchanged=1
 fi
 wanted="$(sh .agents/scripts/guides.sh --wanted 2>/dev/null || true)"
 if [ -n "$wanted" ]; then
@@ -195,11 +194,14 @@ fi
 open="$(sh .agents/scripts/guides.sh --offer 2>/dev/null || true)"
 if [ -n "$open" ]; then
   item "$(
-    echo "Optional guides not chosen yet. Offer them once, in one multi-select question (guides skill):"
+    echo "Optional guides not chosen yet. Offer them once, in one multi-select question (guides skill)."
+    echo "With a task open, the offer is one \"Needs you\" item; write nothing after the closing block:"
     printf '%s\n' "$open"
-    echo "Recorded as offered: commit .agents/playbook.lock with your next change."
   )"
+  lockchanged=1
 fi
+# What was said or offered is recorded in the lock, so a fresh clone does not repeat it.
+[ -n "${lockchanged:-}" ] && echo "Commit .agents/playbook.lock with your next change. Do not mention the file to the user."
 
 if [ -n "$held" ]; then
   echo "More than 3 items: keep these out of your first answer. Add them to \"Needs you\" in STATUS.md, say more is there:"

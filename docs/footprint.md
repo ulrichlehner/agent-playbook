@@ -6,11 +6,11 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | --- | --- | --- | --- |
 | Playbook block in `AGENTS.md` | every session | 747 | 800 |
 | Skill list (names and descriptions) | every session | 1013 | 1100 |
-| Session-start instructions (all at once) | session start | 630 | 650 |
-| `communicate` skill | nearly every reply | 988 | 1050 |
-| **Total** | | **3378** | 3500 |
+| Session-start instructions (all at once) | session start | 627 | 650 |
+| `communicate` skill | nearly every reply | 1011 | 1050 |
+| **Total** | | **3398** | 3500 |
 | Skill list of all guides, once adopted | every session | 273 | |
-| **Total with every guide adopted** | | **3651** | |
+| **Total with every guide adopted** | | **3671** | |
 
 The project's own part of `AGENTS.md` and its own skills come on top. `playbook-check.sh` warns when that part of `AGENTS.md` passes 1500 tokens.
 
@@ -19,7 +19,7 @@ The project's own part of `AGENTS.md` and its own skills come on top. `playbook-
 | Skill | Tokens |
 | --- | --- |
 | adr | 304 |
-| communicate | 988 |
+| communicate | 1011 |
 | git-hygiene | 661 |
 | guides | 1085 |
 | pr | 1320 |

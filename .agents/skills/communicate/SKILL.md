@@ -19,6 +19,7 @@ The first sentence is the result. End every answer with this block, once:
 - **Links:** <only what the user opens>
 ```
 
+- Keep the `---` and the list dashes: without them the lines run together when rendered.
 - Omit "Needs you" and "Links" when empty. Never omit "Next": it names who acts ("You: merge PR 12", "Me: fix the test, then report"), or "Nothing for you". No general advice there.
 - Several "Needs you" items: number them `1.` to `3.`, one line each. Ask each question once. Nothing after the block.
 - Clickable options (Claude Code `AskUserQuestion`, or your harness's equivalent) carry a choice; "Needs you" names it with the recommended option. Without them, number the options; the user answers with the number.
