@@ -73,7 +73,8 @@ fi
 # 8a0. Standing reminders and lock state (fresh clones must not hear things twice, and no false "Needs you" items):
 #      the Codex step is written only where Codex is in use; a bot update (--skip-workflows) writes no reminder;
 #      an update from a version with open steps records "steps <old>", session start asks for them until
-#      --steps-done; "news <version>" survives an update; playbook-check accepts the state lines.
+#      --steps-done; "news <version>" survives an update; "workflows behind" is set by a bot update and dropped
+#      by a normal one; playbook-check accepts the state lines.
 st=$(mktemp -d); sfail=""; mkdir -p "$st/bin" "$st/p"; printf '#!/bin/sh\n' > "$st/bin/codex"; chmod +x "$st/bin/codex"
 ( cd "$st/p" && git init -q . && PATH="$st/bin:$PATH" sh "$OLDPWD/install.sh" --harness claude,codex --no-openspec >/dev/null )
 [ "$(grep -c '^- In Codex, run /hooks' "$st/p/.agents/STATUS.md")" = 1 ] || sfail="$sfail codex-step-missing"
@@ -84,13 +85,30 @@ echo '# old' >> "$st/p/.github/workflows/secret-scan.yml"
 grep -q 'installer once by hand' "$st/p/.agents/STATUS.md" && sfail="$sfail skipped-reminder"
 grep -qx 'steps 0.1.0' "$st/p/.agents/playbook.lock" || sfail="$sfail no-steps-line"
 grep -qx 'news 9.9.9' "$st/p/.agents/playbook.lock" || sfail="$sfail news-lost"
+grep -qx 'workflows behind' "$st/p/.agents/playbook.lock" || sfail="$sfail no-workflows-line"
 (cd "$st/p" && git checkout -q .github/workflows/secret-scan.yml && sh .agents/scripts/playbook-check.sh >/dev/null 2>&1) || sfail="$sfail lock-check"
 rm -rf "$st/p/.git/agent-playbook-"*
 (cd "$st/p" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'UPDATING.md for versions after 0.1.0' || sfail="$sfail steps-not-asked"
 (cd "$st/p" && sh .agents/scripts/playbook-version.sh --steps-done && ! grep -q '^steps ' .agents/playbook.lock) || sfail="$sfail steps-done"
 (cd "$st/p" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'UPDATING.md for versions' && sfail="$sfail asked-after-done"
+( cd "$st/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null && ! grep -q '^workflows ' .agents/playbook.lock ) || sfail="$sfail workflows-line-stays"
 rm -rf "$st"
 if [ -z "$sfail" ]; then ok "reminders and lock state: no false items, steps and news survive a fresh clone"; else bad "reminders and lock state:$sfail"; fi
+# 8a1. Update PRs must be mergeable as opened. Dependabot in a project must not edit a managed workflow: the kit's
+#      exclude list names every kit workflow. And a project that merged an update before its workflow files were
+#      refreshed still runs the last release's workflows: every script they call must still exist in the kit.
+wfail=""
+for f in kit/.github/workflows/*.yml; do
+  grep -q "^      - .github/workflows/$(basename "$f")\$" kit/.github/dependabot.yml || wfail="$wfail not-excluded:$(basename "$f")"
+done
+rel="v$(cat version.txt)"
+if git cat-file -e "$rel^{commit}" 2>/dev/null; then
+  for sc in $(git grep -hoE '\.agents/[A-Za-z0-9/_.-]+\.sh' "$rel" -- kit/.github/workflows | sort -u); do
+    [ -f "kit/$sc" ] || wfail="$wfail removed-but-called-by-$rel:$sc"
+  done
+  if [ -z "$wfail" ]; then ok "workflows: Dependabot leaves them alone, scripts of $rel workflows still exist"; else bad "workflows:$wfail"; fi
+elif [ -z "$wfail" ]; then ok "workflows: Dependabot leaves them alone (no tag $rel here: script check skipped)"
+else bad "workflows:$wfail"; fi
 
 # 8a. macOS Finder files: a fresh install ignores .DS_Store; a project that covers or negates it keeps its .gitignore.
 ds=$(mktemp -d); dsok=1
@@ -308,6 +326,10 @@ else
   bad "REST only: $(grep -rnE 'gh (pr|issue|repo|run) ' kit/.agents kit/agent | grep -vE '^[^:]*:[0-9]+: *#' | head -n 3) / $rs"
 fi
 rm -f "$gd/repos_{owner}_{repo}_pulls_state_open_per_page_100.json" "$gd/repos_{owner}_{repo}_pulls_7.json"
+# 8e4. An update merged before an agent finished it: the lock says so and session start has the agent catch up.
+echo 'workflows behind' >> "$ghs/p/.agents/playbook.lock"
+if gss | grep -q '^Workflow files are behind the playbook'; then ok "session start: catches up workflow files after an early merge"; else bad "session start: no catch-up for workflow files"; fi
+grep -vx 'workflows behind' "$ghs/p/.agents/playbook.lock" > "$ghs/lock.tmp" && mv "$ghs/lock.tmp" "$ghs/p/.agents/playbook.lock"
 
 # 8e. due.sh (maintain skill) reads `## Stack` lines and reports end of life, offline from a local copy of the API.
 eol="$tmp/eol/products"; mkdir -p "$eol/nodejs/releases" "$eol/python/releases"
@@ -472,6 +494,19 @@ grep -q '^| 02-where-are-we | yes | 1 | 3 | 4 | 100 | 1.0000 | 2 | 6 | yes |$' "
 sh evals/run.sh --summary "$ev/r.md" | grep -q '^| 02-where-are-we | no | 1 | 3.0 of 4 | 100 | 1.00 | 6 |$' || efail="$efail summary"
 if [ -z "$efail" ]; then ok "evals: one row per run, summary per task and variant"; else bad "evals:$efail"; fi
 rm -rf "$ev"
+
+# 8l. A PR that changes a kit workflow file needs a "Workflows:" line (check-workflows.sh).
+wf="$(mktemp -d)"; wffail=""
+( cd "$wf" && git init -q . && mkdir -p kit/.github/workflows && echo a > kit/.github/workflows/x.yml && echo a > other \
+  && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm base && git branch base \
+  && echo b > other && git -c user.name=ci -c user.email=ci@example.com commit -qam other ) >/dev/null 2>&1
+here="$PWD"
+( cd "$wf" && sh "$here/scripts/check-workflows.sh" base "" ) >/dev/null 2>&1 || wffail="$wffail untouched-fails"
+( cd "$wf" && echo b > kit/.github/workflows/x.yml && git -c user.name=ci -c user.email=ci@example.com commit -qam wf ) >/dev/null 2>&1
+( cd "$wf" && sh "$here/scripts/check-workflows.sh" base "Some text" ) >/dev/null 2>&1 && wffail="$wffail no-line-passes"
+( cd "$wf" && sh "$here/scripts/check-workflows.sh" base "- **Workflows:** monthly pin bump" ) >/dev/null 2>&1 || wffail="$wffail line-fails"
+if [ -z "$wffail" ]; then ok "check-workflows: a changed kit workflow needs a reason"; else bad "check-workflows:$wffail"; fi
+rm -rf "$wf"
 
 # 9. Dogfood (ADR 0031): this repo is installed from its own kit. Installing again must change nothing.
 #    Fix drift with: sh install.sh --no-openspec. The version line may lag until the next install.
