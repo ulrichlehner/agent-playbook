@@ -3,6 +3,11 @@
 Steps for the project's own content after a playbook update, newest first. Most releases need none.
 Do the steps of every version newer than the one you came from, in their own PR. Ask the user before a step marked BREAKING, and show a preview first.
 
+## 0.49.0
+
+- `.agents/STATUS.md`, "Needs you": remove the line "Run the playbook installer once by hand to update the skipped workflow files." It was never a step for the user. Remove "In Codex, run /hooks once ..." too, unless the user works with Codex here.
+- `.agents/STATUS.md`: drop items that are done (a merged PR, a setting that is applied), and set `Updated:`.
+
 ## 0.48.1
 
 - `.devcontainer/devcontainer.json` with `"remoteUser": "node"` but no `"containerUser": "root"`: add that line, as in the playbook template. Without it the `devcontainer` check fails (the editor's home is not writable).
