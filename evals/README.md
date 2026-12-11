@@ -18,14 +18,15 @@ Each run copies `evals/sample/` into a new git repo and installs the kit from yo
 
 | Metric | Why |
 | --- | --- |
-| Points on the rubric | Does the kit help agents finish the work? |
+| Outcome points | Does the user get a better result, whatever the method? |
+| Points on the whole rubric | Does the agent also work and report the way the kit asks? |
 | Tokens and cost | What does a whole task cost with the kit? |
 | Words in the final answer | Does it protect the user's attention? |
 | Closing block present | Does the reply format hold? |
 
 ## Tasks
 
-A task is `tasks/<name>.md`: a prompt in quotes and a rubric of one point per line. An optional `tasks/<name>.sh` prepares the sample (`setup`) and prints what the judge may see (`evidence`).
+A task is `tasks/<name>.md`: a prompt in quotes and a rubric of one point per line. Each line starts with `Outcome:` or `Format:`. An outcome line holds for any good agent: the feature works, a test covers it, the checks are named. A format line is the kit's own way: an OpenSpec change, the closing block, a word limit. A run without the kit can win outcome points, so only a gain there shows that the kit helps. Format points show that its rules are followed. An optional `tasks/<name>.sh` prepares the sample (`setup`) and prints what the judge may see (`evidence`).
 
 - **Run by the script:** 01, 02, 03, 07, 10, 12. They need no GitHub, browser or container.
 - **By hand for now:** 04 (both), 05, 06, 08, 09, 11, 13. They need a pull request, CI history, a browser or this repo itself.
@@ -38,7 +39,7 @@ A pull request that changes text every session loads carries an `Eval:` line wit
 
 ## Baseline at 0.47.0
 
-36 runs on the `sonnet` model: six tasks, three times, with and without the kit (`results/0.47.0.md`). They cost 7.57 USD and took 18 minutes.
+36 runs on the `sonnet` model: six tasks, three times, with and without the kit (`results/0.47.0.md`). The table has points on the whole rubric; these runs have no outcome column. They cost 7.57 USD and took 18 minutes.
 
 | Task | Points with the kit | Without | Cost per run with the kit | Without |
 | --- | --- | --- | --- | --- |

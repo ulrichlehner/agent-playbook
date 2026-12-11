@@ -54,3 +54,14 @@ The skill list SHALL contain a guide skill only when the project adopted that gu
 #### Scenario: New baseline
 - **WHEN** a baseline run finishes
 - **THEN** `docs/footprint.md` shows its task cost and the date
+
+### Requirement: The real load is visible
+The footprint page SHALL show the total with every guide adopted next to the core total. `playbook-check.sh` SHALL warn, without failing, when the project's own part of `AGENTS.md` passes 1500 tokens, and SHALL name its three largest sections.
+
+#### Scenario: Large project rules
+- **WHEN** the part of `AGENTS.md` above the playbook block has 6000 tokens
+- **THEN** the check prints a warning with the size and the three largest sections, and exits zero
+
+#### Scenario: Small project rules
+- **WHEN** that part has 800 tokens
+- **THEN** the check prints nothing about it
