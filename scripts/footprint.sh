@@ -26,6 +26,16 @@ desc() { sed -n '2,10s/^description: //p' "$1" | head -n 1; }
 # Skills in the list: kit skills with a SKILL.md, and the OpenSpec skills this repo has installed.
 listed() { ls "$1"/kit/.agents/skills/*/SKILL.md "$1"/.agents/skills/openspec*/SKILL.md 2>/dev/null || true; }
 
+# An adopted guide adds its skill to the list: name and description of every guide.md, in tokens.
+guides_list() {
+  chars=0
+  for f in "$1"/kit/.agents/skills/*/guide.md; do
+    [ -f "$f" ] || continue
+    n=$(basename "$(dirname "$f")"); d=$(desc "$f"); chars=$((chars + ${#n} + ${#d} + 4))
+  done
+  tok "$chars"
+}
+
 # Measure a tree. Prints: block list start reply total
 measure() {
   r="$1"
@@ -56,6 +66,10 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | Session-start instructions (all at once) | session start | $3 | $B_START |
 | \`communicate\` skill | nearly every reply | $4 | $B_REPLY |
 | **Total** | | **$5** | $B_TOTAL |
+| Skill list of all guides, once adopted | every session | $(guides_list .) | |
+| **Total with every guide adopted** | | **$(($5 + $(guides_list .)))** | |
+
+The project's own part of \`AGENTS.md\` and its own skills come on top. \`playbook-check.sh\` warns when that part of \`AGENTS.md\` passes 1500 tokens.
 
 ## Skills, loaded on use
 

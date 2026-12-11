@@ -9,6 +9,10 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | Session-start instructions (all at once) | session start | 630 | 650 |
 | `communicate` skill | nearly every reply | 999 | 1050 |
 | **Total** | | **3389** | 3500 |
+| Skill list of all guides, once adopted | every session | 273 | |
+| **Total with every guide adopted** | | **3662** | |
+
+The project's own part of `AGENTS.md` and its own skills come on top. `playbook-check.sh` warns when that part of `AGENTS.md` passes 1500 tokens.
 
 ## Skills, loaded on use
 
