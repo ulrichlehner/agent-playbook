@@ -284,7 +284,7 @@ fi
 
 # A managed file from the last install that the kit no longer has is removed (ADR 0032). Then dangling skill links.
 if [ -f "$LOCK" ]; then
-  awk '$1!="version" && $1!="harness" && $1!="migrated" && $1!="guide" {print $2}' "$LOCK" | while IFS= read -r rel; do
+  awk 'length($1) == 64 {print $2}' "$LOCK" | while IFS= read -r rel; do
     if [ -n "$rel" ] && ! awk -v p="$rel" '$2==p {f=1} END {exit !f}' "$NEWLOCK" && [ -f "$TARGET/$rel" ]; then
       rm -f "$TARGET/$rel"; rmdir -p "$(dirname "$TARGET/$rel")" 2>/dev/null || true; echo "$rel"
     fi
@@ -303,10 +303,23 @@ done
 # A "migrated" line of an older install is dropped (ADR 0061).
 GUIDES="$(awk '$1=="guide"' "$LOCK" 2>/dev/null | sort -k2,2 || true)"
 GHDISMISS="$(awk '$1=="github-setup"' "$LOCK" 2>/dev/null | tail -n 1 || true)"
+# "news <version>": the user heard of that release. "steps <version>": the project came from that version and the
+# steps of .agents/UPDATING.md for newer ones are not done yet; session start asks for them until they are.
+NEWS="$(awk '$1=="news"' "$LOCK" 2>/dev/null | tail -n 1 || true)"
+OLDVER="$(awk '$1=="version" {print $2}' "$LOCK" 2>/dev/null | head -n 1 || true)"
+STEPS="$(awk '$1=="steps"' "$LOCK" 2>/dev/null | head -n 1 || true)"
+# Not in the playbook's own repo, which installs its kit from source.
+if [ -z "$STEPS" ] && [ ! -f "$TARGET/kit/AGENTS.md" ] && [ -n "$OLDVER" ] && [ "$OLDVER" != "$VERSION" ] && [ -n "$(awk -v old="${OLDVER#v}" '
+    function newer(a, b,   x, y, i) { split(a, x, "."); split(b, y, "."); for (i = 1; i <= 3; i++) { if (x[i] + 0 > y[i] + 0) return 1; if (x[i] + 0 < y[i] + 0) return 0 } return 0 }
+    /^## / { on = newer($2, old); next } on && /^- /' "$TARGET/.agents/UPDATING.md" 2>/dev/null)" ]; then
+  STEPS="steps ${OLDVER#v}"
+fi
 {
   printf 'version %s\n' "$VERSION"; printf 'harness %s\n' "$(printf '%s' "$HARNESSES" | sed 's/^ *//')"
   [ -n "$GUIDES" ] && printf '%s\n' "$GUIDES"
   [ -n "$GHDISMISS" ] && printf '%s\n' "$GHDISMISS"
+  [ -n "$NEWS" ] && printf '%s\n' "$NEWS"
+  [ -n "$STEPS" ] && printf '%s\n' "$STEPS"
   sort -k2 "$NEWLOCK"
 } > "$LOCK"
 # Guides the project already meets are kept, so an update never asks about what is already there (ADR 0047).
@@ -328,7 +341,7 @@ if [ -n "$REPLACED" ]; then
 fi
 # What the user must do, then the next step (ADR 0040). The agent reminds them at each session start.
 NEEDS=""
-[ -n "$SKIPPED" ] && NEEDS="${NEEDS}  - Run the installer once by hand to update the skipped workflow files.
+[ -n "$SKIPPED" ] && NEEDS="${NEEDS}  - Nothing by hand: your agent updates the skipped workflow files at its next session start.
 "
 [ "$OPEN_GUIDES" -gt 0 ] && NEEDS="${NEEDS}  - Choose your guides ($OPEN_GUIDES open; \"the full set\" takes them all): run ./agent guides, or ask your agent.
 "
@@ -336,10 +349,10 @@ NEEDS=""
 "
 if [ -n "$NEEDS" ]; then say "Needs you:"; printf '%s' "$NEEDS"; else say "Needs you: nothing."; fi
 # Steps that no session-start check finds on its own go to STATUS.md, so the agent reminds them until done (ADR 0059).
+# Skipped workflow files are not such a step: session start finishes the update PR. The Codex step is one only
+# where Codex is in use on this machine, so a bot's update in CI never writes it.
 REMIND=""
-[ -n "$SKIPPED" ] && REMIND="${REMIND}- Run the playbook installer once by hand to update the skipped workflow files.
-"
-[ "$CODEX_TRUST" -eq 1 ] && REMIND="${REMIND}- In Codex, run /hooks once and trust the playbook hooks, so session start and after-push run.
+[ "$CODEX_TRUST" -eq 1 ] && command -v codex >/dev/null 2>&1 && REMIND="${REMIND}- In Codex, run /hooks once and trust the playbook hooks, so session start and after-push run.
 "
 STATUS="$TARGET/.agents/STATUS.md"
 if [ -n "$REMIND" ] && [ -f "$STATUS" ] && grep -q '^## Needs you' "$STATUS"; then
