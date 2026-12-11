@@ -22,12 +22,15 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     exclude-paths:
+      - .github/workflows/dependabot-automerge.yml
+      - .github/workflows/devcontainer.yml
       - .github/workflows/playbook-check.yml
       - .github/workflows/playbook-update.yml
+      - .github/workflows/pr-conflicts.yml
       - .github/workflows/pr-dependencies.yml
-      - .github/workflows/secret-scan.yml
       - .github/workflows/pr-text.yml
-      - .github/workflows/dependabot-automerge.yml
+      - .github/workflows/review-replies.yml
+      - .github/workflows/secret-scan.yml
     schedule: { interval: weekly, day: monday }
     groups:
       actions: { patterns: ["*"], update-types: [minor, patch] }

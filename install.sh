@@ -320,6 +320,8 @@ fi
   [ -n "$GHDISMISS" ] && printf '%s\n' "$GHDISMISS"
   [ -n "$NEWS" ] && printf '%s\n' "$NEWS"
   [ -n "$STEPS" ] && printf '%s\n' "$STEPS"
+  # A bot update could not write workflow files: session start has the agent catch up, also after an early merge.
+  [ -n "$SKIPPED" ] && printf 'workflows behind\n'
   sort -k2 "$NEWLOCK"
 } > "$LOCK"
 # Guides the project already meets are kept, so an update never asks about what is already there (ADR 0047).
