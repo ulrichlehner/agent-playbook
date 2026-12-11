@@ -113,6 +113,15 @@ if git cat-file -e "$rel^{commit}" 2>/dev/null; then
 elif [ -z "$wfail" ]; then ok "workflows: Dependabot leaves them alone (no tag $rel here: script check skipped)"
 else bad "workflows:$wfail"; fi
 
+# 8a3. A large project part of AGENTS.md gets a warning with its largest sections, never a failure.
+bg=$(mktemp -d); ( cd "$bg" && git init -q . && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+{ printf '# Project\n\n## Small\n\nA line.\n\n## Big part\n\n'; awk 'BEGIN { for (i = 0; i < 700; i++) print "words that fill the file" }'; cat "$bg/AGENTS.md"; } > "$bg/A" && mv "$bg/A" "$bg/AGENTS.md"
+if bout="$(cd "$bg" && sh .agents/scripts/playbook-check.sh 2>&1)" && printf '%s' "$bout" | grep -q 'Largest sections: Big part (' \
+  && [ -z "$(cd "$tmp" && sh .agents/scripts/playbook-check.sh 2>&1)" ]; then
+  ok "playbook-check: warns on a large project part of AGENTS.md"
+else bad "playbook-check size warning: $bout"; fi
+rm -rf "$bg"
+
 # 8a2. Harness choice without --harness: only what the project has files for, else Claude Code alone. A tool on
 #      the PATH does not count.
 hc=$(mktemp -d); hfail=""; mkdir -p "$hc/bin" "$hc/a" "$hc/b/.codex"; printf '#!/bin/sh\n' > "$hc/bin/codex"; chmod +x "$hc/bin/codex"
