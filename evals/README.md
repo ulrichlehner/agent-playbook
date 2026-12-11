@@ -10,7 +10,7 @@ sh evals/run.sh --no-kit 01-small-feature 02-where-are-we   # the same tasks wit
 sh evals/run.sh --summary evals/results/<version>.md        # averages per task
 ```
 
-The script needs Claude Code signed in, `git`, `jq` and `node`. It turns permission checks off, so run it in a container or in CI. In this repo the `evals` workflow does that: put the label `evals:trial` or `evals:baseline` on a pull request, and it posts the numbers there. It needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`. The runs of one month stay under 20 USD; the repository variable `EVALS_MONTHLY_CAP_USD` changes that.
+The script needs Claude Code signed in, `git`, `jq` and `node`. It turns permission checks off, so run it in the dev container: `./agent sh -c 'sh evals/run.sh ...'`. That is how evals run for now. The `evals` workflow can do the same in CI once the repository has the secret `CLAUDE_CODE_OAUTH_TOKEN`: a label `evals:trial` or `evals:baseline` on a pull request starts it, and it posts the numbers there. Its runs of one month stay under 20 USD; the repository variable `EVALS_MONTHLY_CAP_USD` changes that.
 
 Each run copies `evals/sample/` into a new git repo and installs the kit from your checkout. It sends the task's prompt, and a follow-up such as "Build it." where the task has one. Then a second call scores the rubric lines from the final answer and the task's evidence.
 
