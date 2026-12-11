@@ -4,13 +4,13 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 
 | Part | When | Tokens | Budget |
 | --- | --- | --- | --- |
-| Playbook block in `AGENTS.md` | every session | 747 | 800 |
+| Playbook block in `AGENTS.md` | every session | 729 | 800 |
 | Skill list (names and descriptions) | every session | 1013 | 1100 |
 | Session-start instructions (all at once) | session start | 630 | 650 |
-| `communicate` skill | nearly every reply | 999 | 1050 |
-| **Total** | | **3389** | 3500 |
+| `communicate` skill | nearly every reply | 988 | 1050 |
+| **Total** | | **3360** | 3500 |
 | Skill list of all guides, once adopted | every session | 273 | |
-| **Total with every guide adopted** | | **3662** | |
+| **Total with every guide adopted** | | **3633** | |
 
 The project's own part of `AGENTS.md` and its own skills come on top. `playbook-check.sh` warns when that part of `AGENTS.md` passes 1500 tokens.
 
@@ -19,22 +19,22 @@ The project's own part of `AGENTS.md` and its own skills come on top. `playbook-
 | Skill | Tokens |
 | --- | --- |
 | adr | 304 |
-| communicate | 999 |
-| git-hygiene | 655 |
+| communicate | 988 |
+| git-hygiene | 661 |
 | guides | 1085 |
-| pr | 1359 |
-| retro | 620 |
-| review-comments | 647 |
-| spec-flow | 995 |
+| pr | 1320 |
+| retro | 647 |
+| review-comments | 644 |
+| spec-flow | 993 |
 | status | 421 |
-| verify | 473 |
-| write-docs | 858 |
-| ci-speed | 1300 |
+| verify | 490 |
+| write-docs | 852 |
+| ci-speed | 1299 |
 | dev-tooling | 941 |
-| github-setup | 1130 |
+| github-setup | 1125 |
 | maintain | 1499 |
 | testing | 1275 |
-| ui-design | 1455 |
+| ui-design | 1458 |
 
 Budget per skill: 1500 tokens. Guide skills (`guide.md`) are listed only once the project adopts the guide.
 

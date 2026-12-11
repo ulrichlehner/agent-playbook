@@ -35,7 +35,7 @@ A visible change to an existing UI is a breaking change for the user. Never make
 
 Use the `verify` and `testing` skills, plus:
 
-1. Run the project's UI checks: contrast of token pairs, no raw literals (`sh .agents/skills/ui-design/literals.sh`), an accessibility scan such as [axe](https://github.com/dequelabs/axe-core) on one page of every layout (entrance animations finished, transitions off), and an overflow check at 320 px on every built page.
+1. Run the project's UI checks: contrast of token pairs and no raw literals (`sh .agents/skills/ui-design/literals.sh`). Run an accessibility scan such as [axe](https://github.com/dequelabs/axe-core) on one page of every layout, with entrance animations finished and transitions off. Check for overflow at 320 px on every built page.
 2. Look in a real browser, on a production build or preview, at 375 px and at desktop width, in every theme, with reduced motion on. Check the console and network for errors, click through the changed interactions, then resize. Take screenshots: the styles in the inspector can be right while the page looks wrong. Read the text too. Check spacing in them, plain and with the `spacing-check.js` overlay (ux.md section 5).
 3. For motion and loading: slow the animations down and step through them, and test waits just over each delay (for example a loading indicator's), not only fast and slow ones.
 4. Run the "Check before you report" list in [ux.md](ux.md).

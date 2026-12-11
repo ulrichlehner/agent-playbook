@@ -17,6 +17,21 @@ Eval tasks that run with and without the kit, so a kit change can show that it h
 - **WHEN** the same command runs with `--no-kit`
 - **THEN** the sample repo has no playbook files and the rows are marked as the baseline
 
+### Requirement: Outcome points are counted apart from format points
+Every rubric line SHALL be marked `Outcome:` (what the user gets, whatever the method) or `Format:` (how the kit wants it done or said). `evals/run.sh` SHALL record the outcome points and their maximum per run next to the points on the whole rubric, and the summary SHALL show both.
+
+#### Scenario: Run without the kit
+- **WHEN** a run without the kit delivers the working change with a test
+- **THEN** it wins the outcome points of those lines and loses only format points
+
+#### Scenario: Rubric line without a mark
+- **WHEN** a task file has a rubric line that starts with neither mark
+- **THEN** the repo checks fail and name the task
+
+#### Scenario: Results from before the split
+- **WHEN** the summary reads a results file without outcome columns
+- **THEN** it shows `-` for the outcome and the other numbers as before
+
 ### Requirement: A change to always-loaded text shows its eval
 A pull request in this repo that changes `kit/AGENTS.md`, the `communicate` skill, a skill description or session-start text SHALL carry an `Eval:` line with the result, or `Eval: none - <reason>`. CI SHALL fail without it.
 

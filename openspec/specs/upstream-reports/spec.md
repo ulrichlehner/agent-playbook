@@ -7,11 +7,15 @@ Agents in adopting projects report playbook problems to the playbook repo on the
 ## Requirements
 
 ### Requirement: Agents report playbook problems on their own
-When the cause of a problem is in the playbook (a managed script bug, contradicting rules, a missing or wrong skill step, a user correction of playbook behaviour, or the urge to edit a managed file), the agent SHALL report it to the playbook repo without asking the user first, and SHALL tell the user in one line with the link.
+When the cause of a problem is in the playbook (a managed script bug, contradicting rules, a missing or wrong skill step, a user correction of playbook behaviour, or the urge to edit a managed file), the agent SHALL run the report without asking the user first, and SHALL tell the user in one line with the link. The script SHALL file the issue only where the user can write to the playbook repo; elsewhere it SHALL print a prefilled link, so that publishing is the user's choice.
 
 #### Scenario: Managed script bug
 - **WHEN** a managed check fails because of a bug in the check itself
 - **THEN** the agent runs `upstream-report.sh` and its reply has one line with the issue link
+
+#### Scenario: Project of another user
+- **WHEN** the user of the project cannot write to the playbook repo
+- **THEN** the script files nothing and prints the prefilled link
 
 #### Scenario: Project-only need
 - **WHEN** the project needs a rule that only fits this project
@@ -32,7 +36,7 @@ The agent SHALL search existing issues before it files. When one matches, it SHA
 - **THEN** the script exits non-zero, names the finding and sends nothing
 
 ### Requirement: Fallback without GitHub access
-When the script cannot file (no `gh`, no login, no access to the repo, or `AGENT_PLAYBOOK_REPORTS=link`), it SHALL print a prefilled new-issue link and exit zero.
+When the script does not file (no `gh`, no login, no write access to the playbook repo, or `AGENT_PLAYBOOK_REPORTS=link`), it SHALL print a prefilled new-issue link and exit zero.
 
 #### Scenario: Cloud session scoped to the project
 - **WHEN** `gh` cannot reach the playbook repo
