@@ -5,7 +5,7 @@ description: Use before new work, after a PR merges, or when asked to clean bran
 
 # Git hygiene
 
-Local state must match reality: one branch per open PR, and `main` equal to `origin/main` (ADR 0019).
+Local state must match reality: one branch per open PR, and `main` equal to `origin/main`.
 
 ## Rules
 

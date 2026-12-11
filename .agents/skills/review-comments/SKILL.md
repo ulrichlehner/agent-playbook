@@ -5,7 +5,7 @@ description: Use when a PR gets review comments or the user asks to handle PR fe
 
 # Review comments
 
-No comment stays silent. The reviewer must see, per thread, what happened and why (ADR 0060).
+No comment stays silent. The reviewer must see, per thread, what happened and why.
 
 ## Steps
 

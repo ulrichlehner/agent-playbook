@@ -37,7 +37,7 @@ Never call a PR ready, done or ready to merge while a check is pending or red, o
 
 ## Order
 
-A PR that needs another PR first must say so, so it cannot merge too early (ADR 0023).
+A PR that needs another PR first must say so, so it cannot merge too early.
 
 - A chain of PRs that build on each other: use a stacked PR (`gh stack`, or open each PR against the branch below it). GitHub merges a stack bottom-up.
 - A PR that needs an independent PR: add a line `Depends on #<number>` under Notes, without bold (the check reads that exact text). The required `dependencies` check stays red until that PR is merged or closed. After it merges, update the branch to re-run the check. A PR in a repo the check cannot read (a private repo of another organization) is skipped with a notice: check it yourself before you merge.
