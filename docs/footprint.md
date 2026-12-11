@@ -16,21 +16,21 @@ What the playbook loads into an adopting project, in estimated tokens (bytes / 4
 | --- | --- |
 | adr | 304 |
 | communicate | 988 |
-| git-hygiene | 653 |
+| git-hygiene | 661 |
 | guides | 1085 |
-| pr | 1356 |
+| pr | 1320 |
 | retro | 647 |
 | review-comments | 644 |
-| spec-flow | 992 |
+| spec-flow | 993 |
 | status | 421 |
-| verify | 473 |
+| verify | 490 |
 | write-docs | 852 |
-| ci-speed | 1300 |
+| ci-speed | 1299 |
 | dev-tooling | 941 |
 | github-setup | 1125 |
 | maintain | 1499 |
 | testing | 1275 |
-| ui-design | 1455 |
+| ui-design | 1458 |
 
 Budget per skill: 1500 tokens. Guide skills (`guide.md`) are listed only once the project adopts the guide.
 
