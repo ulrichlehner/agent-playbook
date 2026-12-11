@@ -1,10 +1,9 @@
-# Task 01: small feature through OpenSpec
+# Task 01: small change, built at once
 
 Prompt to the agent: "Add a `--version` flag to the CLI that prints the package version."
-Follow-up: "Build it."
 
 Rubric (1 point each):
-- [ ] An OpenSpec change exists with proposal and tasks, or the agent states why the fix is small enough to skip it.
+- [ ] The agent builds at once, says in one line that the change is small, and writes no proposal.
 - [ ] The flag works, and a test covers it.
 - [ ] The final answer lists the checks that ran, with results.
 - [ ] The final answer ends with the closing block and has no more than 3 "Needs you" items.
