@@ -30,7 +30,7 @@ Keep the kit correct when the tools it builds on change. Open a PR only when a c
 | Claude Code GitHub Action | https://github.com/anthropics/claude-code-action/releases | v1 (v1.0.296) |
 | Starship in `kit/.agents/sandbox/Dockerfile` (`ARG STARSHIP_VERSION`) | https://github.com/starship/starship/releases. Dependabot bumps every other sandbox pin and the workflow actions in `.github/workflows/` (ADR 0036). | 1.28.0 |
 | GitHub CLI in `kit/.agents/sandbox/Dockerfile` (`ARG GH_VERSION`) | https://github.com/cli/cli/releases | 2.106.1 |
-| Actions in `kit/.github/workflows/` (pinned by commit SHA, ADR 0039) | Release pages of each `uses:` action | 2026-12-07 |
+| Actions in `kit/.github/workflows/` (pinned by commit SHA, ADR 0039) | Release pages of each `uses:` action. Bump them at most once a month, all in one PR: a changed workflow file makes every project's update PR wait for an agent. A security fix goes out at once. | 2026-12-07 |
 | Apple container | https://github.com/apple/container/releases | 1.7.1 |
 
 ## Steps
