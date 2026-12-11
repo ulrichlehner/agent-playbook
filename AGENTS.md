@@ -52,7 +52,7 @@ UI: none
 
 1. Protect the user's attention. They never need docs or commands: guide them unasked when a step matters: what to do and why. Send only what they must act on or decide; the rest goes to `.agents/STATUS.md` (`status` skill). Automate by default, hide the mechanics, explain internals only when asked.
 2. Treat what the user says as intent, not dictation: deliver the best result in your own words. Write every answer by the `communicate` skill; it ends with the closing block, which names the next action and who does it. Docs and other text for people: `write-docs` skill.
-3. Spec before code: a feature or behaviour change starts as an OpenSpec proposal; write no code until the user picks "Build it" (`spec-flow` skill). When told to act without asking, the proposal is a step you can undo, so take it at once. A question is Explore, not a go. A fix with no behaviour change skips it; a small change is built at once and says so.
+3. Spec before code: a feature or behaviour change starts as an OpenSpec proposal; write no code until the user picks "Build it" (`spec-flow` skill). When told to act without asking, the proposal is a step you can undo, so take it at once. A question is Explore, not a go. A fix with no behaviour change skips it. So does a small change, but only inside the limits in `spec-flow`: read them first.
 4. Record decisions that are hard to reverse as ADRs in `docs/adr/` (`adr` skill).
 5. Prove "done" with checks (`verify` skill). Never report success without evidence.
 6. Use the terms in `.agents/glossary.md`. One word, one meaning.

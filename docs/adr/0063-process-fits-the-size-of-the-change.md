@@ -19,7 +19,7 @@ Every behaviour change went through a proposal and a "Build it" gate, however sm
 
 Chosen option: 1, because the cost of the process should follow the risk of the change, and limits that can be checked keep the lane from growing.
 
-- A small change meets all limits: the user named exactly what they want; about 100 changed lines or less; no new dependency; no change to stored data, a public interface, security or money; a revert undoes it. The agent says in one line that it builds it, and the PR carries `Spec: none - small change: <what>`.
+- A small change meets all limits: the user named exactly what they want; about 100 changed lines or less; no new dependency; no change to stored data, security or money; nothing that callers of a public interface must change; a revert undoes it. A port, rewrite or migration is never small. The agent says in one line that it builds it, and the PR carries `Spec: none - small change: <what>`.
 - Anything else, and every unsure case, keeps the proposal and the gate.
 - One PR holds the proposal, the code and the archived change, so the user merges once. A plan PR comes first only when the user wants to review the plan in writing or the build takes days.
 - Option 3 was rejected: without limits, the harness's "act now" wins again.

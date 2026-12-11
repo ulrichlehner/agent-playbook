@@ -25,8 +25,8 @@ The process fits the size of the change. Decide before you start:
 | Size | It is | You do |
 | :-- | :-- | :-- |
 | Fix | no behaviour change: a bug against the spec, a typo, a refactor | Build it. No proposal. |
-| Small change | all of: the user named exactly what they want; about 100 changed lines or less; no new dependency; no change to stored data, a public interface, security or money; a revert undoes it | Say in one line what you build and that it is small. Build it, with tests and checks. No proposal and no gate. |
-| Change | everything else, and every case you are unsure about | Propose, then the gate below. |
+| Small change | all of: the user named exactly what they want; about 100 changed lines or less; no new dependency; no change to stored data, security or money; nothing that callers of a public interface must change (a new flag or option is fine); a revert undoes it | Say in one line what you build and that it is small. Build it, with tests and checks. No proposal and no gate. |
+| Change | everything else, and every case you are unsure about. Never small: a port, rewrite or migration, however little code it has | Propose, then the gate below. |
 
 A small change that alters what a spec in `openspec/specs/` says updates that spec in the same PR. Its PR carries `**Spec:** none - small change: <what>`. If it grows past the limits while you build, stop and propose.
 

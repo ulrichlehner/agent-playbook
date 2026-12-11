@@ -34,7 +34,7 @@ The agent SHALL NOT write product code or open a code PR for a feature or behavi
 - **THEN** the agent writes the proposal and stops at "Build it"
 
 ### Requirement: The process fits the size of the change
-The agent SHALL build a small change at once, without a proposal and without the gate, and SHALL say in one line that it does so. A change is small only when the user named exactly what they want, it has about 100 changed lines or less, it adds no dependency, it changes no stored data, public interface, security or money, and a revert undoes it. The agent SHALL propose in every other case and when it is unsure.
+The agent SHALL build a small change at once, without a proposal and without the gate, and SHALL say in one line that it does so. A change is small only when the user named exactly what they want, it has about 100 changed lines or less, it adds no dependency, it changes no stored data, security or money, callers of a public interface need not change, and a revert undoes it. A port, rewrite or migration SHALL never count as small. The agent SHALL propose in every other case and when it is unsure.
 
 #### Scenario: Small change
 - **WHEN** the user asks for a `--version` flag on a CLI
