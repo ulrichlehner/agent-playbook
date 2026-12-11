@@ -4,7 +4,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/ulrichlehner/agent-playbook/main/install.sh | sh
 #
 # Options (all optional):
-#   --harness claude,codex,opencode   Harnesses to set up. Default: detect, or all if none found.
+#   --harness claude,codex,opencode   Harnesses to set up. Default: the ones the project has files for, else claude.
 #   --no-openspec                     Do not run `openspec init` (first install) or `openspec update`.
 #   --skip-workflows                  Do not add or update files in .github/workflows (for bot updates:
 #                                     the Actions token may not change workflow files).
@@ -113,10 +113,11 @@ install_once() {
 # An update keeps the harnesses of the last install.
 [ -z "$HARNESSES" ] && [ -f "$LOCK" ] && HARNESSES="$(awk '$1=="harness" {$1=""; print}' "$LOCK")"
 if [ -z "$HARNESSES" ]; then
-  { [ -d "$TARGET/.claude" ] || command -v claude >/dev/null 2>&1; } && HARNESSES="$HARNESSES claude"
-  { [ -d "$TARGET/.codex" ] || command -v codex >/dev/null 2>&1; } && HARNESSES="$HARNESSES codex"
-  { [ -d "$TARGET/.opencode" ] || command -v opencode >/dev/null 2>&1; } && HARNESSES="$HARNESSES opencode"
-  [ -z "$HARNESSES" ] && HARNESSES="claude codex opencode"
+  # Only what the project already uses. A tool on the PATH says nothing: the dev container has all three.
+  [ -d "$TARGET/.claude" ] && HARNESSES="$HARNESSES claude"
+  [ -d "$TARGET/.codex" ] && HARNESSES="$HARNESSES codex"
+  [ -d "$TARGET/.opencode" ] && HARNESSES="$HARNESSES opencode"
+  [ -z "$HARNESSES" ] && HARNESSES="claude"
 fi
 has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
 

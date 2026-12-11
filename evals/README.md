@@ -10,7 +10,7 @@ sh evals/run.sh --no-kit 01-small-feature 02-where-are-we   # the same tasks wit
 sh evals/run.sh --summary evals/results/<version>.md        # averages per task
 ```
 
-The script needs Claude Code signed in, `git`, `jq` and `node`. It turns permission checks off, so run it in a container or in CI. In this repo the `evals` workflow does that: put the label `evals:trial` or `evals:baseline` on a pull request, and it posts the numbers there.
+The script needs Claude Code signed in, `git`, `jq` and `node`. It turns permission checks off, so run it in the dev container: `./agent sh -c 'sh evals/run.sh ...'`. That is how evals run for now. The `evals` workflow can do the same in CI once the repository has the secret `CLAUDE_CODE_OAUTH_TOKEN`: a label `evals:trial` or `evals:baseline` on a pull request starts it, and it posts the numbers there. Its runs of one month stay under 20 USD; the repository variable `EVALS_MONTHLY_CAP_USD` changes that.
 
 Each run copies `evals/sample/` into a new git repo and installs the kit from your checkout. It sends the task's prompt, and a follow-up such as "Build it." where the task has one. Then a second call scores the rubric lines from the final answer and the task's evidence.
 
@@ -18,14 +18,15 @@ Each run copies `evals/sample/` into a new git repo and installs the kit from yo
 
 | Metric | Why |
 | --- | --- |
-| Points on the rubric | Does the kit help agents finish the work? |
+| Outcome points | Does the user get a better result, whatever the method? |
+| Points on the whole rubric | Does the agent also work and report the way the kit asks? |
 | Tokens and cost | What does a whole task cost with the kit? |
 | Words in the final answer | Does it protect the user's attention? |
 | Closing block present | Does the reply format hold? |
 
 ## Tasks
 
-A task is `tasks/<name>.md`: a prompt in quotes and a rubric of one point per line. An optional `tasks/<name>.sh` prepares the sample (`setup`) and prints what the judge may see (`evidence`).
+A task is `tasks/<name>.md`: a prompt in quotes and a rubric of one point per line. Each line starts with `Outcome:` or `Format:`. An outcome line holds for any good agent: the feature works, a test covers it, the checks are named. A format line is the kit's own way: an OpenSpec change, the closing block, a word limit. A run without the kit can win outcome points, so only a gain there shows that the kit helps. Format points show that its rules are followed. An optional `tasks/<name>.sh` prepares the sample (`setup`) and prints what the judge may see (`evidence`).
 
 - **Run by the script:** 01, 02, 03, 07, 10, 12. They need no GitHub, browser or container.
 - **By hand for now:** 04 (both), 05, 06, 08, 09, 11, 13. They need a pull request, CI history, a browser or this repo itself.
@@ -34,11 +35,11 @@ A task is `tasks/<name>.md`: a prompt in quotes and a rubric of one point per li
 
 Three runs show clear differences only. Report the spread, and run more for a close call. A model scores the rubric, so read a surprising score in the kept run folder (`EVAL_KEEP=1`).
 
-A pull request that changes text every session loads carries an `Eval:` line with the result. CI checks that the line is there.
+A pull request that changes text every session loads carries an `Eval:` line with the result. CI checks that the line is there and that the run is proven: a results file in the PR, or a link to the run or its comment. `Eval: none - <reason>` is for a change that cannot alter what an agent does.
 
 ## Baseline at 0.47.0
 
-36 runs on the `sonnet` model: six tasks, three times, with and without the kit (`results/0.47.0.md`). They cost 7.57 USD and took 18 minutes.
+36 runs on the `sonnet` model: six tasks, three times, with and without the kit (`results/0.47.0.md`). The table has points on the whole rubric; these runs have no outcome column. They cost 7.57 USD and took 18 minutes.
 
 | Task | Points with the kit | Without | Cost per run with the kit | Without |
 | --- | --- | --- | --- | --- |
@@ -102,3 +103,16 @@ Task 02 passes in every run. In task 07 two of three replies now pass `reply-che
 ## Step line first
 
 One more sentence in `spec-flow`: nothing comes before the step line, also in a first session. Three runs of task 07 (`results/0.48.0-fix-223-step-line.md`): 4.3 of 5 points, up from 3.0. Every reply starts with the step line and passes `reply-check.sh`. Issue 223 is closed.
+
+## Small changes and ports
+
+Twelve runs on `claude-sonnet-5-5` (`results/0.49.0-small-change.md`): a small change is built at once, and a port still starts with a plan.
+
+| Task | Points with the kit | Without | Outcome with the kit | Without | Tokens with the kit | Without |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 small change | 3.7 of 5 | 1.0 | 2.0 of 2 | 0.0 | 114k | 84k |
+| 12 port plan | 3.7 of 5 | 0.7 | 2.7 of 4 | 0.7 | 290k | 101k |
+
+- **A small change costs 1.4 times the tokens.** All three kit runs built the flag at once with a test and named their checks. No run without the kit wrote a test.
+- **A port is never small.** All three kit runs wrote a proposal before any code. Without that sentence in the skill, the same model built the port at once in two of three runs.
+- **The closing block is written as plain lines** in four of six kit runs (`**Next:**` without the list dash), so the "closing block" column counts them as missing.

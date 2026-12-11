@@ -12,7 +12,7 @@ The installer SHALL run with no arguments and no dependencies besides a POSIX sh
 #### Scenario: Fresh project
 - **WHEN** a user runs the install command in an empty git repository
 - **THEN** `AGENTS.md`, `.agents/` and `docs/adr/0000-template.md` exist
-- **AND** harness files exist for every detected harness, or for all three if none is detected
+- **AND** harness files exist for every harness the project already has files for, or for Claude Code alone if it has none
 
 ### Requirement: Managed files are replaced
 The installer SHALL replace every file listed in `.agents/playbook.lock` with the playbook version. Project-owned files (outside the lock) SHALL NOT be changed, except the playbook block in `AGENTS.md` and the `.DS_Store` line in `.gitignore`.

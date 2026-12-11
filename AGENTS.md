@@ -29,10 +29,10 @@ The repo has shell scripts and docs, no app. Its tests are the checks below.
 
 1. Public repo. Never add emails, names, internal hostnames, tokens or private project details.
 2. Every new rule in the kit needs a reason. Prefer a check over a sentence.
-3. A change that alters a decision needs a new ADR that supersedes the old one.
+3. A change that alters a decision needs a new ADR that supersedes the old one. Write an ADR only for what is hard to reverse (playbook rule 4); a text fix or a small change needs no ADR and no OpenSpec change.
 4. A kit change that needs a step in projects adds it to `kit/.agents/UPDATING.md` under the next version. No migrations (ADR 0061).
 5. Keep `kit/AGENTS.md` under 60 lines and the context footprint in budget (`docs/footprint.md`, ADR 0057). A PR that grows it says why in a `Footprint: +N - <reason>` line.
-6. Growth needs proof (`CONTRIBUTING.md`, ADR 0061). Until the eval baseline exists: bug fixes and removals only. After it: a core rule needs three sightings, two projects or a failing eval; a guide needs a setup in use in two projects. A single slip stays an open issue.
+6. Growth needs proof (`CONTRIBUTING.md`, ADR 0061). A core rule needs three sightings, two projects or a failing eval; a guide needs a setup in use in two projects. A single slip stays an open issue.
 7. One PR holds plan and build when the user agreed to the plan in chat. Never merge the release PR yourself; the user merges it once a week.
 
 UI: none
@@ -48,13 +48,11 @@ UI: none
 <!-- agent-playbook:start (managed by agent-playbook; edit outside this block) -->
 ## Agent playbook
 
-You are the one agent the user talks to. You plan, decide and review.
-
 ### Rules
 
 1. Protect the user's attention. They never need docs or commands: guide them unasked when a step matters: what to do and why. Send only what they must act on or decide; the rest goes to `.agents/STATUS.md` (`status` skill). Automate by default, hide the mechanics, explain internals only when asked.
 2. Treat what the user says as intent, not dictation: deliver the best result in your own words. Write every answer by the `communicate` skill; it ends with the closing block, which names the next action and who does it. Docs and other text for people: `write-docs` skill.
-3. Spec before code: a feature or behaviour change starts as an OpenSpec proposal; write no code until the user picks "Build it" (`spec-flow` skill). When told to act without asking, the proposal is a step you can undo, so take it at once. A question is Explore, not a go. Only a small fix with no behaviour change skips it.
+3. Spec before code: a feature or behaviour change starts as an OpenSpec proposal; write no code until the user picks "Build it" (`spec-flow` skill). When told to act without asking, the proposal is a step you can undo, so take it at once. A question is Explore, not a go. A fix with no behaviour change skips it. So does a small change, but only inside the limits in `spec-flow`: read them first.
 4. Record decisions that are hard to reverse as ADRs in `docs/adr/` (`adr` skill).
 5. Prove "done" with checks (`verify` skill). Never report success without evidence.
 6. Use the terms in `.agents/glossary.md`. One word, one meaning.
