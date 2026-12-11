@@ -29,10 +29,10 @@ The repo has shell scripts and docs, no app. Its tests are the checks below.
 
 1. Public repo. Never add emails, names, internal hostnames, tokens or private project details.
 2. Every new rule in the kit needs a reason. Prefer a check over a sentence.
-3. A change that alters a decision needs a new ADR that supersedes the old one.
+3. A change that alters a decision needs a new ADR that supersedes the old one. Write an ADR only for what is hard to reverse (playbook rule 4); a text fix or a small change needs no ADR and no OpenSpec change.
 4. A kit change that needs a step in projects adds it to `kit/.agents/UPDATING.md` under the next version. No migrations (ADR 0061).
 5. Keep `kit/AGENTS.md` under 60 lines and the context footprint in budget (`docs/footprint.md`, ADR 0057). A PR that grows it says why in a `Footprint: +N - <reason>` line.
-6. Growth needs proof (`CONTRIBUTING.md`, ADR 0061). Until the eval baseline exists: bug fixes and removals only. After it: a core rule needs three sightings, two projects or a failing eval; a guide needs a setup in use in two projects. A single slip stays an open issue.
+6. Growth needs proof (`CONTRIBUTING.md`, ADR 0061). A core rule needs three sightings, two projects or a failing eval; a guide needs a setup in use in two projects. A single slip stays an open issue.
 7. One PR holds plan and build when the user agreed to the plan in chat. Never merge the release PR yourself; the user merges it once a week.
 
 UI: none
@@ -47,8 +47,6 @@ UI: none
 
 <!-- agent-playbook:start (managed by agent-playbook; edit outside this block) -->
 ## Agent playbook
-
-You are the one agent the user talks to. You plan, decide and review.
 
 ### Rules
 
