@@ -533,6 +533,20 @@ for f in evals/tasks/*.md; do grep '^- \[ \] ' "$f" | grep -qvE '^- \[ \] (Outco
 if [ -z "$efail" ]; then ok "evals: one row per run, outcome and format lines, summary per task and variant"; else bad "evals:$efail"; fi
 rm -rf "$ev"
 
+# 8k2. check-eval.sh: changed always-loaded text needs "Eval: none - reason", or a result with proof of the run.
+ce="$(mktemp -d)"; cefail=""; here="$PWD"; cg() { git -c user.name=ci -c user.email=ci@example.com "$@"; }
+( cd "$ce" && git init -q . && mkdir -p kit evals/results && echo a > kit/AGENTS.md && cg add -A && cg commit -qm base && git branch base \
+  && echo b > kit/AGENTS.md && cg commit -qam rule ) >/dev/null 2>&1
+cev() { ( cd "$ce" && sh "$here/scripts/check-eval.sh" base "$1" ) >/dev/null 2>&1; }
+cev "text" && cefail="$cefail no-line-passes"
+cev "- **Eval:** none - a typo" || cefail="$cefail none-fails"
+cev "Eval: task 01 scores 5 of 5" && cefail="$cefail claim-without-proof-passes"
+cev "Eval: 5 of 5, https://github.com/o/r/actions/runs/12" || cefail="$cefail run-link-fails"
+( cd "$ce" && echo r > evals/results/x.md && cg add -A && cg commit -qm results ) >/dev/null 2>&1
+cev "Eval: task 01 scores 5 of 5" || cefail="$cefail results-file-fails"
+if [ -z "$cefail" ]; then ok "check-eval: a result needs proof of the run"; else bad "check-eval:$cefail"; fi
+rm -rf "$ce"
+
 # 8l. A PR that changes a kit workflow file needs a "Workflows:" line (check-workflows.sh).
 wf="$(mktemp -d)"; wffail=""
 ( cd "$wf" && git init -q . && mkdir -p kit/.github/workflows && echo a > kit/.github/workflows/x.yml && echo a > other \
