@@ -44,6 +44,9 @@ if [ -z "$leaks" ]; then ok "privacy scan"; else bad "privacy scan:"; printf '%s
 if sh kit/.agents/scripts/docs-check.sh README.md ADOPT.md CONTRIBUTING.md docs/*.md; then ok "docs limits"; else bad "docs limits"; fi
 # The README is for users: decision records are internal, so it names none (user, 2026-12-08).
 if grep -nE '\bADRs?\b|docs/adr/[0-9]' README.md; then bad "README names ADRs; say it in plain words"; else ok "README names no ADRs"; fi
+# Instructions that projects load name no bare decision record of this repo: a project has its own docs/adr/ numbers.
+# A link to the record ("playbook ADR 0044" with its URL) is fine.
+if grep -rnE 'ADR [0-9]{4}' kit --include='*.md' | grep -v 'playbook ADR [0-9]\{4\}\](https://'; then bad "kit instructions name a bare ADR number; drop it or link it"; else ok "kit instructions name no bare ADR numbers"; fi
 
 
 # 7b. Work-in-progress notice (user rule): README and ADOPT.md show it while the version is 0.x, never after.

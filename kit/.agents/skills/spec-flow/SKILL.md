@@ -5,7 +5,7 @@ description: Use whenever the user asks for a feature, a behaviour change, or "w
 
 # Spec flow
 
-The user talks; you run OpenSpec (ADR 0038). They never type `/opsx` or `openspec` commands, and they never need to know the step names.
+The user talks; you run OpenSpec. They never type `/opsx` or `openspec` commands, and they never need to know the step names.
 
 ## Detect the phase
 
