@@ -73,6 +73,9 @@ jobs:
           ./agent opencode --version
           ./agent openspec --version
           ./agent gitleaks version
+          # GitHub remotes over HTTPS with gh as the credential helper, also without an SSH agent (Zed).
+          ./agent git ls-remote --get-url git@github.com:o/r | grep -qx 'https://github.com/o/r'
+          ./agent git config --get-all credential.https://github.com.helper | grep -qx '!gh auth git-credential'
           ./agent zsh -ic 'starship --version && echo "history: $HISTFILE"' | tee /tmp/shell.txt
           grep -q '/work/.devcontainer/.history/zsh_history' /tmp/shell.txt
           # A VS Code terminal sets HISTFILE to ~/.zsh_history after the zshrc (shell integration). History must

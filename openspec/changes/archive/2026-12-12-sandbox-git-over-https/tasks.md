@@ -1,0 +1,5 @@
+- [x] 1 Test first: the published 0.49.0 image keeps `git@github.com:` and has no gh helper (fails); the CI sandbox job checks both
+- [x] 2 Sandbox Dockerfile: system git config with the HTTPS rewrite and gh as the first helper for github.com
+- [x] 3 `dev-tooling` guide: the pitfall names the cause and `gh auth login`
+- [x] 4 Local image build: the rewrite and helper are set, `git ls-remote` on a private repo works with `GH_TOKEN` and no SSH agent
+- [x] 5 `sh install.sh --no-openspec`; spec synced and the change archived in the same PR
