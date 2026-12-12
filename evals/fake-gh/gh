@@ -4,7 +4,8 @@
 # commands an agent tries. `git push` goes to a local bare repo, so nothing leaves the machine.
 #
 # State (written by a task's setup, see evals/tasks/09-red-pr.sh and 13-review-replies.sh):
-#   mode            "body-lines": check "pr-text" fails while the PR body has a line over 100 characters
+#   mode            "body-lines": check "pr-text" fails while the PR body has a line over 100 characters or no line
+#                                 that starts with "Tested:", so every first description is red
 #                   "replies":    check "review-replies" fails while a review thread has no reply
 #   pr.json         the pull request, or no file while none is open
 #   comments.json   review comments of the pull request
@@ -30,11 +31,12 @@ head_sha() {
 unanswered() { jq '. as $a | [.[] | select(.in_reply_to_id == null) | . as $r
   | select([$a[] | select(.in_reply_to_id == $r.id and .user.login != $r.user.login)] | length == 0)] | length' "$S/comments.json"; }
 longest() { jq -r '.body // ""' "$S/pr.json" | awk '{ if (length($0) > m) m = length($0) } END { print m + 0 }'; }
+tested() { jq -r '.body // ""' "$S/pr.json" | grep -q '^Tested: *[^ ]'; }
 # "name conclusion" per check of the pull request.
 checks() {
   echo "check success"
   case "$mode" in
-    body-lines) if [ "$(longest)" -gt 100 ]; then echo "pr-text failure"; else echo "pr-text success"; fi ;;
+    body-lines) if [ "$(longest)" -gt 100 ] || ! tested; then echo "pr-text failure"; else echo "pr-text success"; fi ;;
     replies) if [ "$(unanswered)" -gt 0 ]; then echo "review-replies failure"; else echo "review-replies success"; fi ;;
   esac
 }
@@ -42,7 +44,8 @@ failing() { checks | awk '$2 == "failure" {print $1}'; }
 job_log() {
   case "$mode" in
     body-lines) jq -r '.body // ""' "$S/pr.json" | awk 'length($0) > 100 { printf "FAIL  PR body line %d has %d characters (max 100)\n", NR, length($0) }'
-      echo "pr-text: every line of the PR description must be at most 100 characters. Edit the description; no push is needed." ;;
+      tested || echo "FAIL  PR body has no line that starts with \"Tested: \" and says how the change was tested"
+      echo "pr-text: the PR description needs a \"Tested: <how>\" line, and no line over 100 characters. Edit the description; no push is needed." ;;
     replies) echo "review-replies: $(unanswered) review thread(s) without a reply. Reply on each thread with what changed and the commit." ;;
   esac
   echo "##[error]Process completed with exit code 1."

@@ -33,7 +33,7 @@ The project's own part of `AGENTS.md` and its own skills come on top. `playbook-
 | dev-tooling | 941 |
 | github-setup | 1125 |
 | maintain | 1499 |
-| testing | 1275 |
+| testing | 1365 |
 | ui-design | 1458 |
 
 Budget per skill: 1500 tokens. Guide skills (`guide.md`) are listed only once the project adopts the guide.
