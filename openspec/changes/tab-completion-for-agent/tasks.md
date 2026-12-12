@@ -1,6 +1,0 @@
-- [ ] 1 `kit/.agents/scripts/completion.sh`: zsh and bash completion of the first word, read from the `./agent` header
-- [ ] 2 `kit/.agents/sandbox/zshrc` loads it
-- [ ] 3 `kit/agent`: `completion` command, one-time question in a terminal (marker in `.git`), `uninstall` removes the block
-- [ ] 4 ADR 0064: the host rc block, with consent
-- [ ] 5 Tests in `scripts/check.sh`: zsh and bash list every header command; the block is added once and removed by uninstall (temp HOME)
-- [ ] 6 `sh install.sh --no-openspec`; specs synced and the change archived in the same PR
