@@ -59,8 +59,8 @@ item() {
 # version in the lock ("steps <version>"), so a fresh clone knows it too.
 from="$(awk '$1=="steps" {print $2}' "$lockfile" 2>/dev/null | head -n 1)"
 if [ -n "$from" ]; then
-  echo "The playbook was updated (from $from). Do the steps in .agents/UPDATING.md for versions after $from, in a PR."
-  echo "Ask before a BREAKING one. Then run: sh .agents/scripts/playbook-version.sh --steps-done, and commit the lock in that PR."
+  echo "The playbook was updated (from $from). Do the steps in .agents/UPDATING.md for versions after $from, on the open update PR's branch or in a PR."
+  echo "Ask before a BREAKING one. Then run: sh .agents/scripts/playbook-version.sh --steps-done, and commit the lock with them."
 fi
 
 
@@ -99,9 +99,16 @@ if [ "$gh" -eq 1 ]; then
   if [ -n "$update" ]; then
     unum="$(get pulls | awk -F '\t' '$1 == "agent-playbook/update" {print $3; exit}')"
     upr="$(gh api "repos/{owner}/{repo}/pulls/$unum" --jq '"commits \(.commits)\n\(.body)"' 2>/dev/null || true)"
-    if printf '%s\n' "$upr" | grep -qE '^(Workflows|OpenSpec):' && printf '%s\n' "$upr" | grep -qx 'commits 1'; then
-      echo "Finish the playbook update PR (it cannot change workflows or refresh OpenSpec itself): on its branch,"
-      echo "run ./agent update, refresh .agents/STATUS.md, commit (chore(deps): ...) and push; that also starts its checks: $update"
+    if printf '%s\n' "$upr" | grep -qx 'commits 1'; then
+      if printf '%s\n' "$upr" | grep -qE '^(Workflows|OpenSpec):'; then
+        echo "Finish the playbook update PR (it cannot change workflows or refresh OpenSpec itself): on its branch,"
+        echo "run ./agent update, refresh .agents/STATUS.md, commit (chore(deps): ...) and push; that also starts its checks: $update"
+      fi
+      # Not from main: a step can need files only this PR adds.
+      if printf '%s\n' "$upr" | grep -q '^After updating:'; then
+        echo "On the update PR's branch, not main, do the steps it lists (.agents/UPDATING.md), run"
+        echo "sh .agents/scripts/playbook-version.sh --steps-done, commit them on their own and push: $update"
+      fi
     fi
   # An update was merged before an agent finished it: the lock still says "workflows behind".
   elif grep -qx 'workflows behind' "$lockfile" 2>/dev/null; then

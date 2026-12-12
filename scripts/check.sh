@@ -371,6 +371,26 @@ if printf '%s\n' "$rs" | grep -q 'Finish the playbook update PR.*' && printf '%s
 else
   bad "REST only: $(grep -rnE 'gh (pr|issue|repo|run) ' kit/.agents kit/agent | grep -vE '^[^:]*:[0-9]+: *#' | head -n 3) / $rs"
 fi
+# 8e3b. An update with steps for project content: the steps go on the update branch as their own commit, before
+#       the merge (a steps PR from main lacks the files the update adds). The PR body says so, and session start
+#       has the agent do them there.
+upd="$ghs/u"; ufail=""; mkdir -p "$upd/.agents/sandbox" "$ghs/cbin"; echo "{}" > "$upd/.agents/sandbox/package.json"
+printf 'version 0.1.0\n' > "$upd/.agents/playbook.lock"
+printf '# After updating\n\n## 0.2.0\n\n- Add the agent-home feature.\n' > "$upd/.agents/UPDATING.md"
+printf '#!/bin/sh\necho true\n' > "$ghs/cbin/curl"; chmod +x "$ghs/cbin/curl"
+w repos/ulrichlehner/agent-playbook/releases/latest '{"tag_name":"v0.2.0"}'
+w repos/ulrichlehner/agent-playbook/releases/tags/v0.2.0 '{"body":"notes"}'
+(cd "$upd" && PATH="$ghs/cbin:$ghs/bin:$PATH" GHS_DATA="$gd" GH_TOKEN=x GITHUB_REPOSITORY=me/app RUNNER_TEMP="$upd" \
+  GITHUB_OUTPUT="$upd/out" AGENT_PLAYBOOK_REPO=ulrichlehner/agent-playbook sh "$OLDPWD/kit/.agents/scripts/playbook-update.sh" >/dev/null 2>&1) \
+  || ufail="$ufail update-script"
+ub="$(cat "$upd/playbook-update.md" 2>/dev/null || true)"
+printf '%s\n' "$ub" | grep -q '^After updating:.*this PR' || ufail="$ufail body-not-this-pr"
+printf '%s\n' "$ub" | grep -q 'own PR' && ufail="$ufail body-own-pr"
+printf '%s\n' "$ub" | grep -q '^Next:.*Nothing else to do' && ufail="$ufail body-next-merge"
+w 'repos/{owner}/{repo}/pulls/7' '{"commits":1,"body":"Result: x\nAfter updating: steps for the project'"'"'s own content."}'
+gss | grep -q "On the update PR's branch, not main, do the steps" || ufail="$ufail session-start"
+rm -rf "$upd" "$ghs/cbin"
+if [ -z "$ufail" ]; then ok "update steps: done on the update branch, before the merge"; else bad "update steps:$ufail"; fi
 rm -f "$gd/repos_{owner}_{repo}_pulls_state_open_per_page_100.json" "$gd/repos_{owner}_{repo}_pulls_7.json"
 # 8e4. An update merged before an agent finished it: the lock says so and session start has the agent catch up.
 echo 'workflows behind' >> "$ghs/p/.agents/playbook.lock"
