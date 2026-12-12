@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.50.2](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.1...v0.50.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **devcontainer:** hand the login volume to node in Zed too ([#257](https://github.com/ulrichlehner/agent-playbook/issues/257)) ([19591a6](https://github.com/ulrichlehner/agent-playbook/commit/19591a630a2a2da2eaa6b4c4a042fc62307d5c90))
+* **github-setup:** never auto-merge when the rules API refuses ([#258](https://github.com/ulrichlehner/agent-playbook/issues/258)) ([82e637a](https://github.com/ulrichlehner/agent-playbook/commit/82e637ab69c1eb8adecb22d83159106021ebb60b))
+
 ## [0.50.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.0...v0.50.1) (2026-12-12)
 
 
