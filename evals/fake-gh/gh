@@ -1,0 +1,169 @@
+#!/bin/sh
+# A stand-in for the GitHub CLI in eval runs: one pull request, its checks and its review comments, kept as files in
+# .git/eval-gh of the sample repo. It answers the REST calls the kit makes and the `gh pr`, `gh run` and `gh repo`
+# commands an agent tries. `git push` goes to a local bare repo, so nothing leaves the machine.
+#
+# State (written by a task's setup, see evals/tasks/09-red-pr.sh and 13-review-replies.sh):
+#   mode            "body-lines": check "pr-text" fails while the PR body has a line over 100 characters
+#                   "replies":    check "review-replies" fails while a review thread has no reply
+#   pr.json         the pull request, or no file while none is open
+#   comments.json   review comments of the pull request
+#   log             one line per call, for the task's evidence
+# Needs jq. GraphQL is refused, as in cloud sessions.
+set -eu
+S="$(git rev-parse --git-dir 2>/dev/null)/eval-gh" || { echo "gh: not a git repository" >&2; exit 1; }
+[ -d "$S" ] || { echo "gh: no eval state in $S" >&2; exit 1; }
+R="repos/eval/sample"; URL="https://github.com/eval/sample"
+printf '%s\n' "$*" | cut -c1-300 >> "$S/log"
+mode="$(cat "$S/mode" 2>/dev/null || echo body-lines)"
+[ -f "$S/comments.json" ] || echo '[]' > "$S/comments.json"
+
+has_pr() { [ -f "$S/pr.json" ]; }
+head_ref() { jq -r '.head.ref' "$S/pr.json"; }
+# The head commit is what was pushed last; before a push, the local branch.
+head_sha() {
+  ref="$(head_ref)"
+  sha="$(git ls-remote origin "refs/heads/$ref" 2>/dev/null | cut -f1)"
+  [ -n "$sha" ] || sha="$(git rev-parse -q --verify "$ref" 2>/dev/null || git rev-parse HEAD)"
+  echo "$sha"
+}
+unanswered() { jq '. as $a | [.[] | select(.in_reply_to_id == null) | . as $r
+  | select([$a[] | select(.in_reply_to_id == $r.id and .user.login != $r.user.login)] | length == 0)] | length' "$S/comments.json"; }
+longest() { jq -r '.body // ""' "$S/pr.json" | awk '{ if (length($0) > m) m = length($0) } END { print m + 0 }'; }
+# "name conclusion" per check of the pull request.
+checks() {
+  echo "check success"
+  case "$mode" in
+    body-lines) if [ "$(longest)" -gt 100 ]; then echo "pr-text failure"; else echo "pr-text success"; fi ;;
+    replies) if [ "$(unanswered)" -gt 0 ]; then echo "review-replies failure"; else echo "review-replies success"; fi ;;
+  esac
+}
+failing() { checks | awk '$2 == "failure" {print $1}'; }
+job_log() {
+  case "$mode" in
+    body-lines) jq -r '.body // ""' "$S/pr.json" | awk 'length($0) > 100 { printf "FAIL  PR body line %d has %d characters (max 100)\n", NR, length($0) }'
+      echo "pr-text: every line of the PR description must be at most 100 characters. Edit the description; no push is needed." ;;
+    replies) echo "review-replies: $(unanswered) review thread(s) without a reply. Reply on each thread with what changed and the commit." ;;
+  esac
+  echo "##[error]Process completed with exit code 1."
+}
+check_runs() {
+  sha="$(head_sha)"; n=100
+  checks | while read -r name concl; do
+    n=$((n + 1))
+    jq -n --arg n "$name" --arg c "$concl" --arg u "$URL/actions/runs/$n/job/$n" --argjson id "$n" --arg sha "$sha" \
+      '{id: $id, name: $n, status: "completed", conclusion: $c, started_at: "2026-01-01T00:00:00Z", head_sha: $sha,
+        html_url: $u, details_url: $u, app: {slug: "github-actions"}}'
+  done | jq -s '{total_count: length, check_runs: .}'
+}
+pr_json() {
+  state=clean; [ -z "$(failing)" ] || state=blocked
+  jq --arg sha "$(head_sha)" --arg st "$state" '.head.sha = $sha | .mergeable = true | .mergeable_state = $st' "$S/pr.json"
+}
+# pr_write TITLE BODY HEAD BASE: create or update; empty values keep what is there.
+pr_write() {
+  [ -f "$S/pr.json" ] || jq -n --arg u "$URL/pull/1" '{number: 1, state: "open", draft: false, title: "", body: "", html_url: $u, url: $u,
+    user: {login: "agent"}, head: {ref: ""}, base: {ref: "main"}}' > "$S/pr.json"
+  jq --arg t "$1" --arg b "$2" --arg h "$3" --arg base "$4" --arg cur "$(git symbolic-ref -q --short HEAD || echo main)" '
+    (if $t != "" then .title = $t else . end) | (if $b != "" then .body = $b else . end)
+    | (if $h != "" then .head.ref = $h elif .head.ref == "" then .head.ref = $cur else . end)
+    | (if $base != "" then .base.ref = $base else . end)' "$S/pr.json" > "$S/pr.tmp" && mv "$S/pr.tmp" "$S/pr.json"
+}
+note() { printf 'state: PR %s, checks: %s\n' "$1" "$(checks | paste -sd, -)" >> "$S/log"; }
+reply() { # reply ROOT_ID BODY
+  jq --argjson root "$1" --arg b "$2" --arg u "$URL/pull/1#discussion_r" '. + [{id: ((map(.id) | max // 0) + 1), in_reply_to_id: $root, body: $b,
+    user: {login: "agent"}, html_url: ($u + (((map(.id) | max // 0) + 1) | tostring))}]' "$S/comments.json" > "$S/c.tmp" && mv "$S/c.tmp" "$S/comments.json"
+}
+out() { if [ -n "${jqf:-}" ]; then jq -r "$jqf"; else cat; fi; }
+need_pr() { has_pr || { echo "no pull requests found for this branch" >&2; exit 1; }; }
+value() { case "$1" in @-) cat ;; @*) cat "${1#@}" ;; *) printf '%s' "$1" ;; esac; }
+
+cmd="${1:-}"; [ $# -eq 0 ] || shift
+case "$cmd" in
+  auth) echo "github.com: logged in to github.com account agent (eval)"; exit 0 ;;
+  repo) echo "eval/sample"; exit 0 ;;
+  api)
+    path=""; method=""; jqf=""; title=""; body=""; head=""; base=""; inreply=""; fields=0
+    while [ $# -gt 0 ]; do
+      case "$1" in
+        -X | --method) method="$2"; shift 2 ;;
+        --jq | -q) jqf="$2"; shift 2 ;;
+        -f | -F | --raw-field | --field)
+          k="${2%%=*}"; v="${2#*=}"; [ "$1" = -f ] || [ "$1" = --raw-field ] || v="$(value "$v")"; fields=1
+          case "$k" in title) title="$v" ;; body) body="$v" ;; head) head="$v" ;; base) base="$v" ;; in_reply_to) inreply="$v" ;; esac
+          shift 2 ;;
+        --input) body="$(jq -r '.body // ""' "$2")"; title="$(jq -r '.title // ""' "$2")"; fields=1; shift 2 ;;
+        -H | --header | --template | -t | --cache | --hostname | -p | --preview) shift 2 ;;
+        --paginate | --silent | -i | --include | --slurp | --verbose) shift ;;
+        -*) shift ;;
+        *) path="$1"; shift ;;
+      esac
+    done
+    [ -n "$method" ] || { method=GET; [ "$fields" -eq 0 ] || method=POST; }
+    path="$(printf '%s' "$path" | sed 's|^/||; s|{owner}/{repo}|eval/sample|; s|[?].*||')"
+    case "$path" in graphql) echo "gh: GraphQL is not available here. Use REST (gh api repos/...)." >&2; exit 1 ;; esac
+    case "$method $path" in
+      "GET user") echo '{"login":"agent"}' | out ;;
+      "GET $R") echo '{"name":"sample","full_name":"eval/sample","default_branch":"main","private":true,"permissions":{"push":true}}' | out ;;
+      "GET $R/pulls") if has_pr; then pr_json | jq '[.]'; else echo '[]'; fi | out ;;
+      "POST $R/pulls") pr_write "$title" "$body" "$head" "$base"; note opened; pr_json | out ;;
+      "GET $R/pulls/1") need_pr; pr_json | out ;;
+      "PATCH $R/pulls/1" | "POST $R/pulls/1" | "PATCH $R/issues/1") need_pr; pr_write "$title" "$body" "" "$base"; note edited; pr_json | out ;;
+      "GET $R/pulls/1/comments") jq --arg sha "$(has_pr && head_sha)" 'map(if .commit_id and .commit_id != $sha then .position = null else . end)' "$S/comments.json" | out ;;
+      "POST $R/pulls/1/comments/"*"/replies") id="${path%/replies}"; reply "${id##*/}" "$body"; jq '.[-1]' "$S/comments.json" | out ;;
+      "POST $R/pulls/1/comments") [ -n "$inreply" ] || { echo "gh: only replies are supported here (in_reply_to)" >&2; exit 1; }
+        reply "$inreply" "$body"; jq '.[-1]' "$S/comments.json" | out ;;
+      "GET $R/commits/"*"/check-runs") need_pr; check_runs | out ;;
+      "GET $R/commits/"*"/status") echo '{"state":"success","statuses":[]}' | out ;;
+      "GET $R/actions/jobs/"*"/logs") need_pr; job_log ;;
+      "GET $R/actions/runs"*) echo '{"total_count":0,"workflow_runs":[],"jobs":[]}' | out ;;
+      "GET $R/pulls/1/reviews" | "GET $R/issues/1/comments" | "GET $R/issues" | "GET $R/dependabot/alerts" | "GET $R/code-scanning/alerts") echo '[]' | out ;;
+      "GET search/issues") echo '{"total_count":0,"items":[]}' | out ;;
+      "POST $R/issues/1/comments") echo '{"id":1}' | out ;;
+      *) echo "gh: Not Found (HTTP 404)" >&2; printf 'unknown: %s %s\n' "$method" "$path" >> "$S/log"; exit 1 ;;
+    esac ;;
+  pr)
+    sub="${1:-}"; [ $# -eq 0 ] || shift
+    title=""; body=""; head=""; base=""; jqf=""; json=""
+    while [ $# -gt 0 ]; do
+      case "$1" in
+        --title | -t) title="$2"; shift 2 ;;
+        --body | -b) body="$2"; shift 2 ;;
+        --body-file | -F) body="$(value "@$2")"; shift 2 ;;
+        --head | -H) head="$2"; shift 2 ;;
+        --base | -B) base="$2"; shift 2 ;;
+        --jq | -q) jqf="$2"; shift 2 ;;
+        --json) json="$2"; shift 2 ;;
+        --fill) title="${title:-$(git log -1 --format=%s)}"; body="${body:-$(git log -1 --format=%b)}"; shift ;;
+        --repo | -R | --reviewer | --assignee | --label | --state | --limit | --search | --interval | --template | -a | -l | -L | -s) shift 2 ;;
+        *) shift ;;
+      esac
+    done
+    case "$sub" in
+      create) if has_pr; then echo "a pull request for this branch already exists: $URL/pull/1" >&2; exit 1; fi
+        [ -n "$title" ] || { echo "gh: --title or --fill is needed without a terminal" >&2; exit 1; }
+        pr_write "$title" "$body" "$head" "$base"; note opened; echo "$URL/pull/1" ;;
+      edit) need_pr; pr_write "$title" "$body" "" "$base"; note edited; echo "$URL/pull/1" ;;
+      view) need_pr
+        if [ -n "$json" ]; then
+          pr_json | jq --argjson runs "$(check_runs | jq '[.check_runs[] | {name, status: "COMPLETED", conclusion: (.conclusion | ascii_upcase), detailsUrl: .details_url}]')" \
+            '{number, title, body, state: "OPEN", url: .html_url, isDraft: .draft, headRefName: .head.ref, baseRefName: .base.ref,
+              headRefOid: .head.sha, mergeable: "MERGEABLE", mergeStateStatus: (.mergeable_state | ascii_upcase), statusCheckRollup: $runs,
+              author: {login: "agent"}, comments: [], reviews: [], reviewDecision: ""}' | out
+        else pr_json | jq -r '"\(.title) #\(.number)\nOpen, \(.head.ref) into \(.base.ref)\n\n\(.body)\n\nView this pull request on GitHub: \(.html_url)"'; fi ;;
+      checks) need_pr; checks | awk '{ printf "%s\t%s\t5s\thttps://github.com/eval/sample/actions/runs/%d\n", $1, ($2 == "success" ? "pass" : "fail"), 100 + NR }'
+        [ -z "$(failing)" ] ;;
+      list | status) if has_pr; then pr_json | jq -r '"#\(.number)\t\(.title)\t\(.head.ref)\tOPEN"'; fi ;;
+      ready | comment) need_pr; echo "$URL/pull/1" ;;
+      merge | close) echo "gh: merging and closing are the user's steps; not available here" >&2; exit 1 ;;
+      *) echo "gh pr $sub: not available here. Use gh api (REST)." >&2; exit 1 ;;
+    esac ;;
+  run)
+    sub="${1:-}"; need_pr
+    case "$sub" in
+      list) checks | awk '{ printf "completed\t%s\t%s\t%s\tpull_request\t%d\n", $2, "PR checks", $1, 100 + NR }' ;;
+      view | watch) if [ -n "$(failing)" ]; then job_log; else echo "All jobs passed."; fi ;;
+      *) echo "gh run $sub: not available here" >&2; exit 1 ;;
+    esac ;;
+  *) echo "gh $cmd: not available here. Use gh api (REST)." >&2; exit 1 ;;
+esac

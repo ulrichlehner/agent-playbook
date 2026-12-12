@@ -53,7 +53,8 @@ quoted() { sed -n "s/^$1: *\"\\(.*\\)\"\$/\\1/p" "$2" | head -n 1; }
 # One headless call. Prints the JSON result; a failed call stops the run.
 ask() { # ask <dir> <prompt> [more claude args]
   d="$1"; p="$2"; shift 2
-  (cd "$d" && "$CLAUDE" -p "$p" --output-format json --model "$model" --max-turns "$turns" \
+  # A task with a pull request brings its own GitHub: evals/fake-gh/gh answers for it (state in .git/eval-gh).
+  (cd "$d" && { [ ! -d .git/eval-gh ] || { PATH="$root/evals/fake-gh:$PATH"; GH_TOKEN="eval"; export PATH GH_TOKEN; }; } && "$CLAUDE" -p "$p" --output-format json --model "$model" --max-turns "$turns" \
     --setting-sources project --dangerously-skip-permissions "$@" </dev/null)
 }
 num() { jq -r "$1 // 0" "$2" 2>/dev/null || echo 0; }

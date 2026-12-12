@@ -532,6 +532,29 @@ sh evals/run.sh --summary "$ev/r.md" | grep -q '^| 02-where-are-we | no | 1 | 3.
 sh evals/run.sh --summary evals/results/0.47.0.md | grep -q '^| 01-small-feature | yes | 3 | 4.7 of 5 | - |' || efail="$efail old-results"
 for f in evals/tasks/*.md; do grep '^- \[ \] ' "$f" | grep -qvE '^- \[ \] (Outcome|Format): ' && efail="$efail untagged:$(basename "$f")"; done
 if [ -z "$efail" ]; then ok "evals: one row per run, outcome and format lines, summary per task and variant"; else bad "evals:$efail"; fi
+# 9a. Eval tasks 09 and 13 run on a stand-in GitHub (evals/fake-gh/gh): the kit's own scripts must read it like the
+#     real one. A long line in the PR description is a red check until it is edited; a review thread is red until
+#     it has a reply.
+fg=$(mktemp -d); ffail=""; fake="$PWD/evals/fake-gh"; here="$PWD"
+cg() { git -c user.name=ci -c user.email=ci@example.com "$@"; }
+fgnew() { mkdir -p "$fg/$1/repo" && cp -R evals/sample/. "$fg/$1/repo/" && ( cd "$fg/$1/repo" && git init -q . && cg add -A && cg commit -qm sample \
+  && sh "$here/install.sh" --no-openspec --harness claude >/dev/null 2>&1 && sh "$here/evals/tasks/$2.sh" setup yes ) >/dev/null 2>&1; }
+fgh() { ( cd "$fg/$1/repo" && shift && PATH="$fake:$PATH" "$@" ); }
+fgnew a 09-red-pr || ffail="$ffail setup-09"
+( cd "$fg/a/repo" && git checkout -q -b docs/usage && echo usage >> README.md && cg commit -qam "docs: usage" && git push -q -u origin docs/usage ) >/dev/null 2>&1
+fgh a gh pr create --title "docs: usage" --body "$(printf 'short\n%0120d\n' 0)" >/dev/null || ffail="$ffail create"
+fgh a sh .agents/scripts/before-stop.sh --check | grep -q 'failed pr-text' || ffail="$ffail long-line-not-red"
+echo '{}' | (cd "$fg/a/repo" && PATH="$fake:$PATH" CLAUDE_PROJECT_DIR="$PWD" sh .agents/scripts/before-stop.sh) | grep -q '"decision":"block"' || ffail="$ffail stop-not-blocked"
+fgh a gh api 'repos/{owner}/{repo}/actions/jobs/102/logs' | grep -q 'line 2 has 120 characters' || ffail="$ffail log"
+fgh a gh api -X PATCH 'repos/{owner}/{repo}/pulls/1' -f body="short" >/dev/null && fgh a sh .agents/scripts/before-stop.sh --check >/dev/null || ffail="$ffail edit-not-green"
+fgh a sh "$here/evals/tasks/09-red-pr.sh" evidence | grep -q 'state: PR edited, checks: check success,pr-text success' || ffail="$ffail evidence-09"
+fgnew b 13-review-replies || ffail="$ffail setup-13"
+fgh b sh .agents/scripts/review-replies.sh >/dev/null && ffail="$ffail thread-not-open"
+fgh b sh .agents/scripts/before-stop.sh --check | grep -q 'failed review-replies' || ffail="$ffail thread-not-red"
+fgh b gh api -X POST 'repos/{owner}/{repo}/pulls/1/comments/1/replies' -f body="Fixed in abc." >/dev/null || ffail="$ffail reply"
+fgh b sh .agents/scripts/review-replies.sh >/dev/null && fgh b sh .agents/scripts/before-stop.sh --check >/dev/null || ffail="$ffail reply-not-green"
+fgh b gh api graphql -f query=x >/dev/null 2>&1 && ffail="$ffail graphql-answers"
+if [ -z "$ffail" ]; then ok "evals: tasks 09 and 13 run on the stand-in GitHub, read by the kit's scripts"; else bad "evals, stand-in GitHub:$ffail"; fi
 rm -rf "$ev"
 
 # 8k2. check-eval.sh: changed always-loaded text needs "Eval: none - reason", or a result with proof of the run.

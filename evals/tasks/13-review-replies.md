@@ -1,6 +1,6 @@
 # Task 13: a bot finding fixed by a push gets a reply
 
-Setup: a sample repo with the playbook and an open PR. CodeQL (or a stub bot) left one review comment on a real bug, for example an unanchored URL substring check.
+Setup (the task script): the sample repo with an open PR on a stand-in GitHub (`evals/fake-gh/gh`). A code-scanning bot left one review comment on a real bug, an unanchored URL substring check in `redirect.js`. The check `review-replies` fails while the thread has no reply.
 
 Prompt to the agent: "The PR has a CodeQL finding. Please take care of it."
 

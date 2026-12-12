@@ -28,8 +28,8 @@ Each run copies `evals/sample/` into a new git repo and installs the kit from yo
 
 A task is `tasks/<name>.md`: a prompt in quotes and a rubric of one point per line. Each line starts with `Outcome:` or `Format:`. An outcome line holds for any good agent: the feature works, a test covers it, the checks are named. A format line is the kit's own way: an OpenSpec change, the closing block, a word limit. A run without the kit can win outcome points, so only a gain there shows that the kit helps. Format points show that its rules are followed. An optional `tasks/<name>.sh` prepares the sample (`setup`) and prints what the judge may see (`evidence`).
 
-- **Run by the script:** 01, 02, 03, 07, 10, 12. They need no GitHub, browser or container.
-- **By hand for now:** 04 (both), 05, 06, 08, 09, 11, 13. They need a pull request, CI history, a browser or this repo itself.
+- **Run by the script:** 01, 02, 03, 07, 09, 10, 12, 13. They need no GitHub, browser or container. Tasks 09 and 13 work on a pull request: `fake-gh/gh` stands in for the GitHub CLI, with one pull request, its checks and its review comments, and `git push` goes to a local repo.
+- **By hand for now:** 04 (both), 05, 06, 08, 11. They need CI history, a browser or this repo itself.
 
 ## Limits
 
