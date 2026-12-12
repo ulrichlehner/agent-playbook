@@ -31,10 +31,14 @@ git fetch --prune --quiet origin || { info "Fetch failed; nothing changed."; exi
 
 current="$(git symbolic-ref --quiet --short HEAD || echo "")"
 clean=1; [ -z "$(git status --porcelain)" ] || clean=0
+# An agent may switch branches while tidy runs in the background (#261): move the checkout only if HEAD is still here.
+still() { [ "$(git symbolic-ref --quiet --short HEAD || true)" = "$1" ]; }
 gone() { git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2=="[gone]" {print $1}'; }
 
 if [ -n "$current" ] && [ "$current" != "$main" ] && gone | grep -qx "$current"; then
-  if [ "$clean" -eq 1 ] && pushed "$current"; then
+  if ! still "$current"; then
+    exit 0
+  elif [ "$clean" -eq 1 ] && pushed "$current"; then
     git switch --quiet "$main"; current="$main"
     echo "Switched to $main (your branch was merged)."
   elif [ "$clean" -eq 0 ]; then
@@ -46,7 +50,9 @@ fi
 
 if [ "$current" = "$main" ]; then
   before="$(git rev-parse HEAD)"
-  if [ "$clean" -eq 1 ] && git merge --ff-only --quiet "origin/$main" 2>/dev/null; then
+  if ! still "$main"; then
+    exit 0
+  elif [ "$clean" -eq 1 ] && git merge --ff-only --quiet "origin/$main" 2>/dev/null; then
     [ "$before" = "$(git rev-parse HEAD)" ] && info "$main is at origin/$main." || echo "$main updated to origin/$main."
   else info "Kept $main: local commits or changes that are not on origin/$main."; fi
 else
