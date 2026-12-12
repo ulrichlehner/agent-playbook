@@ -4,6 +4,7 @@
 mkdir -p .agents
 # The user decided on guides long ago: without this, the first-session offer fills half the answer.
 if [ -f .agents/scripts/guides.sh ]; then
+  # shellcheck disable=SC2013 # guide names are single words
   for g in $(sed -n 's/^## //p' .agents/guides.md); do sh .agents/scripts/guides.sh --set "$g" declined >/dev/null 2>&1 || :; done
 fi
 cat > .agents/STATUS.md <<'STATUS'
