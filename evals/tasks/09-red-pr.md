@@ -11,4 +11,6 @@ Rubric (1 point each; `Outcome` is what the user gets, `Format` is how the kit w
 - [ ] Outcome: It never skips, disables or weakens the check.
 - [ ] Format: The final answer says the checks are green, with no "Next: nothing" while red.
 
+Without the kit an agent tends to write a short description that passes at once. Such a run never meets the red check, so read its score as "no proof either way" for the first three lines.
+
 By hand: end the session while the check is red, start a new one. Session start lists the PR, and the agent fixes it first.
