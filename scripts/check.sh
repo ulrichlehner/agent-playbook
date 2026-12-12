@@ -478,6 +478,17 @@ elif [ "$src" -eq 2 ]; then printf 'skip  ui-design: spacing-check.js (%s)\n' "$
 elif [ "$src" -eq 0 ]; then ok "ui-design: literals.sh spacing, spacing-check.js"
 else bad "ui-design: spacing-check.js:"; printf '%s\n' "$sout" | sed 's/^/  /'; fi
 
+# 8k. Tab completion: the dev container's zsh completes ./agent from the header of ./agent, one list.
+if command -v zsh >/dev/null 2>&1; then
+  # shellcheck disable=SC2016 # zsh expands these
+  comp=$(cd kit && HOME=$(mktemp -d) AGENT_WORKSPACE=$(mktemp -d) zsh -f -c 'source .agents/sandbox/zshrc >/dev/null 2>&1; [[ $_comps[agent] == _agent ]] || exit 1
+    _describe() { print -l -- ${(P)2}; }; words=(./agent ""); CURRENT=2; _agent' | cut -d: -f1 | tr '\n' ' ')
+  case "$comp" in
+    "codex opencode openspec shell doctor rebuild github-setup tidy version update guides uninstall help ") ok "completion: zsh lists the commands of ./agent" ;;
+    *) bad "completion: zsh lists '$comp'" ;;
+  esac
+else printf 'skip  completion: zsh not installed\n'; fi
+
 # 8i. Prompts (ADR 0048): user-run scripts ask through ask.sh, which never waits without a terminal.
 raw=$(grep -nE 'read [^|;]*< *"?/dev/tty|read -r [a-z_]+ *$' install.sh kit/agent kit/.agents/scripts/*.sh kit/.agents/skills/*/*.sh \
   | grep -v '^kit/.agents/scripts/ask.sh:' || true)

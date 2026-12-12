@@ -37,6 +37,17 @@ The container shell SHALL be zsh with completion and a Starship prompt. Its hist
 - **WHEN** the container and its volumes are removed and rebuilt
 - **THEN** the shell history is still there
 
+### Requirement: Tab completion for ./agent
+The container shell SHALL complete the first word after `./agent` with its commands, read from the header of `./agent`, so there is one list. Nothing on the host SHALL change for it.
+
+#### Scenario: Partial command
+- **WHEN** the user types `./agent gith` and Tab in the dev container shell
+- **THEN** the shell completes `github-setup`
+
+#### Scenario: New command
+- **WHEN** a release adds a command to the header of `./agent`
+- **THEN** Tab lists it without another change
+
 ### Requirement: The playbook repo installs no tools on the host
 This repository's own scripts SHALL install tools only inside a container or CI. A script that needs a tool on the host SHALL run itself in the dev container.
 

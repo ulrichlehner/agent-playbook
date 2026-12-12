@@ -1,0 +1,3 @@
+- [x] 1 `kit/.agents/sandbox/zshrc`: `_agent` completion of the first word, read from the `./agent` header
+- [x] 2 Test in `scripts/check.sh`: zsh lists every header command
+- [x] 3 `sh install.sh --no-openspec`; spec synced and the change archived in the same PR
