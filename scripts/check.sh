@@ -201,6 +201,24 @@ else
   bad "pr-dependencies script"
 fi
 
+# 8e0. tidy.sh never moves a checkout the agent changed while it ran (#261). A stub git creates a branch while
+# tidy checks the tree, as an agent does while session start tidies in the background; HEAD must stay on that branch.
+race="$tmp/tidy-race"; mkdir -p "$race/bin"; realgit="$(command -v git)"
+git init -q --bare "$race/origin.git"
+( cd "$race" && git clone -q origin.git work 2>/dev/null && cd work \
+  && git -c user.name=ci -c user.email=ci@example.com commit -q --allow-empty -m one && git push -q origin HEAD:main 2>/dev/null \
+  && git remote set-head origin main && git switch -q -c merged && git push -q -u origin merged 2>/dev/null \
+  && git --git-dir=../origin.git branch -q -D merged )
+# shellcheck disable=SC2016 # the stub expands $@ when it runs
+printf '#!/bin/sh\n"%s" "$@"; s=$?\n[ "$1 $2" != "status --porcelain" ] || "%s" switch -q -c claude/new\nexit $s\n' \
+  "$realgit" "$realgit" > "$race/bin/git"; chmod +x "$race/bin/git"
+( cd "$race/work" && PATH="$race/bin:$PATH" sh "$OLDPWD/kit/.agents/skills/git-hygiene/tidy.sh" --quiet >/dev/null 2>&1 )
+if [ "$(git -C "$race/work" symbolic-ref --short HEAD)" = claude/new ]; then
+  ok "tidy: keeps a branch the agent created while it ran"
+else
+  bad "tidy: switched away from a branch the agent created while it ran (now on $(git -C "$race/work" symbolic-ref --short HEAD))"
+fi
+
 # 8f. before-stop.sh with a stub gh (REST only, as in cloud sessions without GraphQL): a failed check blocks once
 #     per state, a running one blocks, green and no PR are silent; --list (session start) names red PRs, and a
 #     newer passing run hides an older failed one.
