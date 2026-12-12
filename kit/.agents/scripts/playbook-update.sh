@@ -75,13 +75,13 @@ notes="$(gh api "repos/$REPO/releases/tags/$latest" --jq .body 2>/dev/null | sed
     echo "OpenSpec:  the sandbox moves OpenSpec $openspec. Your agent refreshes its skills at the next session start (it runs \`./agent update\` on this branch and pushes), or run it yourself."
   fi
   if [ -n "$steps" ]; then
-    echo "After updating: steps for the project's own content. Your agent does them in its next session, in their own PR:"
+    echo "After updating: steps for the project's own content. Your agent adds them to this PR as their own commit at its next session start (they can need files this PR adds):"
     printf '%s\n' "$steps" | sed 's/^/           /'
   fi
   # Merged before the agent finished it, the old workflows keep working (the playbook keeps the scripts they call
   # for one release) and session start has the agent catch up.
-  if [ -n "$skipped" ] || [ -n "$openspec" ]; then
-    echo "Next:      your agent finishes this PR first (Workflows, OpenSpec above), then you merge it. Merged earlier, nothing breaks: the agent catches up."
+  if [ -n "$skipped" ] || [ -n "$openspec" ] || [ -n "$steps" ]; then
+    echo "Next:      your agent finishes this PR first (see above), then you merge it. Merged earlier, nothing breaks: the agent catches up."
   else
     echo "Next:      you merge this PR. Nothing else to do."
   fi
