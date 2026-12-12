@@ -465,6 +465,11 @@ if am="$(sh scripts/fixtures/automerge-test.sh kit/.github/workflows/dependabot-
   ok "dependabot-automerge: merges only behind required checks, also when the API refuses"
 else bad "$am"; fi
 
+# 8i3. Zed (#257): the template starts as root and keeps the uid; stale VS Code helpers are dropped at start.
+if eh="$(sh scripts/fixtures/editor-helpers-test.sh 2>&1)"; then
+  ok "dev container: Zed starts it as root with a stable uid; stale editor helpers go"
+else bad "$eh"; fi
+
 # 8j. ui-design (ADR 0043): literals.sh flags raw colours and spacing; spacing-check.js flags bad spacing in a browser.
 ld=$(mktemp -d); lit="sh $PWD/kit/.agents/skills/ui-design/literals.sh"
 lfail=""

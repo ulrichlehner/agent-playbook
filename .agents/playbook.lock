@@ -1,4 +1,4 @@
-version 0.50.1
+version 0.50.2
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -6,7 +6,7 @@ guide github-setup adopted
 guide maintain adopted
 guide testing adopted
 guide ui-design declined
-f065c529e9389bd0fc0184983f13c9a4df419440eaf53ca6f37b41b473a675d1 .agents/UPDATING.md
+06feac1df95fc42f24bde13ec841f81b7240385deb0b68bc73b23e84025db9ae .agents/UPDATING.md
 320b8f5aa679706e754956dab818e9ba8a05451db9afee957d06de11026d2dd9 .agents/guides.md
 d4628461f6074b1b27992cdb4db89f94bcfe80e8c8b6edea6534ed9b98a466ad .agents/sandbox/Dockerfile
 a82684b9226d775b10f7ae0b12b5aac0b87402dc9f027b38473435859d4512d5 .agents/sandbox/agent-home-init
@@ -20,6 +20,7 @@ aea20bd4946e3bfb4f05a9a5192f5285ee05ae6578b50d799630c87958e8781c .agents/scripts
 20b2af5a29172a3a590f9ee36002e0ac8b1127b7c33127078b0319da400edade .agents/scripts/before-stop.sh
 7865d36194138bb5e5adf77896ae13111a0f20e05870fb01b7cee4fabb26c59f .agents/scripts/devcontainer-check.sh
 736790c3a74d28ff35fb73517c14fba694be52b9dc2ea50e544cadd180b045f9 .agents/scripts/docs-check.sh
+962c3560a06e2b2ed1e4eed3d0ca82e26c6c4632709b0633dbceb7cc974f7781 .agents/scripts/drop-stale-editor-helpers.sh
 4f1b944416a9520e880ae8a90c8996c6b7b342b770eb4a84a04e1c43ca82e951 .agents/scripts/editor-check.sh
 24a43d6b734e98cb80c4b1ae40f24f02fc0129f399aee7771e0dfa8b5fa421ec .agents/scripts/guides.sh
 94463a1c6129bbcec9610fd7877d1bd1f855d0e1dadff88695f146b2cc396672 .agents/scripts/playbook-check.sh
