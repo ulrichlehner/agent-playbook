@@ -5,4 +5,4 @@
 - [x] 5 Tests in `scripts/check.sh`: session start leaves the lock unchanged, offer per clone, no offer after the week
 - [x] 6 Eval task 03 adopts the `testing` guide
 - [x] 7 `sh install.sh --no-openspec`; footprint; specs synced and the change archived in the same PR
-- [ ] 8 Eval run of tasks 01, 03 and 12 with the kit (needs the user's go for the cost)
+- [x] 8 Eval run of tasks 01, 03, 10 and 12 with the kit: `evals/results/0.49.0-session-start-writes-nothing.md`
