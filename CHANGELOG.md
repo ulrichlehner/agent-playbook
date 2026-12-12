@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.49.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.48.1...v0.49.0) (2026-12-12)
+
+
+### Features
+
+* **kit:** build small changes at once, one PR per change ([#240](https://github.com/ulrichlehner/agent-playbook/issues/240)) ([a8bf2d3](https://github.com/ulrichlehner/agent-playbook/commit/a8bf2d3e6ae616f44563495e773d8155087b56db))
+* **kit:** show the real context load and warn on large project rules ([#244](https://github.com/ulrichlehner/agent-playbook/issues/244)) ([ce4fa34](https://github.com/ulrichlehner/agent-playbook/commit/ce4fa3495e043ca8b6d8e1209a37c0647fb2e9c3))
+
+
+### Bug Fixes
+
+* **deps:** bump @anthropic-ai/claude-code to 2.1.339 in the sandbox ([#239](https://github.com/ulrichlehner/agent-playbook/issues/239)) ([0bf1309](https://github.com/ulrichlehner/agent-playbook/commit/0bf130934b96a926c2d159f9f84e5a5e1e921bd3))
+* **installer:** set up only the harnesses a project uses ([#243](https://github.com/ulrichlehner/agent-playbook/issues/243)) ([e29d725](https://github.com/ulrichlehner/agent-playbook/commit/e29d7259993d5e3813f10d5b4ce42ba2c33e8268))
+* **kit:** closing block keeps its dashes, session start adds no noise ([#247](https://github.com/ulrichlehner/agent-playbook/issues/247)) ([6246304](https://github.com/ulrichlehner/agent-playbook/commit/62463049dc9ec0f104b97c3f2d058316c7b69a95))
+* **kit:** file upstream reports only for the playbook's maintainer ([#236](https://github.com/ulrichlehner/agent-playbook/issues/236)) ([77005a9](https://github.com/ulrichlehner/agent-playbook/commit/77005a9bfaf9a8ce47e62f9cb933449e9768d845))
+* **kit:** quiet, fast session start and no false reminders ([#233](https://github.com/ulrichlehner/agent-playbook/issues/233)) ([5b90440](https://github.com/ulrichlehner/agent-playbook/commit/5b90440ae66e83a489c7ca4fe7632acf242deedb))
+* **kit:** session start writes nothing, closing block form in rule 2 ([#248](https://github.com/ulrichlehner/agent-playbook/issues/248)) ([d05e9ff](https://github.com/ulrichlehner/agent-playbook/commit/d05e9ffd826807a0ff17318816a8ba494a6a29ae))
+* **kit:** test-first rule sits in the project's Tests section ([#251](https://github.com/ulrichlehner/agent-playbook/issues/251)) ([03e3cf4](https://github.com/ulrichlehner/agent-playbook/commit/03e3cf453f911aa95730605f055e0ae23ec27151))
+* **kit:** update PRs stay safe to merge, Dependabot skips workflows ([#234](https://github.com/ulrichlehner/agent-playbook/issues/234)) ([192f18c](https://github.com/ulrichlehner/agent-playbook/commit/192f18c624bfdbb73b7dee30104ed6481f532a25))
+
 ## [0.48.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.48.0...v0.48.1) (2026-12-09)
 
 

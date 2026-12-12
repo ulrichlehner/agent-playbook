@@ -1,7 +1,7 @@
 # Dev container of this project (ADR 0035). It starts from the playbook image: agent tools, gitleaks, zsh.
 # Add every tool the project needs here, never on the host. Playbook updates change only the tag below.
 # x-release-please-start-version
-FROM ghcr.io/ulrichlehner/agent-playbook/devcontainer:0.48.1
+FROM ghcr.io/ulrichlehner/agent-playbook/devcontainer:0.49.0
 # x-release-please-end
 
 # Project tools: shellcheck for scripts/check.sh, python3 for brand/build.sh.
