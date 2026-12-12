@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.50.3](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.2...v0.50.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* **devcontainer:** open in Zed with a root start and a stable uid ([#260](https://github.com/ulrichlehner/agent-playbook/issues/260)) ([f77c018](https://github.com/ulrichlehner/agent-playbook/commit/f77c01808f4eb56b0972cddfb301ac73db0e9c68))
+* **git-hygiene:** keep tidy off a branch the agent just switched to ([#263](https://github.com/ulrichlehner/agent-playbook/issues/263)) ([7afd04b](https://github.com/ulrichlehner/agent-playbook/commit/7afd04bac802fdb8c08cc14b00c19b09f56d6e40))
+* **update:** do UPDATING.md steps on the update PR's branch ([#265](https://github.com/ulrichlehner/agent-playbook/issues/265)) ([699b08d](https://github.com/ulrichlehner/agent-playbook/commit/699b08de1b746c37ac3fe1be9dbf67bd26c3b57b))
+
 ## [0.50.2](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.1...v0.50.2) (2026-12-12)
 
 
