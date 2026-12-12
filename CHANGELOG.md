@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.50.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.0...v0.50.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **sandbox:** reach GitHub over HTTPS with the gh login ([#254](https://github.com/ulrichlehner/agent-playbook/issues/254)) ([2185a83](https://github.com/ulrichlehner/agent-playbook/commit/2185a834e6c507c8ff92706249d3a34f20a414a1))
+
 ## [0.50.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.49.0...v0.50.0) (2026-12-12)
 
 
