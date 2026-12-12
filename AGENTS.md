@@ -19,6 +19,7 @@ This repo builds the playbook, and follows it too (ADR 0031). The playbook block
 ## Tests
 
 The repo has shell scripts and docs, no app. Its tests are the checks below.
+Bug fix: test first. Write a test that fails because of the bug, run it alone and read the failure, then fix the code. Report both runs.
 
 - Unit: none - no app code; shellcheck covers the scripts.
 - Integration: none - the installer smoke test in `scripts/check.sh` covers it.
