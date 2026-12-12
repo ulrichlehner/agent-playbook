@@ -30,7 +30,7 @@ The project's own part of `AGENTS.md` and its own skills come on top. `playbook-
 | verify | 490 |
 | write-docs | 852 |
 | ci-speed | 1299 |
-| dev-tooling | 941 |
+| dev-tooling | 995 |
 | github-setup | 1125 |
 | maintain | 1499 |
 | testing | 1365 |

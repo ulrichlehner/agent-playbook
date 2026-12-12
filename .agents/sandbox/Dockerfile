@@ -51,6 +51,14 @@ RUN npm install -g --no-fund --no-audit $(node -p "Object.entries(require('/tmp/
 
 # Non-root user "node" with the host user's ids (agent-user remaps them).
 RUN agent-user "$UID" "$GID" && git config --system --add safe.directory '*'
+# GitHub over HTTPS with the gh login (gh auth login once, kept in the login volume, or GH_TOKEN): the sandbox
+# has no host SSH agent (ADR 0016), and Zed forwards neither the agent nor a credential helper into a dev
+# container, so git@github.com remotes failed with "Permission denied (publickey)". The empty helper first
+# puts gh ahead of a helper an editor forwards; that one still answers when gh has no login.
+RUN git config --system url.https://github.com/.insteadOf git@github.com: \
+ && git config --system --add url.https://github.com/.insteadOf ssh://git@github.com/ \
+ && git config --system credential.https://github.com.helper '' \
+ && git config --system --add credential.https://github.com.helper '!gh auth git-credential'
 
 # Dev containers (VS Code, devcontainer CLI) run this entrypoint as root at each start: it hands the login
 # volume to node before the editor writes there. ./agent ignores the label and does the same itself.
