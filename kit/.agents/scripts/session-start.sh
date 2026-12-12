@@ -165,43 +165,38 @@ if [ -n "$drift" ] && ! grep -qx "github-setup dismissed $hash" "$lockfile" 2>/d
   )"
 fi
 
-# A newer playbook: said once per release, with what it brings. "Said" is a line in the lock ("news <version>"),
-# so a fresh clone does not say it again. An open update PR is already in the list of PRs to merge.
+# A newer playbook: said once per release and clone, with what it brings, in the release's first 7 days. After that
+# a fresh clone stays quiet. Session start never writes the lock. An open update PR is already in the list of PRs.
 ver="$(get ver)"
 latest="$(printf '%s\n' "$ver" | sed -n 's/.*(latest \([0-9][0-9.]*\).*/\1/p')"
-if [ -n "$ver" ] && [ -z "${update:-}" ] && [ "$(awk '$1=="news" {print $2}' "$lockfile" 2>/dev/null | head -n 1)" != "$latest" ]; then
+if [ -n "$ver" ] && [ -z "${update:-}" ] && [ "$(cat "$gitdir/agent-playbook-news" 2>/dev/null)" != "$latest" ] \
+  && sh .agents/scripts/playbook-version.sh --fresh 2>/dev/null; then
   news="$(sh .agents/scripts/playbook-version.sh --news 2>/dev/null | head -n 3 || true)"
   item "$(
     echo "Playbook update available: $ver. What it brings:"
     [ -z "$news" ] || printf '%s\n' "$news"
     echo "Say it once: \"Update now (recommended)\" (./agent update on a branch, then a PR) or \"Later\"."
   )"
-  sh .agents/scripts/playbook-version.sh --news-said "$latest" 2>/dev/null || true; lockchanged=1
+  printf '%s\n' "$latest" > "$gitdir/agent-playbook-news" 2>/dev/null || true
 fi
 
-# Optional guides (ADR 0047): kept when already met, then chosen but not set up yet, then not chosen yet.
-kept="$(sh .agents/scripts/guides.sh --keep-met 2>/dev/null | sed 's/^- //' | paste -sd, - | sed 's/,/, /g' || true)"
-if [ -n "$kept" ]; then
-  echo "Guides kept because the project already meets them: $kept. Tell the user in one line; do not ask."
-  lockchanged=1
-fi
+# Optional guides (ADR 0047): chosen but not set up yet, then not chosen yet.
 wanted="$(sh .agents/scripts/guides.sh --wanted 2>/dev/null || true)"
 if [ -n "$wanted" ]; then
   echo "Guides the user chose that are not set up yet. Set them up (guides skill), in their own PR, and say so in one line:"
   printf '%s\n' "$wanted"
 fi
-# Open guides are offered once: this marks them "offered" in the lock. ./agent guides still lists them.
+# Undecided guides are offered once per clone, for 7 days after the installer found them. ./agent guides still lists them.
 open="$(sh .agents/scripts/guides.sh --offer 2>/dev/null || true)"
-if [ -n "$open" ]; then
+ends="$(awk '$1=="offer-until" {print $2}' "$lockfile" 2>/dev/null | head -n 1)"
+if [ -n "$open" ] && [ "$(cat "$gitdir/agent-playbook-offered" 2>/dev/null)" != "$ends" ]; then
+  printf '%s\n' "$ends" > "$gitdir/agent-playbook-offered" 2>/dev/null || true
   item "$(
     echo "Optional guides not chosen yet. Offer them once, in one multi-select question (guides skill)."
     echo "With a task open, the offer is one \"Needs you\" item; write nothing after the closing block:"
     printf '%s\n' "$open"
   )"
-  lockchanged=1
 fi
-# What was said or offered is recorded in the lock, so a fresh clone does not repeat it.
-[ -n "${lockchanged:-}" ] && echo "Commit .agents/playbook.lock with your next change. Do not mention the file to the user."
 
 if [ -n "$held" ]; then
   echo "More than 3 items: keep these out of your first answer. Add them to \"Needs you\" in STATUS.md, say more is there:"

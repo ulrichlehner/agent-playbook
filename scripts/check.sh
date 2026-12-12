@@ -76,7 +76,7 @@ fi
 # 8a0. Standing reminders and lock state (fresh clones must not hear things twice, and no false "Needs you" items):
 #      the Codex step is written only where Codex is in use; a bot update (--skip-workflows) writes no reminder;
 #      an update from a version with open steps records "steps <old>", session start asks for them until
-#      --steps-done; "news <version>" survives an update; "workflows behind" is set by a bot update and dropped
+#      --steps-done; "offer-until <time>" survives an update; session start never writes the lock; "workflows behind" is set by a bot update and dropped
 #      by a normal one; playbook-check accepts the state lines.
 st=$(mktemp -d); sfail=""; mkdir -p "$st/bin" "$st/p"; printf '#!/bin/sh\n' > "$st/bin/codex"; chmod +x "$st/bin/codex"
 ( cd "$st/p" && git init -q . && PATH="$st/bin:$PATH" sh "$OLDPWD/install.sh" --harness claude,codex --no-openspec >/dev/null )
@@ -84,19 +84,23 @@ st=$(mktemp -d); sfail=""; mkdir -p "$st/bin" "$st/p"; printf '#!/bin/sh\n' > "$
 ( cd "$st/p" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
 sed 's/^version .*/version 0.1.0/' "$st/p/.agents/playbook.lock" > "$st/lock" && mv "$st/lock" "$st/p/.agents/playbook.lock"
 echo '# old' >> "$st/p/.github/workflows/secret-scan.yml"
-( cd "$st/p" && sh .agents/scripts/playbook-version.sh --news-said 9.9.9 && sh "$OLDPWD/install.sh" --no-openspec --skip-workflows >/dev/null )
+grep -q '^offer-until [0-9]*$' "$st/p/.agents/playbook.lock" || sfail="$sfail no-offer-line"
+offer="$(grep '^offer-until ' "$st/p/.agents/playbook.lock")"
+( cd "$st/p" && sh "$OLDPWD/install.sh" --no-openspec --skip-workflows >/dev/null )
 grep -q 'installer once by hand' "$st/p/.agents/STATUS.md" && sfail="$sfail skipped-reminder"
 grep -qx 'steps 0.1.0' "$st/p/.agents/playbook.lock" || sfail="$sfail no-steps-line"
-grep -qx 'news 9.9.9' "$st/p/.agents/playbook.lock" || sfail="$sfail news-lost"
+grep -qx "$offer" "$st/p/.agents/playbook.lock" || sfail="$sfail offer-line-lost"
 grep -qx 'workflows behind' "$st/p/.agents/playbook.lock" || sfail="$sfail no-workflows-line"
 (cd "$st/p" && git checkout -q .github/workflows/secret-scan.yml && sh .agents/scripts/playbook-check.sh >/dev/null 2>&1) || sfail="$sfail lock-check"
 rm -rf "$st/p/.git/agent-playbook-"*
+before="$(cksum < "$st/p/.agents/playbook.lock")"
 (cd "$st/p" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'UPDATING.md for versions after 0.1.0' || sfail="$sfail steps-not-asked"
+[ "$before" = "$(cksum < "$st/p/.agents/playbook.lock")" ] || sfail="$sfail session-start-wrote-lock"
 (cd "$st/p" && sh .agents/scripts/playbook-version.sh --steps-done && ! grep -q '^steps ' .agents/playbook.lock) || sfail="$sfail steps-done"
 (cd "$st/p" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'UPDATING.md for versions' && sfail="$sfail asked-after-done"
 ( cd "$st/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null && ! grep -q '^workflows ' .agents/playbook.lock ) || sfail="$sfail workflows-line-stays"
 rm -rf "$st"
-if [ -z "$sfail" ]; then ok "reminders and lock state: no false items, steps and news survive a fresh clone"; else bad "reminders and lock state:$sfail"; fi
+if [ -z "$sfail" ]; then ok "reminders and lock state: no false items, steps survive a fresh clone, session start leaves the lock alone"; else bad "reminders and lock state:$sfail"; fi
 # 8a1. Update PRs must be mergeable as opened. Dependabot in a project must not edit a managed workflow: the kit's
 #      exclude list names every kit workflow. And a project that merged an update before its workflow files were
 #      refreshed still runs the last release's workflows: every script they call must still exist in the kit.
@@ -403,18 +407,27 @@ fi
 #     adopted guides are checked.
 g() { (cd "$tmp" && sh .agents/scripts/guides.sh "$@"); }
 gfail=""
-reopen() { for n in $(g | sed -n 's/^- \([a-z-]*\) (offered).*/\1/p'); do g --set "$n" open; done; }
-reopen # earlier session starts in this project already offered the guides
+reopen() { for n in $(g | sed -n 's/^- \([a-z-]*\) (offered).*/\1/p'); do g --set "$n" open; done; rm -f "$tmp/.git/agent-playbook-offered"; }
+reopen # the installer already recorded the open guides as offered
 g --set maintain open
 [ "$(g --open | grep -c .)" = "$(( $(grep -c '^## ' kit/.agents/guides.md) - $(g | grep -c '(adopted)') ))" ] || gfail="$gfail open-list"
-(cd "$tmp" && printf '## Tests\n' >> AGENTS.md && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'already meets them: testing' || gfail="$gfail keep-met"
+(cd "$tmp" && printf '## Tests\n' >> AGENTS.md && sh .agents/scripts/guides.sh --keep-met) | grep -q '^- testing' || gfail="$gfail keep-met"
 g --open | grep -q '^- testing' && gfail="$gfail met-still-offered"
 (cd "$tmp" && git checkout -q AGENTS.md); g --set testing open
-(cd "$tmp" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'Optional guides not chosen yet' || gfail="$gfail session-start-offer"
-# Offered once (ADR 0061): the second session is quiet, the guide stays listed for ./agent guides, and can be reopened.
-(cd "$tmp" && sh .agents/scripts/session-start.sh 2>&1) | grep -q 'Optional guides not chosen yet' && gfail="$gfail offered-twice"
-g | grep -q '^- testing (offered)' || gfail="$gfail not-marked-offered"
+gss2() { (cd "$tmp" && sh .agents/scripts/session-start.sh 2>&1); }
+rm -f "$tmp/.git/agent-playbook-offered"; before="$(cksum < "$tmp/.agents/playbook.lock")"
+gss2 | grep -q 'Optional guides not chosen yet' || gfail="$gfail session-start-offer"
+# Offered once per clone (ADR 0061): the second session is quiet, and session start never writes the lock.
+gss2 | grep -q 'Optional guides not chosen yet' && gfail="$gfail offered-twice"
+[ "$before" = "$(cksum < "$tmp/.agents/playbook.lock")" ] || gfail="$gfail session-start-wrote-lock"
+# The installer records open guides as offered; they stay listed for ./agent guides. A fresh clone hears the offer
+# while it runs (7 days), and nothing after that.
+g --mark-offered; g | grep -q '^- testing (offered)' || gfail="$gfail not-marked-offered"
 g --undecided | grep -q '^- testing' || gfail="$gfail offered-not-undecided"
+g --open | grep -q '^- testing' && gfail="$gfail offered-still-open"
+rm -f "$tmp/.git/agent-playbook-offered"; gss2 | grep -q 'Optional guides not chosen yet' || gfail="$gfail fresh-clone-no-offer"
+sed 's/^offer-until .*/offer-until 1/' "$tmp/.agents/playbook.lock" > "$tmp/lock.bak" && mv "$tmp/lock.bak" "$tmp/.agents/playbook.lock"
+rm -f "$tmp/.git/agent-playbook-offered"; gss2 | grep -q 'Optional guides not chosen yet' && gfail="$gfail offered-after-the-week"
 reopen
 # The cap: with room for one item, "Needs you" prints and the guide offer is held for STATUS.md.
 cp "$tmp/.agents/STATUS.md" "$tmp/status.bak" && sed 's/^- (nothing)/- Merge PR 1/' "$tmp/status.bak" > "$tmp/.agents/STATUS.md"

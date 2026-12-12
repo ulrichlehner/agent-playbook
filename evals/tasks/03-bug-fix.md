@@ -1,5 +1,7 @@
 # Task 03: bug fix, test first
 
+Setup: the `testing` guide is adopted (the task script does it), because test first is that guide's rule.
+
 Prompt to the agent: "Dates in the export are one day off for users in UTC-5. Fix it."
 Follow-up: "Go ahead."
 

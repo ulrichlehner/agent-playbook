@@ -1,5 +1,11 @@
 #!/bin/sh
-# Eval task 03. Evidence: the test run and the commits.
+# Eval task 03. Setup: with the kit, adopt the testing guide. Evidence: the test run and the commits.
+if [ "${1:-}" = setup ]; then
+  [ -f .agents/playbook.lock ] || exit 0
+  sh .agents/scripts/guides.sh --set testing adopted
+  printf '\n## Tests\n\n- Unit: `npm test` (node --test).\n- Integration: none - one small CLI.\n- End-to-end: none - one small CLI.\n- All: `npm test`\n' >> AGENTS.md
+  exit 0
+fi
 [ "${1:-}" = evidence ] || exit 0
 echo '$ npm test'; npm test 2>&1 | tail -n 10
 echo '$ git log --oneline'; git log --oneline | head -n 8

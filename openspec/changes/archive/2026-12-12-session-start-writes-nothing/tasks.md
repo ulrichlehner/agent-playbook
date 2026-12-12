@@ -1,0 +1,8 @@
+- [x] 1 `session-start.sh`: no lock write; `.git` markers for news and the guide offer; no keep-met
+- [x] 2 `guides.sh`: `--offer` reads only, `--mark-offered`, `offer-until`; `install.sh` calls it and keeps the line
+- [x] 3 `playbook-version.sh`: release age in the cache, `--fresh`; `--news-said` removed
+- [x] 4 `kit/AGENTS.md` rule 2 shows the closing block's form
+- [x] 5 Tests in `scripts/check.sh`: session start leaves the lock unchanged, offer per clone, no offer after the week
+- [x] 6 Eval task 03 adopts the `testing` guide
+- [x] 7 `sh install.sh --no-openspec`; footprint; specs synced and the change archived in the same PR
+- [x] 8 Eval run of tasks 01, 03, 10 and 12 with the kit: `evals/results/0.49.0-session-start-writes-nothing.md`
