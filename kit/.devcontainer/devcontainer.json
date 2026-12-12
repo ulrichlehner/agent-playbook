@@ -8,8 +8,8 @@
   "containerUser": "root",
   // Zed ignores containerUser and would start the container as node: features' start scripts and agent-home-init need root.
   "runArgs": ["--user=root"],
-  // Keep node at the image's uid, as ./agent does on macOS: both share the agent-home volume. Zed changes the uid even
-  // on macOS, and the volume then flipped owners at each start. On Linux, ./agent builds with the host's ids.
+  // Keep node's uid: Zed remaps it even on macOS, where ./agent keeps 1000, and the shared login volume then flipped
+  // owners. Where the project is not writable for node (Linux, another uid), the agent-home feature remaps it at start.
   "updateRemoteUserUID": false,
   // Drops credential helpers VS Code left in the login volume, which fail in other editors.
   "postStartCommand": "sh .agents/scripts/drop-stale-editor-helpers.sh",
