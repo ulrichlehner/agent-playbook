@@ -98,7 +98,9 @@ jobs:
         if: steps.changed.outputs.build == 'true'
         working-directory: /tmp/demo
         run: |
-          sed -i 's|^  "containerUser": "root",|&\n  "features": { "ghcr.io/devcontainers/features/docker-outside-of-docker:1": { "moby": false } },|' .devcontainer/devcontainer.json
+          # Add the feature to the template's own "features" block: a second "features" key would replace it.
+          sed -i 's|^  "features": {|&\n    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": { "moby": false },|' .devcontainer/devcontainer.json
+          test "$(grep -c '"features"' .devcontainer/devcontainer.json)" = 1
           grep -q 'docker-outside-of-docker' .devcontainer/devcontainer.json
           docker buildx use default
           sh .agents/scripts/devcontainer-check.sh

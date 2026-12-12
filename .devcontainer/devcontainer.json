@@ -6,7 +6,13 @@
   "remoteUser": "node",
   // Start as root, so feature start scripts (docker-outside-of-docker) work without sudo. Editors and ./agent stay node.
   "containerUser": "root",
-  "updateRemoteUserUID": true,
+  // Zed ignores containerUser and would start the container as node: features' start scripts and agent-home-init need root.
+  "runArgs": ["--user=root"],
+  // Keep node's uid: Zed remaps it even on macOS, where ./agent keeps 1000, and the shared login volume then flipped
+  // owners. Where the project is not writable for node (Linux, another uid), the agent-home feature remaps it at start.
+  "updateRemoteUserUID": false,
+  // Drops credential helpers VS Code left in the login volume, which fail in other editors.
+  "postStartCommand": "sh .agents/scripts/drop-stale-editor-helpers.sh",
   "mounts": ["source=agent-home,target=/home/node,type=volume"],
   "containerEnv": { "AGENT_WORKSPACE": "${containerWorkspaceFolder}" },
   "remoteEnv": {
