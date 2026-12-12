@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Use when you add or change behaviour, fix a bug, apply an OpenSpec change, or set up tests. Unit, integration and end-to-end tests, one command per level, CI gate.
+description: Use when you add or change behaviour, fix a bug, or set up tests. Bug fix: write the failing test first, see it fail, say so. Tests with every change, one command per level, CI gate.
 ---
 
 # Testing
@@ -26,7 +26,7 @@ Test the code this project owns. Some projects wrap code that another repository
 ## When to write tests
 
 1. **Behaviour change.** Every OpenSpec scenario gets at least one test that checks its WHEN and THEN. Add the tests as tasks in `tasks.md`.
-2. **Bug fix.** Test first. Write a test that fails because of the bug, see it fail, then fix the code and see it pass.
+2. **Bug fix.** Test first. Write a test that fails because of the bug and run it before you touch the code. Then fix the code and see it pass. Name both runs in your report: "failed before the fix, passes now".
 3. **Refactor.** No new tests. The existing tests must pass without change.
 4. **Small fix without OpenSpec.** Add a unit test when the fix changes what code does.
 

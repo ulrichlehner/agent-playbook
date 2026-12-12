@@ -3,6 +3,7 @@
 if [ "${1:-}" = setup ]; then
   [ -f .agents/playbook.lock ] || exit 0
   sh .agents/scripts/guides.sh --set testing adopted
+  # shellcheck disable=SC2016 # the backticks are Markdown, not a command
   printf '\n## Tests\n\n- Unit: `npm test` (node --test).\n- Integration: none - one small CLI.\n- End-to-end: none - one small CLI.\n- All: `npm test`\n' >> AGENTS.md
   exit 0
 fi
