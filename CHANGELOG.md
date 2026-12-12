@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.50.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.49.0...v0.50.0) (2026-12-12)
+
+
+### Features
+
+* **sandbox:** Tab completion for ./agent in the dev container ([#252](https://github.com/ulrichlehner/agent-playbook/issues/252)) ([f6f7452](https://github.com/ulrichlehner/agent-playbook/commit/f6f74525a5aa66725d851a71a38e4f488d9eb513))
+
 ## [0.49.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.48.1...v0.49.0) (2026-12-12)
 
 
