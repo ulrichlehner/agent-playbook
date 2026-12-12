@@ -8,7 +8,7 @@ bad() { printf 'FAIL  %s\n' "$1"; fail=1; }
 
 # 1. Shell scripts
 if command -v shellcheck >/dev/null 2>&1; then
-  if shellcheck -x install.sh scripts/*.sh brand/build.sh kit/agent kit/.agents/skills/*/*.sh kit/.agents/scripts/*.sh; then ok "shellcheck"; else bad "shellcheck"; fi
+  if shellcheck -x install.sh scripts/*.sh brand/build.sh evals/run.sh evals/tasks/*.sh evals/fake-gh/gh kit/agent kit/.agents/skills/*/*.sh kit/.agents/scripts/*.sh; then ok "shellcheck"; else bad "shellcheck"; fi
 else
   printf 'skip  shellcheck (not installed)\n'
 fi
