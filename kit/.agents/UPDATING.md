@@ -3,6 +3,10 @@
 Steps for the project's own content after a playbook update, newest first. Most releases need none.
 Do the steps of every version newer than the one you came from, in their own PR. Ask the user before a step marked BREAKING, and show a preview first.
 
+## 0.50.2
+
+- `.devcontainer/devcontainer.json`: add `"features": { "./agent-home": {} }` (merge it into an existing `"features"` block), as in the playbook template. Without it, Zed starts the dev container with a login volume another user owns, and the first write to `~` fails with EACCES.
+
 ## 0.49.0
 
 - With the `testing` guide: add this line to `## Tests` in `AGENTS.md`, above the commands: "Bug fix: test first. Write a test that fails because of the bug, run it alone and read the failure, then fix the code. Report both runs."

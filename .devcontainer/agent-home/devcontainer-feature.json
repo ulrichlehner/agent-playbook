@@ -1,0 +1,7 @@
+{
+  "id": "agent-home",
+  "version": "1.0.0",
+  "name": "Login volume owner",
+  "description": "Runs agent-home-init at each start, so the login volume belongs to the editor's user. Zed runs feature entrypoints but not the image's own.",
+  "entrypoint": "/usr/local/bin/agent-home-init"
+}
