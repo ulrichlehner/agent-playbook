@@ -459,6 +459,12 @@ g --set github-setup declined; ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-opens
 g --set github-setup open; reopen
 if [ -z "$gfail" ]; then ok "guides: offered once, kept, checked, bring their files only when chosen"; else bad "guides:$gfail"; fi
 
+# 8i2. dependabot-automerge (ADR 0036): arms auto-merge only when the base branch requires checks, and fails
+# closed when GitHub refuses the rules API (a private repo on a free plan answers 403).
+if am="$(sh scripts/fixtures/automerge-test.sh kit/.github/workflows/dependabot-automerge.yml 2>&1)"; then
+  ok "dependabot-automerge: merges only behind required checks, also when the API refuses"
+else bad "$am"; fi
+
 # 8j. ui-design (ADR 0043): literals.sh flags raw colours and spacing; spacing-check.js flags bad spacing in a browser.
 ld=$(mktemp -d); lit="sh $PWD/kit/.agents/skills/ui-design/literals.sh"
 lfail=""
