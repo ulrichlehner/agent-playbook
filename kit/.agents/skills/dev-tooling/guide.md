@@ -23,6 +23,8 @@ Nothing is installed on the host (the developer's own computer). Every dev tool 
 - **Git asks for a password or says "Permission denied (publickey)" in the container.** The sandbox reaches GitHub over HTTPS with the gh login, since the sandbox and Zed have no host SSH agent. Run `gh auth login` once in the container (kept in the login volume) or pass `GH_TOKEN`. For other hosts, add the key to the host agent and use VS Code, which forwards it.
 - **Compose in the dev container mounts an empty folder** when the workspace sits at a path the host daemon does not know. Mount the workspace at the host path (`${localWorkspaceFolder}`).
 - **The editor shows missing types** when dependencies live in a container volume. Trust the checks in the container, or open the editor in the dev container.
+- **Zed's debugger lists the VS Code launchers, and they fail.** With an empty `.zed/debug.json` Zed reads `.vscode/launch.json`, but it cannot run VS Code-only types such as `node-terminal`. Put servers in `.zed/tasks.json` and keep at least one real config in `.zed/debug.json`.
+- **A debugger in the dev container cannot attach to `host.docker.internal:<port>`.** Node's inspector accepts only a `localhost` or IP Host header. Publish the inspector on the host's `127.0.0.1` and forward `localhost:<port>` in the container to it.
 - **Settings turn yellow after an editor update**: editors rename settings and extensions drop them. Fix every warning in the editor config files after an update.
 
 ## Adopt

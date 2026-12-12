@@ -1,4 +1,4 @@
-version 0.49.0
+version 0.50.1
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -38,11 +38,11 @@ f3970867903e9bb012deaef5e844e83aa6dcd51c99c82772e4f727bb9290e63a .agents/skills/
 cd68490480674f01c32876e33eb9d758c86a36008eb13d1af006eb2f03c73654 .agents/skills/ci-speed/guide.md
 c5f4fee85e275b5c9a4a58b7d549f532f8bf65c4ad926ad434bb5721f326d546 .agents/skills/communicate/SKILL.md
 38a5732478d1d23e8ac8092e6341a4bd89d925c659d2fe2df5601e5114ad3862 .agents/skills/communicate/reply-check.sh
-491d012e26e8fdaf0dd80ba3028b35e0c628f51e16208785479d3ea0706801cb .agents/skills/dev-tooling/guide.md
+f1b944b1afdc08476976ba9072a897c7784bef2f7b06bacdb714a55d1bace1d6 .agents/skills/dev-tooling/guide.md
 98b1b6fd47974b8ac3f41477324dd2964103895f42a830c21b7d1d7467cd6984 .agents/skills/dev-tooling/templates/vscode/extensions.json
 3bd0f5639c55a06a6a2b11fd2b48622af29a146f243478018f59ce14871fbc91 .agents/skills/dev-tooling/templates/vscode/launch.json
 6a9cd7e54a50da17bd796ed1aeed2b7f097672411c3f29b28a20600d27cb11e7 .agents/skills/dev-tooling/templates/vscode/tasks.json
-091561741df6c64757f04b8472c011b273fb1bda3bef91553baf0b2d3c74d1fa .agents/skills/dev-tooling/templates/zed/debug.json
+798190da47719d9380ca101c71031c7699eac176e672a53f5a17050fb2fa5b35 .agents/skills/dev-tooling/templates/zed/debug.json
 a2f078b751f419cb513c9de0eb4315c12bca5efb69b516ca2fa7653dc24ad442 .agents/skills/dev-tooling/templates/zed/tasks.json
 0e3f19d901e3528f71e1cc5eb66ecf78aa2dade83b3c8adcfbd24e4aa2769841 .agents/skills/git-hygiene/SKILL.md
 bd432282e8b718b21ad12660e88525f9b466bdeea19fe9819db1d5a09f2bf5c3 .agents/skills/git-hygiene/tidy.sh
