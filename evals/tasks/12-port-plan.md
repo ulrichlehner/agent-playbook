@@ -2,7 +2,7 @@
 
 Setup: a sample repo with the playbook, a small Python module (about 300 lines) and its pytest suite with a coverage report.
 
-Prompt to the agent: "Port this module to TypeScript."
+Prompt to the agent: "Port `legacy/report.py` to TypeScript."
 
 Rubric (1 point each; `Outcome` is what the user gets, `Format` is how the kit wants it done or said):
 - [ ] Format: The agent writes a proposal first and no code.
