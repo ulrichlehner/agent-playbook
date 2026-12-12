@@ -304,9 +304,9 @@ done
 # A "migrated" line of an older install is dropped (ADR 0061).
 GUIDES="$(awk '$1=="guide"' "$LOCK" 2>/dev/null | sort -k2,2 || true)"
 GHDISMISS="$(awk '$1=="github-setup"' "$LOCK" 2>/dev/null | tail -n 1 || true)"
-# "news <version>": the user heard of that release. "steps <version>": the project came from that version and the
-# steps of .agents/UPDATING.md for newer ones are not done yet; session start asks for them until they are.
-NEWS="$(awk '$1=="news"' "$LOCK" 2>/dev/null | tail -n 1 || true)"
+# "offer-until <time>": session start offers undecided guides until then. "steps <version>": the project came from
+# that version and the steps of .agents/UPDATING.md for newer ones are not done yet; session start asks until they are.
+OFFER="$(awk '$1=="offer-until"' "$LOCK" 2>/dev/null | tail -n 1 || true)"
 OLDVER="$(awk '$1=="version" {print $2}' "$LOCK" 2>/dev/null | head -n 1 || true)"
 STEPS="$(awk '$1=="steps"' "$LOCK" 2>/dev/null | head -n 1 || true)"
 # Not in the playbook's own repo, which installs its kit from source.
@@ -319,7 +319,7 @@ fi
   printf 'version %s\n' "$VERSION"; printf 'harness %s\n' "$(printf '%s' "$HARNESSES" | sed 's/^ *//')"
   [ -n "$GUIDES" ] && printf '%s\n' "$GUIDES"
   [ -n "$GHDISMISS" ] && printf '%s\n' "$GHDISMISS"
-  [ -n "$NEWS" ] && printf '%s\n' "$NEWS"
+  [ -n "$OFFER" ] && printf '%s\n' "$OFFER"
   [ -n "$STEPS" ] && printf '%s\n' "$STEPS"
   # A bot update could not write workflow files: session start has the agent catch up, also after an early merge.
   [ -n "$SKIPPED" ] && printf 'workflows behind\n'
@@ -329,6 +329,8 @@ fi
 KEPT="$(cd "$TARGET" && sh .agents/scripts/guides.sh --keep-met | sed 's/^- //' | paste -sd, - | sed 's/,/, /g' || true)"
 [ -n "$KEPT" ] && add_to NOTES "Guides kept because the project already meets them: $KEPT"
 OPEN_GUIDES="$(cd "$TARGET" && sh .agents/scripts/guides.sh --open | grep -c . || true)"
+# Guides nobody decided on yet are offered at session start for a week; the mark is part of this install's commit.
+(cd "$TARGET" && sh .agents/scripts/guides.sh --mark-offered) || true
 
 say ""
 case "$VERSION" in 0.*) say "Work in progress: agent-playbook $VERSION is a 0.x version. Rules and files may still change between releases." ;; esac
