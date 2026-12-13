@@ -1,4 +1,4 @@
-version 0.50.2
+version 0.50.3
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -72,7 +72,7 @@ b06e7802276f46179cedd6dc648fd60295cee022104cb2ad1def0a5d9e676eaa .agents/skills/
 9d90ec2d63e130351ffd7b69f00b00b968be99a1326570b48f546fe809b138ac .devcontainer/agent-home/devcontainer-feature.json
 425f2bd7baa698a15f46ff7d507ee0f97ea751e4b87dd6c3aec12deed36a9c81 .devcontainer/agent-home/install.sh
 76bcd26dc50dab7452e56be32b7326a5a7dab1fae227ec5e5f7854bfd180f541 .github/workflows/dependabot-automerge.yml
-bafc7ec90a38536a038e6ee2782e77d03be50d3d92270f04500381e8a92c1c49 .github/workflows/devcontainer.yml
+408eaba62273b97c13bee067b8565a43921d104d536a7e7bc4d3c6a83fd4f069 .github/workflows/devcontainer.yml
 275587dc1fa8f143cef0bb4c1288ec640d76598a412202efa79693cab239fb93 .github/workflows/playbook-check.yml
 9df152d91837ff23ef4809806828ce3989bbb4d9aef2fe6fc3ca0fdbf3340f68 .github/workflows/playbook-update.yml
 ae87f9061686a656cbbced40a36aff935aa6808b55810fdf99e33a00aabfc5bb .github/workflows/pr-conflicts.yml
