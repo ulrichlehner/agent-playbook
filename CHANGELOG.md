@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.50.4](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.3...v0.50.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* **devcontainer:** free runner disk before the dev container check ([#266](https://github.com/ulrichlehner/agent-playbook/issues/266)) ([3803c1c](https://github.com/ulrichlehner/agent-playbook/commit/3803c1cb122b339293dc9261bbc4a4ced8b3082c))
+
 ## [0.50.3](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.2...v0.50.3) (2026-12-12)
 
 
