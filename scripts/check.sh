@@ -508,6 +508,11 @@ if eh="$(sh scripts/fixtures/editor-helpers-test.sh 2>&1)"; then
   ok "dev container: Zed starts it as root with a stable uid; stale editor helpers go"
 else bad "$eh"; fi
 
+# 8i4. A project that skipped the Zed step of an update fails its dev container check: VS Code and CI start it, Zed does not.
+if zs="$(sh scripts/fixtures/zed-settings-test.sh 2>&1)"; then
+  ok "devcontainer-check: fails when the Zed settings are missing"
+else bad "$zs"; fi
+
 # 8j. ui-design (ADR 0043): literals.sh flags raw colours and spacing; spacing-check.js flags bad spacing in a browser.
 ld=$(mktemp -d); lit="sh $PWD/kit/.agents/skills/ui-design/literals.sh"
 lfail=""
