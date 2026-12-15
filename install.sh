@@ -122,7 +122,7 @@ fi
 has() { case " $HARNESSES " in *" $1 "*) return 0 ;; esac; return 1; }
 
 # ---------- 4. Kit files ----------
-USER_OWNED=".claude/settings.json .codex/hooks.json .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .github/dependabot.yml"
+USER_OWNED=".claude/settings.json .codex/hooks.json .codex/config.toml .agents/STATUS.md .agents/glossary.md .devcontainer/devcontainer.json .devcontainer/Dockerfile .github/pull_request_template.md .github/dependabot.yml"
 # Guide files (ADR 0061): a guide may bring workflows ("files:" in guides.md). They are installed only where the
 # guide is wanted or adopted, or where one of them is already there (an install from before guides owned files).
 GUIDE_SKIP=""
@@ -197,6 +197,16 @@ if has codex && [ -f "$CODEX_HOOKS" ]; then
       cp "$TMP/hooks.json" "$CODEX_HOOKS"; add_to UPDATED ".codex/hooks.json ($script hook added)"
     fi
   done
+fi
+# Codex 0.176 and later hide skill descriptions unless a config says otherwise. Add the setting to an existing file.
+CODEX_CONFIG="$TARGET/.codex/config.toml"
+if has codex && [ -f "$CODEX_CONFIG" ] && ! grep -q '^[[:space:]]*omit_skill_descriptions[[:space:]]*=' "$CODEX_CONFIG"; then
+  if grep -q '^[[:space:]]*\[features\]' "$CODEX_CONFIG"; then
+    awk '{print} /^[[:space:]]*\[features\]/ && !d {print "omit_skill_descriptions = false"; d=1}' "$CODEX_CONFIG" > "$TMP/config.toml"
+  else
+    { cat "$CODEX_CONFIG"; printf '\n[features]\nomit_skill_descriptions = false\n'; } > "$TMP/config.toml"
+  fi
+  cp "$TMP/config.toml" "$CODEX_CONFIG"; add_to UPDATED ".codex/config.toml (skill descriptions shown)"
 fi
 CODEX_TRUST=0
 case "$ADDED$UPDATED" in *.codex/hooks.json*) CODEX_TRUST=1 ;; esac

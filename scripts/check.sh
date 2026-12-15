@@ -189,6 +189,19 @@ else
   bad "codex hooks: $(cat "$tmp/.codex/hooks.json") / $out"
 fi
 
+# 8c3. Codex 0.176+ lists skills by name only unless config.toml says otherwise: new installs get the setting,
+#      an existing [features] table gains it once and keeps its own keys, and a project's own choice stays.
+cfg="$tmp/.codex/config.toml"; c3=""
+grep -q '^omit_skill_descriptions = false' "$cfg" 2>/dev/null || c3="$c3 new-install"
+printf '%s\n' 'model = "own"' '' '[features]' 'own_flag = true' > "$cfg"
+( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null ) && ( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+[ "$(grep -c '^\[features\]' "$cfg")$(grep -c '^omit_skill_descriptions = false' "$cfg")" = 11 ] \
+  && grep -q '^own_flag = true' "$cfg" && grep -q '^model = "own"' "$cfg" || c3="$c3 merge"
+printf '%s\n' '[features]' 'omit_skill_descriptions = true' > "$cfg"
+( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+[ "$(cat "$cfg")" = "$(printf '%s\n' '[features]' 'omit_skill_descriptions = true')" ] || c3="$c3 own-choice"
+if [ -z "$c3" ]; then ok "codex: config.toml shows skill descriptions, merged once, own choice kept"; else bad "codex config.toml:$c3: $(cat "$cfg")"; fi
+
 # 8e. pr-dependencies.sh with a stub gh: closed passes, open fails, a same-repo typo fails, a repo it cannot read is skipped.
 fake="$tmp/fake-gh"; mkdir -p "$fake"
 # shellcheck disable=SC2016 # the stub expands $2 when it runs

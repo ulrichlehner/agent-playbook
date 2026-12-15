@@ -1,0 +1,4 @@
+- [x] 1 Check every source in `docs/maintenance.md` and record "Last checked"
+- [x] 2 Add `.codex/config.toml` to the kit and merge the setting into an existing file; test in `scripts/check.sh`
+- [x] 3 Bump the GitHub CLI in the sandbox image
+- [x] 4 Lean review: footprint and trend; findings in the PR body
