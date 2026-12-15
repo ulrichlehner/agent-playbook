@@ -1,4 +1,4 @@
-version 0.50.3
+version 0.50.4
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -8,10 +8,10 @@ guide testing adopted
 guide ui-design declined
 185915485ee528d7f58a9882020194a7a5c3911f025365a79a5cffbd156168ab .agents/UPDATING.md
 320b8f5aa679706e754956dab818e9ba8a05451db9afee957d06de11026d2dd9 .agents/guides.md
-d4628461f6074b1b27992cdb4db89f94bcfe80e8c8b6edea6534ed9b98a466ad .agents/sandbox/Dockerfile
+50543ac8c70cccfc5100e402bdf6f555a8b820e0840e2970c984afd87b8e9075 .agents/sandbox/Dockerfile
 a82684b9226d775b10f7ae0b12b5aac0b87402dc9f027b38473435859d4512d5 .agents/sandbox/agent-home-init
 da4a2af298ce7304f3ecf1d4a75d9421cf57f84ad74def2f24fa185bcec7ded2 .agents/sandbox/agent-user
-9548fea1242a900b13bb8d7e052eebcb8d3b6f0c33b90efe5509bf18da09796c .agents/sandbox/package.json
+3d57e6d02cd9e7ad28018081dd3975ac620840ee22c2c99a9f418b8deba65064 .agents/sandbox/package.json
 9da1ec889972becb436a16c8011741fe6bf6da8f83592aaacb4c13133550b5da .agents/sandbox/starship.toml
 fe5ec4affb523e7bb776bf427ec0f30b04d4c9e693369d2033f2c95e6ce5fe48 .agents/sandbox/zshrc
 a26e3ef32ab8d4e72a8dbb1ec0c7e277865de08ea534bb5d89df464e7cd72cb3 .agents/scripts/after-push.sh

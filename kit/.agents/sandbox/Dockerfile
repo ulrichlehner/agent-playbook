@@ -10,7 +10,7 @@ FROM public.ecr.aws/docker/library/node:26-bookworm-slim@sha256:c54438ba7af5c051
 
 # Not visible to Dependabot: the weekly self-update bumps these (docs/maintenance.md upstream).
 ARG STARSHIP_VERSION=1.28.0
-ARG GH_VERSION=2.106.1
+ARG GH_VERSION=2.107.0
 ARG UID=1000
 ARG GID=1000
 
