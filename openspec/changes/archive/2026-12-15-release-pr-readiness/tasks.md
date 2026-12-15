@@ -1,0 +1,5 @@
+- [x] 1 `kit/.agents/scripts/release-ready.sh` and `kit/.github/workflows/release-ready.yml`; stub-gh test in `scripts/check.sh` (waiting, held, failed, safe)
+- [x] 2 Guide `github-setup`: add the workflow to `guides.md`; Dependabot `exclude-paths` in `UPDATING.md`
+- [x] 3 `approve-bot-checks.sh` dispatches `release-ready` after it approved runs; `session-start.sh` skips a draft release PR in "wait for the user to merge"
+- [x] 4 `pr` skill: the release PR line
+- [x] 5 Install into this repo (`sh install.sh --no-openspec`), CHANGELOG via the PR title, `sh scripts/check.sh`

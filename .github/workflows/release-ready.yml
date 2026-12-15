@@ -1,0 +1,31 @@
+# Keeps the release PR a draft, with a "release-ready" status that says what it waits for, until the work
+# merged to the default branch is in it and its checks passed (pr skill "Order"). Session start runs it
+# again after it approved held checks.
+name: release-ready
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+# A newer push replaces an older wait.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  release-ready:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      statuses: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .agents/scripts
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh .agents/scripts/release-ready.sh

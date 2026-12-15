@@ -3,6 +3,10 @@
 Steps for the project's own content after a playbook update, newest first. Most releases need none.
 Do the steps of every version newer than the one you came from, as their own commit on the update PR's branch: a step can need files the update adds. If the update is merged already, do them in a PR. Ask the user before a step marked BREAKING, and show a preview first.
 
+## 0.51.0
+
+- With the `github-setup` guide: add `.github/workflows/release-ready.yml` to `exclude-paths` in the `github-actions` block of `.github/dependabot.yml`.
+
 ## 0.50.5
 
 - The `devcontainer` check now fails when `.devcontainer/devcontainer.json` lacks the Zed settings of 0.50.3. If it does, do that step below.
