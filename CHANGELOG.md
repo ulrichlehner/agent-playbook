@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.50.5](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.4...v0.50.5) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** bump the sandbox-tools group in /kit/.agents/sandbox with 2 updates ([#269](https://github.com/ulrichlehner/agent-playbook/issues/269)) ([7cc1a8c](https://github.com/ulrichlehner/agent-playbook/commit/7cc1a8c4c6b1d209dc284aa75f39feac405b09e8))
+* **devcontainer:** fail the check when the Zed settings are missing ([#271](https://github.com/ulrichlehner/agent-playbook/issues/271)) ([13b9a34](https://github.com/ulrichlehner/agent-playbook/commit/13b9a3459b78242a9322266a3db324aaea011b96))
+* **kit:** show skill descriptions in Codex 0.176 and later ([#273](https://github.com/ulrichlehner/agent-playbook/issues/273)) ([4935d48](https://github.com/ulrichlehner/agent-playbook/commit/4935d488666418e87f99f4c0601657414ebab5e1))
+
 ## [0.50.4](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.3...v0.50.4) (2026-12-13)
 
 
