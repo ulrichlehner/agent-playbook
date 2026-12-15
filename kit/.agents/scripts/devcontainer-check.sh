@@ -9,6 +9,25 @@ CLI="${DEVCONTAINER_CLI:-npx -y @devcontainers/cli@0.92.0}"
 VOLUME=agent-home
 cfg=.devcontainer/devcontainer.json
 [ -f "$cfg" ] || { echo "devcontainer-check: no $cfg here"; exit 1; }
+# Zed ignores containerUser and remaps the user's uid even on macOS. The devcontainer CLI below does neither, so a
+# container that starts here can still fail in Zed: read the settings. They matter with the shared login volume.
+flat="$(grep -v '^[[:space:]]*//' "$cfg" | tr -d '[:space:]')"
+missing=""
+case "$flat" in *source=agent-home[,\"]*)
+  args="$(printf '%s' "$flat" | sed -n 's/.*"runArgs":\[\([^]]*\)\].*/\1/p')"
+  case "$flat,$args," in
+    *'"dockerComposeFile":'*|*,'"--user=root"',*|*,'"--user=0"',*|*,'"--user","root"',*|*,'"-u","root"',*) ;;
+    *) missing="$missing
+  - \"runArgs\": [\"--user=root\"]" ;;
+  esac
+  case "$flat" in *'"updateRemoteUserUID":false'*) ;; *) missing="$missing
+  - \"updateRemoteUserUID\": false" ;; esac ;;
+esac
+if [ -n "$missing" ]; then
+  echo "devcontainer-check: Zed cannot open this dev container. Set in $cfg:$missing"
+  echo "See .agents/UPDATING.md, section 0.50.3."
+  exit 1
+fi
 command -v docker >/dev/null 2>&1 || { echo "devcontainer-check: needs Docker on this machine"; exit 1; }
 
 if [ -n "${CI:-}" ]; then

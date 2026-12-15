@@ -3,6 +3,10 @@
 Steps for the project's own content after a playbook update, newest first. Most releases need none.
 Do the steps of every version newer than the one you came from, as their own commit on the update PR's branch: a step can need files the update adds. If the update is merged already, do them in a PR. Ask the user before a step marked BREAKING, and show a preview first.
 
+## 0.50.5
+
+- The `devcontainer` check now fails when `.devcontainer/devcontainer.json` lacks the Zed settings of 0.50.3. If it does, do that step below.
+
 ## 0.50.3
 
 - `.devcontainer/devcontainer.json`, as in the playbook template: add `"--user=root"` to `"runArgs"`, set `"updateRemoteUserUID": false`, and add `sh .agents/scripts/drop-stale-editor-helpers.sh` to `"postStartCommand"` (join an existing command with `&&`). Zed ignores `containerUser` and remaps the uid even on macOS: without these, the login volume flips owners, the home is not writable, and Docker features fail. The update also replaces `.devcontainer/agent-home/`: on Linux it gives node the project folder's owner at start, which `updateRemoteUserUID` did before.
