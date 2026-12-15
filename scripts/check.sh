@@ -330,7 +330,8 @@ fi
 
 # 8g3. release-ready.sh with a stub gh: keeps the release PR a draft with a pending status while the default
 #      branch runs, checks run or wait for approval, or an auto-merge PR is open; fails on a red check; marks
-#      it ready with "Safe to merge" when all is in and green; changes nothing without a release PR.
+#      it ready with "Safe to merge" when all is in and green; without a release PR it waits while main runs
+#      (release-please may be opening one), then changes nothing.
 rstub="$tmp/release-gh"; mkdir -p "$rstub"
 # shellcheck disable=SC2016 # the stub expands its own variables
 printf '%s\n' '#!/bin/sh' 'echo "$*" >> "$STUB/calls"' 'q=""; for a; do [ "$p" = --jq ] && q="$a"; p="$a"; done' 'd="$STUB/$CASE"' 'case "$*" in' \
@@ -349,10 +350,14 @@ rcase held true "$none" "$green" '{"workflow_runs":[{"name":"ci"}]}' ""
 rcase merging true "$none" "$green" "$none" ',{"number":7,"draft":false,"auto_merge":{},"user":{"login":"x"},"head":{"ref":"b","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}}}'
 rcase red true "$none" '{"check_runs":[{"name":"ci","status":"completed","conclusion":"failure","started_at":"1"}]}' "$none" ""
 rcase green true "$none" "$green" "$none" ""
-mkdir -p "$rstub/empty"; printf '[]' > "$rstub/empty/pulls.json"
-rout=""; for c in landing running held merging red green empty; do
+mkdir -p "$rstub/empty"; printf '[]' > "$rstub/empty/pulls.json"; printf '%s' "$none" > "$rstub/empty/main.json"
+# Opened while the job waits: the first look finds no release PR, but release-please still runs on main.
+mkdir -p "$rstub/opening"; printf '[]' > "$rstub/opening/pulls.json"; printf '{"workflow_runs":[{"id":5,"status":"in_progress"}]}' > "$rstub/opening/main.json"
+rout=""; for c in landing running held merging red green empty opening; do
+  t=1; [ "$c" != opening ] || t=2
   : > "$rstub/calls"
-  o="$(CASE=$c STUB="$rstub" PATH="$rstub:$PATH" GITHUB_REPOSITORY=me/app TRIES=1 WAIT=0 sh kit/.agents/scripts/release-ready.sh 2>&1)"
+  o="$(CASE=$c STUB="$rstub" PATH="$rstub:$PATH" GITHUB_REPOSITORY=me/app TRIES=$t WAIT=0 sh kit/.agents/scripts/release-ready.sh 2>&1)"
+  [ "$c" != opening ] || o="$o, looked $(grep -c 'commits/main' "$rstub/calls" || :)x"
   rout="$rout$c: $o $(grep -o 'convertPullRequestToDraft\|markPullRequestReadyForReview\|-f state=[a-z]*' "$rstub/calls" | tr '\n' ' ')
 "
 done
@@ -363,6 +368,7 @@ merging: #1: Not ready: still merging: #7 -f state=pending
 red: #1: Not ready: ci failed -f state=failure 
 green: #1: Safe to merge: everything is in and green markPullRequestReadyForReview -f state=success 
 empty: no release PR 
+opening: no release PR, looked 2x 
 "
 if [ "$rout" = "$rwant" ]; then
   ok "release-ready: draft with the reason while work lands or a check is red, ready with \"Safe to merge\" when green"

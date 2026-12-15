@@ -37,7 +37,13 @@ while :; do
   pr="$(gh api "repos/$repo/pulls?state=open&per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]"
     and (.head.ref | startswith("release-please--")) and .head.repo.full_name == .base.repo.full_name)
     | "\(.number) \(.node_id) \(.head.sha) \(.draft)"' | head -n 1)"
-  [ -n "$pr" ] || { echo "no release PR"; exit 0; }
+  if [ -z "$pr" ]; then
+    # release-please may still be opening it: wait while the default branch runs.
+    i=$((i + 1)); main="$(gh api "repos/$repo/commits/$branch" --jq .sha)"
+    gh api "repos/$repo/actions/runs?head_sha=$main&per_page=100" --jq ".workflow_runs[] | select(.id != $self and .status != \"completed\") | .id" |
+      grep -q . && [ "$i" -lt "$tries" ] || { echo "no release PR"; exit 0; }
+    sleep "$wait"; continue
+  fi
   # shellcheck disable=SC2086 # four words
   set -- $pr; n="$1"; node="$2"; sha="$3"; draft="$4"
   v="$(verdict "$n" "$sha")"; why="${v#* }"
