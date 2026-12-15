@@ -317,13 +317,57 @@ printf '{"workflow_runs":[{"id":11},{"id":12}]}' > "$astub/s1.json"; printf '{"w
 printf '%s\n' '#!/bin/sh' 'echo "$*" >> "$STUB/calls"' 'q=""; for a; do [ "$p" = --jq ] && q="$a"; p="$a"; done' 'case "$*" in' \
   '  *runs/13/approve*) exit 1 ;;' '  *"-X POST"*) exit 0 ;;' \
   '  *head_sha=s1*) jq -r "$q" "$STUB/s1.json" ;;' '  *head_sha=s4*) jq -r "$q" "$STUB/s4.json" ;;' \
-  '  *pulls*) jq -r "$q" "$STUB/pulls.json" ;;' 'esac' > "$astub/gh"; chmod +x "$astub/gh"
-aout="$(STUB="$astub" PATH="$astub:$PATH" GITHUB_REPOSITORY=me/app sh kit/.agents/scripts/approve-bot-checks.sh)"
+  '  *pulls*) jq -r "$q" "$STUB/pulls.json" ;;' '  *"repos/me/app --jq"*) echo main ;;' 'esac' > "$astub/gh"; chmod +x "$astub/gh"
+mkdir -p "$astub/p/.github/workflows"; : > "$astub/p/.github/workflows/release-ready.yml"
+aout="$(cd "$astub/p" && STUB="$astub" PATH="$astub:$PATH" GITHUB_REPOSITORY=me/app sh "$OLDPWD/kit/.agents/scripts/approve-bot-checks.sh")"
 if [ "$aout" = "- release: u4" ] && grep -q 'runs/11/approve' "$astub/calls" && grep -q 'runs/12/approve' "$astub/calls" \
-  && ! grep -q 'head_sha=s2\|head_sha=s3' "$astub/calls"; then
-  ok "approve-bot-checks: approves held runs of same-repo bot PRs, skips forks, lists refusals"
+  && ! grep -q 'head_sha=s2\|head_sha=s3' "$astub/calls" \
+  && grep -q 'POST repos/me/app/actions/workflows/release-ready.yml/dispatches -f ref=main' "$astub/calls"; then
+  ok "approve-bot-checks: approves held runs of same-repo bot PRs, skips forks, lists refusals, starts release-ready"
 else
   bad "approve-bot-checks: $aout / $(cat "$astub/calls")"
+fi
+
+# 8g3. release-ready.sh with a stub gh: keeps the release PR a draft with a pending status while the default
+#      branch runs, checks run or wait for approval, or an auto-merge PR is open; fails on a red check; marks
+#      it ready with "Safe to merge" when all is in and green; changes nothing without a release PR.
+rstub="$tmp/release-gh"; mkdir -p "$rstub"
+# shellcheck disable=SC2016 # the stub expands its own variables
+printf '%s\n' '#!/bin/sh' 'echo "$*" >> "$STUB/calls"' 'q=""; for a; do [ "$p" = --jq ] && q="$a"; p="$a"; done' 'd="$STUB/$CASE"' 'case "$*" in' \
+  '  *graphql*|*"-X POST"*) exit 0 ;;' '  *"repos/me/app --jq"*) echo main ;;' '  *commits/main*) echo m1 ;;' \
+  '  *"pulls/1 --jq"*) echo h1 ;;' '  *head_sha=m1*) jq -r "$q" "$d/main.json" ;;' '  *status=action_required*) jq -r "$q" "$d/held.json" ;;' \
+  '  *check-runs*) jq -r "$q" "$d/checks.json" ;;' '  *pulls*) jq -r "$q" "$d/pulls.json" ;;' 'esac' > "$rstub/gh"; chmod +x "$rstub/gh"
+rel='{"number":1,"node_id":"N1","draft":DRAFT,"auto_merge":null,"user":{"login":"github-actions[bot]"},"head":{"sha":"h1","ref":"release-please--branches--main","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}}}'
+none='{"workflow_runs":[]}'; green='{"check_runs":[{"name":"ci","status":"completed","conclusion":"success","started_at":"1"}]}'
+rcase() { # name, draft, main runs, checks, held, extra PRs
+  mkdir -p "$rstub/$1"; printf '[%s%s]' "$(printf '%s' "$rel" | sed "s/DRAFT/$2/")" "$6" > "$rstub/$1/pulls.json"
+  printf '%s' "$3" > "$rstub/$1/main.json"; printf '%s' "$4" > "$rstub/$1/checks.json"; printf '%s' "$5" > "$rstub/$1/held.json"
+}
+rcase landing false '{"workflow_runs":[{"id":5,"name":"release","status":"in_progress"}]}' "$green" "$none" ""
+rcase running true "$none" '{"check_runs":[{"name":"ci","status":"in_progress","conclusion":null,"started_at":"1"}]}' "$none" ""
+rcase held true "$none" "$green" '{"workflow_runs":[{"name":"ci"}]}' ""
+rcase merging true "$none" "$green" "$none" ',{"number":7,"draft":false,"auto_merge":{},"user":{"login":"x"},"head":{"ref":"b","repo":{"full_name":"me/app"}},"base":{"repo":{"full_name":"me/app"}}}'
+rcase red true "$none" '{"check_runs":[{"name":"ci","status":"completed","conclusion":"failure","started_at":"1"}]}' "$none" ""
+rcase green true "$none" "$green" "$none" ""
+mkdir -p "$rstub/empty"; printf '[]' > "$rstub/empty/pulls.json"
+rout=""; for c in landing running held merging red green empty; do
+  : > "$rstub/calls"
+  o="$(CASE=$c STUB="$rstub" PATH="$rstub:$PATH" GITHUB_REPOSITORY=me/app TRIES=1 WAIT=0 sh kit/.agents/scripts/release-ready.sh 2>&1)"
+  rout="$rout$c: $o $(grep -o 'convertPullRequestToDraft\|markPullRequestReadyForReview\|-f state=[a-z]*' "$rstub/calls" | tr '\n' ' ')
+"
+done
+rwant="landing: #1: Not ready: main is still running release convertPullRequestToDraft -f state=pending 
+running: #1: Not ready: checks running: ci -f state=pending 
+held: #1: Not ready: checks wait for approval: ci -f state=pending 
+merging: #1: Not ready: still merging: #7 -f state=pending 
+red: #1: Not ready: ci failed -f state=failure 
+green: #1: Safe to merge: everything is in and green markPullRequestReadyForReview -f state=success 
+empty: no release PR 
+"
+if [ "$rout" = "$rwant" ]; then
+  ok "release-ready: draft with the reason while work lands or a check is red, ready with \"Safe to merge\" when green"
+else
+  bad "release-ready: $rout"
 fi
 
 # 8d. ./agent version prints one line with the installed version from the lock (works offline too).

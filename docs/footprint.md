@@ -22,7 +22,7 @@ The project's own part of `AGENTS.md` and its own skills come on top. `playbook-
 | communicate | 1011 |
 | git-hygiene | 661 |
 | guides | 1088 |
-| pr | 1320 |
+| pr | 1339 |
 | retro | 647 |
 | review-comments | 644 |
 | spec-flow | 1290 |

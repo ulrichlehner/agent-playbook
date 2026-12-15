@@ -26,9 +26,9 @@ if [ "$gh" -eq 1 ]; then
       | "- \(.name): \(.html_url)"' > "$t/red" 2>/dev/null; } &
   sh .agents/scripts/before-stop.sh --list > "$t/redprs" 2>/dev/null &
   sh .agents/skills/maintain/due.sh --daily > "$t/due" 2>/dev/null &
-  # Open PRs, one line each: head branch, author, number, URL, title.
+  # Open PRs, one line each: head branch, author, number, URL, title, draft.
   gh api 'repos/{owner}/{repo}/pulls?state=open&per_page=100' \
-    --jq '.[] | "\(.head.ref)\t\(.user.login)\t\(.number)\t\(.html_url)\t\(.title)"' > "$t/pulls" 2>/dev/null &
+    --jq '.[] | "\(.head.ref)\t\(.user.login)\t\(.number)\t\(.html_url)\t\(.title)\t\(.draft)"' > "$t/pulls" 2>/dev/null &
   sh .agents/scripts/approve-bot-checks.sh > "$t/held" 2>/dev/null &
   # gh prints the error body on a failed call, so keep the output only when the call worked.
   [ "$own" -eq 0 ] || { gh api -X GET search/issues -f q='repo:{owner}/{repo} is:issue is:open "Reported by an agent"' \
@@ -122,7 +122,7 @@ if [ "$gh" -eq 1 ]; then
       printf '%s\n' "$heldchecks"
     )"
   fi
-  prs="$(get pulls | awk -F '\t' '$2 == "github-actions[bot]" {print "- " $5 ": " $4}' | head -n 5)"
+  prs="$(get pulls | awk -F '\t' '$2 == "github-actions[bot]" && $6 != "true" {print "- " $5 ": " $4}' | head -n 5)"
   if [ -n "$prs" ]; then
     item "$(
       echo "PRs that wait for the user to merge. Remind once, one line each:"

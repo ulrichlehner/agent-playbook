@@ -15,6 +15,7 @@ updates:
       - .github/workflows/pr-conflicts.yml
       - .github/workflows/pr-dependencies.yml
       - .github/workflows/pr-text.yml
+      - .github/workflows/release-ready.yml
       - .github/workflows/review-replies.yml
       - .github/workflows/secret-scan.yml
     schedule: { interval: weekly }
