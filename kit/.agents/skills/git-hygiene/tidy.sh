@@ -71,7 +71,7 @@ fi
 
 # Worktrees of merged branches: only clean and pushed ones go. A worktree whose folder this machine cannot see
 # (a host path inside a container) fails the status check and stays.
-removed=""
+removed=""; kept=" "
 if [ "$linked" -eq 0 ]; then
   here="$(pwd -P)"
   trees="$(git worktree list --porcelain | awk '$1=="worktree" {w=substr($0, 10)} $1=="branch" {sub("refs/heads/", "", $2); print $2 "\t" w}')"
@@ -80,7 +80,7 @@ if [ "$linked" -eq 0 ]; then
     if [ -z "$b" ] || [ "$path" = "$here" ] || ! gone | grep -qx "$b"; then continue; fi
     if pushed "$b" && st="$(git -C "$path" status --porcelain 2>/dev/null)" && [ -z "$st" ] \
       && git worktree remove "$path" 2>/dev/null; then removed="$removed $path"
-    else info "Kept worktree $path: its branch $b is merged, but it has changes or commits that were never pushed."; fi
+    else kept="$kept$b "; info "Kept worktree $path: its branch $b is merged, but it has changes or commits that were never pushed."; fi
   done <<EOF
 $trees
 EOF
@@ -92,6 +92,7 @@ fi
 deleted=""
 for b in $(gone); do
   [ "$b" = "$current" ] && continue
+  case "$kept" in *" $b "*) continue ;; esac # still checked out in a kept worktree; git would refuse
   if pushed "$b"; then git branch -D --quiet "$b" && deleted="$deleted $b"
   else info "Kept $b: remote branch is gone, but it may have commits that were never pushed. Delete it with: git branch -D $b"; fi
 done

@@ -5,6 +5,7 @@
 #
 # The worktree lives next to the project, outside it: <parent>/.worktrees/<project>/<branch with / as ->. The
 # user's editor shows the project folder only, so the agent's commits, pulls and rebases stay out of its git panel.
+# In a container (dev container, agent sandbox) it lives in <project>/.git/agent-worktrees/<branch with / as ->.
 # A new branch starts at origin/<main>; an existing local or remote branch is checked out as it is. The project's
 # .env (git-ignored local settings) is copied over. `tidy.sh` in the project removes the worktree once its branch
 # is merged, clean and pushed.
@@ -13,16 +14,18 @@ set -eu
 branch="${1:-}"
 [ -n "$branch" ] || { echo "Usage: worktree.sh <branch>" >&2; exit 2; }
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "Not a git repository." >&2; exit 1; }
-# Inside a container only the project folder is mounted: a worktree next to it would vanish with the container.
-if [ -n "${AGENT_SANDBOX:-}" ] || [ -n "${REMOTE_CONTAINERS:-}" ] || [ -n "${CODESPACES:-}" ] \
-  || [ -f /.dockerenv ] || [ -f /run/.containerenv ]; then
-  echo "Inside a container: work in this checkout, or create the worktree from a shell on the host." >&2; exit 1
-fi
-
 # The main worktree, also when this runs from a linked one.
 common="$(cd "$(git rev-parse --git-common-dir)" && pwd -P)"
 project="$(dirname "$common")"
-dir="$(dirname "$project")/.worktrees/$(basename "$project")/$(printf '%s' "$branch" | tr '/' '-')"
+name="$(printf '%s' "$branch" | tr '/' '-')"
+# Inside a container only the project folder is mounted: a folder next to it would vanish with the container. The
+# worktree goes into .git instead, which the editor hides and git status ignores.
+if [ -n "${AGENT_SANDBOX:-}" ] || [ -n "${REMOTE_CONTAINERS:-}" ] || [ -n "${CODESPACES:-}" ] \
+  || [ -f /.dockerenv ] || [ -f /run/.containerenv ]; then
+  dir="$common/agent-worktrees/$name"
+else
+  dir="$(dirname "$project")/.worktrees/$(basename "$project")/$name"
+fi
 
 existing="$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1=="worktree" {w=substr($0, 10)} $1=="branch" && $2==b {print w}')"
 if [ -n "$existing" ]; then
