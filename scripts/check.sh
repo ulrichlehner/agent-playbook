@@ -64,7 +64,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ( cd "$tmp" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
 if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
-  && [ -L "$tmp/.claude/skills/verify" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" \
+  && [ -L "$tmp/.claude/skills/verify" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q "^  \"name\": \"$(basename "$tmp")\"," "$tmp/.devcontainer/devcontainer.json" && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" \
   && grep -q 'scripts/after-push.sh' "$tmp/.codex/hooks.json" && grep -q 'scripts/session-start.sh' "$tmp/.codex/hooks.json" \
   && grep -q '^- (nothing)' "$tmp/.agents/STATUS.md" && ! grep -q 'installer once by hand' "$tmp/.agents/STATUS.md" \
   && ! (cd "$tmp" && sh .agents/scripts/session-start.sh) | grep -q 'First session'; then

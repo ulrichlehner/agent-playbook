@@ -107,6 +107,12 @@ install_file() {
 install_once() {
   [ -e "$TARGET/$2" ] && return 0
   mkdir -p "$(dirname "$TARGET/$2")"; cp "$1" "$TARGET/$2"; add_to ADDED "$2"
+  # Editors list the dev container by its name (Zed: "folder (name)", VS Code: "Dev Container: name").
+  # Name it after the project, so the containers of several projects can be told apart.
+  if [ "$2" = ".devcontainer/devcontainer.json" ]; then
+    pname="$(basename "$TARGET" | tr -cd 'A-Za-z0-9._-')"
+    if [ -n "$pname" ]; then sed "s/^  \"name\": \"dev\",/  \"name\": \"$pname\",/" "$TARGET/$2" > "$TMP/devjson" && cp "$TMP/devjson" "$TARGET/$2"; fi
+  fi
 }
 
 # ---------- 3. Detect harnesses ----------
