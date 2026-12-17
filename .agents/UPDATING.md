@@ -5,6 +5,7 @@ Do the steps of every version newer than the one you came from, as their own com
 
 ## 0.51.0
 
+- `.devcontainer/devcontainer.json`: if `"name"` is still `"dev"`, set it to the project's name (for example the repository name). Editors list the container by that name, so Zed's recent projects showed every project as "(dev)". New installs get the project's name.
 - With the `github-setup` guide: add `.github/workflows/release-ready.yml` to `exclude-paths` in the `github-actions` block of `.github/dependabot.yml`.
 
 ## 0.50.5
