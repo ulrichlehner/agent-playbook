@@ -243,7 +243,8 @@ fi
 
 # Files the desktop leaves in a project: macOS Finder writes .DS_Store into every folder it opens, and a Linux file
 # manager (also an editor's "move to trash" inside the dev container) moves deleted files into .Trash-<uid>/ at the
-# project root. Make sure the project ignores both. The user's global excludes do not count, since other clones lack
+# project root. Also .env: the git-ignored place for a project's local secrets and settings (dev-tooling skill).
+# Make sure the project ignores all three. The user's global excludes do not count, since other clones lack
 # them. A line for the pattern of any kind (even a negation) is kept as is.
 GITIGNORE="$TARGET/.gitignore"
 ignore_line() {  # ignore_line <line> <regex of existing lines> <sample path>
@@ -259,6 +260,7 @@ ignore_line() {  # ignore_line <line> <regex of existing lines> <sample path>
 }
 ignore_line '.DS_Store' '^!?(\*\*)?/?\.DS_Store/?[[:space:]]*$' .DS_Store
 ignore_line '.Trash-*/' '^!?(\*\*)?/?\.Trash-' .Trash-1000/files/x
+ignore_line '.env' '^!?(\*\*)?/?\.env/?[[:space:]]*$' .env
 
 # ---------- 6. OpenSpec (runs inside the sandbox; nothing is installed on the host) ----------
 # A first install sets OpenSpec up. An update refreshes the files OpenSpec generated (its skills), so they match
