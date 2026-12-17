@@ -393,7 +393,9 @@ fi
 #      asks while differences remain, stays silent after --dismiss, and asks again when something new differs.
 ghs="$tmp/ghs"; gd="$ghs/data"; mkdir -p "$gd" "$ghs/bin" "$ghs/p/.github/workflows"
 # shellcheck disable=SC2016 # the stub expands its variables when it runs
-printf '%s\n' '#!/bin/sh' '[ "$1" = api ] || exit 1; shift; [ "$1" = -X ] && exit 0' 'p="$1"; shift; f=""' \
+printf '%s\n' '#!/bin/sh' '[ "$1" = api ] || exit 1; shift' \
+  'if [ "$1" = -X ]; then echo "$*" >>"$GHS_DATA/x.log"; case "$*" in *--input*) cat >>"$GHS_DATA/x.log" ;; esac; exit 0; fi' \
+  'p="$1"; shift; f=""' \
   'while [ $# -gt 0 ]; do case "$1" in --jq) f="$2"; shift 2 ;; *) shift ;; esac; done' \
   'd="$GHS_DATA/$(printf %s "$p" | tr "/?=&" "____").json"' \
   '[ -f "$d" ] || { echo "gh: Not Found (HTTP 404)" >&2; exit 1; }' \
@@ -427,6 +429,35 @@ gss | grep -q 'GitHub settings differ' && gfail="$gfail asked-after-dismiss"
 w repos/me/app/actions/permissions/workflow '{"default_workflow_permissions":"write","can_approve_pull_request_reviews":true}'
 gss | grep -q '^- Actions: ' || gfail="$gfail new-drift-not-asked"
 if [ -z "$gfail" ]; then ok "github-setup: asks only with the guide and on drift, until applied or dismissed"; else bad "github-setup:$gfail"; fi
+
+# 8e2b. Upstream merges (issue #287): a repo with an upstream keeps merge commits while undecided, the answer is kept
+#       in the lock and survives --dismiss and updates, and with it --check is quiet and a second run changes nothing.
+w repos/me/app/actions/permissions/workflow '{"default_workflow_permissions":"read","can_approve_pull_request_reviews":true}'
+w repos/me/app "$(jq -c '.allow_merge_commit = true' "$gd/repos_me_app.json")"
+w repos/me/app/rules/branches/main "$(printf %s "$rules" | sed 's/{"type":"required_linear_history"},//; s/CHECKS/,{"context":"secrets"}/')"
+(cd "$ghs/p" && git remote add upstream https://github.com/other/base.git)
+ufail=""; glog="$gd/x.log"
+[ -z "$(gchk --check)" ] || ufail="$ufail undecided-not-quiet:$(gchk --check)"
+rm -f "$glog"; out="$(AGENT_YES=1 gchk --yes)"
+printf '%s\n' "$out" | grep -q 'merge commits stay on' || ufail="$ufail kept-not-said"
+grep -q 'allow_merge_commit=true' "$glog" && ! grep -q required_linear_history "$glog" && grep -q '"merge"' "$glog" \
+  || ufail="$ufail kept-not-applied"
+grep -q 'upstream-merges' "$ghs/p/.agents/playbook.lock" && ufail="$ufail recorded-undecided"
+rm -f "$glog"; AGENT_YES=1 gchk --yes --upstream-merges >/dev/null || ufail="$ufail flag-refused"
+cp "$glog" "$ghs/run1" 2>/dev/null || :
+grep -qx 'github-setup upstream-merges yes' "$ghs/p/.agents/playbook.lock" || ufail="$ufail not-recorded"
+[ -z "$(gchk --check)" ] || ufail="$ufail yes-not-quiet:$(gchk --check)"
+rm -f "$glog"; AGENT_YES=1 gchk --yes >/dev/null || :; cmp -s "$glog" "$ghs/run1" || ufail="$ufail second-run-differs"
+[ "$(gchk --no-upstream-merges --check | head -n 1)" = "Merge: not squash-only" ] || ufail="$ufail no-flag-ignored"
+w repos/me/app/actions/permissions/workflow '{"default_workflow_permissions":"write","can_approve_pull_request_reviews":true}'
+gchk --dismiss >/dev/null || :
+grep -qx 'github-setup upstream-merges yes' "$ghs/p/.agents/playbook.lock" || ufail="$ufail lost-on-dismiss"
+grep -q '^github-setup dismissed ' "$ghs/p/.agents/playbook.lock" || ufail="$ufail dismiss-lost"
+printf 'github-setup upstream-merges yes\n' >> "$tmp/.agents/playbook.lock"
+( cd "$tmp" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null 2>&1 )
+grep -qx 'github-setup upstream-merges yes' "$tmp/.agents/playbook.lock" || ufail="$ufail lost-on-update"
+sed -i.bak '/^github-setup upstream-merges /d' "$tmp/.agents/playbook.lock" && rm -f "$tmp/.agents/playbook.lock.bak"
+if [ -z "$ufail" ]; then ok "github-setup: upstream merges kept while undecided, remembered, quiet once on"; else bad "github-setup upstream:$ufail"; fi
 
 # 8e3. Session start without GraphQL (the stub refuses `gh pr ...`, as some cloud sessions do): it still names the
 #      unfinished update PR, PRs a bot opened and Dependabot PRs, from REST alone.

@@ -42,6 +42,7 @@ A PR that needs another PR first must say so, so it cannot merge too early.
 - A chain of PRs that build on each other: use a stacked PR (`gh stack`, or open each PR against the branch below it). GitHub merges a stack bottom-up.
 - A PR that needs an independent PR: add a line `Depends on #<number>` under Notes, without bold (the check reads that exact text). The required `dependencies` check stays red until that PR is merged or closed. After it merges, update the branch to re-run the check. A PR in a repo the check cannot read (a private repo of another organization) is skipped with a notice: check it yourself before you merge.
 - The release PR goes last. With the `github-setup` guide it stays a draft while work still lands; its `release-ready` status says what it waits for. Never ask the user to merge it before it says "Safe to merge".
+- A PR that brings in a new upstream version (fork, template, theme) merges with a merge commit, where `github-setup` allows it; give that commit a Conventional Commit title. Squash every other PR.
 
 ## Size
 

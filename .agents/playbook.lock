@@ -1,4 +1,4 @@
-version 0.51.1
+version 0.51.2
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -48,13 +48,13 @@ a29f5864c21cf0ea8b6e7691c11fb03b685ece28871283a859f3d2c50393093c .agents/skills/
 a2f078b751f419cb513c9de0eb4315c12bca5efb69b516ca2fa7653dc24ad442 .agents/skills/dev-tooling/templates/zed/tasks.json
 0e3f19d901e3528f71e1cc5eb66ecf78aa2dade83b3c8adcfbd24e4aa2769841 .agents/skills/git-hygiene/SKILL.md
 4f1a723b4834724ca2d58ba461863cec92aab72f32a86caa4002daeeff282be6 .agents/skills/git-hygiene/tidy.sh
-fbc49862d751e1fef1b7229015156905d3d2ca9bf2be897eab1942caeddd29e7 .agents/skills/github-setup/guide.md
-f4bf71d8a4121626892bf7ff77d3df8fd939fc3e09b9fcb6e3d90165f23e33ee .agents/skills/github-setup/setup.sh
+b4c59423e1fe8bede399140921cfbce63ee8296871dcab6f47bc27655ee066e6 .agents/skills/github-setup/guide.md
+73dc690909afc767757ea4817df28d38c74e38325d1b2cc42a06b3c567736308 .agents/skills/github-setup/setup.sh
 5b673fec53c623d3b5ddf0f3e353cbc7276e33c1b62b04736494d67f302ece87 .agents/skills/guides/SKILL.md
 8bd3e2f417fb83ab1b9fda51abc086e51f1ab758fe2dd91fef45d18a867e9e6a .agents/skills/maintain/due.sh
 7b83c1eccc546269f046b6ae29d74eb511961987ebe1e59af054d95fecbe33d5 .agents/skills/maintain/guide.md
 e133e63dd7e011a592cfa818a200a8e671ed6f80f4552f2669c7de663c2b1c16 .agents/skills/maintain/hold.md
-6afe79aa57123a53c9caf0075a299c8de17c39519ae92ef00d986b54ee1b98bc .agents/skills/pr/SKILL.md
+5f48afef89ed29a6ce937ee2da42f01407fd646305467f43f884e8d6a0127174 .agents/skills/pr/SKILL.md
 9c38b1905f48430fc6665d4711c1bf6f1d86d40b5caa1db919aaac779753c13a .agents/skills/retro/SKILL.md
 87bb0d2780b5b279b8eb902a4c831736a39215e94cf4025f9697db7608e8095b .agents/skills/review-comments/SKILL.md
 e7c0a09c7fcb101ef9f1cf576c8143d96260c7bdb502642327bceb38b55cc2f8 .agents/skills/review-comments/threads.sh

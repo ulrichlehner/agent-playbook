@@ -22,7 +22,7 @@ The project's own part of `AGENTS.md` and its own skills come on top. `playbook-
 | communicate | 1011 |
 | git-hygiene | 661 |
 | guides | 1088 |
-| pr | 1339 |
+| pr | 1389 |
 | retro | 647 |
 | review-comments | 644 |
 | spec-flow | 1290 |
@@ -31,7 +31,7 @@ The project's own part of `AGENTS.md` and its own skills come on top. `playbook-
 | write-docs | 852 |
 | ci-speed | 1299 |
 | dev-tooling | 1209 |
-| github-setup | 1125 |
+| github-setup | 1367 |
 | maintain | 1499 |
 | testing | 1365 |
 | ui-design | 1458 |
