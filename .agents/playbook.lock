@@ -1,4 +1,4 @@
-version 0.50.5
+version 0.51.0
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -8,7 +8,7 @@ guide testing adopted
 guide ui-design declined
 fd7709349623883c111be595fc644f557f7f506a393ff6eb62d52532f3db756a .agents/UPDATING.md
 1cc6dc860680e896d5d744a1337ac0834b159c14b1a150e0f2c944e7c6a42389 .agents/guides.md
-50543ac8c70cccfc5100e402bdf6f555a8b820e0840e2970c984afd87b8e9075 .agents/sandbox/Dockerfile
+82cb0aa91e3fe3caa37afe255e360f7c9db4c03f7baa2cd9a8167d890389387c .agents/sandbox/Dockerfile
 a82684b9226d775b10f7ae0b12b5aac0b87402dc9f027b38473435859d4512d5 .agents/sandbox/agent-home-init
 da4a2af298ce7304f3ecf1d4a75d9421cf57f84ad74def2f24fa185bcec7ded2 .agents/sandbox/agent-user
 7e2db1da2063e7548b0230976c5102d53f5ee8ae7f1a507d0e24f91bdd3a635e .agents/sandbox/package.json
