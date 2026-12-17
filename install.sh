@@ -241,18 +241,24 @@ if has claude; then
   fi
 fi
 
-# macOS Finder writes .DS_Store into every folder it opens: make sure the project ignores it. The user's global
-# excludes do not count, since other clones lack them. A .DS_Store line of any kind (even !.DS_Store) is kept as is.
+# Files the desktop leaves in a project: macOS Finder writes .DS_Store into every folder it opens, and a Linux file
+# manager (also an editor's "move to trash" inside the dev container) moves deleted files into .Trash-<uid>/ at the
+# project root. Make sure the project ignores both. The user's global excludes do not count, since other clones lack
+# them. A line for the pattern of any kind (even a negation) is kept as is.
 GITIGNORE="$TARGET/.gitignore"
-if ! { [ -f "$GITIGNORE" ] && grep -Eq '^!?(\*\*)?/?\.DS_Store/?[[:space:]]*$' "$GITIGNORE"; } \
-  && ! git -C "$TARGET" -c core.excludesFile=/dev/null check-ignore -q --no-index .DS_Store 2>/dev/null; then
-  if [ -s "$GITIGNORE" ]; then
-    [ -n "$(tail -c 1 "$GITIGNORE")" ] && printf '\n' >> "$GITIGNORE"
-    printf '.DS_Store\n' >> "$GITIGNORE"; add_to UPDATED ".gitignore (.DS_Store)"
-  else
-    printf '.DS_Store\n' >> "$GITIGNORE"; add_to ADDED ".gitignore (.DS_Store)"
+ignore_line() {  # ignore_line <line> <regex of existing lines> <sample path>
+  if ! { [ -f "$GITIGNORE" ] && grep -Eq "$2" "$GITIGNORE"; } \
+    && ! git -C "$TARGET" -c core.excludesFile=/dev/null check-ignore -q --no-index "$3" 2>/dev/null; then
+    if [ -s "$GITIGNORE" ]; then
+      [ -n "$(tail -c 1 "$GITIGNORE")" ] && printf '\n' >> "$GITIGNORE"
+      printf '%s\n' "$1" >> "$GITIGNORE"; add_to UPDATED ".gitignore ($1)"
+    else
+      printf '%s\n' "$1" >> "$GITIGNORE"; add_to ADDED ".gitignore ($1)"
+    fi
   fi
-fi
+}
+ignore_line '.DS_Store' '^!?(\*\*)?/?\.DS_Store/?[[:space:]]*$' .DS_Store
+ignore_line '.Trash-*/' '^!?(\*\*)?/?\.Trash-' .Trash-1000/files/x
 
 # ---------- 6. OpenSpec (runs inside the sandbox; nothing is installed on the host) ----------
 # A first install sets OpenSpec up. An update refreshes the files OpenSpec generated (its skills), so they match
