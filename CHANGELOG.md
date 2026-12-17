@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.51.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.51.0...v0.51.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **sandbox:** no zsh new-user wizard in tasks and terminals ([#282](https://github.com/ulrichlehner/agent-playbook/issues/282)) ([8acea7d](https://github.com/ulrichlehner/agent-playbook/commit/8acea7d2e45f0b8319f09bac4e62022a6e70626b))
+
 ## [0.51.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.5...v0.51.0) (2026-12-17)
 
 
