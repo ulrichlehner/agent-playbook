@@ -138,22 +138,25 @@ grep -qx 'harness codex' "$hc/b/.agents/playbook.lock" || hfail="$hfail existing
 rm -rf "$hc"
 if [ -z "$hfail" ]; then ok "harness choice: project files decide, default Claude Code"; else bad "harness choice:$hfail"; fi
 
-# 8a. Desktop files: a fresh install ignores .DS_Store and .Trash-*/; a project that covers or negates one keeps its rule.
+# 8a. Desktop files and secrets: a fresh install ignores .DS_Store, .Trash-*/ and .env; a project that covers or negates one keeps its rule.
 ds=$(mktemp -d); dsok=1
 grep -qx '.DS_Store' "$tmp/.gitignore" || dsok=0
 for rule in '**/.DS_Store' '!.DS_Store' '.DS_*'; do
   rm -rf "$ds/p" && mkdir "$ds/p" && git -C "$ds/p" init -q && printf 'node_modules/\n%s' "$rule" > "$ds/p/.gitignore" && cp "$ds/p/.gitignore" "$ds/want"
   ( cd "$ds/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
-  [ "$(grep -vx '.Trash-\*/' "$ds/p/.gitignore")" = "$(cat "$ds/want")" ] || dsok=0
+  [ "$(grep -vxe '.Trash-\*/' -e '.env' "$ds/p/.gitignore")" = "$(cat "$ds/want")" ] || dsok=0
 done
 rm -rf "$ds/p" && mkdir "$ds/p" && git -C "$ds/p" init -q && printf '**/.Trash-1000/\n' > "$ds/p/.gitignore"
 ( cd "$ds/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
-[ "$(cat "$ds/p/.gitignore")" = "$(printf '**/.Trash-1000/\n.DS_Store')" ] || dsok=0
+[ "$(cat "$ds/p/.gitignore")" = "$(printf '**/.Trash-1000/\n.DS_Store\n.env')" ] || dsok=0
 rm -rf "$ds/p" && mkdir "$ds/p" && git -C "$ds/p" init -q && printf 'node_modules/' > "$ds/p/.gitignore"
 ( cd "$ds/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
-[ "$(cat "$ds/p/.gitignore")" = "$(printf 'node_modules/\n.DS_Store\n.Trash-*/')" ] || dsok=0
+[ "$(cat "$ds/p/.gitignore")" = "$(printf 'node_modules/\n.DS_Store\n.Trash-*/\n.env')" ] || dsok=0
+rm -rf "$ds/p" && mkdir "$ds/p" && git -C "$ds/p" init -q && printf '*.env\n.env.local\n' > "$ds/p/.gitignore"
+( cd "$ds/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+grep -qx '.env' "$ds/p/.gitignore" && dsok=0
 rm -rf "$ds"
-if [ "$dsok" -eq 1 ]; then ok "installer: projects ignore .DS_Store and .Trash-*/, own rules kept"; else bad "installer: desktop ignore rules"; fi
+if [ "$dsok" -eq 1 ]; then ok "installer: projects ignore .DS_Store, .Trash-*/ and .env, own rules kept"; else bad "installer: desktop and secret ignore rules"; fi
 
 # shellcheck disable=SC2016 # the inner shell expands $AGENT_WORKSPACE
 # 8b. Inside a container, ./agent runs commands directly (no nested build), and the GitHub login never waits for a browser.
