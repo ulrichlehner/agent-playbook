@@ -3,7 +3,7 @@
 # Right after a merge, release-please refreshes the release PR and its checks start again; merged in that
 # window, the release misses work or ships unchecked. So the release PR stays a draft (nobody can merge a
 # draft, admins neither) with a "release-ready" status that names what it waits for, until nothing runs
-# on the default branch, every check on the PR passed and no auto-merge PR is still open.
+# on the default branch, every check on the PR passed (a cancelled one did not) and no auto-merge PR is still open.
 #
 #   GH_TOKEN=... GITHUB_REPOSITORY=owner/repo sh .agents/scripts/release-ready.sh
 #   TRIES and WAIT tune the wait (default 90 x 20 s). GITHUB_RUN_ID: this run, left out of "still running".
@@ -22,6 +22,9 @@ verdict() { # $1 release PR number, $2 its head sha
   x="$(gh api "repos/$repo/commits/$2/check-runs?per_page=100" --jq '.check_runs | group_by(.name) | map(max_by(.started_at))[]
     | select(.conclusion == "failure" or .conclusion == "timed_out") | .name' | names)"
   [ -z "$x" ] || { echo "fail $x failed"; return; }
+  x="$(gh api "repos/$repo/commits/$2/check-runs?per_page=100" --jq '.check_runs | group_by(.name) | map(max_by(.started_at))[]
+    | select(.conclusion == "cancelled") | .name' | names)"
+  [ -z "$x" ] || { echo "fail $x cancelled, re-run it"; return; }
   x="$(gh api "repos/$repo/actions/runs?head_sha=$2&status=action_required&per_page=100" --jq '.workflow_runs[].name' | sort -u | names)"
   [ -z "$x" ] || { echo "wait checks wait for approval: $x"; return; }
   x="$(gh api "repos/$repo/commits/$2/check-runs?per_page=100" --jq '.check_runs[] | select(.status != "completed") | .name' | sort -u | names)"
