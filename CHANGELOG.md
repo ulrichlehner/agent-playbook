@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.51.2](https://github.com/ulrichlehner/agent-playbook/compare/v0.51.1...v0.51.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **install:** ignore .env and keep task secrets there ([#286](https://github.com/ulrichlehner/agent-playbook/issues/286)) ([4e68f16](https://github.com/ulrichlehner/agent-playbook/commit/4e68f169a650642f6e8a1c30390bf6f166764da5))
+* **install:** ignore .Trash-*/ next to .DS_Store ([#284](https://github.com/ulrichlehner/agent-playbook/issues/284)) ([552100a](https://github.com/ulrichlehner/agent-playbook/commit/552100a4315934d532ad2c755fdc887a9b9ff42f))
+
 ## [0.51.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.51.0...v0.51.1) (2026-12-17)
 
 
