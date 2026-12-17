@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.51.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.5...v0.51.0) (2026-12-17)
+
+
+### Features
+
+* **kit:** keep the release PR a draft until it is safe to merge ([#275](https://github.com/ulrichlehner/agent-playbook/issues/275)) ([d8888a2](https://github.com/ulrichlehner/agent-playbook/commit/d8888a2e32b06fa7067048a4109c1cde610f0f4a))
+
+
+### Bug Fixes
+
+* **deps:** bump docker/library/node from `c54438b` to `4a58077` in /kit/.agents/sandbox ([#277](https://github.com/ulrichlehner/agent-playbook/issues/277)) ([d0bdd0d](https://github.com/ulrichlehner/agent-playbook/commit/d0bdd0d898a3a600409da9a7565593989688b341))
+* **deps:** bump the sandbox-tools group in /kit/.agents/sandbox with 3 updates ([#279](https://github.com/ulrichlehner/agent-playbook/issues/279)) ([11a96bd](https://github.com/ulrichlehner/agent-playbook/commit/11a96bd0953797f82e851d75fa7664f146543b08))
+* **devcontainer:** name the dev container after the project ([#281](https://github.com/ulrichlehner/agent-playbook/issues/281)) ([4062349](https://github.com/ulrichlehner/agent-playbook/commit/4062349a10fcd886aa4c62b9dcb87521172241c7))
+* **kit:** wait for release-please before release-ready gives up ([#280](https://github.com/ulrichlehner/agent-playbook/issues/280)) ([6452358](https://github.com/ulrichlehner/agent-playbook/commit/64523584fd25c9e86c900dd0f9a6dba6ed5b78a0))
+
 ## [0.50.5](https://github.com/ulrichlehner/agent-playbook/compare/v0.50.4...v0.50.5) (2026-12-15)
 
 
