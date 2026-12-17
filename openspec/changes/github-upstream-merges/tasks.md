@@ -1,5 +1,0 @@
-- [ ] 1 `setup.sh`: signals, question, menu entry, `--upstream-merges` / `--no-upstream-merges`, lock record, merge settings, ruleset and drift with upstream merges; `--dismiss` keeps the record
-- [ ] 2 `install.sh`: keep every `github-setup` line of the lock
-- [ ] 3 Stub-gh tests in `scripts/check.sh`: upstream yes is quiet in `--check` and a second run changes nothing; no record and no terminal keeps merge commits on; no signal works as before
-- [ ] 4 `guide.md`: "When do I need this?"; `pr` skill: the merge line
-- [ ] 5 Install into this repo (`sh install.sh --no-openspec`), `sh scripts/check.sh`, archive the change

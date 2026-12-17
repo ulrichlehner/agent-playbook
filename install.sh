@@ -324,10 +324,12 @@ done
 
 
 # ---------- 9. Lock and report ----------
-# The guide choices and a dismissed GitHub setup survive updates (ADR 0047). A new install starts with all guides open.
+# The guide choices, a dismissed GitHub setup and its upstream-merges answer survive updates (ADR 0047).
+# A new install starts with all guides open.
 # A "migrated" line of an older install is dropped (ADR 0061).
 GUIDES="$(awk '$1=="guide"' "$LOCK" 2>/dev/null | sort -k2,2 || true)"
-GHDISMISS="$(awk '$1=="github-setup"' "$LOCK" 2>/dev/null | tail -n 1 || true)"
+GHDISMISS="$({ awk '$1=="github-setup" && $2=="dismissed"' "$LOCK" | tail -n 1
+  awk '$1=="github-setup" && $2=="upstream-merges"' "$LOCK" | tail -n 1; } 2>/dev/null || true)"
 # "offer-until <time>": session start offers undecided guides until then. "steps <version>": the project came from
 # that version and the steps of .agents/UPDATING.md for newer ones are not done yet; session start asks until they are.
 OFFER="$(awk '$1=="offer-until"' "$LOCK" 2>/dev/null | tail -n 1 || true)"
