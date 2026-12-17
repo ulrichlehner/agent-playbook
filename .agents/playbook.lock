@@ -1,4 +1,4 @@
-version 0.51.2
+version 0.52.0
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -46,8 +46,9 @@ a29f5864c21cf0ea8b6e7691c11fb03b685ece28871283a859f3d2c50393093c .agents/skills/
 6a9cd7e54a50da17bd796ed1aeed2b7f097672411c3f29b28a20600d27cb11e7 .agents/skills/dev-tooling/templates/vscode/tasks.json
 798190da47719d9380ca101c71031c7699eac176e672a53f5a17050fb2fa5b35 .agents/skills/dev-tooling/templates/zed/debug.json
 a2f078b751f419cb513c9de0eb4315c12bca5efb69b516ca2fa7653dc24ad442 .agents/skills/dev-tooling/templates/zed/tasks.json
-0e3f19d901e3528f71e1cc5eb66ecf78aa2dade83b3c8adcfbd24e4aa2769841 .agents/skills/git-hygiene/SKILL.md
-4f1a723b4834724ca2d58ba461863cec92aab72f32a86caa4002daeeff282be6 .agents/skills/git-hygiene/tidy.sh
+07b71faf5be0ee46a5ccdbc354352b06abb399410d4b4ba1546d184635c7d20f .agents/skills/git-hygiene/SKILL.md
+c944d382e1e1070a674f206f26755564ebc5adff540e88bf84c942a1732ae218 .agents/skills/git-hygiene/tidy.sh
+92e6c079757d16527b39d26e942b1e904f49099717056ca0e10920cc11344cda .agents/skills/git-hygiene/worktree.sh
 b4c59423e1fe8bede399140921cfbce63ee8296871dcab6f47bc27655ee066e6 .agents/skills/github-setup/guide.md
 73dc690909afc767757ea4817df28d38c74e38325d1b2cc42a06b3c567736308 .agents/skills/github-setup/setup.sh
 5b673fec53c623d3b5ddf0f3e353cbc7276e33c1b62b04736494d67f302ece87 .agents/skills/guides/SKILL.md
