@@ -1,19 +1,25 @@
 # Keeps the release PR a draft, with a "release-ready" status that says what it waits for, until the work
-# merged to the default branch is in it and its checks passed (pr skill "Order"). Session start runs it
-# again after it approved held checks.
+# merged to the default branch is in it and its checks passed (pr skill "Order"). It runs again when a
+# core check on the release PR finishes, so checks someone approved by hand clear the draft too.
 name: release-ready
 on:
   push:
   workflow_dispatch:
+  workflow_run:
+    workflows: [playbook-check, secret-scan]
+    types: [completed]
 permissions:
   contents: read
-# A newer push replaces an older wait.
-concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: true
 jobs:
   release-ready:
-    if: github.ref_name == github.event.repository.default_branch
+    if: >-
+      github.ref_name == github.event.repository.default_branch && (github.event_name != 'workflow_run' ||
+      (startsWith(github.event.workflow_run.head_branch, 'release-please--') &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    # A newer run replaces an older wait. Job level, so a skipped run of another PR's check cancels nothing.
+    concurrency:
+      group: ${{ github.workflow }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 35
     permissions:
