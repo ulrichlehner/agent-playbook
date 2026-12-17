@@ -41,7 +41,11 @@ RUN set -eu; arch="$(uname -m)"; \
 COPY zshrc /etc/zsh/zshrc.agent
 COPY starship.toml /etc/starship.toml
 COPY agent-user agent-home-init /usr/local/bin/
-RUN echo '. /etc/zsh/zshrc.agent' >> /etc/zsh/zshrc && chsh -s /bin/zsh node
+# The settings are global, so a home without ~/.zshrc is normal here: switch off zsh's new-user wizard, which
+# otherwise stops every editor task and terminal on a fresh login volume until someone answers it.
+RUN echo '. /etc/zsh/zshrc.agent' >> /etc/zsh/zshrc \
+  && printf '%s\n' 'zsh-newuser-install() { :; }' >> /etc/zsh/zshenv \
+  && chsh -s /bin/zsh node
 
 # Agent tools at the exact versions in package.json. Late, because they change most often (weekly);
 # every layer above stays cached.

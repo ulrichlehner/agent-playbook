@@ -6,7 +6,7 @@
 FROM ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f AS gitleaks
 
 # Docker official image via the AWS public mirror (no Docker Hub rate limits).
-FROM public.ecr.aws/docker/library/node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c
+FROM public.ecr.aws/docker/library/node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f
 
 # Not visible to Dependabot: the weekly self-update bumps these (docs/maintenance.md upstream).
 ARG STARSHIP_VERSION=1.28.0
@@ -41,7 +41,11 @@ RUN set -eu; arch="$(uname -m)"; \
 COPY zshrc /etc/zsh/zshrc.agent
 COPY starship.toml /etc/starship.toml
 COPY agent-user agent-home-init /usr/local/bin/
-RUN echo '. /etc/zsh/zshrc.agent' >> /etc/zsh/zshrc && chsh -s /bin/zsh node
+# The settings are global, so a home without ~/.zshrc is normal here: switch off zsh's new-user wizard, which
+# otherwise stops every editor task and terminal on a fresh login volume until someone answers it.
+RUN echo '. /etc/zsh/zshrc.agent' >> /etc/zsh/zshrc \
+  && printf '%s\n' 'zsh-newuser-install() { :; }' >> /etc/zsh/zshenv \
+  && chsh -s /bin/zsh node
 
 # Agent tools at the exact versions in package.json. Late, because they change most often (weekly);
 # every layer above stays cached.
