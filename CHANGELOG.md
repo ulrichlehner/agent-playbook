@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.52.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.52.0...v0.52.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **git-hygiene:** own worktree per agent, worktree-safe tidy ([#291](https://github.com/ulrichlehner/agent-playbook/issues/291)) ([0d6b220](https://github.com/ulrichlehner/agent-playbook/commit/0d6b2203a684d21eb738d4e4832eacbff4a2deff))
+* **git-hygiene:** worktrees in dev containers, quiet tidy ([#294](https://github.com/ulrichlehner/agent-playbook/issues/294)) ([c585e07](https://github.com/ulrichlehner/agent-playbook/commit/c585e079db7b4cd91c44db84dc0c507fea02b099))
+* **github-setup:** re-check release PR when its checks finish ([#295](https://github.com/ulrichlehner/agent-playbook/issues/295)) ([d2e029d](https://github.com/ulrichlehner/agent-playbook/commit/d2e029d19050f2d798adab52620b5a5d05500a87))
+
 ## [0.52.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.51.2...v0.52.0) (2026-12-17)
 
 
