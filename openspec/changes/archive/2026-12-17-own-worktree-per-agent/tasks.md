@@ -1,0 +1,5 @@
+- [x] 1 `worktree.sh`: path next to the project, new branch from `origin/<main>`, existing branch as is, `.env`, refuse in a container
+- [x] 2 `tidy.sh`: no switch, prune or delete in a worktree; remove clean merged worktrees from the project
+- [x] 3 `scripts/check.sh`: worktree created outside, project untouched; tidy in a merged worktree stays; cleanup keeps a dirty one
+- [x] 4 `SKILL.md`: rule 6 and the tidy steps
+- [x] 5 Install into this repo (`sh install.sh --no-openspec`), `sh scripts/check.sh`, archive the change

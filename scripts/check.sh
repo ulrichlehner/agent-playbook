@@ -238,6 +238,38 @@ else
   bad "tidy: switched away from a branch the agent created while it ran (now on $(git -C "$race/work" symbolic-ref --short HEAD))"
 fi
 
+# 8e01. worktree.sh gives an agent its own checkout next to the project, so it never moves files under the user's
+#       editor; tidy.sh in a merged worktree stays put, and tidy in the project removes clean merged worktrees only.
+wt="$tmp/worktree"; mkdir -p "$wt"
+git init -q --bare "$wt/origin.git"
+( cd "$wt" && git clone -q origin.git proj 2>/dev/null && cd proj && git symbolic-ref HEAD refs/heads/main \
+  && git -c user.name=ci -c user.email=ci@example.com commit -q --allow-empty -m one && git push -q origin HEAD:main 2>/dev/null \
+  && git remote set-head origin main && printf 'K=1\n' > .env && printf '.env\n' > .git/info/exclude )
+if [ -f /.dockerenv ] || [ -f /run/.containerenv ] || [ -n "${AGENT_SANDBOX:-}" ]; then
+  if ( cd "$wt/proj" && sh "$OLDPWD/kit/.agents/skills/git-hygiene/worktree.sh" claude/a >/dev/null 2>&1 ); then
+    bad "worktree: created a worktree inside a container, where it would vanish"
+  else ok "worktree: refuses inside a container (full test runs on the host and in CI)"; fi
+else
+  a="$(cd "$wt/proj" && sh "$OLDPWD/kit/.agents/skills/git-hygiene/worktree.sh" claude/a 2>/dev/null)" || a=""
+  b="$(cd "$wt/proj" && sh "$OLDPWD/kit/.agents/skills/git-hygiene/worktree.sh" claude/b 2>/dev/null)" || b=""
+  if [ "$a" = "$(cd "$wt" && pwd -P)/.worktrees/proj/claude-a" ] && [ "$(git -C "$a" symbolic-ref --short HEAD 2>/dev/null)" = claude/a ] \
+    && [ -f "$a/.env" ] && [ -z "$(git -C "$wt/proj" status --porcelain)" ] \
+    && [ "$(cd "$wt/proj" && sh "$OLDPWD/kit/.agents/skills/git-hygiene/worktree.sh" claude/a 2>/dev/null)" = "$a" ]; then
+    ok "worktree: own checkout next to the project, with .env, project untouched, same path twice"
+  else bad "worktree: expected $wt/.worktrees/proj/claude-a on claude/a with .env (got '$a')"; fi
+  # Both branches are pushed, then merged (remote branch deleted); b keeps a change nobody committed.
+  for d in "$a" "$b"; do git -C "$d" -c user.name=ci -c user.email=ci@example.com commit -q --allow-empty -m w \
+    && git -C "$d" push -q -u origin HEAD 2>/dev/null; done
+  git --git-dir="$wt/origin.git" branch -q -D claude/a claude/b; echo x > "$b/dirty"
+  ( cd "$a" && sh "$OLDPWD/kit/.agents/skills/git-hygiene/tidy.sh" --quiet >/dev/null 2>&1 ); s=$?
+  if [ "$s" -eq 0 ] && [ "$(git -C "$a" symbolic-ref --short HEAD)" = claude/a ]; then ok "tidy: a merged worktree stays on its branch"
+  else bad "tidy: in a merged worktree it exited $s or switched branch"; fi
+  ( cd "$wt/proj" && sh "$OLDPWD/kit/.agents/skills/git-hygiene/tidy.sh" --quiet >/dev/null 2>&1 )
+  if [ ! -d "$a" ] && [ -f "$b/dirty" ] && ! git -C "$wt/proj" show-ref --quiet refs/heads/claude/a; then
+    ok "tidy: removes a clean merged worktree and its branch, keeps one with changes"
+  else bad "tidy: worktree cleanup (a exists: $([ -d "$a" ] && echo yes || echo no), b dirty kept: $([ -f "$b/dirty" ] && echo yes || echo no))"; fi
+fi
+
 # 8f. before-stop.sh with a stub gh (REST only, as in cloud sessions without GraphQL): a failed check blocks once
 #     per state, a running one blocks, green and no PR are silent; --list (session start) names red PRs, and a
 #     newer passing run hides an older failed one.
