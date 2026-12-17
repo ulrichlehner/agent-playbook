@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.52.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.51.2...v0.52.0) (2026-12-17)
+
+
+### Features
+
+* **github-setup:** allow merge commits for repos that merge an upstream ([#288](https://github.com/ulrichlehner/agent-playbook/issues/288)) ([4dcc754](https://github.com/ulrichlehner/agent-playbook/commit/4dcc754e62bb5e5c01f5ab7be960ddae2e4b60c5))
+
 ## [0.51.2](https://github.com/ulrichlehner/agent-playbook/compare/v0.51.1...v0.51.2) (2026-12-17)
 
 
