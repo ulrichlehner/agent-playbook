@@ -64,7 +64,7 @@ tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 ( cd "$tmp" && git add -A && git -c user.name=ci -c user.email=ci@example.com commit -qm one )
 ( cd "$tmp" && sh "$OLDPWD/install.sh" --harness claude,codex,opencode --no-openspec >/dev/null )
 if [ -z "$(cd "$tmp" && git status --porcelain)" ] \
-  && [ -L "$tmp/.claude/skills/verify" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q "^  \"name\": \"$(basename "$tmp")\"," "$tmp/.devcontainer/devcontainer.json" && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" \
+  && [ -L "$tmp/.claude/skills/verify" ] && [ -x "$tmp/agent" ] && [ -f "$tmp/.github/pull_request_template.md" ] && [ -f "$tmp/.devcontainer/devcontainer.json" ] && grep -q "^  \"name\": \"$(basename "$tmp")\"," "$tmp/.devcontainer/devcontainer.json" && grep -q 'agent-playbook:start' "$tmp/AGENTS.md" && grep -qx '.Trash-\*/' "$tmp/.gitignore" \
   && grep -q 'scripts/after-push.sh' "$tmp/.codex/hooks.json" && grep -q 'scripts/session-start.sh' "$tmp/.codex/hooks.json" \
   && grep -q '^- (nothing)' "$tmp/.agents/STATUS.md" && ! grep -q 'installer once by hand' "$tmp/.agents/STATUS.md" \
   && ! (cd "$tmp" && sh .agents/scripts/session-start.sh) | grep -q 'First session'; then
@@ -138,19 +138,22 @@ grep -qx 'harness codex' "$hc/b/.agents/playbook.lock" || hfail="$hfail existing
 rm -rf "$hc"
 if [ -z "$hfail" ]; then ok "harness choice: project files decide, default Claude Code"; else bad "harness choice:$hfail"; fi
 
-# 8a. macOS Finder files: a fresh install ignores .DS_Store; a project that covers or negates it keeps its .gitignore.
+# 8a. Desktop files: a fresh install ignores .DS_Store and .Trash-*/; a project that covers or negates one keeps its rule.
 ds=$(mktemp -d); dsok=1
 grep -qx '.DS_Store' "$tmp/.gitignore" || dsok=0
 for rule in '**/.DS_Store' '!.DS_Store' '.DS_*'; do
   rm -rf "$ds/p" && mkdir "$ds/p" && git -C "$ds/p" init -q && printf 'node_modules/\n%s' "$rule" > "$ds/p/.gitignore" && cp "$ds/p/.gitignore" "$ds/want"
   ( cd "$ds/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
-  cmp -s "$ds/want" "$ds/p/.gitignore" || dsok=0
+  [ "$(grep -vx '.Trash-\*/' "$ds/p/.gitignore")" = "$(cat "$ds/want")" ] || dsok=0
 done
+rm -rf "$ds/p" && mkdir "$ds/p" && git -C "$ds/p" init -q && printf '**/.Trash-1000/\n' > "$ds/p/.gitignore"
+( cd "$ds/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
+[ "$(cat "$ds/p/.gitignore")" = "$(printf '**/.Trash-1000/\n.DS_Store')" ] || dsok=0
 rm -rf "$ds/p" && mkdir "$ds/p" && git -C "$ds/p" init -q && printf 'node_modules/' > "$ds/p/.gitignore"
 ( cd "$ds/p" && sh "$OLDPWD/install.sh" --no-openspec >/dev/null )
-[ "$(cat "$ds/p/.gitignore")" = "$(printf 'node_modules/\n.DS_Store')" ] || dsok=0
+[ "$(cat "$ds/p/.gitignore")" = "$(printf 'node_modules/\n.DS_Store\n.Trash-*/')" ] || dsok=0
 rm -rf "$ds"
-if [ "$dsok" -eq 1 ]; then ok "installer: projects ignore .DS_Store, own rules kept"; else bad "installer: .DS_Store ignore rule"; fi
+if [ "$dsok" -eq 1 ]; then ok "installer: projects ignore .DS_Store and .Trash-*/, own rules kept"; else bad "installer: desktop ignore rules"; fi
 
 # shellcheck disable=SC2016 # the inner shell expands $AGENT_WORKSPACE
 # 8b. Inside a container, ./agent runs commands directly (no nested build), and the GitHub login never waits for a browser.
