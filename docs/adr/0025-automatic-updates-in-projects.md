@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted, trigger superseded by ADR 0064
 date: 2026-12-04
 ---
 
