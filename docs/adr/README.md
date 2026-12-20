@@ -30,7 +30,7 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0022](0022-scope-instructions-not-tooling.md) | Scope: instructions for agents, not new tooling | accepted |
 | [0023](0023-pr-merge-order.md) | Enforce PR merge order with stacks and a dependency check | accepted, tool replaced by [0056](0056-own-pr-dependency-check.md) |
 | [0024](0024-adopt-through-an-agent-guide.md) | Adopt the playbook through an agent guide | accepted |
-| [0025](0025-automatic-updates-in-projects.md) | Update projects automatically when they are in use | accepted |
+| [0025](0025-automatic-updates-in-projects.md) | Update projects automatically when they are in use | accepted, trigger superseded by [0064](0064-actions-minutes-in-private-repos.md) |
 | [0026](0026-tidy-at-session-start.md) | Tidy local branches automatically at session start | accepted |
 | [0027](0027-simple-for-the-user.md) | Simple for the user first | accepted |
 | [0028](0028-managed-playbook-files.md) | Playbook files are managed; lessons go upstream | accepted, reporting amended by [0058](0058-agents-report-playbook-problems.md) |
@@ -69,3 +69,4 @@ Start with these four: [0027](0027-simple-for-the-user.md) simple for the user, 
 | [0061](0061-focus-the-playbook.md) | Focus the playbook: prove rules, cut upkeep, guides for setups | accepted |
 | [0062](0062-keep-the-installer.md) | Keep the installer as the one way to distribute the playbook | accepted |
 | [0063](0063-process-fits-the-size-of-the-change.md) | The process fits the size of the change: small changes are built at once, one PR per change | accepted |
+| [0064](0064-actions-minutes-in-private-repos.md) | Spend few Actions minutes in private repos | accepted |

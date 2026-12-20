@@ -1,9 +1,11 @@
-# Update of the agent playbook (ADR 0025). Runs when the project is in use (a push to the default branch),
-# not on a schedule. Opens one PR when a new release exists. Zero config.
+# Update of the agent playbook (ADR 0025, ADR 0064). Runs once a week and by hand. Opens one PR
+# when a new release exists. Zero config. Not on every push: each run is a billed minute in private repos.
 name: playbook-update
 on:
-  push:
-    branches: [main, master]
+  schedule:
+    # Tuesdays 06:17 UTC: the day after release day (Mondays, CONTRIBUTING.md); an odd minute avoids the busy
+    # full hour. Session start still offers a newer release on the day it comes out.
+    - cron: '17 6 * * 2'
   workflow_dispatch:
 # Write access only in the job that needs it (least privilege).
 permissions:
