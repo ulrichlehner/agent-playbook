@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.53.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.52.1...v0.53.0) (2026-12-21)
+
+
+### Features
+
+* **kit:** keep the host clean, as a core rule ([#300](https://github.com/ulrichlehner/agent-playbook/issues/300)) ([b9f396b](https://github.com/ulrichlehner/agent-playbook/commit/b9f396be8af80ccc31f3b850059d678b8a1c1c13))
+
+
+### Bug Fixes
+
+* **deps:** bump the sandbox-tools group in /kit/.agents/sandbox with 3 updates ([#299](https://github.com/ulrichlehner/agent-playbook/issues/299)) ([583ea9e](https://github.com/ulrichlehner/agent-playbook/commit/583ea9ec3928d85aa5c5d58f8222998ed7308bf5))
+
 ## [0.52.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.52.0...v0.52.1) (2026-12-17)
 
 
