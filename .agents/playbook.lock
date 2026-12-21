@@ -1,4 +1,4 @@
-version 0.52.0
+version 0.52.1
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -11,7 +11,7 @@ fd7709349623883c111be595fc644f557f7f506a393ff6eb62d52532f3db756a .agents/UPDATIN
 82cb0aa91e3fe3caa37afe255e360f7c9db4c03f7baa2cd9a8167d890389387c .agents/sandbox/Dockerfile
 a82684b9226d775b10f7ae0b12b5aac0b87402dc9f027b38473435859d4512d5 .agents/sandbox/agent-home-init
 da4a2af298ce7304f3ecf1d4a75d9421cf57f84ad74def2f24fa185bcec7ded2 .agents/sandbox/agent-user
-7e2db1da2063e7548b0230976c5102d53f5ee8ae7f1a507d0e24f91bdd3a635e .agents/sandbox/package.json
+a2525246d851e96f3460a056f2b8d81f93faecd71613a8e332fff59b6886cf0e .agents/sandbox/package.json
 9da1ec889972becb436a16c8011741fe6bf6da8f83592aaacb4c13133550b5da .agents/sandbox/starship.toml
 fe5ec4affb523e7bb776bf427ec0f30b04d4c9e693369d2033f2c95e6ce5fe48 .agents/sandbox/zshrc
 a26e3ef32ab8d4e72a8dbb1ec0c7e277865de08ea534bb5d89df464e7cd72cb3 .agents/scripts/after-push.sh

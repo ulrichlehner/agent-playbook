@@ -135,6 +135,7 @@ BEFORE_AFTER = [
     ("Says done, shows nothing", "Shows the checks it ran"),
     ("Forgets why it decided", "Records decisions as ADRs"),
     ("New habits in every repo", "One set of conventions"),
+    ("Clutters your computer", "Keeps your computer clean"),
 ]
 BA_THEMES = {
     # GitHub light and dark backgrounds: the cards sit on them.

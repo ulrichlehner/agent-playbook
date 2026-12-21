@@ -13,6 +13,17 @@ All agent tools SHALL run inside the sandbox image. The installer and `./agent` 
 - **WHEN** the user runs `./agent` in a project with the kit
 - **THEN** Claude Code starts inside the sandbox with the project mounted at `/work`
 
+### Requirement: Agents keep the host clean
+The `AGENTS.md` block SHALL tell agents in every project, with or without the `dev-tooling` guide, to run every tool in the dev container, to add a missing tool to `.devcontainer/`, and never to install or change anything outside the project (ADR 0065).
+
+#### Scenario: A tool is missing
+- **WHEN** an agent needs a tool the dev container lacks
+- **THEN** it adds the tool to `.devcontainer/` and rebuilds, and installs nothing on the user's computer
+
+#### Scenario: A host setting would help
+- **WHEN** a change could edit a file outside the project, such as a shell profile
+- **THEN** the agent makes it in the dev container instead, or asks the user
+
 ### Requirement: Runtime selection
 `./agent` SHALL use Apple `container` on macOS when it is installed, else Docker, else Podman. `AGENT_RUNTIME` SHALL override the choice.
 
