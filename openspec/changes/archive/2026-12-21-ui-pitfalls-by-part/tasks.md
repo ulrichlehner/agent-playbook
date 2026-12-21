@@ -1,0 +1,4 @@
+- [x] 1 `pitfalls.md`: new sections and the table by part
+- [x] 2 `checklist.md`: pitfall check by part; `guide.md`: read before building, run before reporting
+- [x] 3 `undefined-vars.sh`, with a test in `scripts/check.sh`
+- [x] 4 Install into this repo (`sh install.sh --no-openspec`), `sh scripts/check.sh`, archive the change
