@@ -2,7 +2,7 @@
 
 **How to develop with LLM agents: specs first, clear messages, recorded decisions, proven results.**
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/before-after-dark.svg"><img alt="Without the playbook, an agent codes at once, writes walls of text and says done without proof. With it, the agent writes a spec you approve, replies short with a next step, shows its checks, records decisions and keeps one set of conventions." src="docs/assets/before-after-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/before-after-dark.svg"><img alt="Without the playbook, an agent codes at once, writes walls of text, says done without proof and clutters your computer. With it, the agent writes a spec you approve, replies short with a next step, shows its checks, records decisions, keeps one set of conventions and keeps your computer clean." src="docs/assets/before-after-light.svg" width="100%"></picture>
 
 [![Release](https://img.shields.io/github/v/release/ulrichlehner/agent-playbook?sort=semver&style=flat-square&color=ff3e8e)](https://github.com/ulrichlehner/agent-playbook/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/ulrichlehner/agent-playbook/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ulrichlehner/agent-playbook/actions/workflows/ci.yml)
