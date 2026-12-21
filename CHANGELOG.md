@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.54.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.53.0...v0.54.0) (2026-12-21)
+
+
+### Features
+
+* **ui-design:** pitfalls by part and a check for unset CSS variables ([#303](https://github.com/ulrichlehner/agent-playbook/issues/303)) ([68bff36](https://github.com/ulrichlehner/agent-playbook/commit/68bff369e33e83f03c4dba48014f081a2c907814))
+
+
+### Bug Fixes
+
+* **sandbox:** GitHub CLI 2.108.0 and Starship 1.28.1 security updates ([#305](https://github.com/ulrichlehner/agent-playbook/issues/305)) ([e9546aa](https://github.com/ulrichlehner/agent-playbook/commit/e9546aa25aac8bdaab64a0e1d43d805975cfe724))
+
 ## [0.53.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.52.1...v0.53.0) (2026-12-21)
 
 
