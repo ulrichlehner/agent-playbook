@@ -16,6 +16,7 @@
 11. Work on short-lived feature branches (`git-hygiene` skill). Write PRs with the `pr` skill. Answer and resolve every review comment (`review-comments` skill).
 12. Session start: run `sh .agents/scripts/session-start.sh` unless its output already reached you. Do what it prints: it says what to tell the user and when.
 13. Never edit files listed in `.agents/playbook.lock`; updates replace them. Project rules go above this block or in a project skill; on a conflict, this playbook wins. If the playbook itself is wrong or lacking, report it upstream yourself, unasked, and tell the user in one line (`retro` skill).
+14. Keep the host clean: run every tool in the dev container (`./agent`), add a missing one to `.devcontainer/`, and never install or change anything outside the project.
 
 ### Where things are
 
@@ -26,5 +27,4 @@
 | Decisions | `docs/adr/` |
 | Optional guides and choices | `.agents/guides.md`, `./agent guides` |
 | Skills | `.agents/skills/` |
-| Agent sandbox | `.devcontainer/`, `./agent` |
 <!-- agent-playbook:end -->
