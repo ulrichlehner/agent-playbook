@@ -9,8 +9,8 @@ FROM ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9
 FROM public.ecr.aws/docker/library/node:26-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f
 
 # Not visible to Dependabot: the weekly self-update bumps these (docs/maintenance.md upstream).
-ARG STARSHIP_VERSION=1.28.0
-ARG GH_VERSION=2.107.0
+ARG STARSHIP_VERSION=1.28.1
+ARG GH_VERSION=2.108.0
 ARG UID=1000
 ARG GID=1000
 

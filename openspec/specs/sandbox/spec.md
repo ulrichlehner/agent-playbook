@@ -74,3 +74,10 @@ The sandbox image SHALL send `git@github.com:` and `ssh://git@github.com/` remot
 #### Scenario: Zed dev container
 - **WHEN** gh is logged in (login volume or `GH_TOKEN`) and the editor forwards no SSH agent
 - **THEN** `git pull` on a `git@github.com` remote succeeds
+
+### Requirement: GitHub login that works in every project
+The GitHub login the playbook starts SHALL ask for a token that does not expire. All projects on a machine share the login volume, and the gh or git in an older project's image cannot renew an expiring token.
+
+#### Scenario: Two projects on different playbook versions
+- **WHEN** the user logs in through `./agent github-setup` in an updated project
+- **THEN** git over HTTPS keeps working in a project whose image has an older gh, without a new login

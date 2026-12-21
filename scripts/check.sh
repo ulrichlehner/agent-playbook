@@ -161,7 +161,8 @@ if [ "$dsok" -eq 1 ]; then ok "installer: projects ignore .DS_Store, .Trash-*/ a
 # shellcheck disable=SC2016 # the inner shell expands $AGENT_WORKSPACE
 # 8b. Inside a container, ./agent runs commands directly (no nested build), and the GitHub login never waits for a browser.
 if out=$(cd "$tmp" && AGENT_SANDBOX=1 AGENT_RUNTIME=no-such-runtime ./agent sh -c 'echo "$AGENT_WORKSPACE"' 2>&1) \
-  && [ "$out" = "$(cd "$tmp" && pwd)" ] && grep -q 'auth login .*</dev/null' "$tmp/.agents/skills/github-setup/setup.sh"; then
+  && [ "$out" = "$(cd "$tmp" && pwd)" ] && grep -q 'auth login .*</dev/null' "$tmp/.agents/skills/github-setup/setup.sh" \
+  && grep -A2 'config set expiring_credentials disabled' "$tmp/.agents/skills/github-setup/setup.sh" | grep -q 'gh auth login'; then
   ok "agent runs directly inside a container"
 else
   bad "agent inside a container: $out"
