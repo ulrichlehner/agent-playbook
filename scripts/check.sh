@@ -651,7 +651,7 @@ if zs="$(sh scripts/fixtures/zed-settings-test.sh 2>&1)"; then
   ok "devcontainer-check: fails when the Zed settings are missing"
 else bad "$zs"; fi
 
-# 8j. ui-design (ADR 0043): literals.sh flags raw colours and spacing; spacing-check.js flags bad spacing in a browser.
+# 8j. ui-design (ADR 0043): literals.sh flags raw colours and spacing; undefined-vars.sh flags unset custom properties; spacing-check.js flags bad spacing in a browser.
 ld=$(mktemp -d); lit="sh $PWD/kit/.agents/skills/ui-design/literals.sh"
 lfail=""
 printf 'a{margin: 13px;}\n' > "$ld/bad.css"; printf 'a{color:#fff}\n' > "$ld/colour.css"
@@ -662,12 +662,21 @@ for f in bad colour mixed; do mkdir "$ld/$f" && mv "$ld/$f.css" "$ld/$f/"; $lit 
 for f in ok1 ok2; do mkdir "$ld/$f" && mv "$ld/$f.css" "$ld/$f/"; $lit "$ld/tokens.css" -- "$ld/$f" >/dev/null || lfail="$lfail $f-flagged"; done
 mkdir "$ld/tok" && cp "$ld/tokens.css" "$ld/tok/"; (cd "$ld" && sh "$OLDPWD/kit/.agents/skills/ui-design/literals.sh" tok/tokens.css -- tok >/dev/null) || lfail="$lfail token-file-flagged"
 rm -rf "$ld"
+uv=$(mktemp -d); undef="sh $PWD/kit/.agents/skills/ui-design/undefined-vars.sh"
+printf '@property --reg{syntax:"*"}\n:root{--set: 1px}\na{margin: var(--set) var(--reg); gap: var(--none, 2px); top: var(--js); left: var(--col-2)}\n' > "$uv/a.css"
+# shellcheck disable=SC2016 # the script under test holds ${i}
+printf 'el.style.setProperty("--js", "1px"); el.style.cssText = `--col-${i}: 0`;\nb = "var(--gone)"; // token-ok: from a library\n' > "$uv/a.js"
+$undef "$uv" >/dev/null || lfail="$lfail undefined-vars-false-alarm"
+printf 'b{border-radius: var(--radius-3)}\n' > "$uv/b.css"
+[ "$($undef "$uv" || true)" = "$uv/b.css:1: --radius-3 is not set anywhere" ] || lfail="$lfail undefined-vars-missed"
+$undef "$uv/b.css" >/dev/null && lfail="$lfail undefined-vars-exit"
+rm -rf "$uv"
 if command -v node >/dev/null 2>&1 && node -e "require('playwright')" >/dev/null 2>&1; then
   sout=$(node scripts/fixtures/spacing-test.js 2>&1) && src=0 || src=$?
 else sout="node with playwright not installed"; src=2; fi
-if [ -n "$lfail" ]; then bad "ui-design: literals.sh:$lfail"
-elif [ "$src" -eq 2 ]; then printf 'skip  ui-design: spacing-check.js (%s)\n' "$sout"; ok "ui-design: literals.sh spacing"
-elif [ "$src" -eq 0 ]; then ok "ui-design: literals.sh spacing, spacing-check.js"
+if [ -n "$lfail" ]; then bad "ui-design: literals.sh, undefined-vars.sh:$lfail"
+elif [ "$src" -eq 2 ]; then printf 'skip  ui-design: spacing-check.js (%s)\n' "$sout"; ok "ui-design: literals.sh spacing, undefined-vars.sh"
+elif [ "$src" -eq 0 ]; then ok "ui-design: literals.sh spacing, undefined-vars.sh, spacing-check.js"
 else bad "ui-design: spacing-check.js:"; printf '%s\n' "$sout" | sed 's/^/  /'; fi
 
 # 8k. Tab completion: the dev container's zsh completes ./agent from the header of ./agent, one list.
