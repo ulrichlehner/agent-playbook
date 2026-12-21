@@ -47,6 +47,9 @@ if [ -z "${GH_TOKEN:-}" ] && ! gh api user >/dev/null 2>&1; then
     [ "$CHECK" -eq 0 ] || exit 2
     [ -t 0 ] || { echo "Not logged in to GitHub. Set GH_TOKEN or run interactively." >&2; exit 1; }
     echo "Log in to GitHub once: open https://github.com/login/device on any device and enter the code below."
+    # A lasting token: gh 2.108 and later ask for an expiring one, which git before 2.46 (the sandbox's) cannot keep out
+    # of a helper the editor forwards. That copy goes stale within hours. Older gh without the setting: no change.
+    gh config set expiring_credentials disabled >/dev/null 2>&1 || true
     # stdin from /dev/null: no browser, prompt or "Press Enter". Drop gh's notes about clipboard and tips.
     gh auth login --hostname github.com --git-protocol https --web --scopes repo,workflow </dev/null 2>&1 \
       | grep --line-buffered -v -E 'clipboard|xsel|Termux|Did you know|expiring|Open this URL|plain text' || true

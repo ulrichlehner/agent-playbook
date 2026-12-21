@@ -21,17 +21,17 @@ Keep the kit correct when the tools it builds on change. Open a PR only when a c
 
 | Source | How to check | Last checked |
 | --- | --- | --- |
-| OpenSpec | `npm view @fission-ai/openspec version`, then its GitHub releases | 2.4.1 (2026-12-15) |
-| Agent Skills standard | https://agentskills.io (specification page) | 2026-12-15 |
-| AGENTS.md | https://agents.md | 2026-12-15 |
-| Claude Code skills, sub-agents, memory | https://code.claude.com/docs/en/skills.md, `/sub-agents.md`, `/memory.md` | 2026-12-15 |
-| Codex skills | https://learn.chatgpt.com/docs/build-skills.md | 2026-12-15 |
-| opencode skills and agents | https://opencode.ai/docs/skills.md, https://opencode.ai/docs/agents.md | 2026-12-15 |
+| OpenSpec | `npm view @fission-ai/openspec version`, then its GitHub releases | 2.4.2 (2026-12-21) |
+| Agent Skills standard | https://agentskills.io (specification page) | 2026-12-21 |
+| AGENTS.md | https://agents.md | 2026-12-21 |
+| Claude Code skills, sub-agents, memory | https://code.claude.com/docs/en/skills.md, `/sub-agents.md`, `/memory.md` | 2026-12-21 |
+| Codex skills | https://learn.chatgpt.com/docs/build-skills.md | 2026-12-21 |
+| opencode skills and agents | https://opencode.ai/docs/skills.md, https://opencode.ai/docs/agents.md | 2026-12-21 |
 | Claude Code GitHub Action | https://github.com/anthropics/claude-code-action/releases | v1 (v1.0.298) |
-| Starship in `kit/.agents/sandbox/Dockerfile` (`ARG STARSHIP_VERSION`) | https://github.com/starship/starship/releases. Dependabot bumps every other sandbox pin and the workflow actions in `.github/workflows/` (ADR 0036). | 1.28.0 |
-| GitHub CLI in `kit/.agents/sandbox/Dockerfile` (`ARG GH_VERSION`) | https://github.com/cli/cli/releases | 2.107.0 |
-| Actions in `kit/.github/workflows/` (pinned by commit SHA, ADR 0039) | Release pages of each `uses:` action. Bump them at most once a month, all in one PR: a changed workflow file makes every project's update PR wait for an agent. A security fix goes out at once. | 2026-12-15 |
-| Apple container | https://github.com/apple/container/releases | 1.7.1 |
+| Starship in `kit/.agents/sandbox/Dockerfile` (`ARG STARSHIP_VERSION`) | https://github.com/starship/starship/releases. Dependabot bumps every other sandbox pin and the workflow actions in `.github/workflows/` (ADR 0036). | 1.28.1 |
+| GitHub CLI in `kit/.agents/sandbox/Dockerfile` (`ARG GH_VERSION`) | https://github.com/cli/cli/releases | 2.108.0 |
+| Actions in `kit/.github/workflows/` (pinned by commit SHA, ADR 0039) | Release pages of each `uses:` action. Bump them at most once a month, all in one PR: a changed workflow file makes every project's update PR wait for an agent. A security fix goes out at once. | 2026-12-21 |
+| Apple container | https://github.com/apple/container/releases | 1.8.0 |
 
 ## Steps
 

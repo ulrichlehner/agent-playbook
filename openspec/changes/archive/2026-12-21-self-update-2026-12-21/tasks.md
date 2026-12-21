@@ -1,0 +1,4 @@
+- [x] 1 Check every source in `docs/maintenance.md` and record "Last checked"
+- [x] 2 Bump the GitHub CLI and Starship in the sandbox image; verify the published checksums
+- [x] 3 Keep the GitHub login on a non-expiring token; test in `scripts/check.sh`
+- [x] 4 Lean review: footprint and trend; findings in the PR body

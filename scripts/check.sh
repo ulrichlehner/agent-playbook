@@ -167,6 +167,15 @@ else
   bad "agent inside a container: $out"
 fi
 
+# 8b2. The sandbox's git (Debian 12: 2.39) cannot mark an expiring gh token as non-cacheable (needs 2.46): every git call
+# warns, and a helper the editor forwards stores the token and serves it stale. So the login asks for a lasting one.
+if awk '/gh config set expiring_credentials disabled/ {c = NR} /gh auth login --hostname/ {l = NR} END {exit !(c && l && c < l)}' \
+    kit/.agents/skills/github-setup/setup.sh && grep -q 'gh auth login --no-expiring' kit/.agents/skills/dev-tooling/guide.md; then
+  ok "github login: non-expiring token while the sandbox's git is older than 2.46"
+else
+  bad "github login: setup.sh and dev-tooling must ask for a non-expiring token"
+fi
+
 # 8c. An update from an old install (tidy-only hook, migrations, a "migrated" lock line) gets the session-start hook
 #     and loses the migration files and the lock line (ADR 0061).
 # shellcheck disable=SC2016 # the hook expands $CLAUDE_PROJECT_DIR later

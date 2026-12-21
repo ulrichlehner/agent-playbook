@@ -3,18 +3,18 @@
 <!-- The agent keeps this file current. One row per workstream. Newest change first.
      State: planned | active | blocked | review | done. Remove "done" rows after one week. -->
 
-Updated: 2026-12-11 19:45
+Updated: 2026-12-21 23:45
 
 ## Needs you
 
-- Merge the PRs of the review plan as they come (thread "Build the playbook review plan").
-- Run `./agent github-setup` once: Dependabot alerts, the read-only token and two required checks differ from the standard.
+- Run `./agent github-setup` once: Dependabot alerts, the read-only token and the required checks differ from the standard.
 
 ## Workstreams
 
 | Workstream | State | Next step | Blocker |
 | --- | --- | --- | --- |
-| Review plan of 2026-12-11, priority 1 (13 steps) | active | PR 1: reminders and session start; then update PRs, removals, reports, evals, small-change lane | none |
+| Weekly self-update 2026-12-21 (issue #302) | review | merge the self-update PR | none |
+| Review plan of 2026-12-11, priority 1 (13 steps) | active | compare the plan with the PRs merged since 2026-12-11 and list what is left | none |
 | Review plan, priority 2 (11 steps) | planned | starts when priority 1 is merged | none |
 
 ## FYI
