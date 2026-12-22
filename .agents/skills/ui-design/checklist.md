@@ -7,6 +7,8 @@ Use it to set up tokens, and before you report UI work as done. Each item preven
 - [ ] Colour: surfaces, text (normal, muted, faint), border, accent, focus, and status (success, warning, error, info) kept apart from the brand accent.
 - [ ] Accent split by role when one colour cannot pass every pair: non-text (3:1), text (4.5:1), and fill under text (4.5:1).
 - [ ] Typography: font families with full fallback stacks, a size scale of at most about 12 steps, line heights, letter spacing, weights.
+- [ ] Font sizes in `rem`, none in `px`: `grep -rnE 'font(-size)?:[^;]*[0-9]px' src` finds nothing, and the size tokens and the root (`html`) hold no `px` either.
+- [ ] Fluid sizes (websites): `clamp(min, base + slope, max)` in the size tokens, never in a component. Slope in `vw` = (max − min) / (widest − narrowest page) × 100; base = min − slope × narrowest page / 100, in `rem`. The largest value is at most 2.5 times the smallest, so readers can still double the text with browser zoom. Line height is a plain number, tighter for large text.
 - [ ] Spacing: a primitive scale on a 4 px grid, plus role tokens: inset, inline gap, stack gap, group gap, section gap. Breaks in running text (paragraph, block, heading by level) scale with the body text size.
 - [ ] Layout: container widths, header height, scroll offset for anchor jumps.
 - [ ] Breakpoints: 3 to 5 named ones. Code that needs them (JS, native) reads the same source, or a check proves they match.
@@ -43,6 +45,7 @@ Run the groups for the parts your change touches, and name them in your report. 
 - [ ] Every page type and component that a changed selector matches was looked at.
 - [ ] Widths between phone and desktop checked (600, 768, 900, 1024 px, phone landscape), and 1 px on each side of a changed breakpoint.
 - [ ] The left edge, title height and card rows line up, also with the other pages. No lone last item, no word broken in a headline.
+- [ ] Font size, weight or typeface changed: the longest real title fits at 320 px, just above each breakpoint and at 1920 px. At 200% browser zoom, and with the browser's font size set to 24 px, the text is clearly larger and nothing is cut off.
 - [ ] No code, price, date or short label splits inside in a card, list row or drawer, checked with the longest real value.
 - [ ] The rendered text was read: no words glued together, none split apart.
 
