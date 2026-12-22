@@ -1,4 +1,4 @@
-version 0.53.0
+version 0.54.1
 harness claude codex
 guide ci-speed adopted
 guide dev-tooling adopted
@@ -62,10 +62,10 @@ e7c0a09c7fcb101ef9f1cf576c8143d96260c7bdb502642327bceb38b55cc2f8 .agents/skills/
 140ce36c0d22f248e85623e1b5d514344e101a769c51c4f73067d22e5cb190fc .agents/skills/spec-flow/SKILL.md
 2a8c9ca423103ce6487db5241d7b5e3c529f8389927afaf4b4777d352bb835ba .agents/skills/status/SKILL.md
 f26e8bf7c8739a43d6c9a09ef3cf3fcdf00d80af3e09fcc5d15be5ba8f464074 .agents/skills/testing/guide.md
-c3b3e30d0ab63f8cfdec0fef300684db04284de5ba92abc6a7f75aec37d5375e .agents/skills/ui-design/checklist.md
+1d0fcb100b699142c87216cd9d7f8c2b47732eb6545999bb8d54ffff5eb3d04c .agents/skills/ui-design/checklist.md
 ca951e05538f111ee4f55e51d5a39886b72d31e1cc4877f74fd29e603b9b437d .agents/skills/ui-design/guide.md
 241c88337fb8990a6a7f4cc855446748b3cb2168f4069b935d640866befc84e0 .agents/skills/ui-design/literals.sh
-58710acae5609c694bed6c441567fab3c72b6c0c18eb5177015a35522707c666 .agents/skills/ui-design/pitfalls.md
+0a7507565e130f035003bb6f6724c7aa161935888a91c97b25e2ba3a27ca0b7f .agents/skills/ui-design/pitfalls.md
 77c69401b06a1cfd0bc46f74b37689fb5edff3ec2bc28fe46f0705933a515137 .agents/skills/ui-design/spacing-check.js
 69a3c100fda6dd2d534258448fca322c70888aba1126da49ec2e532d85b82dc3 .agents/skills/ui-design/undefined-vars.sh
 89b89ea32aa267c3e7b2b96ad3e512c630cd1ec8defe1d530184743d3ec58dd3 .agents/skills/ui-design/ux.md

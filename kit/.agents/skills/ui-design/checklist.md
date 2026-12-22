@@ -43,6 +43,7 @@ Run the groups for the parts your change touches, and name them in your report. 
 - [ ] Every page type and component that a changed selector matches was looked at.
 - [ ] Widths between phone and desktop checked (600, 768, 900, 1024 px, phone landscape), and 1 px on each side of a changed breakpoint.
 - [ ] The left edge, title height and card rows line up, also with the other pages. No lone last item, no word broken in a headline.
+- [ ] No code, price, date or short label splits inside in a card, list row or drawer, checked with the longest real value.
 - [ ] The rendered text was read: no words glued together, none split apart.
 
 **Header, menu, dialog, toast**
@@ -57,6 +58,7 @@ Run the groups for the parts your change touches, and name them in your report. 
 
 - [ ] Each animated property has one owner, and nothing keeps its last value after the animation.
 - [ ] First visit, second visit, reload at the top, reload further down, and back were each tried.
+- [ ] Pointer moved 1 px back and forth at the element's edge, then quickly in and out: a hover animation starts once and runs to its end.
 - [ ] With script blocked, with slow images and with a skipped page transition, all content still shows.
 - [ ] After hiding the tab for a while, motion runs smoothly.
 
