@@ -1,22 +1,21 @@
 # Keeps the release PR a draft, with a "release-ready" status that says what it waits for, until the work
-# merged to the default branch is in it and its checks passed (pr skill "Order"). It runs again when a
-# core check on the release PR finishes, so checks someone approved by hand clear the draft too.
+# merged to the default branch is in it and its checks passed (pr skill "Order"). It also runs on the
+# release PR itself: GitHub holds that run with the PR's other checks, so an approval starts it at any time.
+# (No workflow_run trigger: GitHub starts none for checks on a PR that a workflow opened.)
 name: release-ready
 on:
   push:
   workflow_dispatch:
-  workflow_run:
-    workflows: [playbook-check, secret-scan]
-    types: [completed]
+  pull_request:
 permissions:
   contents: read
 jobs:
   release-ready:
     if: >-
-      github.ref_name == github.event.repository.default_branch && (github.event_name != 'workflow_run' ||
-      (startsWith(github.event.workflow_run.head_branch, 'release-please--') &&
-      github.event.workflow_run.head_repository.full_name == github.repository))
-    # A newer run replaces an older wait. Job level, so a skipped run of another PR's check cancels nothing.
+      (github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch) ||
+      (startsWith(github.head_ref, 'release-please--') &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    # A newer run replaces an older wait. Job level, so a skipped run of another PR cancels nothing.
     concurrency:
       group: ${{ github.workflow }}
       cancel-in-progress: true
