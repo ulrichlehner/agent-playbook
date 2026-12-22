@@ -402,10 +402,13 @@ rcase merging true "$none" "$green" "$none" ',{"number":7,"draft":false,"auto_me
 rcase red true "$none" '{"check_runs":[{"name":"ci","status":"completed","conclusion":"failure","started_at":"1"}]}' "$none" ""
 rcase cancelled true "$none" '{"check_runs":[{"name":"ci","status":"completed","conclusion":"cancelled","started_at":"1"}]}' "$none" ""
 rcase green true "$none" "$green" "$none" ""
+# Its own check on the release PR (it runs there after an approval) never blocks the verdict, nor does a replaced one.
+rcase itself true "$none" '{"check_runs":[{"name":"ci","status":"completed","conclusion":"success","started_at":"1"},{"name":"release-ready","status":"completed","conclusion":"cancelled","started_at":"1"},{"name":"release-ready","status":"in_progress","conclusion":null,"started_at":"2"}]}' "$none" ""
+rcase replaced true "$none" '{"check_runs":[{"name":"ci","status":"completed","conclusion":"success","started_at":"1"},{"name":"release-ready","status":"completed","conclusion":"cancelled","started_at":"1"}]}' "$none" ""
 mkdir -p "$rstub/empty"; printf '[]' > "$rstub/empty/pulls.json"; printf '%s' "$none" > "$rstub/empty/main.json"
 # Opened while the job waits: the first look finds no release PR, but release-please still runs on main.
 mkdir -p "$rstub/opening"; printf '[]' > "$rstub/opening/pulls.json"; printf '{"workflow_runs":[{"id":5,"status":"in_progress"}]}' > "$rstub/opening/main.json"
-rout=""; for c in landing running held merging red cancelled green empty opening; do
+rout=""; for c in landing running held merging red cancelled green itself replaced empty opening; do
   t=1; [ "$c" != opening ] || t=2
   : > "$rstub/calls"
   o="$(CASE=$c STUB="$rstub" PATH="$rstub:$PATH" GITHUB_REPOSITORY=me/app TRIES=$t WAIT=0 sh kit/.agents/scripts/release-ready.sh 2>&1)"
@@ -420,6 +423,8 @@ merging: #1: Not ready: still merging: #7 -f state=pending
 red: #1: Not ready: ci failed -f state=failure 
 cancelled: #1: Not ready: ci cancelled, re-run it -f state=failure 
 green: #1: Safe to merge: everything is in and green markPullRequestReadyForReview -f state=success 
+itself: #1: Safe to merge: everything is in and green markPullRequestReadyForReview -f state=success 
+replaced: #1: Safe to merge: everything is in and green markPullRequestReadyForReview -f state=success 
 empty: no release PR 
 opening: no release PR, looked 2x 
 "
@@ -427,6 +432,13 @@ if [ "$rout" = "$rwant" ]; then
   ok "release-ready: draft with the reason while work lands or a check is red, ready with \"Safe to merge\" when green"
 else
   bad "release-ready: $rout"
+fi
+# GitHub starts no workflow_run for the release PR's checks (a bot started them), so an approval must start
+# release-ready on the PR itself.
+if grep -q '^  pull_request:' kit/.github/workflows/release-ready.yml && ! grep -q '^  workflow_run:' kit/.github/workflows/release-ready.yml; then
+  ok "release-ready: runs on the release PR, so a late approval starts it"
+else
+  bad "release-ready: a late approval of the release PR's checks does not start it"
 fi
 
 # 8d. ./agent version prints one line with the installed version from the lock (works offline too).

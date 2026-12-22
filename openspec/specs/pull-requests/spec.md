@@ -169,7 +169,7 @@ A reply SHALL NOT call a PR ready on a condition such as "once CI finishes". The
 - **AND** the reply says PR 122 is not ready yet and names that check, instead of "ready once CI finishes"
 
 ### Requirement: The release PR shows when it is safe to merge
-Where the project adopted the guide `github-setup`, the `release-ready` workflow SHALL run after every push to the default branch and SHALL keep the open release PR a draft, with a `release-ready` status that names what it waits for, until no workflow runs on the newest default-branch commit, every check on the release PR head has finished green, and no open PR with auto-merge enabled remains. Then it SHALL mark the PR ready for review with the status "Safe to merge".
+Where the project adopted the guide `github-setup`, the `release-ready` workflow SHALL run after every push to the default branch and with the checks of the release PR, and SHALL keep the open release PR a draft, with a `release-ready` status that names what it waits for, until no workflow runs on the newest default-branch commit, every check on the release PR head has finished green, and no open PR with auto-merge enabled remains. Then it SHALL mark the PR ready for review with the status "Safe to merge".
 
 #### Scenario: Work still landing
 - **WHEN** a feature PR merges and release-please is still refreshing the release PR
@@ -178,6 +178,10 @@ Where the project adopted the guide `github-setup`, the `release-ready` workflow
 #### Scenario: Checks held or running
 - **WHEN** the release PR head has check runs that are queued, running or held for approval
 - **THEN** the release PR stays a draft and the status names them
+
+#### Scenario: Checks approved late
+- **WHEN** someone approves the held checks after the wait that the last push started has ended
+- **THEN** `release-ready` runs again with them and updates the draft and the status
 
 #### Scenario: All in and green
 - **WHEN** nothing runs on the default branch, every check on the release PR passed and no auto-merge PR is open
