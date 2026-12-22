@@ -57,6 +57,7 @@ Run the groups for the parts your change touches, and name them in your report. 
 
 - [ ] Each animated property has one owner, and nothing keeps its last value after the animation.
 - [ ] First visit, second visit, reload at the top, reload further down, and back were each tried.
+- [ ] Pointer moved 1 px back and forth at the element's edge, then quickly in and out: a hover animation starts once and runs to its end.
 - [ ] With script blocked, with slow images and with a skipped page transition, all content still shows.
 - [ ] After hiding the tab for a while, motion runs smoothly.
 

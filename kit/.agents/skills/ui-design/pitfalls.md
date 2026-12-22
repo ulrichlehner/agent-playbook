@@ -103,6 +103,7 @@ Phone browsers draw their own bars over the page. Headless browsers do not show 
 - **A fade-in on the largest element in view** delays Largest Contentful Paint (a Core Web Vitals score). Show what is in view at load at once, or animate only its `transform`.
 - **A zoom on a photo without a frame** looks like the picture grows. Zoom only inside a box that clips it.
 - **An entrance animation and a hover effect that both set `transform`** cancel each other. Use the separate `translate` and `scale` properties for one of them.
+- **A hover restarts an animation that is still running.** An element that tilts or lifts moves its edge away from the pointer, so leave and enter fire again and again and the effect stutters. Ignore new triggers while it runs, and clear that state on `animationend` and on `animationcancel`. Listen on a parent that stands still.
 - **Two owners for one property.** A CSS transition and a script that writes `transform` every frame drift apart after the tab was hidden. Let one loop drive everything, and reset it when the page is hidden.
 - **Two properties animated separately** (`left` and `width`, or two elements that should move as one) stutter against each other. Move one box with one `transform`.
 - **An animated `box-shadow` on a gradient button** can make a phone browser drop the button's fill, so its label becomes unreadable. Animate the opacity of a pseudo-element that holds the shadow, and set a solid colour under the gradient.
