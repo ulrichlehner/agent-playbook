@@ -43,6 +43,7 @@ Run the groups for the parts your change touches, and name them in your report. 
 - [ ] Every page type and component that a changed selector matches was looked at.
 - [ ] Widths between phone and desktop checked (600, 768, 900, 1024 px, phone landscape), and 1 px on each side of a changed breakpoint.
 - [ ] The left edge, title height and card rows line up, also with the other pages. No lone last item, no word broken in a headline.
+- [ ] No code, price, date or short label splits inside in a card, list row or drawer, checked with the longest real value.
 - [ ] The rendered text was read: no words glued together, none split apart.
 
 **Header, menu, dialog, toast**
