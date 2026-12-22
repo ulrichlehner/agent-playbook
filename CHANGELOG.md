@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. The format follows [Conventional Commits](https://www.conventionalcommits.org) and versions follow [Semantic Versioning](https://semver.org). From 0.3.0 on, release-please writes this file.
 
+## [0.55.0](https://github.com/ulrichlehner/agent-playbook/compare/v0.54.1...v0.55.0) (2026-12-22)
+
+
+### Features
+
+* **ui-design:** recommend fluid type in rem for websites ([#311](https://github.com/ulrichlehner/agent-playbook/issues/311)) ([78bf72d](https://github.com/ulrichlehner/agent-playbook/commit/78bf72de4849b3e19a4a4c17d430cb5f9c92597e))
+
+
+### Bug Fixes
+
+* **ui-design:** warn about a hover that restarts a running animation ([#309](https://github.com/ulrichlehner/agent-playbook/issues/309)) ([6fbcb3a](https://github.com/ulrichlehner/agent-playbook/commit/6fbcb3aa14ab7ae6df89c0cf8da89434361d2a39))
+
 ## [0.54.1](https://github.com/ulrichlehner/agent-playbook/compare/v0.54.0...v0.54.1) (2026-12-22)
 
 
